@@ -289,6 +289,29 @@ check("1456: la nota que cita el error de La Nación no suena; afirmarlo, con o 
       _al1456 == [] and [a["equipo"] for a in _al1456b] == ["a"] and [a["equipo"] for a in _al1456c] == ["a"],
       (_al1456, _al1456b, _al1456c))
 
+# 1524 (28/11/2026, Vélez–Independiente 1651632): cuartos del Clausura a partido
+# único; «eliminación directa» es el formato del torneo, no que Vélez quedó afuera.
+# Decirlo de verdad («Vélez quedó eliminado en el Clausura») sigue sonando.
+_ll1524 = [{"fixtureId": 1651600, "competicion": "Liga Profesional Argentina", "penales": None, "pasa": True,
+            "texto": "pasó en los 90", "rival": "Talleres", "rivalId": 77}]
+try:
+    eliminatoria.recientes = lambda tid, antes, dias=30: _ll1524 if tid == 1 else []
+    _fx1524 = {"home_team_id": 1, "away_team_id": 2, "date": "2026-11-28 20:00:00"}
+    _nom1524 = {"a": "Velez Sarsfield", "b": "Independiente"}
+    _al1524 = parte.alertas_eliminatoria({"equipos": {"a": {"nota": "Cuartos de la Liga Profesional a eliminación "
+                                                                    "directa: Vélez llega tras pasar a Talleres."}}},
+                                         _fx1524, _nom1524)
+    _al1524b = parte.alertas_eliminatoria({"equipos": {"a": {"nota": "Fase de eliminación de la Liga Profesional, "
+                                                                     "partido único en el Amalfitani."}}},
+                                          _fx1524, _nom1524)
+    _al1524c = parte.alertas_eliminatoria({"equipos": {"a": {"nota": "Vélez quedó eliminado de la Liga Profesional "
+                                                                     "ante Talleres."}}}, _fx1524, _nom1524)
+finally:
+    eliminatoria.recientes = _rec_orig
+check("1524: «eliminación directa» y «fase de eliminación» (el formato) no suenan; afirmar la eliminación, sí",
+      _al1524 == [] and _al1524b == [] and [a["equipo"] for a in _al1524c] == ["a"],
+      (_al1524, _al1524b, _al1524c))
+
 # 1499 (24/11/2026, Feyenoord–Porto 1635663): Porto pasó la llave por penales 3-1 y
 # el parte lo decía bien, pero «eliminatoria» (el sustantivo) casaba con «elimin».
 _ll1499 = [{"fixtureId": 1635600, "competicion": "UEFA Europa League", "penales": "3-1", "pasa": True,

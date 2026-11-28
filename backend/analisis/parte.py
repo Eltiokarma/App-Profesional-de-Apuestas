@@ -1924,6 +1924,13 @@ _DICE_ELIMINADO = re.compile(r"elimin(?!atori)|qued[oó] (?:afuera|fuera|out)|se
 _DICE_PASA = re.compile(r"clasific[oó]|pas[oó] a (?:la )?(?:final|semi|cuartos|octavos)|finalista|avanz[oó]|"
                         r"sigue (?:vivo|en carrera)", re.I)
 _ACTIVA = re.compile(r"elimin(?:[oó]|ando|ar|aron)\s+a\b|dej[oó] (?:afuera|fuera) a\b", re.I)
+# EL FORMATO DEL TORNEO NO ES UN DESENLACE (28/11/2026, incidencia 1524, Vélez–
+# Independiente 1651632, cuartos del Clausura a partido único): «eliminación
+# directa» casaba con «elimin» y sonaba como si el parte diera por eliminado a
+# Vélez. Es la misma clase que «eliminatoria» (1499): la palabra describe cómo se
+# juega, no quién pasó. Se saca del texto antes de leerlo, como la forma activa.
+_FORMATO = re.compile(r"eliminaci[oó]n\s+directa|(?:fase|ronda|instancia|llaves?|formato|partidos?|cruces?|"
+                      r"sistema|r[eé]gimen|modalidad)\s+(?:de\s+)?eliminaci[oó]n|a\s+eliminaci[oó]n", re.I)
 # «evitó la eliminación», «estuvo a punto de quedar afuera»: no afirma la eliminación
 _NIEGA = re.compile(r"evit|casi|a punto|cerca de|roz[oó]|salv[oó]|sin |no (?:fue|qued|cay)|lejos de|pese a", re.I)
 # LA FRASE QUE CITA EL ERROR DE UNA FUENTE no lo afirma (20/11/2026, incidencia
@@ -1999,7 +2006,7 @@ def alertas_eliminatoria(parte: dict, fx, nombres: dict) -> list[dict]:
             for frase, donde in frases:
                 plano = " ".join(_palabras(frase, 3))
                 # «eliminó a Fluminense» es lo que HIZO, no lo que le pasó
-                activa = _ACTIVA.sub(" ", frase)
+                activa = _FORMATO.sub(" ", _ACTIVA.sub(" ", frase))
                 if not dice.search(activa) or _NIEGA.search(activa):
                     continue
                 if _FUENTE.search(frase) and _EQUIVOCA.search(frase):
