@@ -1885,7 +1885,7 @@ export interface VeredictoObjetivo {
         /** TDE v0.1.21 (44a): le empataron al que marcó primero. */
         segundoGiro?: { rama: 'siLeEmpatan'; minuto: number; declarada: boolean | null; loDeclarado?: RamaReasignacion | null; nota: string; noEvaluable?: string }
         /** TDE v0.1.21 (disciplina 61): cómo terminó la rama del que persigue. */
-        salida?: 'concedio' | 'marco' | 'sinMasGoles' | 'otra_via'
+        salida?: 'concedio' | 'marco' | 'sinMasGoles' | 'otra_via' | 'otro_regimen'
         notaSalida?: string
         /** Minuto de la roja propia previa al gol concedido: no cuenta como concesión persiguiendo. */
         rojaPrevia?: number
@@ -2752,7 +2752,7 @@ export interface DerrotaFavorito {
     minuto?: number | null
     loDeclarado?: RamaReasignacion | null
     segundoGiro?: { rama: 'siLeEmpatan'; minuto: number; declarada: boolean | null; loDeclarado?: RamaReasignacion | null; nota: string; noEvaluable?: string } | null
-    salida?: 'concedio' | 'marco' | 'sinMasGoles' | 'otra_via' | null
+    salida?: 'concedio' | 'marco' | 'sinMasGoles' | 'otra_via' | 'otro_regimen' | null
     tipologia: string
     ventana: string
     golEnVentana?: boolean | null

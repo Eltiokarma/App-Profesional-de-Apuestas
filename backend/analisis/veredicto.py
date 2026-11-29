@@ -1085,8 +1085,15 @@ def rama_jugada(tde: dict, goles: list[dict], total_goles: int, con_ficha: bool,
         # Pumas, roja al 2', el 2-0 del 80' fue penal en un córner).
         roja = next((r for r in rojas or [] if r["lado"] == foco and r["minuto"] < siguiente["minuto"]),
                     None) if salida == "concedio" else None
+        # LA ETIQUETA DICE LO MISMO QUE LA NOTA (29/11/2026, incidencia 1526, Le
+        # Havre 1-3 Strasbourg: roja de Samatta al 49' con 0-1 y el 0-2 al 58' con
+        # diez). La salida quedaba «concedio» y solo la nota decía que no contaba;
+        # Aprendizaje mostraba «volvió a conceder». Con la cuenta de jugadores
+        # cambiada antes del gol regía otra rama (siExpulsion / siExpulsionRival):
+        # la salida es `otro_regimen`, y el minuto de la roja viaja al lado.
         if roja:
             out["rojaPrevia"] = roja["minuto"]
+            out["salida"] = "otro_regimen"
             out["notaSalida"] = (f"concedió con una roja propia del {roja['minuto']}': el mecanismo cambió "
                                  "(disciplina 16), no cuenta como concesión persiguiendo")
         # ...Y CON LA DEL RIVAL, si su línea estaba escrita (incidencia 1140,
@@ -1099,6 +1106,7 @@ def rama_jugada(tde: dict, goles: list[dict], total_goles: int, con_ficha: bool,
             ajenas = [r for r in antes if r["lado"] != foco]
             if len(ajenas) > len(antes) - len(ajenas):
                 out["rojaRivalPrevia"] = ajenas[0]["minuto"]
+                out["salida"] = "otro_regimen"
                 out["notaSalida"] = (f"concedió con el rival en inferioridad desde el {ajenas[0]['minuto']}': "
                                      "regía siExpulsionRival (disciplinas 16 y 64), no cuenta como concesión "
                                      "persiguiendo")

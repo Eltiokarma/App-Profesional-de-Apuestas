@@ -3220,8 +3220,12 @@ def main():
     _r8 = _rj({"equipo": "b", "reasignacion": {}}, _g((30, "a"), (80, "a")), 2, True,
               [{"minuto": 2, "lado": "a", "jugador": "x"}])
     check("concedió con una roja propia previa: rojaPrevia y la nota lo dice (Pumas, disciplina 16); la del rival no",
-          _r7["salida"] == "concedio" and _r7.get("rojaPrevia") == 2 and "roja" in _r7["notaSalida"]
+          _r7.get("rojaPrevia") == 2 and "roja" in _r7["notaSalida"]
           and "rojaPrevia" not in _r8, (_r7, _r8))
+    # 1526 (Le Havre 1-3 Strasbourg, 1552831): roja de Samatta al 49' con 0-1 y el 0-2
+    # al 58' con diez. La etiqueta dice lo mismo que la nota: otro régimen, no «concedio»
+    check("1526: con la roja propia antes del gol la salida es «otro_regimen», no «concedio»; sin roja propia, «concedio»",
+          _r7["salida"] == "otro_regimen" and _r8["salida"] == "concedio", (_r7["salida"], _r8["salida"]))
     p_tde["tde"]["bloques"][0]["reasignacion"] = {"siMarcaPrimero": {"sob1": 0}, "siRecibePrimero": {"sob1": 1},
                                                   "siLeEmpatan": {"sob1": 1}, "siExpulsion": "roja ganando → ECHADA-NUM"}
     rec_n = c.post(f"{A}/analisis/cowork", json=p_tde).json()
@@ -6486,6 +6490,7 @@ def main():
     check("1140: con la línea de la roja rival escrita, el gol posterior no se cobra como «la vía se pagó»; "
           "sin la línea manda el marcador",
           _r1140.get("rojaRivalPrevia") == 59 and "siExpulsionRival" in _r1140["notaSalida"]
+          and _r1140["salida"] == "otro_regimen"
           and "rojaRivalPrevia" not in _r1140b and _r1140b["salida"] == "concedio", (_r1140, _r1140b))
     # 1137 (Auxerre, 1552808): ECHADA-PSI 45-60 y perdiendo desde el 41 → la ventana del reloj no se cobra
     from backend.analisis.veredicto import ventana_reloj as _vr1137, goles_de_filas as _gf1136, \
