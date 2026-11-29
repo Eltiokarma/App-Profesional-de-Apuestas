@@ -549,6 +549,22 @@ def penales_temporada(team_id: int, antes: str, dias: int = PENALES_DIAS, compet
         if e.get("jugadorId") in otro:
             e["enPlantilla"] = False
             e["juegaEn"] = otro[e["jugadorId"]]["equipo"]
+    # EL MISMO JUGADOR CON OTRO ID EN LA PLANTILLA (29/11/2026, incidencia 1528,
+    # Antwerp–Anderlecht 1558689: el penal de «M. Cvetkovic» vino con el id
+    # 544636 y en la plantilla y las hojas juega con el 398190; salía «ya no
+    # están en el plantel» siendo titular). El que el id da ido y ninguna hoja
+    # pone en otro club se busca por nombre en el plantel de hoy: con UN solo
+    # candidato por la regla de identidad, es él y toma su id.
+    sueltos = [e for e in por.values() if e.get("enPlantilla") is False and not e.get("juegaEn")]
+    if sueltos:
+        nombres = _nombres_plantel(team_id)
+        for e in sueltos:
+            cand = [pid for pid, ns in nombres.items()
+                    if pid != e.get("jugadorId") and any(_identidad.mismo_jugador(e["nombre"], n) for n in ns)]
+            if len(cand) == 1:
+                e["idEnLosEventos"] = e.get("jugadorId")
+                e["jugadorId"] = cand[0]
+                e["enPlantilla"] = True
     # EL MISMO JUGADOR CON DOS IDS Y DOS GRAFÍAS (895: «Luis Alí» y «L. Alí» en
     # Potosí): se funde por la regla de identidad
     lista = []
@@ -731,6 +747,29 @@ def _ids_plantel(team_id: int) -> set[int]:
     except Exception:  # noqa: BLE001 — sin hojas queda la plantilla
         pass
     return ids
+
+
+def _nombres_plantel(team_id: int) -> dict[int, set[str]]:
+    """Los nombres con que figura cada id del plantel de HOY (plantilla de la
+    API y hojas recientes, como `_ids_plantel`). Vacío sin ingesta (1528)."""
+    out: dict[int, set[str]] = {}
+    try:
+        from backend.jugadores import plantilla_de
+        p = plantilla_de(team_id)
+        for j in (p.get("jugadores") or []) + (p.get("plantelSinStats") or []):
+            pid = j.get("id") or j.get("jugadorId")
+            if pid and j.get("nombre"):
+                out.setdefault(pid, set()).add(j["nombre"])
+    except Exception:  # noqa: BLE001 — sin plantilla no se cruza por nombre
+        pass
+    try:
+        from backend.analisis.f1_base import onces_recientes
+        for pid, j in (onces_recientes(team_id, "9999")["jugadores"] or {}).items():
+            if pid:
+                out.setdefault(pid, set()).update(j.get("nombres") or {j.get("nombre") or ""} - {""})
+    except Exception:  # noqa: BLE001 — sin hojas queda la plantilla
+        pass
+    return out
 
 
 NO_CALCULABLES = [
