@@ -214,6 +214,7 @@ Tres lugares donde vive una guardia:
   - **La fase final de una liga a partido único** (1485, 22/11/2026, Defensa y Justicia 0-1 Barracas, octavos del Clausura argentino): `eliminatoria.FASE_FINAL_UNICA` lista las ligas, aparte de las copas, cuyas rondas de eliminación son un partido; quien gana a los 90 pasa. Solo las verificadas: las demás siguen con `avanza` null. Test en `backend/test_eliminatoria.py`.
   - **El gol de la prórroga no se cobra a ninguna ventana** (disciplina 23; 1486, 22/11/2026, Vélez–Belgrano): `veredicto.tramos_por_marcador` marca los tramos de la prórroga (`prorroga: true`) y su `golEnVentana` es null, como ya hacía el bloque. Test en `backend/test_cowork.py`.
 - **Si vuelve:** toda regla de competición (llaves, sanciones, desempates) sale de la base con su fuente, nunca del texto.
+  - **El partido ganado por mesa suma en la tabla** (1532, Primera de Chile: los 3-0 adjudicados a Everton y Cobresal contra Unión La Calera, `AWD`): `app._FIN_TABLA_SQL` lo cuenta en `tabla_posiciones` y en la temporada del equipo en su liga, como el reglamento; el nivel, la forma y los goles siguen sin él (no se jugó). Test en `backend/test_api.py`. Pendiente del usuario: el texto de la tabla del prompt en `analisis/motor._tabla_de` (zona del motor) tampoco lo cuenta.
 
 ### 8. La fuga del resultado (mirar el futuro sin querer)
 

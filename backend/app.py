@@ -606,6 +606,13 @@ _FIN_SQL = f"({_SS} IN ({','.join('?' * len(FIN_SHORT))}) OR COALESCE(f.status_l
 _G90_H = "COALESCE(f.fulltime_home, f.goals_home)"
 _G90_A = "COALESCE(f.fulltime_away, f.goals_away)"
 _FIN90_SQL = "(f.status_short IN ('FT','AET','PEN') OR f.status_long='Match Finished')"
+# LA TABLA CUENTA EL PARTIDO GANADO POR MESA (29/11/2026, incidencia 1532,
+# Primera de Chile: Everton salía con 37 en 27 y Cobresal con 27 en 27 y la
+# prensa los daba con 40 y 30 en 28; los dos 3-0 adjudicados contra Unión La
+# Calera —1505349 y 1505362, AWD— no entraban porque `_FIN90_SQL` no los toma).
+# Solo para los puntos de la tabla: el nivel, la forma y los goles siguen sin
+# ellos (no se jugaron).
+_FIN_TABLA_SQL = f"({_FIN90_SQL} OR f.status_short IN ('AWD','WO'))"
 
 # FASE del torneo (Apertura/Clausura/…): API-Football la trae en league_round
 # como "<Fase> - <jornada>" ("Apertura - 5", "Clausura - 12", "Regular Season -
@@ -1601,7 +1608,7 @@ def _stats_temporada(equipo_id: int) -> dict | None:
         "sad",
         f"""SELECT f.home_team_id, {_G90_H} AS goals_home, {_G90_A} AS goals_away FROM fixtures f
             WHERE (f.home_team_id=? OR f.away_team_id=?) AND f.league_id=? AND f.league_season=?
-              AND {_FIN90_SQL} AND {_G90_H} IS NOT NULL AND {_G90_A} IS NOT NULL""",
+              AND {_FIN_TABLA_SQL} AND {_G90_H} IS NOT NULL AND {_G90_A} IS NOT NULL""",
         (equipo_id, equipo_id, b["id"], season),
     )
     pts = gf_t = gc_t = 0
@@ -1960,7 +1967,7 @@ def tabla_posiciones(liga_id: int, temporada: int | None = None, fase: str | Non
                   f.league_round AS ronda, ht.name AS home_name, at.name AS away_name
            FROM fixtures f
            JOIN teams ht ON ht.id=f.home_team_id JOIN teams at ON at.id=f.away_team_id
-           WHERE f.league_id=? AND f.league_season=? AND {_FIN90_SQL}
+           WHERE f.league_id=? AND f.league_season=? AND {_FIN_TABLA_SQL}
              AND {_G90_H} IS NOT NULL AND {_G90_A} IS NOT NULL
              AND (? IS NULL OR f.date < ?)
            LIMIT 5000""",

@@ -885,6 +885,20 @@ def main():
     check("standings Clausura: torneo aparte (Pumas 3, Águilas 0)",
           cl[0]["nombre"] == "Pumas" and cl[0]["puntos"] == 3 and cl[1]["puntos"] == 0, [t["nombre"] for t in cl])
     check("standings fase inexistente → tabla vacía", c.get(A + "/ligas/7777/standings?fase=Repechaje").json() == [])
+    # 1532 (Primera de Chile, 29/11/2026): el partido adjudicado por mesa (AWD, 3-0
+    # sin tiempo reglamentario) suma en la tabla como en el reglamento
+    with _sqlf.connect(os.path.join(tmp, "sad.db")) as _sf:
+        _sf.execute("""INSERT INTO fixtures (id, date, status_long, status_short, league_id, league_season,
+                       league_round, home_team_id, away_team_id, goals_home, goals_away, fulltime_home, fulltime_away)
+                       VALUES (970003, '2025-02-10', 'Technical loss', 'AWD', 7777, 2025, 'Apertura - 2',
+                               7002, 7001, 0, 3, NULL, NULL)""")
+        _sf.commit()
+    awd = {t["nombre"]: (t["partidosJugados"], t["puntos"]) for t in c.get(A + "/ligas/7777/standings").json()}
+    check("1532: el 0-3 adjudicado (AWD) cuenta en la tabla (Águilas 3 PJ y 6 pts, Pumas 3 PJ y 3 pts)",
+          awd == {"Águilas": (3, 6), "Pumas": (3, 3)}, awd)
+    with _sqlf.connect(os.path.join(tmp, "sad.db")) as _sf:
+        _sf.execute("DELETE FROM fixtures WHERE id=970003")
+        _sf.commit()
 
     # /constantes-cuota (k_cuota §3.8) — la tabla no la escribe el seed sino el
     # pipeline: se construye aquí para probar la cadena odds → motor → contrato
