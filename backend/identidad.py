@@ -624,11 +624,49 @@ def _iniciales_dt(nombre: str, otro: list[str]) -> list[str]:
     return []
 
 
+# LA PARTÍCULA PEGADA ES EL MISMO APELLIDO (29/11/2026, incidencia 1530,
+# Union SG–Gent 1558694: la hoja trae «R. Demil» y /coachs «Rik De Mil»; como
+# «de» no llega a 3 letras, `tokens_dt` dejaba ['rik', 'mil'] contra ['demil'],
+# el TDE leyó un DT nuevo desde el 26/11 y dejó F1 y C2 sin dato, y la tira
+# sonó DT-DISCREPANCIA). La partícula se pega a la palabra que sigue y esa
+# forma cuenta como apellido, solo por igualdad exacta.
+PARTICULAS_DT = frozenset({"de", "da", "di", "do", "du", "del", "der", "den", "van", "von",
+                           "la", "le", "el", "ter", "ten", "mac", "mc", "st"})
+
+
+def _pegar_particulas(a: str, b: str) -> tuple[str, str]:
+    """Cada nombre con su partícula pegada a la palabra siguiente («Rik De Mil»
+    → «Rik Demil») SOLO si esa forma pegada es una palabra del otro nombre; si
+    no, el nombre queda como vino. Así el resto de la regla (apellido, pilas
+    distintas de la 1096) compara las mismas palabras."""
+    def pegar(x: str, otro: str) -> str:
+        t = " ".join(plano(x).split())
+        p = APODOS_DT.get(t, t).split()
+        o = set(" ".join(plano(otro).split()).split())
+        out, i = [], 0
+        while i < len(p):
+            j = i
+            while j < len(p) and p[j] in PARTICULAS_DT:
+                j += 1
+            if j > i and j < len(p) and len(p[j]) >= 3 and "".join(p[i:j + 1]) in o:
+                out.append("".join(p[i:j + 1]))
+                i = j + 1
+                continue
+            out.append(p[i])
+            i += 1
+        return " ".join(out) if out != p else x
+    if not (PARTICULAS_DT & set(plano(a).split()) or PARTICULAS_DT & set(plano(b).split())):
+        return a, b
+    return pegar(a, b), pegar(b, a)
+
+
 def mismo_dt(a: str, b: str) -> bool:
     """¿Nombran al mismo entrenador? («M. Pellegrino» · «Mauricio Pellegrino» ·
-    «Hernán Torres Oliveros» · «H. Torres» · «S. Hoeneß» / «S. Hoeneb»): basta
-    un apellido en común con la tolerancia de `apellido_dt`, salvo que las dos
+    «Hernán Torres Oliveros» · «H. Torres» · «S. Hoeneß» / «S. Hoeneb» ·
+    «Rik De Mil» / «R. Demil»): basta un apellido en común con la tolerancia de
+    `apellido_dt` (con la partícula pegada si el otro la escribe junta, 1530), salvo que las dos
     pilas enteras sean distintas (`pilas_distintas_dt`, 1096)."""
+    a, b = _pegar_particulas(a, b)
     ta, tb = tokens_dt(a), tokens_dt(b)
     return any(apellido_dt(x, y) for x in ta for y in tb) and not pilas_distintas_dt(a, b)
 
@@ -658,7 +696,9 @@ def mismo_nombre_dt(a: str, b: str) -> bool:
     el apellido materno: «Manuel Luis Pellegrini Ripamonti» contra
     «Pellegrini» de la alineación (11/10/2026)—, o la última casa con una del
     otro salvo una letra (`apellido_casi`: «Hoeneß»/«Hoeneb», «Bazalar»/
-    «Balazar»), o comparten dos palabras. Las iniciales no cuentan."""
+    «Balazar»), o comparten dos palabras. Las iniciales no cuentan; la
+    partícula se pega si el otro la escribe junta («R. Demil», 1530)."""
+    a, b = _pegar_particulas(a, b)
     ta, tb = tokens_dt(a), tokens_dt(b)
     if not ta or not tb:
         return ultima_palabra_dt(a) == ultima_palabra_dt(b)

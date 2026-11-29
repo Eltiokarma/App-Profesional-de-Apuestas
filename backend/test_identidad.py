@@ -355,5 +355,17 @@ check("1472: con guion en uno de los dos, sí (y el resultado de 1466 se mantien
 check("1472: una entidad HTML que trae el guion también se mira",
       idn._puede_tener_guion("B. Thomas&#45;Asante") and not idn._puede_tener_guion("B. Thomas"))
 
+# 1530 (Union SG–Gent 1558694, 29/11/2026): la partícula pegada es el mismo DT
+check("1530: «R. Demil» = «Rik De Mil» (mismo_dt y mismo_nombre_dt, en los dos sentidos)",
+      idn.mismo_dt("R. Demil", "Rik De Mil") and idn.mismo_dt("Rik De Mil", "R. Demil")
+      and idn.mismo_nombre_dt("R. Demil", "Rik De Mil") and idn.mismo_nombre_dt("Rik De Mil", "R. Demil"))
+check("1530: «Van der Sar» pegado («E. Vandersar») y con espacio siguen casando",
+      idn.mismo_dt("E. Vandersar", "Edwin van der Sar") and idn.mismo_dt("E. van der Sar", "Edwin van der Sar"))
+check("1530: la partícula no junta a dos personas («R. Demil» no es «Rik De Boer»; «Demichelis» no es «De Mil»)",
+      not idn.mismo_dt("R. Demil", "Rik De Boer") and not idn.mismo_dt("Martín Demichelis", "Rik De Mil")
+      and not idn.mismo_nombre_dt("R. Demil", "Rik De Boer"))
+check("1530: con el apellido pegado, dos pilas enteras distintas siguen siendo dos (1096)",
+      not idn.mismo_dt("Andrés Demil", "Rik De Mil"))
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)
