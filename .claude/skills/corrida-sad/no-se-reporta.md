@@ -310,3 +310,11 @@
   del escaneo, que el mantenimiento deposita, y el parte lleva la alerta
   LOCAL-INVERTIDO: no se reporta aparte. Un «casa con 0 de 11» SIN
   `localInvertido` sí se reporta, con el lado y el fixture.
+  Y desde la pasada del 29/11 (mediodía): la «Red Card» de la LISTA DE BAJAS
+  de la API (`baja.detalle: "Red Card"`) con `lectura: "desmentida"` en la F1
+  (1529, Kabasele en Udinese–Fiorentina: baja del 29/08, jugó después con 0
+  rojas). Los sancionados salen de los eventos de la base
+  (`backend/sanciones.py`, la hoja manda), no de esa lista: si
+  `f1/{id}` no lo trae en `sancionados` y la baja dice `desmentida`, no hay
+  sanción. Se reporta si la ficha del último partido de la competición trae
+  la roja en los eventos y `sancionados` no la tiene.
