@@ -2368,6 +2368,26 @@ def main():
     ta = next(b for b in r_niv["tde"]["bloques"] if b["equipo"] == "a")
     check("y el número se rescata en `ie`, que es el campo numérico del contrato",
           ta["ie"] == 6.4 and ta["ieNivel"] == "", ta)
+    # 1527 (Coquimbo–Limache, 1505573): «ECHADA-INV» no es ninguna de las seis del
+    # TDE y el POST la aceptaba callado. Se delata en el bloque y en la rama; las
+    # cinco echadas, SOB y la prosa del contrato siguen entrando sin rechazo
+    p_tip = _parte(sin_ficha)
+    p_tip["tde"] = {"bloques": [
+        {"equipo": "a", "ie": 5, "ise": 3, "ventana": "75-90'", "tipologia": "ECHADA-INV",
+         "reasignacion": {"siMarcaPrimero": {"sob1": 0, "tipologia": "ECHADA-INV"}}},
+        {"equipo": "b", "ie": 4, "ise": 6, "ventana": "60-75'", "tipologia": "ECHADA-PSI",
+         "reasignacion": {"siMarcaPrimero": {"sob1": 0, "tipologia": "repliegue por agotamiento"},
+                          "siRecibePrimero": {"sob1": 1, "tipologia": "SOB-URG"}}},
+    ]}
+    _rtip = {x["donde"] for x in c.post(f"{A}/analisis/cowork", json=p_tip).json()["rechazos"]
+             if x["donde"].endswith("tipologia")}
+    _gtip = next(b for b in c.get(f"{A}/analisis/cowork/{sin_ficha}").json()["tde"]["bloques"] if b["equipo"] == "a")
+    check("1527: una tipología ECHADA-X fuera de las cinco se rechaza en el bloque y en la rama; "
+          "ECHADA-PSI, SOB-URG y la prosa no",
+          _rtip == {"tde.bloques[0].tipologia", "tde.bloques[0].reasignacion.siMarcaPrimero.tipologia"}, _rtip)
+    check("1527: …y el valor del analista se guarda tal cual (el rechazo lo hace corregir)",
+          _gtip["tipologia"] == "ECHADA-INV", _gtip.get("tipologia"))
+    c.post(f"{A}/analisis/cowork", json=p_niv)
     check("una etiqueta fuera de verde/ambar/rojo también se rechaza",
           "tde.bloques[0].iseNivel" in rz and ta["iseNivel"] == "" and ta["ise"] == 3, (list(rz), ta))
     tb = next(b for b in r_niv["tde"]["bloques"] if b["equipo"] == "b")

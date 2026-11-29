@@ -2517,6 +2517,32 @@ def ramas_con_ventana_en_la_nota(tde_bloques: list) -> list[dict]:
 DUAL_TDE = 5.0  # disciplina 43 del TDE: IE ≥ 5 Y ISE ≥ 5
 
 
+# LAS CINCO ECHADAS DEL SKILL (TDE, paso 3: «una tipología dominante entre las
+# seis»: ECHADA-VOL, -FIS, -SUP, -PSI, -NUM y SOB). 29/11/2026, incidencia 1527,
+# Coquimbo–Limache 1505573: el TDE de Limache trajo «ECHADA-INV» y el POST lo
+# aceptó callado; con una tipología fuera de la lista el veredicto no puede cobrar
+# la causa modal. La prosa («repliegue por agotamiento», el ejemplo del contrato)
+# y las variantes de SOB siguen entrando: se delata solo el CÓDIGO de echada que
+# no es ninguno de los cinco.
+ECHADAS_TDE = ("VOL", "FIS", "SUP", "PSI", "NUM")
+_CODIGO_ECHADA = re.compile(r"^\s*ECHADA\s*[-_ ]\s*([A-Za-zÁÉÍÓÚáéíóú]+)")
+
+
+def rechazo_tipologia(tipologia, donde: str) -> dict | None:
+    """El rechazo del recibo si `tipologia` es un código ECHADA-X que no es de
+    los cinco del skill; None si está en la lista, es prosa o es SOB. El valor
+    se guarda igual (es la palabra del analista): el rechazo lo hace corregir."""
+    m = _CODIGO_ECHADA.match(str(tipologia or ""))
+    if not m or m.group(1).upper() in ECHADAS_TDE:
+        return None
+    return {"donde": donde,
+            "porque": f"tipología {tipologia!r}: no es ninguna de las seis del TDE; se guardó tal cual, pero el "
+                      "veredicto no puede cobrar una causa modal fuera de la lista",
+            "esperado": " · ".join(f"ECHADA-{x}" for x in ECHADAS_TDE) + " · SOB (TDE, paso 3)"}
+
+
+
+
 def tipologia_vs_indices(b: dict) -> dict | None:
     """TDE PASO 3: el tipo modal sale de cuál índice manda (ISE > IE → SOB;
     IE > ISE → ECHADA). Una tipología declarada del otro lado se avisa."""
@@ -2656,6 +2682,9 @@ def _reasignacion(x, rechazos: list, donde: str) -> dict:
                 continue
             sobs[k] = v
         rama_ok = {"sob1": sobs.get("sob1"), "tipologia": _txt(r.get("tipologia")), "nota": _txt(r.get("nota"))}
+        malo = rechazo_tipologia(rama_ok["tipologia"], f"{donde}.{rama}.tipologia")
+        if malo:
+            rechazos.append(malo)
         rama_ok.update({k: v for k, v in sobs.items() if k != "sob1"})
         # la ventana de ESTA rama, si cambia: el veredicto mide la que jugó el
         # partido (Junior–Pereira y Roma–Madrid se medían contra la original)
@@ -2765,6 +2794,9 @@ def _bloque_tde(x, rechazos: list, donde: str, lado: str = "") -> dict:
                 "donde": f"{donde}.{clave_nivel}",
                 "porque": f"`{clave_nivel}` es la etiqueta de color y llegó {crudo!r}: no se guardó",
                 "esperado": f'`{clave_nivel}`: "verde" | "ambar" | "rojo" · `{clave_num}`: el índice numérico'})
+    malo = rechazo_tipologia(_txt(x.get("tipologia")), f"{donde}.tipologia")
+    if malo:
+        rechazos.append(malo)
     disciplina = bool(x.get("disciplina43"))
     if disciplina and not vias and not ind and ie in (None, "") and ise in (None, ""):
         rechazos.append({
