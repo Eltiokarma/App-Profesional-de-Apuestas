@@ -4412,6 +4412,31 @@ def main():
     check("1029: la hoja con otro club manda sobre la plantilla (enPlantilla false, juegaEn)",
           [(e["nombre"], e["enPlantilla"], e.get("juegaEn")) for e in _pen1029["ejecutores"]]
           == [("D. Berardi", True, None), ("A. Pinamonti", False, "Lazio")], _pen1029)
+    # 1528 (29/11/2026, Antwerp–Anderlecht 1558689): el penal vino con otro id
+    # (544636) y el plantel lo tiene con el suyo (398190): por nombre es él, con
+    # UN solo candidato; con dos homónimos en el plantel no se adivina
+    _npl = _d15._nombres_plantel
+    try:
+        _d15._ids_plantel = lambda tid: {7002, 7003, 398190}
+        _d15._nombres_plantel = lambda tid: {398190: {"M. CvetkoviÄ"}, 7002: {"D. Berardi"}}
+        _d15._estado_ejecutores = lambda tid, antes, comp=None: {398190: {"titularEnUltimos": "6/10"}}
+        with _sq.connect(os.path.join(tmp, "sad.db")) as _con:
+            _con.execute("UPDATE fixture_eventos SET jugador='M. Cvetkovic', jugador_id=544636 "
+                         "WHERE fixture_id=990490 AND jugador_id=7001")
+        _pen1528 = _d15.penales_temporada(990491, "2026-10-25 20:00:00")
+        _d15._nombres_plantel = lambda tid: {398190: {"M. CvetkoviÄ"}, 398191: {"Mihajlo Cvetkovic"}}
+        _pen1528b = _d15.penales_temporada(990491, "2026-10-25 20:00:00")
+    finally:
+        _d15._ids_plantel, _d15._nombres_plantel, _d15._estado_ejecutores = _ipl, _npl, _eee
+        with _sq.connect(os.path.join(tmp, "sad.db")) as _con:
+            _con.execute("UPDATE fixture_eventos SET jugador='A. Pinamonti', jugador_id=7001 "
+                         "WHERE fixture_id=990490 AND jugador_id=544636")
+    _c1528 = next(e for e in _pen1528["ejecutores"] if "Cvetkovic" in e["nombre"])
+    check("1528: el ejecutor con otro id que el plantel tiene por nombre es del plantel, con el id de hoy",
+          _c1528["enPlantilla"] is True and _c1528["jugadorId"] == 398190 and _c1528["idEnLosEventos"] == 544636
+          and _c1528.get("titularEnUltimos") == "6/10" and "ya no están" not in _pen1528["nota"], _pen1528)
+    check("1528: con dos candidatos del mismo nombre en el plantel no se adivina (sigue fuera)",
+          next(e for e in _pen1528b["ejecutores"] if "Cvetkovic" in e["nombre"])["enPlantilla"] is False, _pen1528b)
     # 872 (Lepaul): el mismo id con dos grafías es UN ejecutor, con el nombre largo
     with _sq.connect(os.path.join(tmp, "sad.db")) as _con:
         _con.execute("DELETE FROM fixture_eventos WHERE fixture_id=990490")
