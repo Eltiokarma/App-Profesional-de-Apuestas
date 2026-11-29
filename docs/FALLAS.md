@@ -44,6 +44,7 @@ Tres lugares donde vive una guardia:
   - **Test de arquitectura (regla 1):** ninguna comparación de letras fuera de ese archivo, y ningún módulo que quite tildes a un nombre por su cuenta (811: el NFKD suelto tiraba la «ð»).
   - Los apodos conocidos del DT van en `identidad.APODOS_DT`, lista cerrada con su caso (951, «Pacheta»; 1397, «Koldo»; 1510, «Guila Bossle»).
   - **Dos pilas enteras distintas son dos DT** aunque compartan apellido (`identidad.pilas_distintas_dt`, 1096: «Héctor Ignacio Rodríguez Peña» no es el interino «Andrés Rodríguez»); la inicial no cuenta como pila y una contenida en la otra es la misma.
+  - **La partícula pegada es el mismo apellido** (`identidad.PARTICULAS_DT`, 1530: «R. Demil» de la hoja es «Rik De Mil» de /coachs; el TDE leía un DT nuevo). Se pega solo si el otro nombre escribe esa forma junta.
   - **Escaneo:** chequeo `jugador-duplicado`.
   - Un id que aparece en dos clubes con menos de 3 días entre hojas es un id chocado, no un traspaso (`f1_base.OTRO_EQUIPO_GAP_DIAS`, 961).
   - Al depositar, la fila F1 cuyo nombre no es el de su `jugadorId` en la base se avisa en `faltan` (`parte.nombres_vs_id`, 938): el id manda en el IP, el nombre en la pantalla.
