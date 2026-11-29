@@ -4673,7 +4673,7 @@ components:
               seleccion: { type: string }
               cuarentena: { type: boolean }
               explicacion: { type: string, enum: [rama_escrita, rama_sin_escribir, sin_ficha, sin_goles] }
-              tde: { type: object, additionalProperties: true, description: 'ramaJugada, minuto, loDeclarado, segundoGiro, salida (concedio|marco|sinMasGoles|otra_via: v0.1.23, penal o autogol), tipologia, ventana, golEnVentana, anadido (v0.1.23: {concedidos[], marcados[], rojas[{minuto, propia}], cambioElTramo})' }
+              tde: { type: object, additionalProperties: true, description: 'ramaJugada, minuto, loDeclarado, segundoGiro, salida (concedio|marco|sinMasGoles|otra_via: v0.1.23, penal o autogol|otro_regimen: con una roja propia —o la del rival con siExpulsionRival escrita— antes del gol, regía otra rama, incidencia 1526; trae rojaPrevia o rojaRivalPrevia), tipologia, ventana, golEnVentana, anadido (v0.1.23: {concedidos[], marcados[], rojas[{minuto, propia}], cambioElTramo})' }
               tdeRival: { type: object, additionalProperties: true, description: 'ramaJugada, loDeclarado' }
               dtpViasRival: { type: array, items: { type: string }, description: 'las vías de gol del rival que había escrito el DTP del favorito' }
               leccion: { type: string }

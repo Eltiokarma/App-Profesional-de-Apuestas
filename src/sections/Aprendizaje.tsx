@@ -1134,7 +1134,7 @@ const EXPLICACION: Record<ExplicacionDerrota, [string, string, string]> = {
 const RAMA_NOMBRE: Record<string, string> = {
   siMarcaPrimero: 'marcó primero', siRecibePrimero: 'recibió primero', siLeEmpatan: 'le empataron', sinGoles: 'sin goles',
 }
-const SALIDA: Record<string, string> = { concedio: 'volvió a conceder', marco: 'marcó él', sinMasGoles: 'sin más goles' }
+const SALIDA: Record<string, string> = { concedio: 'volvió a conceder', marco: 'marcó él', sinMasGoles: 'sin más goles', otra_via: 'concedió por otra vía', otro_regimen: 'concedió con la cuenta de jugadores cambiada' }
 
 function DerrotasDelFavorito({ cohorte }: { cohorte: string }) {
   // tiene su pestaña: abrirla ya es pedirla
