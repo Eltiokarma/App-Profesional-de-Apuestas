@@ -245,6 +245,7 @@ Tres lugares donde vive una guardia:
   - **Una hora viaja con su zona:** la agenda y el escaneo dan `hora` en UTC (la de la base) y `horaLima`/`fechaLima` al lado; la regla de los 60 min y la hora tope salen de la de Lima (1230: Aldosivi–River «18:00» leído como Lima). Test de arquitectura (regla 5-quater).
   - **El ejemplo del prompt pasa el recibo:** un test lee la `reasignacion` de ejemplo de `docs/COWORK.md` y exige que no dispare `faltan` (1030: el recibo pedía `desenlace` y `sob2` que el ejemplo no traía).
 - **Si vuelve:** primero el contrato, después el código (CLAUDE.md).
+  - **La lista cerrada que la doc copia del código** (1534: `docs/COWORK.md` daba `echada` como mecanismo de `cortes` y el POST lo rechazó): la doc nombra `reventones.MECANISMOS` entera y `backend/test_arquitectura.py` compara las dos listas.
 
 ### 10. Lo que el skill o el prompt inventan
 

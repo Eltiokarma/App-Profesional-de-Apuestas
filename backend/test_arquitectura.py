@@ -341,6 +341,15 @@ _con_piso = len(re.findall(r"\*EN_JUEGO, piso_en_juego\(\)", _vivo))
 check("costo: cada consulta del ciclo en vivo por estados EN_JUEGO lleva el piso de fecha (piso_en_juego)",
       _con_en_juego >= 4 and _con_en_juego == _con_piso, (_con_en_juego, _con_piso))
 
+# 1534 (30/11/2026): docs/COWORK.md daba «echada» como mecanismo de `cortes` y el
+# POST del veredicto lo rechazó. La lista de la doc es la de reventones.MECANISMOS.
+from backend.analisis.reventones import MECANISMOS as _MEC
+_cow = leer(os.path.join("docs", "COWORK.md"))
+_bloque = re.search(r"la lista cerrada\s+`reventones\.MECANISMOS`.*?\):\s*(.*?)\. Si de verdad", _cow, re.S)
+_nombrados = [x.strip() for x in (_bloque.group(1) if _bloque else "").replace("\n", " ").split(",") if x.strip()]
+check("contrato: los mecanismos de `cortes` que nombra docs/COWORK.md son los de reventones.MECANISMOS",
+      bool(_bloque) and set(_nombrados) == set(_MEC), (sorted(set(_nombrados) ^ set(_MEC)), bool(_bloque)))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
