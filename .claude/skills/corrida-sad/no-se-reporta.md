@@ -318,3 +318,10 @@
   `f1/{id}` no lo trae en `sancionados` y la baja dice `desmentida`, no hay
   sanción. Se reporta si la ficha del último partido de la competición trae
   la roja en los eventos y `sancionados` no la tiene.
+  Y desde la pasada del 30/11 (noche): **EFE-EMPATE-TECNICO que no sale con
+  una T.54** cuando la brecha de los EFE está por debajo de 5 puntos (1539,
+  Santa Fe–Nacional, 71,2 contra 68,3: `parte.BRECHA_EMPATE_MIN`; sin brecha
+  grande no hay ventaja que cortar). Y **`ausentesDeLaReferencia` vacío
+  después de un rehacer** que escribió el once oficial en `senalXi` (1536:
+  lo que la señal anuncia cuenta como anticipado, regla de Villa 17/10): no
+  hay ausente si la apertura vigente lo nombra.
