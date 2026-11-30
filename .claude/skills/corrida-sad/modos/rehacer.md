@@ -50,7 +50,11 @@ casi siempre no hay nada que hacer.
 >    ENTERO), `GET $B/fixtures/{id}/ficha` (el once oficial, con grid) y
 >    `GET $B/analisis/cowork/dtp/{id}` (su `bancoProbable` con `fuente: hoja` son los
 >    suplentes reales: las listas de banco del DTP y de las ramas del TDE se reescriben
->    con ella, 17/11/2026). El motivo está en el detalle de la
+>    con ella, 17/11/2026). **Un lado sin hoja no tiene banco real** (1538,
+>    Instituto–River: el once de Instituto llegó después del partido y el
+>    DTP escribió su banco «fuente: hoja oficial»): si el `bancoProbable` de
+>    un lado no trae `fuente: hoja`, ese banco se escribe «probable» y no se
+>    toca con nombres de la hoja. El motivo está en el detalle de la
 >    alerta DTP-REHACER y en `dtp.bloques[].calculado.contraElOnce`.
 > 2. En el bloque del DTP marcado —y SIEMPRE también en el bloque del rival,
 >    porque su M2 nombra como rivales a los jugadores que cambiaron (incidencia
