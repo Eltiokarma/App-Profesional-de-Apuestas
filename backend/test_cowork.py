@@ -2285,6 +2285,12 @@ def main():
     check("…y en un parte del 26/10 en adelante (o sin fecha) se cobra como siempre",
           "posteriorAlParte" not in marcar_posteriores([dict(_et[0])], "2026-10-26 12:00:00")[0]
           and "posteriorAlParte" not in marcar_posteriores([dict(_et[0])], None)[0])
+    # 30/11/2026 (prevención, FALLAS clase 6): TDE-RELEVANCIA-SIN-DECLARAR tiene su
+    # fecha (01/11) y `dto` la marca como las otras: un parte del 31/10 no se la cobra
+    _rel_mp = marcar_posteriores([{"codigo": "TDE-RELEVANCIA-SIN-DECLARAR", "tipo": "dato", "detalle": "x"}],
+                                 "2026-10-31 21:00:00")
+    check("en un parte anterior al 01/11, TDE-RELEVANCIA-SIN-DECLARAR sale «posteriorAlParte»",
+          _rel_mp[0].get("posteriorAlParte") is True and "REGLA POSTERIOR" in _rel_mp[0]["detalle"], _rel_mp)
     # 26/10/2026: la ventaja sobre el mercado (PSG–Lyon: 70 % nuestro contra 71 % del mercado)
     from backend.analisis.parte import ventaja_mercado
     _cu = {"local": 1.36, "empate": 5.3, "visita": 8.1}

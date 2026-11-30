@@ -4812,7 +4812,7 @@ components:
         detalle: { type: string, description: '`texto` se acepta como alias' }
         origen: { type: string, enum: [jev], description: 'solo en COHERENCIA-*: la puso Jev al depositar; no se recalcula al leer' }
         rama: { type: string, description: 'solo en HERENCIA-DTP de una rama del que persigue (siRecibePrimero, siLeEmpatan/siIguala empujando; incidencia 1056, 10/11/2026): la rama del TDE cuyo SOB2 declarado difiere del rest defense persiguiendo del DTP' }
-        posteriorAlParte: { type: boolean, description: 'solo en ESPINA-SIGUE-EN-EXTREMO y EFE-EMPATE-TECNICO (27/10/2026): la regla nació el 26/10, después de que se creó este parte; se muestra, pero el veredicto no la cobra como incumplida' }
+        posteriorAlParte: { type: boolean, description: 'solo en una alerta calculada cuya regla nació después de que se creó este parte (parte.REGLAS_CALCULADAS_DESDE: ESPINA-SIGUE-EN-EXTREMO y EFE-EMPATE-TECNICO desde el 26/10/2026, TDE-RELEVANCIA-SIN-DECLARAR desde el 01/11/2026); se muestra, pero el veredicto no la cobra como incumplida' }
         modelo: { type: string, description: 'solo en COHERENCIA-*: la versión exacta que respondió (jev-1.13.0)' }
         evaluadoEn: { type: string, description: 'solo en COHERENCIA-*: cuándo se evaluó (al depositar)' }
         momento:
