@@ -215,6 +215,7 @@ Tres lugares donde vive una guardia:
   - **El gol de la prórroga no se cobra a ninguna ventana** (disciplina 23; 1486, 22/11/2026, Vélez–Belgrano): `veredicto.tramos_por_marcador` marca los tramos de la prórroga (`prorroga: true`) y su `golEnVentana` es null, como ya hacía el bloque. Test en `backend/test_cowork.py`.
 - **Si vuelve:** toda regla de competición (llaves, sanciones, desempates) sale de la base con su fuente, nunca del texto.
   - **El partido ganado por mesa suma en la tabla** (1532, Primera de Chile: los 3-0 adjudicados a Everton y Cobresal contra Unión La Calera, `AWD`): `app._FIN_TABLA_SQL` lo cuenta en `tabla_posiciones` y en la temporada del equipo en su liga, como el reglamento; el nivel, la forma y los goles siguen sin él (no se jugó). Test en `backend/test_api.py`. Pendiente del usuario: el texto de la tabla del prompt en `analisis/motor._tabla_de` (zona del motor) tampoco lo cuenta.
+  - **El global empatado tiene dueño en algunas ligas** (1535, Atlas 2-2 Toluca, vuelta de cuartos de la Liga MX: con 2-2 en el global pasaba Atlas, mejor ubicado): `eliminatoria.GLOBAL_EMPATADO_PASA_LOCAL` (lista cerrada por liga, sin la final) da `avanza` al local de la vuelta y la rama jugada del DTP cuenta ese empate como perseguir para el otro (`veredicto.rama_del_foco`, `empate_pierde`). Tests en `test_eliminatoria.py` y `test_cowork.py`.
 
 ### 8. La fuga del resultado (mirar el futuro sin querer)
 

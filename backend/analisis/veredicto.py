@@ -561,6 +561,15 @@ def objetivo(fixture_id: int, parte: dict) -> dict:
     except Exception:  # noqa: BLE001 — sin la tabla de la llave no se afirma nada: queda como antes
         llave = None
     ventaja = ventaja_de_la_ida(llave)
+    # EL EMPATE EN EL GLOBAL TIENE DUEÑO (1535, Liga MX): el lado que pasa con el
+    # global empatado; el otro, empatado, persigue
+    if ventaja:
+        try:
+            _pasa = eliminatoria.pasa_si_empata(fixture_id)
+        except Exception:  # noqa: BLE001 — sin la regla el empate queda como siempre (igualado)
+            _pasa = None
+        if _pasa:
+            ventaja["empatePasa"] = "a" if _pasa == fx["home_team_id"] else "b"
     rojas = _rojas(fixture_id, fx["home_team_id"])
     creado = _creado_en(fixture_id)
     sin_ramas = servidor_sin_ramas(creado)
@@ -746,17 +755,22 @@ def objetivo(fixture_id: int, parte: dict) -> dict:
     return out
 
 
-def rama_del_foco(goles: list[dict], lado: str, inicial: int = 0) -> dict:
+def rama_del_foco(goles: list[dict], lado: str, inicial: int = 0, empate_pierde: bool = False) -> dict:
     """Minutos del foco igualado o arriba y persiguiendo, de los minutos de gol
     (0-90; el añadido no suma minutos). La rama jugada es la de más minutos.
     `inicial` es la diferencia con la que el foco arranca: en la vuelta de una
-    llave, la de la ida (1247)."""
+    llave, la de la ida (1247). `empate_pierde`: con el global empatado el foco
+    queda eliminado (el rival pasa por mejor ubicado, 1535), así que el empate
+    es perseguir."""
     t, dif, acc = 0, inicial, {"igualadoOArriba": 0, "persiguiendo": 0}
+
+    def rama(d: int) -> str:
+        return "persiguiendo" if d < 0 or (d == 0 and empate_pierde) else "igualadoOArriba"
     for g in sorted(goles, key=lambda g: g["minuto"] or 0):
         m = min(max(int(g["minuto"] or 0), t), 90)
-        acc["persiguiendo" if dif < 0 else "igualadoOArriba"] += m - t
+        acc[rama(dif)] += m - t
         t, dif = m, dif + (1 if g["lado"] == lado else -1)
-    acc["persiguiendo" if dif < 0 else "igualadoOArriba"] += 90 - t
+    acc[rama(dif)] += 90 - t
     # EMPATE DE MINUTOS (incidencia 1057, Dortmund: 45 y 45): la regla resuelve a
     # igualadoOArriba, pero lo dice; las dos ramas se juzgan con la misma vara
     if acc["igualadoOArriba"] == acc["persiguiendo"]:
@@ -808,7 +822,8 @@ def dtp_objetivo(dtp: dict, goles: list[dict], sin_eventos: bool = False,
                                                     "el marcador, 1382): la rama no se calcula")})
             continue
         ida = (ventaja_ida or {}).get(lado) or 0
-        rj = rama_del_foco(goles, lado, ida)
+        pasa = (ventaja_ida or {}).get("empatePasa")
+        rj = rama_del_foco(goles, lado, ida, empate_pierde=bool(pasa) and pasa != lado)
         escrito = (ramas.get(rj["rama"]) or {})
         out["porBloque"].append({
             "equipo": lado, "ramaJugada": rj["rama"], "minutos": rj["minutos"],

@@ -4544,6 +4544,15 @@ def main():
     _x1247 = {"bloques": [{"equipo": "b", "apertura": {"m2": {"veredictoRamas": {
         "persiguiendo": {"veredicto": "DESFAVORABLE"}, "igualadoOArriba": {"veredicto": "FAVORABLE"}}}}}]}
     _o1247 = _dobj(_x1247, [{"minuto": 30, "lado": "a"}], ventaja_ida=_v1247)["porBloque"][0]
+    # 1535 (Atlas 2-2 Toluca, vuelta de cuartos de la Liga MX, ida 0-2): con el global
+    # empatado pasa Atlas (mejor ubicado), así que del 46' al 77' Toluca persigue
+    _x1535 = {"bloques": [{"equipo": l, "apertura": {"m2": {"veredictoRamas": {}}}} for l in ("a", "b")]}
+    _g1535 = [{"minuto": 30, "lado": "a"}, {"minuto": 46, "lado": "a"}, {"minuto": 77, "lado": "b"}]
+    _o1535 = {x["equipo"]: x["minutos"] for x in _dobj(_x1535, _g1535, ventaja_ida={"a": -2, "b": 2, "empatePasa": "a"})["porBloque"]}
+    _s1535 = {x["equipo"]: x["minutos"] for x in _dobj(_x1535, _g1535, ventaja_ida={"a": -2, "b": 2})["porBloque"]}
+    check("1535: con el empate del global a favor de Atlas, 46'-77' es igualado para Atlas y persiguiendo para Toluca",
+          _o1535 == {"a": {"igualadoOArriba": 31, "persiguiendo": 59}, "b": {"igualadoOArriba": 59, "persiguiendo": 31}}
+          and _s1535["b"] == {"igualadoOArriba": 90, "persiguiendo": 0}, (_o1535, _s1535))
     check("1247: en la vuelta, la rama jugada es la del global (Potosí +2 de la ida: igualadoOArriba) y la del partido viaja al lado",
           _v1247 == {"a": -2, "b": 2} and _o1247["ramaJugada"] == "igualadoOArriba"
           and _o1247["ramaDelPartido"] == "persiguiendo" and "llave" in _o1247

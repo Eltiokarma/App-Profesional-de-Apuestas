@@ -158,6 +158,34 @@ FORMATO_SIN_AFIRMAR = {
 # regla de las copas nacionales): sus rondas de eliminación (octavos, cuartos,
 # semis, final) son un partido, con penales si empatan. Solo las verificadas.
 FASE_FINAL_UNICA = {128: "Liga Profesional Argentina: octavos a final a partido único (Apertura y Clausura)"}
+# EL GLOBAL EMPATADO LO PASA EL MEJOR UBICADO (30/11/2026, incidencia 1535, Atlas
+# 2-2 Toluca, vuelta de cuartos de la Liga MX con 0-2 en la ida: con el 2-0 del
+# 45+1 el global quedaba 2-2 y pasaba Atlas, 4.º; la rama jugada del DTP daba a
+# Toluca «igualado o arriba» los 90'). En estas ligas, en las llaves a ida y
+# vuelta que no son la final, el empate en el global no va a prórroga ni a
+# penales: pasa el mejor ubicado de la fase regular, que juega la vuelta de
+# local. Solo las verificadas; la final va a prórroga y penales.
+GLOBAL_EMPATADO_PASA_LOCAL = {262: "Liga MX: liguilla (cuartos y semis), el mejor ubicado juega la vuelta de "
+                                   "local y pasa con el global empatado; la final, a prórroga y penales"}
+
+
+def pasa_si_empata(fixture_id: int) -> int | None:
+    """`pasa_con_global_empatado` por id, para la vuelta de una llave con la ida
+    en la base (la rama jugada del veredicto, 1535)."""
+    f = _q1("SELECT * FROM fixtures WHERE id=?", (fixture_id,))
+    if not f or _ida(f) is None:
+        return None
+    return pasa_con_global_empatado(f)
+
+
+def pasa_con_global_empatado(f) -> int | None:
+    """El id del que pasa si el global de ESTA vuelta queda empatado sin prórroga
+    ni penales (el local, mejor ubicado), o None si la regla no aplica."""
+    if _g(f, "league_id") not in GLOBAL_EMPATADO_PASA_LOCAL or _final_unica(_g(f, "league_round")):
+        return None
+    if "final" == (_g(f, "league_round") or "").strip().lower().split(" - ")[-1]:
+        return None
+    return f["home_team_id"]
 _SEMI = re.compile(r"semi", re.I)
 
 
@@ -208,6 +236,8 @@ def desenlace(fixture_id: int) -> dict | None:
         avanza = h if pen[0] > pen[1] else a
     elif glob and glob[0] != glob[1]:
         avanza = h if glob[0] > glob[1] else a
+    elif glob and _g(f, "status_short") == "FT" and pasa_con_global_empatado(f):
+        avanza = pasa_con_global_empatado(f)   # 1535: el mejor ubicado (local de la vuelta)
     elif ida is None and not _vuelta(f):
         if _g(f, "status_short") == "AET" and None not in et and et[0] != et[1]:
             # la prórroga la decide quien la gana (con ida perdida, el partido entero engaña)
