@@ -85,6 +85,12 @@ def montar():
         (1486, "2026-11-01 20:00:00", "FT", 128, "Clausura - 14", X, Y, 0, 1, 0, 1, None, None, None, None),
         # 1384: prórroga real con goles: 1-1 a 90', 1-1 en el alargue (2-2 en total), penales
         (1019, "2026-11-10 23:00:00", "PEN", 143, "Round of 32", X, Y, 2, 2, 1, 1, 1, 1, 4, 2),
+        # 1535: Liga MX (262), cuartos a ida y vuelta: con el global empatado pasa el
+        # local de la vuelta (mejor ubicado); la final, no (va a prórroga y penales)
+        (15351, "2026-11-26 01:00:00", "FT", 262, "Quarter-finals", Y, X, 2, 0, 2, 0, None, None, None, None),
+        (15352, "2026-11-29 01:00:00", "FT", 262, "Quarter-finals", X, Y, 2, 0, 2, 0, None, None, None, None),
+        (15353, "2026-12-10 01:00:00", "FT", 262, "Final", OTRO, PAL, 1, 0, 1, 0, None, None, None, None),
+        (15354, "2026-12-14 01:00:00", "FT", 262, "Final", PAL, OTRO, 1, 0, 1, 0, None, None, None, None),
         # fase de grupos: nunca es una llave
         (1009, "2026-10-05 20:00:00", "FT", LIB, "Group Stage - 3", PAL, OTRO, 2, 0, 2, 0, None, None, None, None),
     ]
@@ -146,6 +152,12 @@ check("1485: Liga Profesional Argentina, octavos a partido único resueltos a 90
       eliminatoria.desenlace(1485)["avanza"] == Y, eliminatoria.desenlace(1485))
 check("1485: una fecha de la fase regular de la misma liga no es una llave",
       eliminatoria.desenlace(1486) is None, eliminatoria.desenlace(1486))
+check("1535: Liga MX, cuartos con el global empatado (2-2) sin prórroga: pasa el local de la vuelta",
+      eliminatoria.desenlace(15352)["avanza"] == X and eliminatoria.pasa_si_empata(15352) == X,
+      eliminatoria.desenlace(15352))
+check("1535: en la final de la Liga MX el global empatado no se afirma (prórroga y penales); la ida tampoco",
+      eliminatoria.desenlace(15354)["avanza"] is None and eliminatoria.pasa_si_empata(15354) is None
+      and eliminatoria.pasa_si_empata(15351) is None, eliminatoria.desenlace(15354))
 check("1383: la Copa AUF es a partido único: cuartos 1-2 a 90' → avanza la visita",
       eliminatoria.desenlace(1018)["avanza"] == Y, eliminatoria.desenlace(1018))
 check("1017: Copa Paraguay a partido único resuelta a 90': pasa la visita",
