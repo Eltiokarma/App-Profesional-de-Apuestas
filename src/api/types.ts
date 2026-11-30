@@ -1546,7 +1546,7 @@ export interface AlertaParte {
   detalle: string
   /** Solo en ESCALA-LIGAS: la liga doméstica de cada lado. */
   ligas?: Record<'a' | 'b', { id: number; nombre: string | null; pais: string | null; partidos: number } | null> | null
-  /** Solo en ESPINA-SIGUE-EN-EXTREMO y EFE-EMPATE-TECNICO: la regla es posterior al parte; se muestra, no se cobra. */
+  /** Solo en una alerta calculada cuya regla es posterior al parte (parte.REGLAS_CALCULADAS_DESDE): se muestra, no se cobra. */
   posteriorAlParte?: boolean
   /** Solo en COHERENCIA-*: la puso Jev al depositar y se lee sellada, no se recalcula. */
   origen?: 'jev'

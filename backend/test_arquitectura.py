@@ -350,6 +350,21 @@ _nombrados = [x.strip() for x in (_bloque.group(1) if _bloque else "").replace("
 check("contrato: los mecanismos de `cortes` que nombra docs/COWORK.md son los de reventones.MECANISMOS",
       bool(_bloque) and set(_nombrados) == set(_MEC), (sorted(set(_nombrados) ^ set(_MEC)), bool(_bloque)))
 
+# 5-decies · UNA REGLA NUEVA NO SE COBRA HACIA ATRÁS (FALLAS.md clase 6;
+# prevención del mantenimiento, 30/11/2026): `parte.REGLAS_CALCULADAS_DESDE`
+# anotaba TDE-RELEVANCIA-SIN-DECLARAR desde el 01/11, pero `dto` pasaba la marca
+# `posteriorAlParte` solo a la espina y al empate técnico, así que un parte
+# anterior la mostraba cobrable. Cada regla con fecha es una alerta calculada y
+# `dto` marca la lista ENTERA de alertas.
+import ast as _ast2
+_par = leer(os.path.join("backend", "analisis", "parte.py"))
+_desde = _ast2.literal_eval(re.search(r"^REGLAS_CALCULADAS_DESDE = (\{.*?\})", _par, re.S | re.M).group(1))
+_calc = _ast2.literal_eval(re.search(r"^_ALERTAS_CALCULADAS = (\{.*?\})", _par, re.S | re.M).group(1))
+_dto = _funciones(os.path.join("backend", "analisis", "parte.py")).get("dto", "")
+check("regla posterior: cada código de REGLAS_CALCULADAS_DESDE es una alerta calculada y `dto` marca la lista entera",
+      set(_desde) <= _calc and bool(re.search(r"alertas = marcar_posteriores\(alertas, ", _dto)),
+      (sorted(set(_desde) - _calc), bool(re.search(r"alertas = marcar_posteriores\(alertas, ", _dto))))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)

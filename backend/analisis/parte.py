@@ -1288,7 +1288,9 @@ def espina_sigue_en_extremo(reventon: dict | None, espina: dict | None) -> list[
 # UNA REGLA NO SE COBRA HACIA ATRÁS (27/10/2026): ESPINA-SIGUE-EN-EXTREMO y
 # EFE-EMPATE-TECNICO nacieron el 26/10 (merge a las 05:02 UTC). En un parte
 # creado antes siguen a la vista —el dato es el mismo— pero marcadas
-# `posteriorAlParte`: el veredicto no las cuenta como regla incumplida.
+# `posteriorAlParte`: el veredicto no las cuenta como regla incumplida. `dto`
+# pasa la marca sobre TODAS las alertas: una regla calculada nueva se anota acá
+# con la hora de su merge y no hace falta nada más (test_arquitectura lo cuida).
 REGLAS_CALCULADAS_DESDE = {"ESPINA-SIGUE-EN-EXTREMO": "2026-10-26 05:00:00",
                            "EFE-EMPATE-TECNICO": "2026-10-26 05:00:00",
                            "TDE-RELEVANCIA-SIN-DECLARAR": "2026-11-01 05:30:00"}
@@ -5856,12 +5858,11 @@ def dto(fixture_id: int) -> dict | None:
     # la espina que dice «sigue» con la burbuja en su extremo, y la brecha del
     # EFE que es empate técnico (25/10/2026): reglas que se incumplían, calculadas
     alertas.extend(alertas_t54_sin_declarar(parte, alertas, {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
-    alertas.extend(marcar_posteriores(
+    alertas.extend(
         alertas_espina_extremo(reventon, (parte.get("lecturaSad") or {}).get("espina"),
                                {"a": fila["equipo_a"], "b": fila["equipo_b"]})
         + alerta_empate_tecnico({l: equipos[l].get("porcentaje") for l in LADOS}, alertas,
-                                {"a": fila["equipo_a"], "b": fila["equipo_b"]}),
-        fila["creado_en"]))
+                                {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
     alertas.extend(alertas_dt(parte, fx, {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
     alertas.extend(alertas_colapso(parte, {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
     alertas.extend(alertas_eliminatoria(parte, fx, {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
@@ -5890,6 +5891,12 @@ def dto(fixture_id: int) -> dict | None:
     # las de coherencia se LEEN, no se rehacen (ver _ALERTAS_CAPTURADAS)
     coherencia = json.loads(fila["coherencia_json"]) if fila["coherencia_json"] else None
     alertas.extend(_coherencia.alertas_de(coherencia))
+    # UNA REGLA NO SE COBRA HACIA ATRÁS, sobre la lista ENTERA (prevención del
+    # mantenimiento, 30/11/2026, FALLAS clase 6): la marca se aplicaba solo a la
+    # espina y al empate técnico, y TDE-RELEVANCIA-SIN-DECLARAR, con su fecha en
+    # REGLAS_CALCULADAS_DESDE desde el 01/11, salía cobrable en un parte anterior.
+    # Una regla nueva con fecha queda marcada con solo anotarla en el diccionario.
+    alertas = marcar_posteriores(alertas, fila["creado_en"])
     # el timeline se funde AL LEER, no al depositar: si la ingesta corrige un
     # marcador, la próxima lectura ya lo trae — sellarlo sería congelar hoy lo
     # que mañana se recalcula gratis
