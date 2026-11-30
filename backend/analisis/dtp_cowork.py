@@ -1760,6 +1760,9 @@ def oficial_de(fixture_id: int) -> dict:
                        "titulares": [j["jugador"] or "" for j in xi],
                        "banca": _banca(fixture_id, tid),
                        "alias": alias,
+                       # el plantel de hoy, para ver si un duelo del M2 nombra a uno
+                       # que no está en la hoja (1537)
+                       "plantel": sorted({n for ns in _nombres_plantel(tid).values() for n in ns}),
                        # el arquero titular: posición G, o la fila 1 del grid
                        "arquero": next((j["jugador"] or "" for j in xi if (j["posicion"] or "") == "G"
                                         or str(j["grid"] or "") == "1:1"), ""),
@@ -2174,6 +2177,29 @@ def rehacer(bloque: dict, oficial: dict | None) -> dict | None:
     if duelo_banca:
         motivos.append(f"duelo del M2: {', '.join(duelo_banca)} arrancó en el banco "
                        "(reescribir los duelos por carril con el once oficial)")
+    # …Y LOS QUE NO ESTÁN EN LA HOJA (30/11/2026, incidencia 1537, NEC–Twente
+    # 1552239: el duelo «Ørjasæter y Adelgaard contra Willumsson y Storm» nombraba
+    # a Storm, que no estaba ni de titular ni de suplente, y contraElOnce no lo
+    # vio: solo miraba la banca). La regla de las piezas (690, 702, 708): un
+    # jugador del plantel que el duelo nombra y la hoja completa de los dos lados
+    # no trae. Lo que nombra un titular o un suplente de la hoja no cuenta.
+    hojas = [(oficial or {}).get(l) or {} for l in ("a", "b")]
+    if all(len(h.get("titulares") or []) >= 10 and h.get("banca") for h in hojas):
+        en_hoja = [x for h in hojas for t in [*(h.get("titulares") or []), *(h.get("banca") or [])]
+                   for x in [t, *((h.get("alias") or {}).get(t) or [])]]
+        plantel = sorted({n for h in hojas for n in (h.get("plantel") or [])})
+        duelo_fuera = []
+        for d in ((bloque.get("apertura") or {}).get("m2") or {}).get("duelosCarril") or []:
+            crudo_d = d.get("duelo") or ""
+            if not crudo_d.strip() or _DESDE_BANCO.search(crudo_d):
+                continue
+            crudo_d = sin_alternativas(sin_ausentes(sin_en_banco(crudo_d)))
+            for n in _suplentes_nombrados(plantel, en_hoja, _plano(crudo_d), crudo_d):
+                if n not in duelo_fuera and not any(_identidad.mismo_jugador(n, h) for h in en_hoja):
+                    duelo_fuera.append(n)
+        if duelo_fuera:
+            motivos.append(f"duelo del M2: {', '.join(duelo_fuera)} no figura en la hoja del partido "
+                           "(ni titular ni suplente: reescribir los duelos por carril con el once oficial)")
     # el rol contra el grid (646): pide rehacer desde el 10/11/2026 (1232)
     roles_grid = roles_vs_grid(bloque, of)
     if ROLES_GRID_REHACE:

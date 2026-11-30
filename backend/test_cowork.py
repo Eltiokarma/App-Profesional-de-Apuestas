@@ -4209,6 +4209,25 @@ def main():
     _rh15 = _d15.rehacer(_b15, _of15)
     check("v1.5 (525): una pieza RIVAL del M2 que arrancó en el banco rehace el bloque sin llegar al corte de ausentes",
           _rh15["rehacer"] and any("Solanke" in m and "rival" in m for m in _rh15["motivos"]), _rh15)
+    # 1537 (NEC–Twente 1552239): el duelo nombra a Storm, del plantel, que no está en la
+    # hoja (ni titular ni suplente): pide rehacer como una pieza (690); en la banca o sin
+    # plantel que lo nombre, no
+    import copy as _cp1537
+    _b1537 = _cp1537.deepcopy(_b15)
+    _b1537["apertura"]["m2"]["piezas"] = []
+    _b1537["apertura"]["m2"]["duelosCarril"] = [{"carril": "izquierdo", "duelo": "Lat1 y Ext1 contra Tit1 y Storm"}]
+    _of1537 = {"a": {**_of15["a"], "banca": ["Suplente Uno"], "plantel": ["Lat1", "Ext1"]},
+               "b": {**_of15["b"], "banca": ["Suplente Dos"], "plantel": ["Tit1", "M. Storm", "J. Ninguno"]}}
+    _rh1537 = _d15.rehacer(_b1537, _of1537)
+    _of1537b = {**_of1537, "b": {**_of1537["b"], "banca": ["M. Storm"]}}
+    _rh1537b = _d15.rehacer(_b1537, _of1537b)
+    _of1537c = {**_of1537, "b": {**_of1537["b"], "plantel": ["Tit1"]}}
+    _rh1537c = _d15.rehacer(_b1537, _of1537c)
+    check("1537: el duelo que nombra a uno del plantel fuera de la hoja pide rehacer; en la banca va como banca; sin plantel, nada",
+          any("Storm" in m and "no figura en la hoja" in m for m in _rh1537["motivos"])
+          and not any("no figura" in m for m in _rh1537b["motivos"])
+          and any("Storm" in m and "banco" in m for m in _rh1537b["motivos"])
+          and not any("no figura" in m for m in _rh1537c["motivos"]), (_rh1537, _rh1537b, _rh1537c))
     _av15 = _d15.avisos_carril(_x15, {"a": "Local"})
     check("v1.5: aviso con un solo carril de banda y con un mismatch sin vuelta",
           len(_av15) == 2 and "carril" in _av15[0]["costara"] and "vuelta" in _av15[1]["costara"], _av15)
