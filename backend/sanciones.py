@@ -355,6 +355,15 @@ def del_equipo(team_id: int, fx) -> dict:
             previos_r = _previos(team_id, grupo, fx["league_season"], str(fx["date"]), fase) or previos
         except Exception:  # noqa: BLE001 — sin el grupo, la regla de la competición
             previos_r = previos
+    # SIN PARTIDOS PREVIOS EN ESTA FASE SE DICE (01/12/2026, incidencia 1542,
+    # Sport Huancayo–Universitario, semifinal de la Liga 1 tras el Clausura): el
+    # conteo es por fase (`_fase`) y una fase que arranca no trae ni tarjetas ni
+    # aviso; la F1 salía muda y el parte escribió «amarillas sin dato en la base»
+    if not previos:
+        out["sinPreviosEnLaFase"] = (
+            "primer partido de esta competición (o de esta fase: Apertura, Clausura, play-offs, previa o semis "
+            "de la UEFA) en la base: no hay conteo de amarillas ni roja previa que mirar. Si el reglamento "
+            "arrastra tarjetas de la fase anterior, confirmar en prensa")
     if not previos_r:
         return out
     ultimo = previos[0] if previos else previos_r[0]

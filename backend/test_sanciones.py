@@ -514,6 +514,17 @@ check("958: la roja de la Premier ya cumplida en la Copa de la Liga no suspende 
 check("958: sin el partido de copa en medio, sí suspende",
       sanciones.del_equipo(49, {"id": 91, "date": "2026-10-28 19:00:00", "league_id": 48, "league_season": 2026,
                                 "league_round": "Round of 16"})["sancionados"])
+# 1542 (Sport Huancayo–Universitario, semifinal tras el Clausura): una fase sin
+# partidos previos en la base lo dice, en sanciones y en la tabla F1
+_s1542 = sanciones.del_equipo(51, {"id": 91, "date": "2026-10-28 19:00:00", "league_id": 48,
+                                   "league_season": 2026, "league_round": "Round of 16"})
+check("1542: sin partidos previos de la competición o de la fase, `sinPreviosEnLaFase` lo dice",
+      "sinPreviosEnLaFase" in _s1542 and not _s1542["amarillas"], _s1542)
+check("1542: con partidos previos de la fase, no",
+      "sinPreviosEnLaFase" not in sanciones.de_fixture(92)["a"], sanciones.de_fixture(92)["a"])
+from backend.analisis.f1_base import _con_sanciones as _cs1542  # noqa: E402
+check("1542: la tabla F1 lo lleva en `amarillasSinPrevios`",
+      "confirmar en prensa" in _cs1542({"candidatos": []}, _s1542).get("amarillasSinPrevios", ""))
 # 971: el mismo evento repetido no es otra amarilla
 con.executemany("INSERT INTO fixture_eventos (fixture_id, minuto, tipo, detalle, equipo_id, jugador, jugador_id) "
                 "VALUES (?, ?, 'Card', 'Yellow Card', ?, ?, ?)", [(30, 44, ATL, "Dup", 777), (30, 44, ATL, "Dup", 777)])
