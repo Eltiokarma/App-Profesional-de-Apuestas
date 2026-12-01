@@ -1547,6 +1547,16 @@ conversación se pierde en la siguiente.
      y por país solo donde la región separe, porque por país quedan pocas
      burbujas de cada tipo; (4) recién con eso, decidir qué cambia en cada
      skill.
+   - **Quinta tanda (burbujas por liga y favorito por equipo, 10 ligas)**:
+     las burbujas no se comportan distinto por región (no piden skill por
+     región); el favorito SÍ depende del equipo y se repite (r +0,46 entre
+     mitades), casi todo por el tamaño del club: el favorito ocasional (menos
+     de 30 veces en 5 años) gana 33 % donde el nivel esperaba 47 %.
+     **Pendiente, a decidir por el usuario**: una marca «favorito ocasional»
+     para la lectura por nivel (ciego y sad-analysis), contada solo con lo
+     anterior al partido; va de la mano con el nivel largo (DEUDA 44). La
+     corrida fue suelta y sin amistosos: si se adopta, pasa a un backtest con
+     test y se repite en el servidor con `--padron`.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

@@ -1385,6 +1385,64 @@ Europa = del 01/01 al 02/02 y del 01/07 al 02/09 (de memoria, aproximado).
   oportunidad, márgenes, goles) y el reventón cruzado no. Queda como pendiente
   con su plan (DEUDA 46).
 
+### Quinta tanda: burbujas por liga y el favorito por equipo, en 10 ligas
+
+El usuario (01/12/2026): «arranca con las burbujas por región… mi hipótesis es
+que viendo esto por equipo vamos a encontrar algo; analiza 4 ligas grandes, la
+liga turca, 4 de Sudamérica y México», cuidando los tokens. El backtest del
+servidor (`/analisis/burbujas/backtest`) da 403 con el token de Cowork, a
+propósito, así que se corrió acá con lo ya bajado (corrida suelta, sin script
+en el repo): Inglaterra, España, Italia, Alemania, Turquía, Argentina,
+Colombia, Perú, Chile y México; las historias son liga, copa nacional y torneo
+internacional, **sin amistosos**; las burbujas con `backtest_familias`.
+
+**Burbujas por liga.** Residuo de «la burbuja sigue» contra la frecuencia
+propia del equipo, ámbito total, 5 años (negativo = se corta más de lo
+esperado):
+
+| | gana, racha 4+ | no pierde, racha 6+ | no gana, racha 4+ | pierde, racha 3+ |
+|---|---|---|---|---|
+| Europa y Turquía | +2,7 (−1 a +7) | −0,2 (−2 a +2) | **+2,3 (+1 a +4)** | +0,9 (−3 a +5) |
+| América | +4,5 (−1 a +9) | +0,9 (−1 a +3) | −1,0 (−3 a +1) | +0,3 (−2 a +3) |
+
+- Ninguna racha larga «revienta» más de lo que ya dice la frecuencia del
+  equipo, en ningún grupo. Lo poco que separa es inercia: en Europa el que
+  lleva 4+ sin ganar sigue sin ganar algo más (+2,3), y en Turquía el que
+  lleva 3+ derrotas sigue perdiendo (+11,4, IC +1 a +20, 263 casos).
+- Liga por liga hay celdas sueltas (España, no pierde 6+: −4,0; Italia, pierde
+  3+: −6,1), pero son 60 celdas miradas y ninguna se repite entre ligas
+  vecinas. De las 54 combinaciones familia × ámbito, la burbuja mejora la
+  predicción en 0 (Europa y Turquía) y en 1 (América). **Las burbujas no
+  piden un skill por región.**
+
+**El favorito por equipo.** 10.653 favoritos por nivel de esas ligas, con lo
+esperado por su ventaja y condición en su grupo, corregido por liga:
+
+- Los equipos no son iguales: la dispersión entre 137 equipos es 2,56 veces la
+  de la suerte (p < 0,001) y **se repite**: lo que un equipo hizo antes del
+  18/05/2024 anticipa lo que hizo después (r +0,46, 103 equipos).
+- Fuera de muestra, por tercios de lo hecho antes: el tercio que menos cumplía
+  ganó después 45,1 % (esperado 48,6 %; en Europa y Turquía 45,1 contra 51,3
+  %; en América, igual a lo esperado); el del medio, 50,0 contra 49,6 %; el
+  que más cumplía, 60,8 contra 51,8 %.
+- **Es, sobre todo, el tamaño del club**: el nivel medio del equipo explica el
+  residuo (r +0,66) y, quitándolo, la repetición baja a r +0,14. El favorito
+  habitual (110+ veces en 5 años) gana 70,0 % donde el nivel esperaba 55,7 %;
+  el **favorito ocasional** (menos de 30 veces) gana 33,2 % donde esperaba
+  47,1 % (1.565 partidos). Es el caso City al revés y lo mismo que midió el
+  nivel largo (DEUDA 44): el nivel de 20 partidos le cree de más al club chico
+  en racha y de menos al grande. Extremos: Galatasaray +22, Barcelona +21,
+  Alianza Lima +18, Real Madrid +17; Mallorca −22, O'Higgins −18, Alanyaspor
+  −16, Köln −16.
+- **Como rival no hay «matagigantes» que se repita** (dispersión 1,20; r −0,08).
+- Con el favorito de la CASA (2026, 898 partidos de esas ligas) y en el mismo
+  tramo, el ocasional ganó lo mismo que el habitual: la señal sirve donde
+  leemos por el nivel (motor, ciego, burbujas), no cambia al elegido de la
+  Simulación.
+- Por liga, el favorito por nivel gana: Inglaterra 55 %, España 51 %, Italia
+  56 %, Alemania 53 %, Turquía 54 %, Argentina 41 %, Colombia 44 %, Perú 51 %,
+  Chile 46 %, México 50 %.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
