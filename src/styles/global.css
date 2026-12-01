@@ -48,6 +48,8 @@
   --sim-goles-mas25: #e879f9;
   --sim-plana-sin-ocasional: #f6ad55;
   --sim-plana-habitual: #9ae6b4;
+  --sim-verde-sin-ocasional: #fbd38d;
+  --sim-verde-habitual: #68d391;
   /* grid de las gráficas: la línea base acercada un 20% al texto para que
      las guías se lean sin robar protagonismo a las series */
   --grid: color-mix(in oklch, var(--line), var(--t2) 20%);
@@ -97,6 +99,8 @@
   --sim-goles-mas25: #a21caf;
   --sim-plana-sin-ocasional: #b7791f;
   --sim-plana-habitual: #2f855a;
+  --sim-verde-sin-ocasional: #975a16;
+  --sim-verde-habitual: #22543d;
   /* se redeclara aquí: var() dentro de una custom property se resuelve donde
      se define, no donde se usa — sin esto el grid claro heredaría el oscuro */
   --grid: color-mix(in oklch, var(--line), var(--t2) 20%);

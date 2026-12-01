@@ -380,6 +380,16 @@ ESTRATEGIAS = (
     ("metodoVerdeSinAlertasFueraMedio", "Método verde sin alertas fuera del medio",
      f"el método verde sin alertas, y además sin apostar cuando la casa le da al elegido entre {MEDIO[0]:g} % y "
      f"{MEDIO[1]:g} %. La regla salió de los partidos hasta el 24/11: vale lo que pase desde el 25/11"),
+    # LA FUSIÓN (02/12/2026, usuario: «si el método solo en verde se para mejor, habría que fusionarlo»):
+    # el verde sin alertas —la serie que mejor va— y además la costumbre de favorito del elegido.
+    # Los dos filtros nacieron por separado (el verde sin alertas, de los partes hasta el 24/11; la
+    # costumbre, de 5 años de partidos sin partes): acá se ve si juntos avisan más que cada uno.
+    ("metodoVerdeSinAlertasSinOcasional", "Método verde sin alertas, sin favorito ocasional",
+     f"el método verde sin alertas, y además sin apostar cuando el elegido fue favorito por nivel en menos del "
+     f"{COSTUMBRE_OCASIONAL:g} % de sus {_cost.VENTANA} partidos de liga anteriores (o no tiene ese número)"),
+    ("metodoVerdeSinAlertasHabitual", "Método verde sin alertas, favorito habitual",
+     f"el método verde sin alertas, apostando solo cuando el elegido fue favorito por nivel en el "
+     f"{COSTUMBRE_HABITUAL:g} % o más de sus {_cost.VENTANA} partidos de liga anteriores"),
     ("martingalaCuidadaSinAlertas", "Martingala cuidada verde sin alertas",
      f"la martingala cuidada ({100 * PROPORCION_CUIDADA:g} % de la banca por ciclo, duplica y corta a "
      f"{CORTE_CUIDADA} derrotas, sin el medio) apostando solo en verde, sin DESCONFIAR y sin la burbuja del "
@@ -400,7 +410,7 @@ _CUIDADAS = ("martingalaCuidada", "martingalaCuidadaSinAlertas")
 _GANAR_FIJO = ("ganarFijo", "ganarFijoSinAlertas")
 # las que no apuestan fuera del verde, con DESCONFIAR ni con la burbuja del elegido en riesgo alto
 _SIN_ALERTAS = ("metodoVerdeSinAlertas", "metodoVerdeSinAlertasFueraMedio", "martingalaCuidadaSinAlertas",
-                "ganarFijoSinAlertas")
+                "ganarFijoSinAlertas", "metodoVerdeSinAlertasSinOcasional", "metodoVerdeSinAlertasHabitual")
 # las que, tras perder, apuestan lo que recupera según la cuota (no duplican)
 _AJUSTADAS = ("martingala60Ajustada", "martingalaFueraMedio")
 # las que no apuestan en el medio (lo que la casa le da al elegido, 45-60 %)
@@ -410,11 +420,14 @@ _FUERA_MEDIO = ("metodoFueraMedio", "martingalaFueraMedio", "martingalaCuidada",
 _RECUPERA_PARTE = {"martingalaFueraMedio": RECUPERA_FUERA_MEDIO}
 # las series con el freno por tramo (anotan todo partido cerrado del tramo)
 _CON_FRENO = ("proporcional", "metodoVerde", "metodoFueraMedio", "metodoVerdeSinAlertas",
-              "metodoVerdeSinAlertasFueraMedio", "metodo55", "metodo55SinAlertas")
+              "metodoVerdeSinAlertasFueraMedio", "metodo55", "metodo55SinAlertas",
+              "metodoVerdeSinAlertasSinOcasional", "metodoVerdeSinAlertasHabitual")
 _SOLO_ALTA = ("plana60", "martingala60", "martingala60Ajustada")
 # las planas que miran la costumbre de favorito del elegido: {clave: (corte en %, cómo se llama lo que queda fuera)}
 _COSTUMBRE = {"planaSinOcasional": (COSTUMBRE_OCASIONAL, "favorito ocasional"),
-              "planaHabitual": (COSTUMBRE_HABITUAL, "no es favorito habitual")}
+              "planaHabitual": (COSTUMBRE_HABITUAL, "no es favorito habitual"),
+              "metodoVerdeSinAlertasSinOcasional": (COSTUMBRE_OCASIONAL, "favorito ocasional"),
+              "metodoVerdeSinAlertasHabitual": (COSTUMBRE_HABITUAL, "no es favorito habitual")}
 _FRACCION_KELLY = {"kelly": 1.0, "kellyMedio": 0.5, "kellyCuarto": 0.25}
 
 

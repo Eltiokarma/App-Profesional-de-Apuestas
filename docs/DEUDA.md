@@ -1574,6 +1574,10 @@ conversación se pierde en la siguiente.
      casa); es una señal aparte. **Pendiente**: revisar la tabla con 60
      cerradas nuevas; si acompaña, decidir si pasa a la lista de Partidos y a
      una serie del método (no plana).
+   - **La fusión (02/12)**: dos series juntan el verde sin alertas con la
+     costumbre de favorito (sin el ocasional; solo el habitual). **Pendiente**:
+     leerlas contra «Método verde sin alertas» en la pantalla y, si no suman
+     acierto, retirarlas; hay 26 series y conviene podar las que ya no se miran.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
