@@ -180,12 +180,27 @@ check("nada: la liga con fases no se evalúa", all(c["favNada"] is None for c in
 inter = [{"id": 1, "fecha": "2024-02-11T20:00:00Z", "ligaId": 2, "temporada": 2024, "local": 1, "visita": 999,
           "golesLocal": 1, "golesVisita": 0}]
 ci = {c["fecha"]: c for c in ct.casos(tu, nvl, internacionales=inter) if c["team"] == 1}
-check("internacional: el de liga 3 días antes marca «antes»", ci["2024-02-08"]["favAntesInt"] and not ci["2024-02-08"]["favTrasInt"])
-check("internacional: el de liga 4 días después marca «tras»", ci["2024-02-15"]["favTrasInt"] and not ci["2024-02-15"]["favAntesInt"])
-check("internacional: lejos no marca", ci["2024-02-29"]["favAntesInt"] is False and ci["2024-02-29"]["favTrasInt"] is False)
+A, T = ct.SENALES["favAntesInt"][0], ct.SENALES["favTrasInt"][0]
+A4, T4 = ct.SENALES["favAntesInt4"][0], ct.SENALES["favTrasInt4"][0]
+check("internacional: el de liga 3 días antes marca «antes»", A(ci["2024-02-08"]) and A4(ci["2024-02-08"]) and not T(ci["2024-02-08"]))
+check("internacional: el de liga 4 días después marca «tras»", T(ci["2024-02-15"]) and T4(ci["2024-02-15"]) and not A(ci["2024-02-15"]))
+check("internacional: a 10 días no marca ni con 7", A(ci["2024-02-01"]) is False and T(ci["2024-02-22"]) is False)
+inter7 = [{**inter[0], "fecha": "2024-02-14T20:00:00Z"}]
+c7 = {c["fecha"]: c for c in ct.casos(tu, nvl, internacionales=inter7) if c["team"] == 1}
+check("internacional: a 6 días marca con 7 y no con 4", A(c7["2024-02-08"]) and A4(c7["2024-02-08"]) is False)
 otro = [c for c in ct.casos(tu, nvl, internacionales=inter) if c["team"] == 2]
-check("internacional: el que no juega torneos ese año no se evalúa", otro and all(c["favAntesInt"] is None for c in otro))
-check("internacional: sin los partidos internacionales no se evalúa", all(c["favAntesInt"] is None for c in ct_u))
+check("internacional: el que no juega torneos ese año no se evalúa", otro and all(A(c) is None for c in otro))
+check("internacional: sin los partidos internacionales no se evalúa", all(A(c) is None for c in ct_u))
+cc = {c["fecha"]: c for c in ct.casos(tu, nvl, copas=inter) if c["team"] == 1}
+check("copa nacional: lo mismo con la copa", ct.SENALES["favAntesCopa"][0](cc["2024-02-08"])
+      and ct.SENALES["favTrasCopa"][0](cc["2024-02-15"]) and ct.SENALES["favAntesInt"][0](cc["2024-02-08"]) is None)
+
+# la temporada abierta con lo que falta jugar ya programado
+jugado, falta = tu[:-12], tu[-12:]
+pa = ct.casos(jugado, nvl, {(39, 2024)}, programados=falta)
+u1 = sorted((c for c in pa if c["team"] == 1), key=lambda c: c["fecha"])
+check("abierta con programados: cuenta lo que queda", [c["restan"] for c in u1][-3:] == [4, 3, 2], [c["restan"] for c in u1])
+check("país: sale del id de la liga", pa[0]["pais"] == "Inglaterra")
 
 print(f"\n{'TODO OK' if not fallos else f'{fallos} FALLA(S)'}")
 sys.exit(1 if fallos else 0)

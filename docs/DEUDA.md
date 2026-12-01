@@ -1520,6 +1520,15 @@ conversación se pierde en la siguiente.
      lo analizado cayó más que el padrón (53 % contra 56 %), es decir, la
      mezcla de partidos de la agenda (Sudamérica y el favorito local son donde
      más bajó).
+   - **Tercera tanda (el usuario tenía razón con el cierre de 2026)**: con el
+     favorito de la casa, en Sudamérica sin Brasil el favorito en sus últimas
+     4 fechas ganó 45,8 % (240) contra 56,3 % fuera (485), con la misma fuerza
+     según la casa; México 27 % contra 56 %. Hacia atrás (favorito por nivel,
+     septiembre-noviembre) va en el sentido 4 años de 5, pero ese corte se
+     eligió después de ver 2026. El torneo internacional a 7 días y la copa
+     nacional a 7 días no avisan. **Pendiente**: volver a medir con el cierre
+     de 2026 terminado y decidir si «cierre de año en Sudamérica y México»
+     entra como alerta por fecha.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

@@ -1287,6 +1287,64 @@ de clubes y selecciones; corrida suelta, no está en el repo).
   padrón): eso es la mezcla de partidos de la agenda y pide los partes (DEUDA
   46).
 
+### Tercera tanda: el cierre de 2026 con el favorito de la casa, por país
+
+El usuario, el mismo día: «del 8 al 20 de noviembre se están cerrando los
+torneos de la región, ¿por qué no lo asociaste?», «copa internacional, ¿solo 4
+días? pueden ser hasta 7», «no sé si consideraste copas grandes locales» y
+«agrupa por país». Tenía razón en lo primero: las temporadas de 2026 seguían
+abiertas y la primera tanda las dejaba fuera del cierre, así que el cierre de
+este año no se había mirado. Ahora lo que falta jugar sale de los partidos
+programados (`programados.json`; la liguilla sin fecha no cuenta).
+
+**2026, favorito de la casa, Sudamérica sin Brasil** (725 partidos con cuota,
+02/09 → 30/11; cierre = al favorito le quedan 3 partidos o menos):
+
+| | partidos | la casa le daba | ganó | empató |
+|---|---|---|---|---|
+| en el cierre | 240 | 49,2 % | **45,8 %** | 27,1 % |
+| fuera del cierre | 485 | 50,2 % | **56,3 %** | 23,9 % |
+
+- La casa los veía igual de fuertes y en el cierre ganaron 10 puntos menos, en
+  los tres tramos (bajo 45 %: 37 contra 46 %; 45-60 %: 47 contra 56 %; 60 %+:
+  64 contra 78 %). Marca 1 de cada 3 partidos y caza el 38 % de los tropiezos.
+- Del 08/11 al 20/11: 17 de 48 en el cierre (35 %, con 21 empates) contra 13 de
+  23 fuera. El escalón de la curva en Sudamérica ES el cierre. En México, 7 de
+  26 en el cierre (27 %) contra 37 de 66 fuera (56 %).
+- Por país, antes del 08/11 → del 08/11 al 30/11: Perú 45/69 → 4/14 (9
+  empates), Uruguay 19/47 → 4/16, Ecuador 23/54 → 6/19, México 37/72 → 7/20,
+  Brasil 55/82 → 14/31, Paraguay 32/52 → 8/16; no bajaron Chile (22/40 → 15/22),
+  Colombia (41/86 → 16/27) ni Argentina (60/111 → 7/13). En Europa: Inglaterra
+  29/66 → 12/25, España 40/77 → 12/25, Italia 48/78 → 17/25, Alemania 33/60 →
+  12/21, Francia 36/58 → 11/24 (ninguna está en cierre).
+
+**¿Pasa todos los años?** Hacia atrás no hay cuota: con el favorito por nivel,
+Sudamérica sin Brasil, del 01/09 al 30/11, cierre contra no cierre: 2022, 47
+contra 50 %; 2023, 38 contra 46 %; 2024, 51 contra 48 %; 2025, 45 contra 49 %;
+2026, 45 contra 55 %. Cuatro años de cinco en el sentido, 45,2 % (672) contra
+49,9 % (1.743). **Ese corte se eligió después de ver 2026**, así que vale como
+indicio y no como prueba; la prueba fijada antes (últimas 4 fechas de toda
+liga, todo el año) no separa porque junta cierres que van al revés (Chile
+−13,2, Bolivia −9,8, Brasil B −9,3) con los que van en el sentido (Venezuela
++12,6, México +12,0, Uruguay +4,4, Paraguay +3,5). País por país, 5 años, las
+últimas 4 fechas (falla con / sin): Inglaterra 39,5 / 45,3; España 51,7 / 48,3;
+Italia 48,5 / 43,5; Alemania 50,4 / 45,9; Francia 49,1 / 47,8; Argentina 60,6 /
+59,2; Colombia 57,0 / 56,4; Perú 49,6 / 48,9; Chile 41,9 / 56,2; Ecuador 52,9 /
+51,0. Ningún país separa solo, salvo Chile al revés.
+
+**Torneo internacional a 7 días** (antes 4): el favorito que juega uno en los
+7 días siguientes falla 40,2 % contra 44,4 % (−3,7, IC −5,9 a −1,2): gana más,
+por Europa (−4,9); Sudamérica +0,8, no separa. Si lo jugó en los 7 anteriores,
+−1,1 (no separa). Con 4 días daba lo mismo. **Copa nacional a 7 días** (FA Cup,
+Copa del Rey, Coppa, Pokal, Coupe, Copa Argentina, Colombia, Chile, Ecuador, do
+Brasil y otras; 16.727 partidos): antes −0,7 (IC −3,4 a +2,2), después −0,9:
+no avisa. Los partidos de copa en sí no entran (están fuera de la Simulación).
+
+**Qué queda**: el cierre de año en Sudamérica y México es candidato a aviso de
+«cuándo no apostar», por 2026 y por el indicio de los años anteriores. No entra
+todavía a ningún skill ni serie: se vuelve a medir con el cierre de 2026
+terminado y con la cuota guardada, y ahí lo decide el usuario (DEUDA 46).
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide

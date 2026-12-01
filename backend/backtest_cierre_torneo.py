@@ -102,7 +102,14 @@ FASE_LARGA = 8                          # partidos por equipo para que una fase 
 CUPOS = {71: 12, 72: 4}                 # último puesto con premio (copa internacional o ascenso); el resto, 7
 CUPO = 7
 DESCIENDEN = 3
-DIAS_INT = 4
+DIAS_INT = 7                            # usuario, 01/12/2026: «¿solo 4 días? pueden ser hasta 7»
+DIAS_INT_CORTO = 4
+# las copas nacionales grandes (solo para saber quién juega cuándo: sus partidos no son casos)
+COPAS = {45, 48, 143, 137, 81, 66, 96, 147, 90, 199, 206, 130, 241, 267, 917, 73}
+PAIS = {39: "Inglaterra", 140: "España", 135: "Italia", 78: "Alemania", 61: "Francia", 94: "Portugal",
+        88: "Países Bajos", 144: "Bélgica", 197: "Grecia", 203: "Turquía", 128: "Argentina", 1032: "Argentina",
+        265: "Chile", 268: "Uruguay", 270: "Uruguay", 281: "Perú", 299: "Venezuela", 344: "Bolivia", 71: "Brasil",
+        72: "Brasil B", 239: "Colombia", 242: "Ecuador", 250: "Paraguay", 252: "Paraguay", 262: "México"}
 
 SENALES = {
     "cierre4": (lambda c: None if c["restan"] is None else c["restan"] <= 3,
@@ -124,10 +131,25 @@ SENALES = {
                        "el favorito no se juega nada y el rival sí"),
     "rivalNadaFavNo": (lambda c: None if c["favNada"] is None else c["rivalNada"] and not c["favNada"],
                        "el rival no se juega nada y el favorito sí"),
-    "favAntesInt": (lambda c: c["favAntesInt"], f"el favorito juega un torneo internacional en los {DIAS_INT} días siguientes"),
-    "favTrasInt": (lambda c: c["favTrasInt"], f"el favorito jugó un torneo internacional en los {DIAS_INT} días anteriores"),
-    "rivalEntreInt": (lambda c: c["rivalEntreInt"], f"el rival tiene un torneo internacional a {DIAS_INT} días o menos"),
+    "favAntesInt": (lambda c: _cerca(c["diasAntesInt"], DIAS_INT),
+                    f"el favorito juega un torneo internacional en los {DIAS_INT} días siguientes"),
+    "favTrasInt": (lambda c: _cerca(c["diasTrasInt"], DIAS_INT),
+                   f"el favorito jugó un torneo internacional en los {DIAS_INT} días anteriores"),
+    "favAntesInt4": (lambda c: _cerca(c["diasAntesInt"], DIAS_INT_CORTO), f"…en los {DIAS_INT_CORTO} días siguientes"),
+    "favTrasInt4": (lambda c: _cerca(c["diasTrasInt"], DIAS_INT_CORTO), f"…en los {DIAS_INT_CORTO} días anteriores"),
+    "rivalEntreInt": (lambda c: None if c["rivalAntesInt"] is None else
+                      bool(_cerca(c["rivalAntesInt"], DIAS_INT) or _cerca(c["rivalTrasInt"], DIAS_INT)),
+                      f"el rival tiene un torneo internacional a {DIAS_INT} días o menos"),
+    "favAntesCopa": (lambda c: _cerca(c["diasAntesCopa"], DIAS_INT),
+                     f"el favorito juega la copa nacional en los {DIAS_INT} días siguientes"),
+    "favTrasCopa": (lambda c: _cerca(c["diasTrasCopa"], DIAS_INT),
+                    f"el favorito jugó la copa nacional en los {DIAS_INT} días anteriores"),
 }
+
+
+def _cerca(dias: int | None, tope: int) -> bool | None:
+    """`dias`: None = no se evalúa; 0 = sin partido de ese torneo a la vista; n = a n días."""
+    return None if dias is None else 1 <= dias <= tope
 
 
 def _bin(c: dict) -> tuple:
@@ -188,12 +210,16 @@ def _nada(pts: dict, jug: dict, total: dict, t: int, cupo: int) -> bool | None:
 
 
 def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None = None, desde: str = "",
-          fases: dict | None = None, internacionales: list[dict] | None = None) -> list[dict]:
+          fases: dict | None = None, internacionales: list[dict] | None = None,
+          copas: list[dict] | None = None, programados: list[dict] | None = None) -> list[dict]:
     """Un caso por partido con favorito por nivel. `fixtures`: {id, fecha, ligaId,
     temporada, local, visita, golesLocal, golesVisita}; `niveles[equipo]` =
     [{fecha, nivel}]; `abiertas` = {(liga, temporada)} con partidos por jugarse;
     `fases["liga-temporada"]` = [[fase, {equipo: jugados}], …] en orden de fecha
-    ([] = una sola fase); `internacionales` = fixtures de `INTERNACIONALES`."""
+    ([] = una sola fase); `internacionales` y `copas` = fixtures de `INTERNACIONALES`
+    y de `COPAS`; `programados` = lo que falta jugar de las abiertas ({ligaId,
+    temporada, local, visita}): con eso una temporada abierta también cuenta lo
+    que le queda a cada uno (sin la liguilla que todavía no tiene fecha)."""
     abiertas = abiertas or set()
     niv = {}
     for t, filas in niveles.items():
@@ -233,10 +259,19 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
             ultimo_dia = dia
     pos = {(k, i): (n, len(ids)) for k, ids in orden_eq.items() for n, i in enumerate(ids)}
 
+    faltan = defaultdict(int)
+    for f in programados or []:
+        for t in (f["local"], f["visita"]):
+            faltan[(f["ligaId"], f["temporada"], t)] += 1
+
     def cuenta(f: dict, t: int) -> tuple[int | None, int | None]:
         k = (f["ligaId"], f["temporada"], t)
         n, total = pos[(k, f["id"])]
-        if (f["ligaId"], f["temporada"]) in abiertas or total < MIN_PARTIDOS_TEMPORADA:
+        if (f["ligaId"], f["temporada"]) in abiertas:
+            if programados is None:
+                return None, None
+            total += faltan[k]
+        if total < MIN_PARTIDOS_TEMPORADA:
             return None, None
         return n, total - n - 1
 
@@ -280,24 +315,26 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
                 jug[f["visita"]] += 1
             i += len(del_dia)
 
-    # los torneos internacionales de cada equipo
-    dias_int = defaultdict(set)
-    for f in internacionales or []:
-        for t in (f["local"], f["visita"]):
-            dias_int[t].add(str(f["fecha"])[:10])
-    dias_int = {t: sorted(d) for t, d in dias_int.items()}
-    anos_int = {(t, d[:4]) for t, ds in dias_int.items() for d in ds}
+    # los torneos internacionales y las copas nacionales de cada equipo
+    def cercania(partidos: list[dict] | None):
+        dias = defaultdict(set)
+        for f in partidos or []:
+            for t in (f["local"], f["visita"]):
+                dias[t].add(str(f["fecha"])[:10])
+        dias = {t: sorted(d) for t, d in dias.items()}
+        anos = {(t, d[:4]) for t, ds in dias.items() for d in ds}
 
-    def cerca_int(t: int, dia: str) -> tuple[bool | None, bool | None]:
-        """(antes de uno, después de uno) entre los equipos con torneo internacional ese año."""
-        if internacionales is None or (t, dia[:4]) not in anos_int:
-            return None, None
-        ds = dias_int[t]
-        i, j = bisect_left(ds, dia), bisect_right(ds, dia)
-        sig = ds[j] if j < len(ds) else None
-        ant = ds[i - 1] if i > 0 else None
-        return (sig is not None and 1 <= _dias(dia, sig) <= DIAS_INT,
-                ant is not None and 1 <= _dias(ant, dia) <= DIAS_INT)
+        def de(t: int, dia: str) -> tuple[int | None, int | None]:
+            """(días hasta el siguiente, días desde el anterior) entre los equipos que jugaron
+            ese torneo ese año; 0 = no hay; None = no se evalúa."""
+            if partidos is None or (t, dia[:4]) not in anos:
+                return None, None
+            ds = dias[t]
+            i, j = bisect_left(ds, dia), bisect_right(ds, dia)
+            return (_dias(dia, ds[j]) if j < len(ds) else 0, _dias(ds[i - 1], dia) if i > 0 else 0)
+        return de
+
+    cerca_int, cerca_copa = cercania(internacionales), cercania(copas)
 
     out = []
     for f in fx:
@@ -314,6 +351,7 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
         _, restan_rival = cuenta(f, riv)
         antes, tras = cerca_int(fav, dia)
         r_antes, r_tras = cerca_int(riv, dia)
+        c_antes, c_tras = cerca_copa(fav, dia)
         out.append({"fixtureId": f["id"], "team": fav, "rival": riv, "fecha": dia, "liga": f["ligaId"],
                     "temporada": f["temporada"], "region": REGION_DE[f["ligaId"]], "local": local,
                     "gana": gf > gc, "empata": gf == gc, "ventaja": abs(nl - nv),
@@ -322,8 +360,8 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
                     "cierreApertura": cierre_fase(f, fav, True), "cierreFase": cierre_fase(f, fav, False),
                     "favNada": nada.get((f["id"], fav)),
                     "rivalNada": None if nada.get((f["id"], fav)) is None else bool(nada.get((f["id"], riv))),
-                    "favAntesInt": antes, "favTrasInt": tras,
-                    "rivalEntreInt": None if r_antes is None else (r_antes or r_tras)})
+                    "diasAntesInt": antes, "diasTrasInt": tras, "rivalAntesInt": r_antes, "rivalTrasInt": r_tras,
+                    "diasAntesCopa": c_antes, "diasTrasCopa": c_tras, "pais": PAIS.get(f["ligaId"])})
     return out
 
 
@@ -418,6 +456,8 @@ def evaluar(cs: list[dict]) -> dict:
         fila = {"senal": clave, "nombre": nombre, "todos": separa(cs, marca), "porEpoca": por_epoca(cs, marca),
                 "porAno": por_ano(cs, marca), "porLiga": por_liga(cs, marca),
                 "porRegion": [{"region": r, **separa([c for c in cs if c["region"] == r], marca)} for r in REGIONES],
+                "porPais": [{"pais": p, **separa([c for c in cs if c["pais"] == p], marca)}
+                            for p in sorted({c["pais"] for c in cs if c["pais"]})],
                 "muyFavorito": separa([c for c in cs if c["ventaja"] >= 1.0], marca)}
         fila["seRepite"] = se_repite(fila["todos"], fila["porEpoca"])
         out["senales"].append(fila)
@@ -509,6 +549,20 @@ def bajar(cache: str, anos: int = ANOS) -> None:
     with ThreadPoolExecutor(4) as ex:
         inter = [f for _, fs, _ in ex.map(temporada, pares_int) for f in fs]
     json.dump(inter, open(os.path.join(cache, "internacionales.json"), "w"))
+    pares_copa = [(lg, tp) for lg in sorted(COPAS) for tp in range(hoy.year - anos - 1, hoy.year + 1)]
+    with ThreadPoolExecutor(4) as ex:
+        json.dump([f for _, fs, _ in ex.map(temporada, pares_copa) for f in fs], open(os.path.join(cache, "copas.json"), "w"))
+
+    # lo que falta jugar de las abiertas (lo que ya tiene fecha)
+    def por_jugar(par):
+        lg, tp = par
+        xs = _get(base, token, f"/fixtures?ligaId={lg}&temporada={tp}&estado=programado&desde={hoy.isoformat()}"
+                               "&orden=asc&limit=500") or []
+        return [{"ligaId": lg, "temporada": tp, "local": x["local"]["id"], "visita": x["visitante"]["id"]} for x in xs]
+
+    with ThreadPoolExecutor(4) as ex:
+        prog = [f for fs in ex.map(por_jugar, [tuple(a) for a in abiertas]) for f in fs]
+    json.dump(prog, open(os.path.join(cache, "programados.json"), "w"))
 
     # las fases de cada liga-temporada y los partidos jugados por equipo en cada una
     def fases_de(par):
@@ -556,7 +610,8 @@ def correr_cache(cache: str, anos: int = ANOS) -> dict:
         ruta = os.path.join(cache, nombre)
         return json.load(open(ruta)) if os.path.exists(ruta) else None
     fases, inter = opcional("fases.json"), opcional("internacionales.json")
-    r = evaluar(casos(fixtures, niveles, abiertas, _desde(anos), fases, inter))
+    r = evaluar(casos(fixtures, niveles, abiertas, _desde(anos), fases, inter, opcional("copas.json"),
+                      opcional("programados.json")))
     r.update({"partidos": len(fixtures), "abiertas": len(abiertas), "anos": anos,
               "ligaTemporadasConFases": len(fases or {}), "partidosInternacionales": len(inter or [])})
     return r
