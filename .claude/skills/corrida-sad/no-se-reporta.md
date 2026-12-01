@@ -325,3 +325,15 @@
   después de un rehacer** que escribió el once oficial en `senalXi` (1536:
   lo que la señal anuncia cuenta como anticipado, regla de Villa 17/10): no
   hay ausente si la apertura vigente lo nombra.
+  Y desde la pasada del 01/12 (noche): **el `jugadorId` NEGATIVO de la
+  ficha** (1541, Tomás Ferreira Rodrigues en Vitória SC–Estrela): es el id
+  sintético que la ingesta le pone, estable por nombre, al jugador que la API
+  manda sin id (`ingesta/ficha_partido.py`). Nunca choca con uno real, y
+  `ficha_tactica.ids_de_la_hoja` lo cambia por el real solo si el nombre casa
+  con UN jugador de la plantilla. Se reporta si un id negativo aparece casado
+  con la fila F1 de OTRO jugador. Y **`xi.ids` con una LISTA de ids bajo un
+  mismo nombre** (1540, los dos «T. Palacios» de Estudiantes, titular y
+  suplente): es la regla de la 372 (los homónimos de la hoja, en su orden).
+  Antes de reportar, mirá `equipos.{lado}.disponibilidad.jugadores` en
+  `GET /analisis/cowork/{id}`: cada id con su `hoja` («titular» / «banca»).
+  Se reporta solo si los dos quedan en la misma fila o con la `hoja` cambiada.
