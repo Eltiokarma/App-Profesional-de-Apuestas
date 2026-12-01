@@ -337,3 +337,17 @@
   Antes de reportar, mirá `equipos.{lado}.disponibilidad.jugadores` en
   `GET /analisis/cowork/{id}`: cada id con su `hoja` («titular» / «banca»).
   Se reporta solo si los dos quedan en la misma fila o con la `hoja` cambiada.
+  Y desde la pasada del 01/12 (mediodía): **`falsadorCumplido` dispar en un
+  falsador MIXTO** (cláusulas «(1X2)» y «(marcador)», se cumplió solo la del
+  marcador): entró tres veces (1421, 1544, y la decisión en #1402). Es UNA
+  decisión de contrato que espera al usuario en «Decisiones pendientes»
+  (#1402: si el booleano juzga solo el 1X2 o cualquier cláusula). Mientras
+  tanto no se reporta: el veredicto anota en `notas` «falsador mixto:
+  cláusula del marcador cumplida» para que la corrección sea mecánica cuando
+  el usuario decida. Se reporta solo si el usuario ya decidió (#1402 cerrada)
+  y un veredicto nuevo carga el booleano al revés de esa regla.
+  Y la **escala de un equipo que bajó a una liga fuera de la base** (1545,
+  Huesca en Primera Federación con «Segunda»): desde el PR de la 1545 la
+  base lo da «fuera del padrón» con `dejoLaLiga`. Se reporta si
+  `GET /equipos/{id}/burbujas` → `escala.equipo` todavía muestra la liga
+  vieja cuando esa liga ya juega la temporada nueva sin él.

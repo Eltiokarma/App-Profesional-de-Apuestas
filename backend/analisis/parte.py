@@ -2421,6 +2421,9 @@ def alerta_escala(fx, nombres: dict) -> list[dict]:
         def nom(x):
             if x.get("nombre"):
                 return x["nombre"]
+            if x.get("dejoLaLiga"):   # 1545: bajó (o cambió) a una liga que la base no sigue
+                return (f"liga fuera del padrón: dejó {x['dejoLaLiga'].get('nombre') or 'su liga del año'}, "
+                        "que sigue jugándose sin él")
             return ("liga fuera del padrón: sin partidos oficiales en la base" if x.get("sinPartidos")
                     else "liga fuera del padrón: solo copas en la base")
         return [{
