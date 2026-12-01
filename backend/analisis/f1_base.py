@@ -738,6 +738,8 @@ def _con_sanciones(t: dict, sanc: dict | None) -> dict:
         t["amarillasSinRegla"] = sanc["sinRegla"]
     if sanc.get("sinJugador"):
         t["amarillasSinJugador"] = sanc["sinJugador"]   # 1313
+    if sanc.get("sinPreviosEnLaFase"):
+        t["amarillasSinPrevios"] = sanc["sinPreviosEnLaFase"]   # 1542
     if sanc.get("cuerpoTecnico"):
         t["cuerpoTecnico"] = sanc["cuerpoTecnico"]
     return t
