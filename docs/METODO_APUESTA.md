@@ -1474,6 +1474,37 @@ fue favorito por nivel en menos del 20 %. Está en
   anterior decía «ganó lo mismo» con 10 ligas y la cuenta de 5 años enteros;
   esta cuenta, hecha solo con lo anterior y en las 25 ligas, la corrige.)
 
+### La señal: la costumbre de ser favorito, como número (01/12/2026)
+
+El usuario: «vamos con 1 [que el backend la calcule]. Sobre 2 [mostrársela al
+analista], el analista siempre se va a pegar a la casa: esto tendría que ser
+una señal, como el semáforo, y algo en la simulación para aprender a confiar
+en esa señal… tal vez no categórico, algo más continuo, con números».
+
+**El número** (`backend/analisis/costumbre.py`, calculado de la base, sin IA):
+de los 40 partidos de liga anteriores del equipo (20 como mínimo), la parte en
+que fue favorito por nivel. La escalera medida en 5 años y 25 ligas (21.035
+favoritos por nivel; igual en las dos mitades):
+
+| costumbre | 0-10 % | 10-20 | 20-30 | 30-40 | 40-50 | 50-60 | 60-75 | 75-100 |
+|---|---|---|---|---|---|---|---|---|
+| gana el favorito | 37,8 % | 40,4 | 42,0 | 46,4 | 50,7 | 56,9 | 60,9 | 69,5 |
+| lo que su ventaja de nivel esperaba | 47,6 % | 48,0 | 48,9 | 50,0 | 51,0 | 52,0 | 53,3 | 55,0 |
+
+Con el favorito de la casa (2026, 1.654 partidos con el número): 51,1 % (94)
+bajo 10; 46,5 % (230) de 10 a 20; 50,8 % (587) de 20 a 40; 56,2 % (436) de 40
+a 60; 68,7 % (307) desde 60, donde la casa le daba 60,5 %.
+
+**En la Simulación** (no entra al parte ni a ningún skill, y el analista no lo
+ve): cada apuesta lleva `costumbre` (el % del elegido, el del rival y su
+banda); la tabla «Costumbre de ser favorito» cuenta por banda cuántos partidos
+y cuántos acertó el elegido, en todo lo simulado y desde el 02/12/2026; y dos
+series PLANAS se leen contra el control: «Plana sin favorito ocasional» (no
+apuesta bajo 20 %) y «Plana solo favorito habitual» (apuesta desde 50 %). Los
+dos cortes salieron de los 5 años: vale lo que pase desde el 02/12. Con el
+empate elegido o sin 20 partidos previos no hay número y esas series no
+apuestan. Es guía de cuánto confiar, no probabilidad.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide

@@ -106,7 +106,9 @@ jobs:
       - name: Qué veredictos llevan la crónica de prensa (importantes + 50 % del día, perdidos primero)
         run: python -m backend.test_prensa
       - name: Simulación de apuesta (plana, Kelly y martingala; versión por hora de subida)
-        run: python -m backend.test_simulacion
+        run: |
+          python -m backend.test_simulacion
+          python -m backend.test_costumbre
       - name: El semáforo del elegido (la regla, metodoVerde, el criterio fijo y que Cowork no lo vea)
         run: python -m backend.test_semaforo
       - name: El 1X2 ciego (sellado antes de ver la cuota, las cuotas tapadas a Cowork hasta el sello, medido contra la casa por acierto)

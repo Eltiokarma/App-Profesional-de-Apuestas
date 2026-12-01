@@ -69,6 +69,7 @@ from threading import Lock
 
 from backend import db as saddb
 from backend.analisis import ciego as _ciego
+from backend.analisis import costumbre as _cost
 from backend.analisis import semaforo as _sem, veredicto as _vered
 from backend.analisis.escala import copas_nacionales
 from backend.analisis.lecciones import (CORTE_VERSION, TRAMOS_CONFIANZA, cuotas_goles, cuotas_mercado,
@@ -272,6 +273,17 @@ GANAR_FIJO = 0.025                 # lo que cada apuesta busca ganar: 2,5 % de l
 # `SIN_ALERTAS_DESDE` (docs/METODO_APUESTA.md, «Verde sin alertas»).
 SIN_ALERTAS_RIESGOS = ("alto",)
 SIN_ALERTAS_DESDE = "2026-11-25 05:00:00"   # 00:00 de Lima del 25/11/2026
+# LA COSTUMBRE DE SER FAVORITO (01/12/2026, usuario: «esto tendría que ser una señal, como el
+# semáforo, y algo en la simulación para aprender a confiar en esa señal… algo más continuo, con
+# números»). El número (backend/analisis/costumbre.py): de los 40 partidos de liga anteriores del
+# elegido, en qué parte fue favorito por nivel. En 5 años y 25 ligas el favorito gana 38 % con
+# costumbre bajo 10 % y 70 % desde 75 %, en escalera y en las dos mitades. Viaja en cada apuesta,
+# con su tabla por bandas, y dos series PLANAS —para leerlas contra el control—: sin el favorito
+# ocasional (bajo 20 %) y solo con el habitual (50 % o más). Los dos cortes salieron de esos 5
+# años: lo que vale es lo que pase desde `COSTUMBRE_DESDE`.
+COSTUMBRE_OCASIONAL = 20.0
+COSTUMBRE_HABITUAL = 50.0
+COSTUMBRE_DESDE = "2026-12-02 05:00:00"    # 00:00 de Lima del 02/12/2026
 TOPE_GANAR_FIJO = 2.0              # la apuesta no pasa de 2 × eso (5 % de la banca; pega con cuota < 1,50)
 FRANJAS_GANAR_FIJO = ("sorpresa", "favorito")
 
@@ -316,6 +328,14 @@ ESTRATEGIAS = (
     # porque al favorito claro la cuota le paga poco
     ("plana60", f"Plana solo {CONFIANZA_ALTA:g} %+",
      f"{UNIDAD:g} unidad a nuestro elegido solo cuando le damos {CONFIANZA_ALTA:g} % o más"),
+    ("planaSinOcasional", "Plana sin favorito ocasional",
+     f"{UNIDAD:g} unidad a nuestro elegido salvo cuando fue favorito por nivel en menos del "
+     f"{COSTUMBRE_OCASIONAL:g} % de sus {_cost.VENTANA} partidos de liga anteriores. El corte salió de 5 años de "
+     "partidos: vale lo que pase desde el 02/12"),
+    ("planaHabitual", "Plana solo favorito habitual",
+     f"{UNIDAD:g} unidad a nuestro elegido solo cuando fue favorito por nivel en el {COSTUMBRE_HABITUAL:g} % o más "
+     f"de sus {_cost.VENTANA} partidos de liga anteriores. El corte salió de 5 años de partidos: vale lo que pase "
+     "desde el 02/12"),
     ("kelly", "Kelly completo",
      "f* = (p·c − 1)/(c − 1) de la banca a la selección con más ventaja; sin ventaja no apuesta"),
     ("kellyMedio", "Kelly ½", "la mitad de la fracción de Kelly"),
@@ -392,6 +412,9 @@ _RECUPERA_PARTE = {"martingalaFueraMedio": RECUPERA_FUERA_MEDIO}
 _CON_FRENO = ("proporcional", "metodoVerde", "metodoFueraMedio", "metodoVerdeSinAlertas",
               "metodoVerdeSinAlertasFueraMedio", "metodo55", "metodo55SinAlertas")
 _SOLO_ALTA = ("plana60", "martingala60", "martingala60Ajustada")
+# las planas que miran la costumbre de favorito del elegido: {clave: (corte en %, cómo se llama lo que queda fuera)}
+_COSTUMBRE = {"planaSinOcasional": (COSTUMBRE_OCASIONAL, "favorito ocasional"),
+              "planaHabitual": (COSTUMBRE_HABITUAL, "no es favorito habitual")}
 _FRACCION_KELLY = {"kelly": 1.0, "kellyMedio": 0.5, "kellyCuarto": 0.25}
 
 
@@ -638,6 +661,27 @@ def resumen_marcador(cerradas: list[dict]) -> dict:
             "criterio": criterio_marcador(nuevo["alineado"], nuevo["resto"]),
             "nota": ("el marcador más probable del modelo de goles (el de la lista de Partidos), con la historia "
                      "anterior al partido: el mismo al minuto 0. Se juzga el win rate; la cuota es información")}
+
+
+def resumen_costumbre(cerradas: list[dict]) -> dict:
+    """Para aprender a confiar en el número: por banda de la costumbre de favorito del
+    elegido, cuántos partidos, cuántos acertó y lo que la casa le daba, en toda la
+    historia y desde `COSTUMBRE_DESDE` (lo anterior es de cuando se fijaron los cortes)."""
+    inicio = _utc(COSTUMBRE_DESDE)
+
+    def tabla(fs: list[dict]) -> dict:
+        filas = []
+        for a, b in _cost.BANDAS:
+            g = [f for f in fs if (f.get("costumbre") or {}).get("banda") == f"{a}-{min(b, 100)}"]
+            k = sum(1 for f in g if f["resultado"] == f["elegido"])
+            filas.append({"banda": f"{a}-{min(b, 100)}", "n": len(g), "aciertos": k,
+                          "tasa": round(k / len(g), 4) if g else None, "intervalo": _wilson(k, len(g)),
+                          "casa": round(sum(f["mercado"][f["elegido"]] for f in g) / len(g), 1) if g else None})
+        return {"bandas": filas,
+                "sinNumero": sum(1 for f in fs if (f.get("costumbre") or {}).get("elegido") is None)}
+    return {"desde": COSTUMBRE_DESDE, "ventana": _cost.VENTANA, "minimo": _cost.MINIMO,
+            "ocasional": COSTUMBRE_OCASIONAL, "habitual": COSTUMBRE_HABITUAL,
+            "todo": tabla(cerradas), "nuevo": tabla([f for f in cerradas if _utc(f["pitazo"]) >= inicio])}
 
 
 def en_el_medio(mercado_elegido: float | None) -> bool:
@@ -950,6 +994,15 @@ def _apostar(e: dict, clave: str, fila: dict, t: datetime) -> None:
             fila["porEstrategia"][clave] = {"seleccion": None, "monto": 0.0, "ganancia": None, "banca": None,
                                             "linea": None, "motivo": motivo}
             return
+    if clave in _COSTUMBRE:
+        corte, nombre = _COSTUMBRE[clave]
+        c = (fila.get("costumbre") or {}).get("elegido")
+        motivo = ("sin la costumbre de favorito del elegido" if c is None else
+                  f"{nombre}: fue favorito en el {c:.0f} % de sus anteriores, bajo {corte:g} %" if c < corte else "")
+        if motivo:
+            fila["porEstrategia"][clave] = {"seleccion": None, "monto": 0.0, "ganancia": None, "banca": None,
+                                            "linea": None, "motivo": motivo}
+            return
     if clave in _FUERA_MEDIO and fila.get("enElMedio"):
         fila["porEstrategia"][clave] = {
             "seleccion": None, "monto": 0.0, "ganancia": None, "banca": None, "linea": None,
@@ -1115,7 +1168,14 @@ def _fila_apuesta(a: dict) -> tuple[dict, float]:
     if not mer:
         inv = {k: 1 / a["cuotas"][k] for k in CLAVES}
         mer = {k: round(100 * inv[k] / sum(inv.values()), 1) for k in CLAVES}
-    return ({**a, "semaforo": sem, "probabilidades": {k: round(100 * p[k], 1) for k in CLAVES},
+    cos = a.get("costumbre") or {}
+    c_el = cos.get(elegido) if elegido != "empate" else None
+    c_ri = cos.get("visita" if elegido == "local" else "local") if elegido != "empate" else None
+    costumbre = {"elegido": round(100 * c_el["parte"], 1) if c_el else None,
+                 "rival": round(100 * c_ri["parte"], 1) if c_ri else None,
+                 "partidos": c_el["partidos"] if c_el else None,
+                 "banda": _cost.banda(c_el["parte"]) if c_el else None}
+    return ({**a, "costumbre": costumbre, "semaforo": sem, "probabilidades": {k: round(100 * p[k], 1) for k in CLAVES},
              "mercado": mer, "enElMedio": en_el_medio(mer[elegido]), "elegido": elegido,
              "kelly": {"seleccion": sel_k, "fraccion": round(f, 4),
                        "valor": round(p[sel_k] * a["cuotas"][sel_k] - 1, 4)},
@@ -1234,6 +1294,8 @@ def simular(apuestas: list[dict]) -> dict:
         "marcador": resumen_marcador(cerradas),
         # las puntas contra el medio de lo que la casa le da al elegido (13/11/2026)
         "medio": resumen_medio(cerradas),
+        # la costumbre de ser favorito del elegido (01/12/2026): la tabla por bandas, para aprender a confiar
+        "costumbre": resumen_costumbre(cerradas),
         # el 1X2 CIEGO (22/11/2026): la lectura sin la casa contra la casa, por acierto
         "ciego": _ciego.resumen(cerradas),
         # lo más nuevo arriba en la pantalla
@@ -1498,6 +1560,8 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
     goles = _vered.goles_totales(ids)
     largos = niveles_largos({i: (fx[i]["home_team_id"], fx[i]["away_team_id"], fx[i]["date"]) for i in ids})
     copas = copas_nacionales(ids)
+    # la costumbre de ser favorito de los dos equipos (01/12/2026), con lo anterior a cada partido
+    costumbres = _cost.de_partidos({i: (fx[i]["home_team_id"], fx[i]["away_team_id"], str(fx[i]["date"])) for i in ids})
     ciegos = _ciego.de_varios(ids)
     apuestas, excluidos = [], []
     for f in filas:
@@ -1556,6 +1620,7 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
             # el 1X2 ciego, sellado antes de ver la cuota (22/11/2026); None si no hay
             "ciego": ciegos.get(fid),
             "goles": datos_goles(goles_casa.get(fid), goles.get(fid), largos.get(fid)),
+            "costumbre": costumbres.get(fid),
         })
     return apuestas, excluidos, fx
 

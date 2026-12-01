@@ -1566,6 +1566,14 @@ conversación se pierde en la siguiente.
      el usuario**: llevarla al backend como dato del partido (`favoritoOcasional`
      de los dos equipos, calculado, no preguntado al modelo), a la lectura
      ciega y como serie en papel de la Simulación.
+   - **Hecho el 01/12: la costumbre de ser favorito como número**
+     (`backend/analisis/costumbre.py`, `test_costumbre`): viaja en cada apuesta
+     de la Simulación con su tabla por bandas y dos series planas (sin el
+     ocasional, bajo 20 %; solo el habitual, 50 %+), que cuentan desde el
+     02/12. Decisión del usuario: NO se le muestra al analista (se pega a la
+     casa); es una señal aparte. **Pendiente**: revisar la tabla con 60
+     cerradas nuevas; si acompaña, decidir si pasa a la lista de Partidos y a
+     una serie del método (no plana).
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

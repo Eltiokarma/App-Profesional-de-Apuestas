@@ -2806,6 +2806,8 @@ export type EstrategiaClave = 'proporcional' | 'metodoVerde' | 'metodoFueraMedio
   | 'metodo55' | 'metodo55SinAlertas'
   /** más de 2,5 goles (25/11/2026): casa 60 %+, salvo parejo y equipos flojos (nivel de 3 años) */
   | 'golesMas25'
+  /** la costumbre de ser favorito (01/12/2026): la plana sin el favorito ocasional y la plana del habitual */
+  | 'planaSinOcasional' | 'planaHabitual'
 export type Resultado1x2 = 'local' | 'empate' | 'visita'
 
 /** El freno de un tramo de confianza del método, sobre sus últimos 50 partidos cerrados */
@@ -2873,6 +2875,8 @@ export interface ApuestaSimulada {
   semaforo?: SemaforoElegido
   /** la casa (sin margen) le da al elegido entre 45 % y 60 % (13/11/2026) */
   enElMedio?: boolean
+  /** en qué % de sus 40 partidos de liga anteriores fue favorito por nivel (01/12/2026); null sin número */
+  costumbre?: { elegido: number | null; rival: number | null; partidos: number | null; banda: string | null }
   /** el 1X2 ciego del partido (22/11/2026); null si no hay */
   ciego?: Ciego1x2 | null
   /** el marcador más probable del modelo de goles contra el elegido (13/11/2026); null sin modelo */
@@ -3075,6 +3079,20 @@ export interface ResumenCiego {
 
 /** Las puntas contra el medio de lo que la casa le da al elegido (13/11/2026). */
 export interface GruposMedio { puntaBaja: GrupoSemaforo; medio: GrupoSemaforo; puntaAlta: GrupoSemaforo; puntas: GrupoSemaforo }
+export interface TablaCostumbre {
+  sinNumero: number
+  bandas: { banda: string; n: number; aciertos: number; tasa: number | null; intervalo: number[] | null; casa: number | null }[]
+}
+/** la costumbre de ser favorito del elegido, por bandas (01/12/2026): guía, no probabilidad */
+export interface ResumenCostumbre {
+  desde: string
+  ventana: number
+  minimo: number
+  ocasional: number
+  habitual: number
+  todo: TablaCostumbre
+  nuevo: TablaCostumbre
+}
 export interface ResumenMedio {
   desde: string
   /** [desde, hasta) en % */
@@ -3179,6 +3197,7 @@ export interface SimulacionApuesta {
   marcador?: ResumenMarcador
   /** las puntas contra el medio (13/11/2026) */
   medio?: ResumenMedio
+  costumbre?: ResumenCostumbre
   /** el 1X2 ciego contra la casa, por acierto (22/11/2026) */
   ciego?: ResumenCiego
   porVersion: { version: string; partidos: number; aciertos: number; estrategias: Partial<Record<EstrategiaClave, { apostado: number; ganancia: number; apuestas: number; roi: number | null }>> }[]
