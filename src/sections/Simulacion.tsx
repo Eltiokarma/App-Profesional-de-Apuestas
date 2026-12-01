@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ApuestaSimulada, EstrategiaClave, EstrategiaSimulada, FrenoTramo, GrupoAlerta, GrupoSemaforo, Resultado1x2, ResumenAlerta, ResumenCiego, ResumenMarcador, ResumenMedio, ResumenSemaforo, SimulacionResumen, TrasFallos } from '../api/types'
+import type { ApuestaSimulada, EstrategiaClave, EstrategiaSimulada, FrenoTramo, GrupoAlerta, GrupoSemaforo, Resultado1x2, ResumenAlerta, ResumenCiego, ResumenCostumbre, ResumenMarcador, ResumenMedio, ResumenSemaforo, SimulacionResumen, TablaCostumbre, TrasFallos } from '../api/types'
 import { SemaforoChip } from '../components/SemaforoChip'
 import { getDataSource } from '../services/datasource'
 import { useAsync } from '../services/useAsync'
@@ -35,6 +35,7 @@ const COLOR: Record<Exclude<EstrategiaClave, 'kellyMedio' | 'kellyCuarto'>, stri
   metodo55: 'var(--sim-metodo-55)',
   // …y sin las dos alertas del verde sin alertas (DESCONFIAR y la burbuja en riesgo alto), sin el color
   metodo55SinAlertas: 'var(--sim-metodo-55-sin-alertas)',
+  planaSinOcasional: 'var(--sim-plana-sin-ocasional)', planaHabitual: 'var(--sim-plana-habitual)',
   // la primera serie de goles (25/11/2026): más de 2,5 con la casa en 60 %+, sin parejo ni equipos flojos
   golesMas25: 'var(--sim-goles-mas25)',
 }
@@ -43,7 +44,7 @@ const SKILL_CORTO: [string, string][] = [
   ['sad-analysis', 'sad'], ['efe-clasificador', 'EFE'], ['teorema-del-echado', 'TDE'], ['diagnostico-tactico', 'DTP'],
 ]
 const CORTO: Record<EstrategiaClave, string> = {
-  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+',
+  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+',
 }
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
@@ -193,7 +194,7 @@ function ErrorSimulacion({ mensaje, recargar }: { mensaje: string; recargar: () 
 
 function estrategiasVisibles(kelly: Kelly, claves: string[]): { clave: EstrategiaClave; color: string }[] {
   const orden: EstrategiaClave[] = ['metodo55', 'metodo55SinAlertas', 'golesMas25', 'proporcional', 'metodoVerde', 'metodoVerdeSinAlertas', 'metodoVerdeSinAlertasFueraMedio',
-    'metodoFueraMedio', 'plana', 'plana60', kelly, 'martingala', 'martingalaCuidada', 'martingalaCuidadaSinAlertas',
+    'metodoFueraMedio', 'plana', 'plana60', 'planaSinOcasional', 'planaHabitual', kelly, 'martingala', 'martingalaCuidada', 'martingalaCuidadaSinAlertas',
     'martingala60', 'martingala60Ajustada', 'martingalaFueraMedio', 'mixtaFueraMedio', 'ganarFijo', 'ganarFijoSinAlertas']
   return orden.filter((clave) => claves.includes(clave)).map((clave) => ({
     clave, color: COLOR[clave === 'kellyMedio' || clave === 'kellyCuarto' ? 'kelly' : clave],
@@ -249,6 +250,7 @@ function ResumenSimulacion({ d, kelly, setKelly, isMobile }: { d: SimulacionResu
       {d.semaforo && <TablaSemaforo r={d.semaforo} isMobile={isMobile} />}
 
       {d.medio && <TablaMedio r={d.medio} isMobile={isMobile} />}
+      {d.costumbre && <TablaCostumbreFavorito r={d.costumbre} isMobile={isMobile} />}
 
       {d.marcador && <TablaMarcador r={d.marcador} isMobile={isMobile} />}
 
@@ -1100,6 +1102,53 @@ function EstrategiasDePartido({ a, kelly }: { a: ApuestaSimulada; kelly: Kelly }
               </div>
             )
           })}
+      </div>
+    </div>
+  )
+}
+
+/** La costumbre de ser favorito del elegido (01/12/2026): un número, no un color. */
+function TablaCostumbreFavorito({ r, isMobile }: { r: ResumenCostumbre; isMobile: boolean }) {
+  const celda: React.CSSProperties = { padding: '5px 6px', textAlign: 'right' }
+  const pct = (x: number | null | undefined) => (x == null ? '—' : `${num(100 * x, 1)} %`)
+  const bloques: [string, TablaCostumbre][] = [[`desde el ${fecha(r.desde).split(' ').slice(0, 2).join(' ')} (cuenta)`, r.nuevo], ['todo lo simulado', r.todo]]
+  return (
+    <div style={{ ...tarjeta, marginTop: 12 }}>
+      <div style={{ ...rotulo, marginBottom: 4 }}>Costumbre de ser favorito · cuánto confiar en el elegido</div>
+      <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 8, lineHeight: 1.45 }}>
+        De los {r.ventana} partidos de liga anteriores del elegido, en qué parte fue favorito por nivel. En 5 años y 25 ligas, el favorito
+        gana 38 de cada 100 con costumbre bajo 10 % y 70 de cada 100 desde 75 %. Es una guía, no una probabilidad: acá se mira si el
+        elegido acierta más cuanto más alta es su costumbre. Dos series planas la siguen contra el control: sin el favorito ocasional
+        (bajo {num(r.ocasional, 0)} %) y solo con el habitual ({num(r.habitual, 0)} % o más).
+      </div>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ borderCollapse: 'collapse', width: '100%', font: isMobile ? '500 10px var(--mono)' : '500 11px var(--mono)', color: 'var(--t2)', fontVariantNumeric: 'tabular-nums' }}>
+          <thead>
+            <tr style={{ color: 'var(--t3)' }}>
+              <th style={{ ...celda, textAlign: 'left', fontWeight: 600 }}>costumbre del elegido</th>
+              <th style={{ ...celda, fontWeight: 600 }}>casos</th>
+              <th style={{ ...celda, fontWeight: 600 }}>acierta</th>
+              <th style={{ ...celda, fontWeight: 600 }}>la casa le daba</th>
+            </tr>
+          </thead>
+          {bloques.map(([titulo, t]) => (
+            <tbody key={titulo}>
+              <tr><td colSpan={4} style={{ ...celda, textAlign: 'left', paddingTop: 9, font: '700 9.5px var(--mono)', color: 'var(--t3)', letterSpacing: '.4px' }}>{titulo.toUpperCase()}</td></tr>
+              {t.bandas.map((b) => (
+                <tr key={b.banda} style={{ borderTop: '1px solid var(--line)' }}>
+                  <td style={{ ...celda, textAlign: 'left' }}>{b.banda.replace('-', ' a ')} %</td>
+                  <td style={celda}>{b.n}</td>
+                  <td style={celda}>{b.n ? `${b.aciertos} · ${pct(b.tasa)}` : '—'}</td>
+                  <td style={celda}>{b.casa == null ? '—' : `${num(b.casa, 1)} %`}</td>
+                </tr>
+              ))}
+              <tr style={{ borderTop: '1px solid var(--line)', color: 'var(--t3)' }}>
+                <td style={{ ...celda, textAlign: 'left' }}>sin número</td>
+                <td style={celda}>{t.sinNumero}</td><td style={celda}></td><td style={celda}></td>
+              </tr>
+            </tbody>
+          ))}
+        </table>
       </div>
     </div>
   )

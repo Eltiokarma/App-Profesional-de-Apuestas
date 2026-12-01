@@ -2242,6 +2242,21 @@ components:
         codigo: { type: string }
         texto: { type: string, description: 'la razón en palabras' }
         peso: { type: number, description: '> 0 pesa contra el elegido; < 0, a favor' }
+    TablaCostumbre:
+      type: object
+      properties:
+        sinNumero: { type: integer, description: 'cerradas sin el número del elegido' }
+        bandas:
+          type: array
+          items:
+            type: object
+            properties:
+              banda: { type: string }
+              n: { type: integer }
+              aciertos: { type: integer }
+              tasa: { type: number, nullable: true }
+              intervalo: { type: array, nullable: true, items: { type: number } }
+              casa: { type: number, nullable: true, description: 'lo que la casa (sin margen) le daba al elegido, en %, de media' }
     GrupoSemaforo:
       type: object
       properties:
@@ -2308,7 +2323,7 @@ components:
           items:
             type: object
             properties:
-              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25], description: 'las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
+              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual], description: 'las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
               nombre: { type: string }
               descripcion: { type: string }
               banca: { type: number }
@@ -2476,6 +2491,17 @@ components:
                 estado: { type: string, enum: [en_observacion, prometedor, no_se_sostiene, confirmado, sin_contacto] }
                 texto: { type: string }
             nota: { type: string }
+        costumbre:
+          type: object
+          description: 'la costumbre de ser favorito del elegido (01/12/2026, backend/analisis/costumbre.py): de sus 40 partidos de liga anteriores, la parte en que fue favorito por nivel. La tabla por bandas, para aprender a confiar en el número: en toda la historia y desde `desde` (los cortes de las dos series planas salieron de 5 años de partidos anteriores). Guía, no probabilidad'
+          properties:
+            desde: { type: string }
+            ventana: { type: integer }
+            minimo: { type: integer }
+            ocasional: { type: number, description: 'bajo este % la serie «plana sin favorito ocasional» no apuesta' }
+            habitual: { type: number, description: 'desde este % apuesta la serie «plana solo favorito habitual»' }
+            todo: { $ref: '#/components/schemas/TablaCostumbre' }
+            nuevo: { $ref: '#/components/schemas/TablaCostumbre' }
         medio:
           type: object
           description: >
@@ -2590,6 +2616,14 @@ components:
                 nullable: true
                 description: 'el 1X2 ciego del partido (22/11/2026), null si no hay'
               enElMedio: { type: boolean, description: 'la casa (sin margen) le da al elegido entre 45 % y 60 % (13/11/2026)' }
+              costumbre:
+                type: object
+                description: 'la costumbre de ser favorito (01/12/2026): en qué % de sus 40 partidos de liga anteriores el elegido (y su rival) fue favorito por nivel; null sin 20 partidos previos o con el empate elegido'
+                properties:
+                  elegido: { type: number, nullable: true }
+                  rival: { type: number, nullable: true }
+                  partidos: { type: integer, nullable: true }
+                  banda: { type: string, nullable: true, enum: ['0-20', '20-40', '40-60', '60-100', null] }
               marcador:
                 type: object
                 nullable: true

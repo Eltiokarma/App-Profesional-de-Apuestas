@@ -72,6 +72,14 @@ def _marcador(fid: int, probs: dict) -> dict | None:
             "alineado": signo == sim._elegido(sim._normalizar(probs))}
 
 
+def _costumbre(fid: int, mercado: dict) -> dict:
+    """Inventada pero fija: sale de lo que la casa le da a cada lado, con un vaivén por partido."""
+    def de(lado: str, corr: int) -> dict:
+        k = max(0, min(40, round(40 * mercado[lado] / 100) + (fid + corr) % 9 - 4))
+        return {"partidos": 40, "favorito": k, "parte": round(k / 40, 3)}
+    return {"local": de("local", 0), "visita": de("visita", 3)}
+
+
 def armar() -> list[dict]:
     out = []
     for fid, pit, loc, vis, liga, dep, p, c, m, res, marcador, (ea, eb) in APUESTAS:
@@ -84,6 +92,7 @@ def armar() -> list[dict]:
             "mercado": mercado, "resultado": res,
             "semaforo": sem.semaforo(probs, {"a": ea, "b": eb}, mercado, marcador),
             "marcador": _marcador(fid, probs),
+            "costumbre": _costumbre(fid, mercado),
             "goles": sim.datos_goles({"probMas": GOLES[fid][0], "cuotaMas": GOLES[fid][1]} if fid in GOLES else None,
                                      GOLES[fid][2] if fid in GOLES else None, GOLES[fid][3] if fid in GOLES else None),
         })

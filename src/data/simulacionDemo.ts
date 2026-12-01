@@ -888,6 +888,164 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    ]
   },
   {
+   "clave": "planaSinOcasional",
+   "nombre": "Plana sin favorito ocasional",
+   "descripcion": "1 unidad a nuestro elegido salvo cuando fue favorito por nivel en menos del 20 % de sus 40 partidos de liga anteriores. El corte salió de 5 años de partidos: vale lo que pase desde el 02/12",
+   "banca": 100.78,
+   "ganancia": 0.78,
+   "apostado": 11.0,
+   "apuestas": 11,
+   "ganadas": 6,
+   "roi": 0.0709,
+   "caidaMaxima": 0.0195,
+   "quebro": null,
+   "exposicionMaxima": 3.0,
+   "montoMaximo": 1.0,
+   "lineas": null,
+   "tramos": null,
+   "serie": [
+    {
+     "fixtureId": null,
+     "pitazo": null,
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900001,
+     "pitazo": "2026-10-28 15:00:00",
+     "banca": 101.05
+    },
+    {
+     "fixtureId": 900002,
+     "pitazo": "2026-10-28 15:00:00",
+     "banca": 100.05
+    },
+    {
+     "fixtureId": 900003,
+     "pitazo": "2026-10-28 19:45:00",
+     "banca": 101.05
+    },
+    {
+     "fixtureId": 900004,
+     "pitazo": "2026-10-28 20:00:00",
+     "banca": 100.05
+    },
+    {
+     "fixtureId": 900005,
+     "pitazo": "2026-10-29 19:30:00",
+     "banca": 100.8
+    },
+    {
+     "fixtureId": 900006,
+     "pitazo": "2026-10-29 20:00:00",
+     "banca": 102.0
+    },
+    {
+     "fixtureId": 900007,
+     "pitazo": "2026-11-11 19:00:00",
+     "banca": 102.68
+    },
+    {
+     "fixtureId": 900008,
+     "pitazo": "2026-11-11 21:00:00",
+     "banca": 101.68
+    },
+    {
+     "fixtureId": 900009,
+     "pitazo": "2026-11-12 01:00:00",
+     "banca": 100.68
+    },
+    {
+     "fixtureId": 900012,
+     "pitazo": "2026-11-13 19:45:00",
+     "banca": 101.78
+    },
+    {
+     "fixtureId": 900013,
+     "pitazo": "2026-11-13 21:00:00",
+     "banca": 100.78
+    }
+   ]
+  },
+  {
+   "clave": "planaHabitual",
+   "nombre": "Plana solo favorito habitual",
+   "descripcion": "1 unidad a nuestro elegido solo cuando fue favorito por nivel en el 50 % o más de sus 40 partidos de liga anteriores. El corte salió de 5 años de partidos: vale lo que pase desde el 02/12",
+   "banca": 98.63,
+   "ganancia": -1.37,
+   "apostado": 7.0,
+   "apuestas": 7,
+   "ganadas": 3,
+   "roi": -0.1957,
+   "caidaMaxima": 0.02,
+   "quebro": null,
+   "exposicionMaxima": 2.0,
+   "montoMaximo": 1.0,
+   "lineas": null,
+   "tramos": null,
+   "serie": [
+    {
+     "fixtureId": null,
+     "pitazo": null,
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900001,
+     "pitazo": "2026-10-28 15:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900002,
+     "pitazo": "2026-10-28 15:00:00",
+     "banca": 99.0
+    },
+    {
+     "fixtureId": 900003,
+     "pitazo": "2026-10-28 19:45:00",
+     "banca": 99.0
+    },
+    {
+     "fixtureId": 900004,
+     "pitazo": "2026-10-28 20:00:00",
+     "banca": 98.0
+    },
+    {
+     "fixtureId": 900005,
+     "pitazo": "2026-10-29 19:30:00",
+     "banca": 98.75
+    },
+    {
+     "fixtureId": 900006,
+     "pitazo": "2026-10-29 20:00:00",
+     "banca": 99.95
+    },
+    {
+     "fixtureId": 900007,
+     "pitazo": "2026-11-11 19:00:00",
+     "banca": 100.63
+    },
+    {
+     "fixtureId": 900008,
+     "pitazo": "2026-11-11 21:00:00",
+     "banca": 99.63
+    },
+    {
+     "fixtureId": 900009,
+     "pitazo": "2026-11-12 01:00:00",
+     "banca": 99.63
+    },
+    {
+     "fixtureId": 900012,
+     "pitazo": "2026-11-13 19:45:00",
+     "banca": 99.63
+    },
+    {
+     "fixtureId": 900013,
+     "pitazo": "2026-11-13 21:00:00",
+     "banca": 98.63
+    }
+   ]
+  },
+  {
    "clave": "kelly",
    "nombre": "Kelly completo",
    "descripcion": "f* = (p·c − 1)/(c − 1) de la banca a la selección con más ventaja; sin ventaja no apuesta",
@@ -2188,6 +2346,18 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 1,
      "roi": -1.0
     },
+    "planaSinOcasional": {
+     "apostado": 2.0,
+     "ganancia": 0.05,
+     "apuestas": 2,
+     "roi": 0.025
+    },
+    "planaHabitual": {
+     "apostado": 1.0,
+     "ganancia": -1.0,
+     "apuestas": 1,
+     "roi": -1.0
+    },
     "kelly": {
      "apostado": 0.7097,
      "ganancia": -0.7097,
@@ -2327,6 +2497,18 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 1,
      "roi": 0.75
     },
+    "planaSinOcasional": {
+     "apostado": 4.0,
+     "ganancia": 1.95,
+     "apuestas": 4,
+     "roi": 0.4875
+    },
+    "planaHabitual": {
+     "apostado": 3.0,
+     "ganancia": 0.95,
+     "apuestas": 3,
+     "roi": 0.3167
+    },
     "kelly": {
      "apostado": 14.9862,
      "ganancia": 5.0042,
@@ -2465,6 +2647,18 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "ganancia": -1.0,
      "apuestas": 1,
      "roi": -1.0
+    },
+    "planaSinOcasional": {
+     "apostado": 5.0,
+     "ganancia": -1.22,
+     "apuestas": 5,
+     "roi": -0.244
+    },
+    "planaHabitual": {
+     "apostado": 3.0,
+     "ganancia": -1.32,
+     "apuestas": 3,
+     "roi": -0.44
     },
     "kelly": {
      "apostado": 0.4172,
@@ -2940,6 +3134,96 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   },
   "nota": "lo que la casa le da al elegido, sin margen. La ventaja es el acierto menos lo que pedía la cuota: acá el criterio SÍ mira la cuota, porque el hallazgo es dónde le sacamos algo"
  },
+ "costumbre": {
+  "desde": "2026-12-02 05:00:00",
+  "ventana": 40,
+  "minimo": 20,
+  "ocasional": 20.0,
+  "habitual": 50.0,
+  "todo": {
+   "bandas": [
+    {
+     "banda": "0-20",
+     "n": 0,
+     "aciertos": 0,
+     "tasa": null,
+     "intervalo": null,
+     "casa": null
+    },
+    {
+     "banda": "20-40",
+     "n": 1,
+     "aciertos": 0,
+     "tasa": 0.0,
+     "intervalo": [
+      0.0,
+      0.7935
+     ],
+     "casa": 35.9
+    },
+    {
+     "banda": "40-60",
+     "n": 8,
+     "aciertos": 5,
+     "tasa": 0.625,
+     "intervalo": [
+      0.3057,
+      0.8632
+     ],
+     "casa": 50.4
+    },
+    {
+     "banda": "60-100",
+     "n": 2,
+     "aciertos": 1,
+     "tasa": 0.5,
+     "intervalo": [
+      0.0945,
+      0.9055
+     ],
+     "casa": 60.3
+    }
+   ],
+   "sinNumero": 0
+  },
+  "nuevo": {
+   "bandas": [
+    {
+     "banda": "0-20",
+     "n": 0,
+     "aciertos": 0,
+     "tasa": null,
+     "intervalo": null,
+     "casa": null
+    },
+    {
+     "banda": "20-40",
+     "n": 0,
+     "aciertos": 0,
+     "tasa": null,
+     "intervalo": null,
+     "casa": null
+    },
+    {
+     "banda": "40-60",
+     "n": 0,
+     "aciertos": 0,
+     "tasa": null,
+     "intervalo": null,
+     "casa": null
+    },
+    {
+     "banda": "60-100",
+     "n": 0,
+     "aciertos": 0,
+     "tasa": null,
+     "intervalo": null,
+     "casa": null
+    }
+   ],
+   "sinNumero": 0
+  }
+ },
  "ciego": {
   "desde": "2026-11-22 05:00:00",
   "n": 0,
@@ -3076,6 +3360,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "empate",
     "alineado": false
    },
+   "costumbre": {
+    "elegido": 50.0,
+    "rival": 30.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -3154,6 +3444,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 98.75,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 100.78,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 98.63,
+     "linea": null,
+     "motivo": ""
     },
     "kelly": {
      "seleccion": null,
@@ -3321,6 +3627,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "local",
     "alineado": true
    },
+   "costumbre": {
+    "elegido": 42.5,
+    "rival": 30.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -3399,6 +3711,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 98.75,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.1,
+     "banca": 101.78,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.63,
+     "linea": null,
+     "motivo": "no es favorito habitual: fue favorito en el 42 % de sus anteriores, bajo 50 %"
     },
     "kelly": {
      "seleccion": null,
@@ -3566,6 +3894,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "empate",
     "alineado": false
    },
+   "costumbre": {
+    "elegido": 42.5,
+    "rival": 27.5,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": 65.0,
     "cuotaMas": 1.52,
@@ -3644,6 +3978,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": null,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": null,
+     "banca": null,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": null,
+     "banca": null,
+     "linea": null,
+     "motivo": "no es favorito habitual: fue favorito en el 42 % de sus anteriores, bajo 50 %"
     },
     "kelly": {
      "seleccion": null,
@@ -3820,6 +4170,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "empate",
     "alineado": false
    },
+   "costumbre": {
+    "elegido": 25.0,
+    "rival": 30.0,
+    "partidos": 40,
+    "banda": "20-40"
+   },
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -3898,6 +4254,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 98.75,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 100.68,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.63,
+     "linea": null,
+     "motivo": "no es favorito habitual: fue favorito en el 25 % de sus anteriores, bajo 50 %"
     },
     "kelly": {
      "seleccion": null,
@@ -4065,6 +4437,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "local",
     "alineado": true
    },
+   "costumbre": {
+    "elegido": 72.5,
+    "rival": 10.0,
+    "partidos": 40,
+    "banda": "60-100"
+   },
    "goles": {
     "probMas": 66.0,
     "cuotaMas": 1.5,
@@ -4141,6 +4519,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "monto": 1.0,
      "ganancia": -1.0,
      "banca": 98.75,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 101.68,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 99.63,
      "linea": null,
      "motivo": ""
     },
@@ -4310,6 +4704,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "local",
     "alineado": true
    },
+   "costumbre": {
+    "elegido": 65.0,
+    "rival": 12.5,
+    "partidos": 40,
+    "banda": "60-100"
+   },
    "goles": {
     "probMas": 70.0,
     "cuotaMas": 1.42,
@@ -4388,6 +4788,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 99.75,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.68,
+     "banca": 102.68,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.68,
+     "banca": 100.63,
+     "linea": null,
+     "motivo": ""
     },
     "kelly": {
      "seleccion": null,
@@ -4564,6 +4980,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "empate",
     "alineado": false
    },
+   "costumbre": {
+    "elegido": 50.0,
+    "rival": 20.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -4642,6 +5064,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 99.75,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.2,
+     "banca": 102.0,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.2,
+     "banca": 99.95,
+     "linea": null,
+     "motivo": ""
     },
     "kelly": {
      "seleccion": "visita",
@@ -4809,6 +5247,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "local",
     "alineado": true
    },
+   "costumbre": {
+    "elegido": 57.5,
+    "rival": 30.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": 62.0,
     "cuotaMas": 1.6,
@@ -4885,6 +5329,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "monto": 1.0,
      "ganancia": 0.75,
      "banca": 99.75,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.75,
+     "banca": 100.8,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.75,
+     "banca": 98.75,
      "linea": null,
      "motivo": ""
     },
@@ -5059,6 +5519,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "local",
     "alineado": true
    },
+   "costumbre": {
+    "elegido": 55.0,
+    "rival": 27.5,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": 61.0,
     "cuotaMas": 1.62,
@@ -5137,6 +5603,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 99.0,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 100.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 98.0,
+     "linea": null,
+     "motivo": ""
     },
     "kelly": {
      "seleccion": null,
@@ -5304,6 +5786,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "empate",
     "alineado": false
    },
+   "costumbre": {
+    "elegido": 45.0,
+    "rival": 30.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": 63.0,
     "cuotaMas": 1.58,
@@ -5382,6 +5870,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 99.0,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.0,
+     "banca": 101.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.0,
+     "linea": null,
+     "motivo": "no es favorito habitual: fue favorito en el 45 % de sus anteriores, bajo 50 %"
     },
     "kelly": {
      "seleccion": "local",
@@ -5554,6 +6058,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "local",
     "alineado": true
    },
+   "costumbre": {
+    "elegido": 55.0,
+    "rival": 20.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": 64.0,
     "cuotaMas": 1.55,
@@ -5626,6 +6136,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "motivo": ""
     },
     "plana60": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 99.0,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 100.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
      "seleccion": "local",
      "monto": 1.0,
      "ganancia": -1.0,
@@ -5799,6 +6325,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "signo": "empate",
     "alineado": false
    },
+   "costumbre": {
+    "elegido": 40.0,
+    "rival": 25.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
    "goles": {
     "probMas": 52.0,
     "cuotaMas": 1.9,
@@ -5877,6 +6409,22 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 100.0,
      "linea": null,
      "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.05,
+     "banca": 101.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "no es favorito habitual: fue favorito en el 40 % de sus anteriores, bajo 50 %"
     },
     "kelly": {
      "seleccion": null,

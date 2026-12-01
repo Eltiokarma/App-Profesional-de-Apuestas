@@ -1165,6 +1165,353 @@ no llega el nivel de 3 años, así que ahí la serie no apuesta; el contacto
 mira el 1X2. Las líneas de 1,5 y 3,5 no se capturan por ahora (decisión del
 usuario, 25/11).
 
+## ¿La caída del control es estacional? El cierre del torneo (01/12/2026)
+
+El usuario, con la curva de control cayendo desde el 08/11 y otro escalón el
+21/11: «puede ser estacional… se están cerrando muchos torneos y muchos eventos
+imprevistos suceden», y «lo que tenemos que fijarnos es cuándo no apostar».
+
+**Qué es el control.** 1 unidad a nuestro elegido en cada partido; como el
+elegido es el favorito de la casa en el 97,5 % de los partidos (medido el
+22/11), es «siempre al favorito». Ningún cambio de noviembre (skills, semáforo,
+alertas, medio, ciego) mueve a quién le apuesta: solo deciden las otras series.
+
+**Lo medido** (`backend/backtest_cierre_torneo.py --api`, 47.897 partidos de
+las 25 ligas nacionales de clubes del padrón, 21.740 con favorito por nivel
+previo de 0,5+, 01/12/2021 → 30/11/2026, 553 equipos; el favorito no gana el
+49,8 %). Con la señal contra sin ella en el mismo tramo de ventaja y condición,
+IC por bootstrap de equipos. Las señales se escribieron antes de correr.
+
+| señal | marca | falla con / sin | diferencia (IC 95 %) | caza | ¿se repite? |
+|---|---|---|---|---|---|
+| últimas 4 fechas del favorito (la fijada) | 12,2 % | 50,5 / 49,6 % | +0,7 (−1,4 a +3,0) | 12,4 % | no separa; por año +0,0 · +4,5 · −1,5 · −4,6 · +6,5 |
+| últimas 2 fechas | 5,9 % | 50,5 / 49,7 % | +0,8 (−2,4 a +3,6) | 6,0 % | no separa |
+| últimas 8 fechas | 24,5 % | 49,5 / 49,8 % | −0,2 (−2,0 a +1,5) | 24,4 % | no separa |
+| últimas 4 fechas del rival | 13,7 % | 49,3 / 49,8 % | −0,2 (−2,2 a +1,6) | 13,6 % | no separa |
+| entre el 08/11 y el 01/12 | 6,0 % | 48,0 / 49,9 % | −1,9 (−4,6 a +1,0) | 5,8 % | no separa |
+| **primeras 4 fechas del favorito** | 11,0 % | 53,5 / 49,3 % | **+3,7 (+1,1 a +6,3)** | 11,9 % | **sí**: +4,1 y +3,6 en las dos mitades; 2022-2026 todos en el sentido; 18 de 25 ligas (p 0,04) |
+| vuelta de un hueco de 12+ días en la liga | 7,7 % | 44,6 / 50,1 % | −4,8 (−7,8 a −1,5) | 6,9 % | al revés: el favorito gana MÁS (todos los años) |
+
+- **El cierre del torneo no avisa cuándo no apostar.** Ni en las últimas 2, 4 u
+  8 fechas, ni mirando al rival, ni en Europa (+1,6, IC −1,5 a +4,9) ni en
+  Sudamérica (−1,4, IC −4,6 a +1,7). Cambia de signo de un año a otro. México
+  sí separa (+11,5, IC +2,7 a +21,5) pero son 66 partidos de liguilla de una
+  liga, entre 21 cortes por región: observación.
+- **La ventana del 08/11 al 01/12 tampoco**: en 5 años el favorito por nivel
+  falló ahí un poco MENOS, y en 2026 también (43,3 % contra 50,3 %, −6,9). En
+  las ligas nacionales los favoritos por nivel no se cayeron en noviembre de
+  2026: la caída del control no es un fenómeno general del calendario. Queda
+  por mirar en los partes (pendiente, DEUDA 46) si viene de lo que el control
+  apuesta y esto no mide: selecciones (fecha FIFA de noviembre), torneos
+  internacionales, y el favorito de la casa donde no coincide con el del nivel.
+- **Lo estacional que sí hay es el ARRANQUE.** En sus primeras 4 fechas el
+  favorito no gana 53,5 % contra 49,3 %; el muy favorito (1,0+ de ventaja),
+  50,2 % contra 43,2 % (+6,9, IC +3,5 a +10,0). Está en Sudamérica (+4,4, IC
+  +2,0 a +7,3; enero, febrero y marzo separan los tres: +9,9 · +4,8 · +5,0) y
+  no en Europa (+1,1, IC −2,9 a +6,0). La lectura probable: el nivel viene de
+  la temporada anterior y el plantel cambió. Marca 1 de cada 9 favoritos y caza
+  1 de cada 8 tropiezos: es un aviso chico, no un filtro.
+- **Tras un parón el favorito gana más**, no menos: no es motivo para no entrar.
+
+### Segunda tanda: quién no se juega nada, el Apertura y los torneos internacionales
+
+El usuario, el mismo día: «mide los que ya no se juegan nada, los cierres de
+apertura… también la ocurrencia de torneos internacionales». Mismos partidos,
+definiciones escritas antes de correr (en el encabezado del script): la fase de
+cada partido sale de `/ligas/{id}` y `/standings?fase=`; «nada» es matemático,
+con la tabla de antes del partido, en las ligas de tabla única (ya campeón, ya
+descendido, o sin alcanzar el último cupo ni ser alcanzado por los tres
+últimos); y el torneo internacional (Champions, Europa League, Conference,
+Libertadores, Sudamericana; 7.698 partidos) a 4 días o menos, contra los
+partidos de liga de esos mismos equipos sin uno cerca.
+
+| señal | con la señal | falla con / sin | diferencia (IC 95 %) | ¿se repite? |
+|---|---|---|---|---|
+| últimas 4 fechas del Apertura | 752 (12,0 %) | 53,3 / 53,3 % | +0,0 (−3,3 a +3,5) | no separa |
+| últimas 4 de cualquier fase larga | 1.523 (22,1 %) | 51,9 / 53,4 % | −1,4 (−4,3 a +1,4) | no separa |
+| el favorito ya no se juega nada | 159 (2,0 %) | 56,0 / 50,1 % | +5,8 (−1,6 a +13,5) | no separa; Europa +10,5 (+0,5 a +19,3, 100) |
+| **el favorito nada y el rival sí** | 95 (1,2 %) | 62,1 / 50,1 % | **+12,5 (+3,6 a +21,8)** | separa; mitades +17,0 y +8,0 (la segunda no separa); Europa +19,9 (55), Sudamérica +2,6 (40) |
+| el rival ya no se juega nada | 317 (4,0 %) | 38,2 / 50,8 % | −11,8 (−18,0 a −6,5) | al revés y se repite: el favorito gana MÁS |
+| el favorito juega internacional en 4 días | 1.956 (15,2 %) | 38,7 / 44,3 % | −4,7 (−7,6 a −1,7) | al revés (Europa −5,9); Sudamérica +3,9 (−0,7 a +8,5), no separa |
+| el favorito jugó internacional hace 4 días | 2.376 (18,5 %) | 42,0 / 43,8 % | −1,1 (−3,8 a +1,5) | no separa |
+| el rival tiene internacional cerca | 1.120 (19,9 %) | 57,1 / 56,8 % | −0,0 (−3,3 a +3,1) | no separa |
+
+- **El cierre del Apertura no avisa**, igual que el cierre del año.
+- **El favorito que ya no se juega nada contra uno que sí** es el único aviso
+  de cuándo no apostar que salió de las dos tandas: no gana 62 % contra 50 %.
+  Son 95 partidos en 5 años (1 de cada 80 favoritos, caza el 1,5 % de los
+  tropiezos), casi todo en Europa, y la segunda mitad sola no separa: es una
+  pista para mirar a mano en las últimas fechas, no una regla.
+- **El rival que ya no se juega nada** hace ganar más al favorito (62 % contra
+  49 %), en las dos mitades y en las dos regiones.
+- **Los torneos internacionales no le bajan la victoria al favorito** en su
+  liga: en Europa gana más antes de jugar uno; en Sudamérica hay un indicio al
+  revés (+3,9) que no llega a separar.
+
+### Entonces, ¿por qué cae la curva? El favorito de la casa en todo el padrón
+
+El usuario: «si no es por fecha, es sorprendente que lo veamos gráficamente…
+no es una caída de nuestro modelo, es una caída de la gráfica en general».
+Para verlo sin los partes (el usuario pidió no bajarlos todavía): 1 unidad al
+favorito de la casa en TODOS los partidos del padrón con cuota 1X2 guardada
+(2.104 partidos, 02/09 → 30/11/2026: ligas nacionales, torneos internacionales
+de clubes y selecciones; corrida suelta, no está en el repo).
+
+| período | partidos | gana el favorito | empata | plana |
+|---|---|---|---|---|
+| 02/09-27/10 | 1.167 | 55,2 % | 22,5 % | −9,6 u |
+| **28/10-07/11** | 387 | **59,9 %** | 19,1 % | **+34,5 u** |
+| 08/11-20/11 | 204 | 56,4 % | 27,9 % | −4,5 u |
+| 21/11-30/11 | 346 | 55,2 % | 22,0 % | −14,3 u |
+
+- **Lo raro fueron los 11 días del arranque, no la caída.** El favorito de la
+  casa gana el 55-56 % en todos los tramos desde septiembre menos uno: del
+  28/10 al 07/11 ganó el 60 %. La Simulación cuenta desde el 28/10: empezó
+  justo en la mejor racha del favorito en tres meses, en todo el padrón y no
+  solo en lo que analizamos. Con el favorito por nivel sale lo mismo (55,5 % en
+  esos días de 2026, contra 46-55 % en los mismos días de 2022-2025).
+- **Desde el 08/11 el favorito gana lo de siempre** (55-56 %). Con eso, 1
+  unidad plana pierde de a poco —la cuota trae un margen medio del 7 %—: la
+  curva baja sin que el favorito esté fallando más que en septiembre y octubre.
+- **Dónde bajó más**: Sudamérica del 08/11 al 20/11 (el favorito ganó 47,4 % y
+  empató 34,7 %, 95 partidos; del 21/11 al 30/11, 51,4 %) y México (14 de 20
+  sin ganar, muy pocos). En Europa siguió ganando (62,7 % y 56,2 %). El
+  favorito LOCAL bajó (55,0 % y 53,7 %, contra 60,1 % en la racha) y el
+  visitante no (58,7 % y 58,1 %). El tramo de 60 %+ de la casa aguantó hasta el
+  20/11 (81,0 %) y aflojó después (71,3 %).
+- **El noviembre flojo de Sudamérica no es costumbre**: en los mismos días de
+  2022-2025 el favorito por nivel ganó ahí 50,0 · 39,7 · 50,0 · 46,5 %, y en
+  2026, 44,8 %. Está dentro de lo que ya pasaba.
+- Lo que queda sin explicar es por qué lo que analizamos cayó más que el
+  padrón (del 08/11 al 22/11 nuestro elegido ganó 53,1 % contra 56 % de todo el
+  padrón): eso es la mezcla de partidos de la agenda y pide los partes (DEUDA
+  46).
+
+### Tercera tanda: el cierre de 2026 con el favorito de la casa, por país
+
+El usuario, el mismo día: «del 8 al 20 de noviembre se están cerrando los
+torneos de la región, ¿por qué no lo asociaste?», «copa internacional, ¿solo 4
+días? pueden ser hasta 7», «no sé si consideraste copas grandes locales» y
+«agrupa por país». Tenía razón en lo primero: las temporadas de 2026 seguían
+abiertas y la primera tanda las dejaba fuera del cierre, así que el cierre de
+este año no se había mirado. Ahora lo que falta jugar sale de los partidos
+programados (`programados.json`; la liguilla sin fecha no cuenta).
+
+**2026, favorito de la casa, Sudamérica sin Brasil** (725 partidos con cuota,
+02/09 → 30/11; cierre = al favorito le quedan 3 partidos o menos):
+
+| | partidos | la casa le daba | ganó | empató |
+|---|---|---|---|---|
+| en el cierre | 240 | 49,2 % | **45,8 %** | 27,1 % |
+| fuera del cierre | 485 | 50,2 % | **56,3 %** | 23,9 % |
+
+- La casa los veía igual de fuertes y en el cierre ganaron 10 puntos menos, en
+  los tres tramos (bajo 45 %: 37 contra 46 %; 45-60 %: 47 contra 56 %; 60 %+:
+  64 contra 78 %). Marca 1 de cada 3 partidos y caza el 38 % de los tropiezos.
+- Del 08/11 al 20/11: 17 de 48 en el cierre (35 %, con 21 empates) contra 13 de
+  23 fuera. El escalón de la curva en Sudamérica ES el cierre. En México, 7 de
+  26 en el cierre (27 %) contra 37 de 66 fuera (56 %).
+- Por país, antes del 08/11 → del 08/11 al 30/11: Perú 45/69 → 4/14 (9
+  empates), Uruguay 19/47 → 4/16, Ecuador 23/54 → 6/19, México 37/72 → 7/20,
+  Brasil 55/82 → 14/31, Paraguay 32/52 → 8/16; no bajaron Chile (22/40 → 15/22),
+  Colombia (41/86 → 16/27) ni Argentina (60/111 → 7/13). En Europa: Inglaterra
+  29/66 → 12/25, España 40/77 → 12/25, Italia 48/78 → 17/25, Alemania 33/60 →
+  12/21, Francia 36/58 → 11/24 (ninguna está en cierre).
+
+**¿Pasa todos los años?** Hacia atrás no hay cuota: con el favorito por nivel,
+Sudamérica sin Brasil, del 01/09 al 30/11, cierre contra no cierre: 2022, 47
+contra 50 %; 2023, 38 contra 46 %; 2024, 51 contra 48 %; 2025, 45 contra 49 %;
+2026, 45 contra 55 %. Cuatro años de cinco en el sentido, 45,2 % (672) contra
+49,9 % (1.743). **Ese corte se eligió después de ver 2026**, así que vale como
+indicio y no como prueba; la prueba fijada antes (últimas 4 fechas de toda
+liga, todo el año) no separa porque junta cierres que van al revés (Chile
+−13,2, Bolivia −9,8, Brasil B −9,3) con los que van en el sentido (Venezuela
++12,6, México +12,0, Uruguay +4,4, Paraguay +3,5). País por país, 5 años, las
+últimas 4 fechas (falla con / sin): Inglaterra 39,5 / 45,3; España 51,7 / 48,3;
+Italia 48,5 / 43,5; Alemania 50,4 / 45,9; Francia 49,1 / 47,8; Argentina 60,6 /
+59,2; Colombia 57,0 / 56,4; Perú 49,6 / 48,9; Chile 41,9 / 56,2; Ecuador 52,9 /
+51,0. Ningún país separa solo, salvo Chile al revés.
+
+**Torneo internacional a 7 días** (antes 4): el favorito que juega uno en los
+7 días siguientes falla 40,2 % contra 44,4 % (−3,7, IC −5,9 a −1,2): gana más,
+por Europa (−4,9); Sudamérica +0,8, no separa. Si lo jugó en los 7 anteriores,
+−1,1 (no separa). Con 4 días daba lo mismo. **Copa nacional a 7 días** (FA Cup,
+Copa del Rey, Coppa, Pokal, Coupe, Copa Argentina, Colombia, Chile, Ecuador, do
+Brasil y otras; 16.727 partidos): antes −0,7 (IC −3,4 a +2,2), después −0,9:
+no avisa. Los partidos de copa en sí no entran (están fuera de la Simulación).
+
+**Qué queda**: el cierre de año en Sudamérica y México es candidato a aviso de
+«cuándo no apostar», por 2026 y por el indicio de los años anteriores. No entra
+todavía a ningún skill ni serie: se vuelve a medir con el cierre de 2026
+terminado y con la cuota guardada, y ahí lo decide el usuario (DEUDA 46).
+
+### Cuarta tanda: la fecha FIFA, el arranque de cada fase y el mercado de pases
+
+El usuario, el mismo día: «habría que considerar cuando se convocan jugadores
+titulares a la selección», «tanto en el inicio y cierre hay variabilidad,
+¿tanto en clausura como apertura? yo diría que se puede asociar a cuando hay
+mercado de traspasos», «la gráfica de ganar local no es constante» y
+«deberíamos ajustar nuestro skill a regiones… analizar burbujas de todos los
+tipos para cada uno». Definiciones escritas antes de correr: fecha FIFA = hay
+partido de las selecciones de la región (2.465 partidos de eliminatorias,
+copas continentales, Nations League y Mundial) entre 4 días después y 1 día
+antes del partido de liga; arranque = primeras 4 fechas de la fase; mercado de
+Europa = del 01/01 al 02/02 y del 01/07 al 02/09 (de memoria, aproximado).
+
+| señal | con la señal | gana con / sin | diferencia en «no gana» (IC 95 %) | ¿se repite? |
+|---|---|---|---|---|
+| **primeras 4 fechas del Apertura** | 760 | 40,0 / 47,6 % | **+8,0 (+4,3 a +12,0)** | **sí**: los 5 años, 9 ligas de 9; muy favorito +10,1 |
+| primeras 4 fechas del Clausura | 694 | 47,8 / 47,2 % | −0,6 (−4,0 a +2,8) | no separa |
+| últimas 4 fechas del Apertura | 773 | 46,2 / 46,7 % | +0,6 (−2,9 a +3,9) | no separa |
+| liga en fecha FIFA | 1.390 | 47,3 / 50,4 % | +2,2 (−0,4 a +5,0) | no separa; **muy favorito +4,9 (+1,1 a +8,9)**, 50,9 contra 56,2 %, con más empates (28,3 contra 22,7 %) |
+| Europa con el mercado abierto | 2.139 | 54,3 / 54,8 % | +0,6 (−2,2 a +3,8) | no separa |
+
+- **El arranque que pesa es el del año, no el de cada torneo.** En el Apertura
+  el favorito gana 40 % contra 48 %; en el Clausura, lo mismo que siempre. Va
+  con la idea del mercado de pases grande (el de comienzo de año, tras el
+  receso largo), no con el de mitad de año; y en Europa el mercado abierto no
+  mueve nada. Por país: Colombia +12,3, Ecuador +10,7, Perú +8,1, Paraguay
+  +6,0, Uruguay +5,0, Argentina +3,8, México +3,8.
+- **La fecha FIFA le baja la victoria al muy favorito** (el que más convocados
+  pierde): gana 5 puntos menos y empata más. En el favorito común no separa.
+  Es por fechas, no por convocados contados: quién falta de verdad está en el
+  parte (bloque F), no acá.
+- **El favorito no gana siempre lo mismo.** Mes a mes, en 5 años, la victoria
+  del favorito por nivel varía 1,5 veces lo que daría la suerte sola (p 0,005;
+  Europa 2,1 y Sudamérica 2,4), y parte de eso es la mezcla de ligas de cada
+  mes. Con el favorito local solo no se distingue de la suerte (1,14; p 0,23).
+- **Burbujas por región**: hoy solo el reventón total corta por liga
+  (`backtest_burbuja` y `separacionLiga`); las otras familias (doble
+  oportunidad, márgenes, goles) y el reventón cruzado no. Queda como pendiente
+  con su plan (DEUDA 46).
+
+### Quinta tanda: burbujas por liga y el favorito por equipo, en 10 ligas
+
+El usuario (01/12/2026): «arranca con las burbujas por región… mi hipótesis es
+que viendo esto por equipo vamos a encontrar algo; analiza 4 ligas grandes, la
+liga turca, 4 de Sudamérica y México», cuidando los tokens. El backtest del
+servidor (`/analisis/burbujas/backtest`) da 403 con el token de Cowork, a
+propósito, así que se corrió acá con lo ya bajado (corrida suelta, sin script
+en el repo): Inglaterra, España, Italia, Alemania, Turquía, Argentina,
+Colombia, Perú, Chile y México; las historias son liga, copa nacional y torneo
+internacional, **sin amistosos**; las burbujas con `backtest_familias`.
+
+**Burbujas por liga.** Residuo de «la burbuja sigue» contra la frecuencia
+propia del equipo, ámbito total, 5 años (negativo = se corta más de lo
+esperado):
+
+| | gana, racha 4+ | no pierde, racha 6+ | no gana, racha 4+ | pierde, racha 3+ |
+|---|---|---|---|---|
+| Europa y Turquía | +2,7 (−1 a +7) | −0,2 (−2 a +2) | **+2,3 (+1 a +4)** | +0,9 (−3 a +5) |
+| América | +4,5 (−1 a +9) | +0,9 (−1 a +3) | −1,0 (−3 a +1) | +0,3 (−2 a +3) |
+
+- Ninguna racha larga «revienta» más de lo que ya dice la frecuencia del
+  equipo, en ningún grupo. Lo poco que separa es inercia: en Europa el que
+  lleva 4+ sin ganar sigue sin ganar algo más (+2,3), y en Turquía el que
+  lleva 3+ derrotas sigue perdiendo (+11,4, IC +1 a +20, 263 casos).
+- Liga por liga hay celdas sueltas (España, no pierde 6+: −4,0; Italia, pierde
+  3+: −6,1), pero son 60 celdas miradas y ninguna se repite entre ligas
+  vecinas. De las 54 combinaciones familia × ámbito, la burbuja mejora la
+  predicción en 0 (Europa y Turquía) y en 1 (América). **Las burbujas no
+  piden un skill por región.**
+
+**El favorito por equipo.** 10.653 favoritos por nivel de esas ligas, con lo
+esperado por su ventaja y condición en su grupo, corregido por liga:
+
+- Los equipos no son iguales: la dispersión entre 137 equipos es 2,56 veces la
+  de la suerte (p < 0,001) y **se repite**: lo que un equipo hizo antes del
+  18/05/2024 anticipa lo que hizo después (r +0,46, 103 equipos).
+- Fuera de muestra, por tercios de lo hecho antes: el tercio que menos cumplía
+  ganó después 45,1 % (esperado 48,6 %; en Europa y Turquía 45,1 contra 51,3
+  %; en América, igual a lo esperado); el del medio, 50,0 contra 49,6 %; el
+  que más cumplía, 60,8 contra 51,8 %.
+- **Es, sobre todo, el tamaño del club**: el nivel medio del equipo explica el
+  residuo (r +0,66) y, quitándolo, la repetición baja a r +0,14. El favorito
+  habitual (110+ veces en 5 años) gana 70,0 % donde el nivel esperaba 55,7 %;
+  el **favorito ocasional** (menos de 30 veces) gana 33,2 % donde esperaba
+  47,1 % (1.565 partidos). Es el caso City al revés y lo mismo que midió el
+  nivel largo (DEUDA 44): el nivel de 20 partidos le cree de más al club chico
+  en racha y de menos al grande. Extremos: Galatasaray +22, Barcelona +21,
+  Alianza Lima +18, Real Madrid +17; Mallorca −22, O'Higgins −18, Alanyaspor
+  −16, Köln −16.
+- **Como rival no hay «matagigantes» que se repita** (dispersión 1,20; r −0,08).
+- Con el favorito de la CASA (2026, 898 partidos de esas ligas) y en el mismo
+  tramo, el ocasional ganó lo mismo que el habitual: la señal sirve donde
+  leemos por el nivel (motor, ciego, burbujas), no cambia al elegido de la
+  Simulación.
+- Por liga, el favorito por nivel gana: Inglaterra 55 %, España 51 %, Italia
+  56 %, Alemania 53 %, Turquía 54 %, Argentina 41 %, Colombia 44 %, Perú 51 %,
+  Chile 46 %, México 50 %.
+
+### Sexta tanda: la marca «favorito ocasional», medida (01/12/2026)
+
+El usuario: «habría que medir esto de favorito ocasional, ¿cuánto sirve si lo
+marcamos?». La marca, escrita antes de correr y contada SOLO con lo anterior:
+de los últimos 40 partidos de liga del equipo antes de este (20 como mínimo),
+fue favorito por nivel en menos del 20 %. Está en
+`backend/backtest_cierre_torneo.py` (`ocasional20`, con `ocasional10`,
+`ocasional30` y el contraste `habitual60`), con su test. Las 25 ligas, 5 años,
+21.035 favoritos por nivel con historia:
+
+| marca | marca a | gana con / sin | diferencia en «no gana», mismo tramo (IC 95 %) | caza | ¿se repite? |
+|---|---|---|---|---|---|
+| **ocasional, menos del 20 % (la fijada)** | 16,6 % | **39,7 / 53,0 %** | **+10,0 (+8,5 a +11,5)** | 20,3 % | **sí**: mitades +10,5 y +9,6; 2022-2026 entre +8,2 y +12,2; 25 ligas de 25 |
+| menos del 10 % | 4,5 % | 37,8 / 51,4 % | +10,3 (+7,4 a +13,2) | 5,7 % | sí; 16 ligas de 16 |
+| menos del 30 % | 32,8 % | 40,8 / 55,7 % | +11,6 (+10,5 a +12,7) | 39,5 % | sí; 24 ligas de 25 |
+| habitual, 60 % o más (contraste) | 24,2 % | 64,1 / 46,6 % | −14,2 (−16,5 a −11,5) | 17,7 % | sí, al revés; 24 ligas de 25 |
+
+- Es la señal más fuerte y más estable de todas las medidas hoy: marca 1 de
+  cada 6 favoritos por nivel y caza 1 de cada 5 tropiezos, con el favorito
+  ganando 40 % en vez de 53 %. En Europa +12,8 (40,8 contra 57,9 %); en
+  Sudamérica +7,3 (38,7 contra 48,1 %); en México +7,4. En el muy favorito
+  (1,0+ de ventaja), +12,8: 42,6 contra 58,3 %.
+- **Con el favorito de la CASA** (2026, 1.749 partidos de las 25 ligas con
+  cuota, la misma marca): el ocasional ganó 46 % (347), el del medio 53 %
+  (1.079) y el habitual 70 % (323). En el mismo tramo de la casa la diferencia
+  es más chica y está en el medio (casa 45-60 %): ocasional 48 % (138), medio
+  52 % (459), habitual 61 % (96). Bajo 45 %: 41, 45 y 44 %. Sobre 60 %: 82 %
+  (solo 22), 72 % y 83 %. Son tres meses: indicio, no prueba. (La tanda
+  anterior decía «ganó lo mismo» con 10 ligas y la cuenta de 5 años enteros;
+  esta cuenta, hecha solo con lo anterior y en las 25 ligas, la corrige.)
+
+### La señal: la costumbre de ser favorito, como número (01/12/2026)
+
+El usuario: «vamos con 1 [que el backend la calcule]. Sobre 2 [mostrársela al
+analista], el analista siempre se va a pegar a la casa: esto tendría que ser
+una señal, como el semáforo, y algo en la simulación para aprender a confiar
+en esa señal… tal vez no categórico, algo más continuo, con números».
+
+**El número** (`backend/analisis/costumbre.py`, calculado de la base, sin IA):
+de los 40 partidos de liga anteriores del equipo (20 como mínimo), la parte en
+que fue favorito por nivel. La escalera medida en 5 años y 25 ligas (21.035
+favoritos por nivel; igual en las dos mitades):
+
+| costumbre | 0-10 % | 10-20 | 20-30 | 30-40 | 40-50 | 50-60 | 60-75 | 75-100 |
+|---|---|---|---|---|---|---|---|---|
+| gana el favorito | 37,8 % | 40,4 | 42,0 | 46,4 | 50,7 | 56,9 | 60,9 | 69,5 |
+| lo que su ventaja de nivel esperaba | 47,6 % | 48,0 | 48,9 | 50,0 | 51,0 | 52,0 | 53,3 | 55,0 |
+
+Con el favorito de la casa (2026, 1.654 partidos con el número): 51,1 % (94)
+bajo 10; 46,5 % (230) de 10 a 20; 50,8 % (587) de 20 a 40; 56,2 % (436) de 40
+a 60; 68,7 % (307) desde 60, donde la casa le daba 60,5 %.
+
+**En la Simulación** (no entra al parte ni a ningún skill, y el analista no lo
+ve): cada apuesta lleva `costumbre` (el % del elegido, el del rival y su
+banda); la tabla «Costumbre de ser favorito» cuenta por banda cuántos partidos
+y cuántos acertó el elegido, en todo lo simulado y desde el 02/12/2026; y dos
+series PLANAS se leen contra el control: «Plana sin favorito ocasional» (no
+apuesta bajo 20 %) y «Plana solo favorito habitual» (apuesta desde 50 %). Los
+dos cortes salieron de los 5 años: vale lo que pase desde el 02/12. Con el
+empate elegido o sin 20 partidos previos no hay número y esas series no
+apuestan. Es guía de cuánto confiar, no probabilidad.
+
+**Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
+promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
+cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
+cuando terminen). No entra a ningún skill ni a ninguna serie: el arranque se
+vuelve a mirar en febrero de 2027, con el torneo empezando, y ahí se decide si
+va de alerta por fecha.
+
 ## Qué falta
 
 - Volver a medirlo con un mes de datos y sin huecos (se perdieron los datos

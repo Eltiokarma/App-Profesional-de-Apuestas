@@ -185,7 +185,7 @@ for _sk, _antes, _despues in (("sad-analysis", "v4.4", "v4.5"), ("teorema-del-ec
 
 # 8) el armado desde la base corre sobre la demo (sin partes desde el 28/10: vacío, no un error)
 out = sim.simulacion()
-check("simulacion() responde con las veintidós estrategias (con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 22, out.keys())
+check("simulacion() responde con las veinticuatro estrategias (las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 24, out.keys())
 check("simulacion() trae desde y nota", out["desde"] == sim.DESDE and out["nota"])
 
 # 9) de punta a punta: un parte de verdad en la base, depositado antes del pitazo
@@ -880,6 +880,38 @@ check("el informe de los lunes cuenta el verde sin alertas solo desde el 25/11 (
       "Verde sin alertas · cuenta desde 2026-11-25" in _txt and "Método verde sin alertas: 3 de 3" in _txt, _txt)
 check("contacto.armar no revienta con un parte vacío (los campos nuevos del verde sin alertas son opcionales)",
       _ct.armar({"9": {"parte": {}, "fx": {}}}) == ([], []))
+
+# la costumbre de ser favorito del elegido (01/12/2026): el número por apuesta, las dos planas y la tabla
+def _cos(fid, hora, parte_local, resultado="local", partidos=40):
+    c = None if parte_local is None else {"partidos": partidos, "favorito": round(partidos * parte_local), "parte": parte_local}
+    return {"fixtureId": fid, "pitazo": f"2026-12-0{hora} 20:00:00", "probabilidades": {"local": 55, "empate": 25, "visita": 20},
+            "cuotas": {"local": 1.9, "empate": 3.4, "visita": 4.2}, "resultado": resultado,
+            "costumbre": {"local": c, "visita": {"partidos": 40, "favorito": 4, "parte": 0.1}}}
+
+
+_oc = sim.simular([_cos(1, 3, 0.10), _cos(2, 4, 0.35, "empate"), _cos(3, 5, 0.75), _cos(4, 6, None), _cos(5, 1, 0.75)])
+_por = {a["fixtureId"]: a for a in _oc["apuestas"]}
+check("costumbre: cada apuesta lleva el número del elegido, el del rival y su banda",
+      _por[1]["costumbre"] == {"elegido": 10.0, "rival": 10.0, "partidos": 40, "banda": "0-20"}
+      and _por[3]["costumbre"]["banda"] == "60-100" and _por[4]["costumbre"]["elegido"] is None, _por[1]["costumbre"])
+_pe = {i: a["porEstrategia"] for i, a in _por.items()}
+check("costumbre: la plana sin ocasional no apuesta bajo 20 % ni sin número, y sí desde 20 %",
+      _pe[1]["planaSinOcasional"]["monto"] == 0 and "favorito ocasional" in _pe[1]["planaSinOcasional"]["motivo"]
+      and _pe[4]["planaSinOcasional"]["monto"] == 0 and _pe[2]["planaSinOcasional"]["monto"] == 1
+      and _pe[3]["planaSinOcasional"]["monto"] == 1, _pe[1]["planaSinOcasional"])
+check("costumbre: la plana del habitual solo apuesta desde 50 %",
+      _pe[2]["planaHabitual"]["monto"] == 0 and _pe[3]["planaHabitual"]["monto"] == 1
+      and "habitual" in _pe[2]["planaHabitual"]["motivo"], _pe[2]["planaHabitual"])
+check("costumbre: el control sigue apostando a todos", all(_pe[i]["plana"]["monto"] == 1 for i in _pe))
+_rc = _oc["costumbre"]
+_b = {x["banda"]: x for x in _rc["todo"]["bandas"]}
+check("costumbre: la tabla por bandas cuenta partidos y aciertos, y lo sin número va aparte",
+      _b["0-20"]["n"] == 1 and _b["20-40"] == {**_b["20-40"], "n": 1, "aciertos": 0}
+      and _b["60-100"]["n"] == 2 and _b["60-100"]["aciertos"] == 2 and _rc["todo"]["sinNumero"] == 1, _rc["todo"])
+check("costumbre: «nuevo» cuenta solo desde el 02/12",
+      sum(x["n"] for x in _rc["nuevo"]["bandas"]) == 3 and _rc["desde"] == sim.COSTUMBRE_DESDE, _rc["nuevo"])
+_emp = sim.simular([{**_cos(9, 3, 0.75), "probabilidades": {"local": 30, "empate": 40, "visita": 30}}])
+check("costumbre: con el empate elegido no hay número", _emp["apuestas"][0]["costumbre"]["elegido"] is None)
 
 print("\nTODO OK" if not fallas else f"\n{fallas} FALLA(S)")
 sys.exit(1 if fallas else 0)

@@ -1481,6 +1481,103 @@ conversación se pierde en la siguiente.
    buscar dónde el empate sale más de lo que la casa cobra; si se encuentra,
    recién ahí una serie en papel.
 
+46. **La caída del control y lo estacional** (01/12/2026, usuario: «solamente
+   cuando vemos el control ya nos damos cuenta de que puede ser estacional»).
+   Medido con `backend/backtest_cierre_torneo.py` (5 años, 25 ligas, 21.740
+   favoritos por nivel; `docs/METODO_APUESTA.md`, «¿La caída del control es
+   estacional?»): el cierre del torneo NO avisa (últimas 4 fechas +0,7 pts,
+   IC −1,4 a +3,0) ni la ventana 08/11-01/12 (−1,9); el ARRANQUE sí y se
+   repite (primeras 4 fechas +3,7, IC +1,1 a +6,3; Sudamérica en enero-marzo).
+   Pendientes:
+   - **Revisar los partes para mejorar el método de apuestas** (usuario,
+     01/12: «hay que dejar como pendiente revisar los partes y empezar a
+     estudiarlos»): por qué el método más nuevo (55 %+) queda casi a la par de
+     «solo en verde» en ROI; de dónde viene la caída del control por región,
+     por tipo de torneo (selecciones, internacionales, liga) y por tramo
+     (60 %+ contra menos), antes y después del 08/11; y si el elegido dejó de
+     ser el favorito de la casa desde las dos lecturas del 24/11.
+   - **Martingala 60 %+ ajustada**: sigue recuperando TODA la deuda de la
+     línea (`1 + perdida / (cuota − 1)`), lo que el 14/11 se corrigió a ⅓ en
+     la «fuera del medio». El escalón de −37 u y los saltos de la gráfica
+     salen de esa regla; mirar la fila (monto, cuota, línea) para descartar
+     una cuota mal capturada y decidir con el usuario si se pasa a ⅓ o se
+     retira.
+   - **El arranque como alerta por fecha**: volver a correr el backtest en
+     febrero de 2027 y decidir si entra al EFE (alertas por fecha) para el
+     muy favorito en sus primeras 4 fechas en Sudamérica.
+   - **Segunda tanda, medida el mismo día** (pedido del usuario): el cierre
+     del Apertura no avisa (+0,0); los torneos internacionales cerca no le
+     bajan la victoria al favorito; el rival que ya no se juega nada lo hace
+     ganar más (−11,8, se repite); y el favorito que ya no se juega nada contra
+     uno que sí no gana 62 % contra 50 % (+12,5, IC +3,6 a +21,8), pero son 95
+     partidos en 5 años y la segunda mitad no separa: pista para las últimas
+     fechas, no regla.
+   - **Por qué cae la curva** (medido con el favorito de la casa en los 2.104
+     partidos del padrón con cuota, sin partes): del 28/10 al 07/11 el
+     favorito ganó 60 % y en todo otro tramo desde septiembre 55-56 %. La
+     Simulación arrancó en la mejor racha; desde el 08/11 el favorito gana lo
+     de siempre y la plana baja de a poco. **Falta** (con los partes): por qué
+     lo analizado cayó más que el padrón (53 % contra 56 %), es decir, la
+     mezcla de partidos de la agenda (Sudamérica y el favorito local son donde
+     más bajó).
+   - **Tercera tanda (el usuario tenía razón con el cierre de 2026)**: con el
+     favorito de la casa, en Sudamérica sin Brasil el favorito en sus últimas
+     4 fechas ganó 45,8 % (240) contra 56,3 % fuera (485), con la misma fuerza
+     según la casa; México 27 % contra 56 %. Hacia atrás (favorito por nivel,
+     septiembre-noviembre) va en el sentido 4 años de 5, pero ese corte se
+     eligió después de ver 2026. El torneo internacional a 7 días y la copa
+     nacional a 7 días no avisan. **Pendiente**: volver a medir con el cierre
+     de 2026 terminado y decidir si «cierre de año en Sudamérica y México»
+     entra como alerta por fecha.
+   - **Cuarta tanda**: las primeras 4 fechas del Apertura separan y se
+     repiten (el favorito gana 40,0 % contra 47,6 %; 5 años, 9 ligas de 9); las
+     del Clausura no; el mercado de Europa abierto no; la liga en fecha FIFA
+     le baja 5 puntos al muy favorito. **Candidatas a alerta por fecha**, a
+     decidir por el usuario: «arranque del año en Sudamérica y México» y
+     «fecha FIFA con muy favorito».
+   - **Skills y burbujas por región** (usuario, 01/12: «deberíamos ajustar
+     nuestro skill a regiones, sea continentes o países, pero tendríamos que
+     analizar burbujas de todos los tipos para cada uno»). Hoy corta por liga
+     solo el reventón total (`backtest_burbuja --padron`, `separacionLiga`).
+     Plan: (1) agregar el corte por región y por país a `backtest_familias`,
+     `backtest_reventon_cruzado` y `backtest_semaforo_burbujas`, con la base
+     de cada región sacada de esa región; (2) correrlos con `--padron` en el
+     servidor (bajar las historias de `/constantes` de 600 equipos por la API
+     pesa cerca de 1 GB); (3) primero por región (Europa, Sudamérica, México)
+     y por país solo donde la región separe, porque por país quedan pocas
+     burbujas de cada tipo; (4) recién con eso, decidir qué cambia en cada
+     skill.
+   - **Quinta tanda (burbujas por liga y favorito por equipo, 10 ligas)**:
+     las burbujas no se comportan distinto por región (no piden skill por
+     región); el favorito SÍ depende del equipo y se repite (r +0,46 entre
+     mitades), casi todo por el tamaño del club: el favorito ocasional (menos
+     de 30 veces en 5 años) gana 33 % donde el nivel esperaba 47 %.
+     **Pendiente, a decidir por el usuario**: una marca «favorito ocasional»
+     para la lectura por nivel (ciego y sad-analysis), contada solo con lo
+     anterior al partido; va de la mano con el nivel largo (DEUDA 44). La
+     corrida fue suelta y sin amistosos: si se adopta, pasa a un backtest con
+     test y se repite en el servidor con `--padron`.
+   - **Sexta tanda: la marca «favorito ocasional» medida** (favorito por
+     nivel en menos del 20 % de sus 40 partidos de liga anteriores): el
+     favorito gana 39,7 % contra 53,0 % (+10,0 en el mismo tramo, IC +8,5 a
+     +11,5), marca el 16,6 %, caza el 20,3 % de los tropiezos, los 5 años y 25
+     ligas de 25. Con el favorito de la casa en 2026, el ocasional ganó 48 %
+     contra 61 % del habitual en el tramo 45-60 %. **Pendiente, a decidir por
+     el usuario**: llevarla al backend como dato del partido (`favoritoOcasional`
+     de los dos equipos, calculado, no preguntado al modelo), a la lectura
+     ciega y como serie en papel de la Simulación.
+   - **Hecho el 01/12: la costumbre de ser favorito como número**
+     (`backend/analisis/costumbre.py`, `test_costumbre`): viaja en cada apuesta
+     de la Simulación con su tabla por bandas y dos series planas (sin el
+     ocasional, bajo 20 %; solo el habitual, 50 %+), que cuentan desde el
+     02/12. Decisión del usuario: NO se le muestra al analista (se pega a la
+     casa); es una señal aparte. **Pendiente**: revisar la tabla con 60
+     cerradas nuevas; si acompaña, decidir si pasa a la lista de Partidos y a
+     una serie del método (no plana).
+   - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
+     del control la misma curva en todo el padrón, para ver de un vistazo si
+     una caída es nuestra o de los favoritos en general.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
