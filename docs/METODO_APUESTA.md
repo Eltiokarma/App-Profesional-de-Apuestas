@@ -1443,6 +1443,37 @@ esperado por su ventaja y condición en su grupo, corregido por liga:
   56 %, Alemania 53 %, Turquía 54 %, Argentina 41 %, Colombia 44 %, Perú 51 %,
   Chile 46 %, México 50 %.
 
+### Sexta tanda: la marca «favorito ocasional», medida (01/12/2026)
+
+El usuario: «habría que medir esto de favorito ocasional, ¿cuánto sirve si lo
+marcamos?». La marca, escrita antes de correr y contada SOLO con lo anterior:
+de los últimos 40 partidos de liga del equipo antes de este (20 como mínimo),
+fue favorito por nivel en menos del 20 %. Está en
+`backend/backtest_cierre_torneo.py` (`ocasional20`, con `ocasional10`,
+`ocasional30` y el contraste `habitual60`), con su test. Las 25 ligas, 5 años,
+21.035 favoritos por nivel con historia:
+
+| marca | marca a | gana con / sin | diferencia en «no gana», mismo tramo (IC 95 %) | caza | ¿se repite? |
+|---|---|---|---|---|---|
+| **ocasional, menos del 20 % (la fijada)** | 16,6 % | **39,7 / 53,0 %** | **+10,0 (+8,5 a +11,5)** | 20,3 % | **sí**: mitades +10,5 y +9,6; 2022-2026 entre +8,2 y +12,2; 25 ligas de 25 |
+| menos del 10 % | 4,5 % | 37,8 / 51,4 % | +10,3 (+7,4 a +13,2) | 5,7 % | sí; 16 ligas de 16 |
+| menos del 30 % | 32,8 % | 40,8 / 55,7 % | +11,6 (+10,5 a +12,7) | 39,5 % | sí; 24 ligas de 25 |
+| habitual, 60 % o más (contraste) | 24,2 % | 64,1 / 46,6 % | −14,2 (−16,5 a −11,5) | 17,7 % | sí, al revés; 24 ligas de 25 |
+
+- Es la señal más fuerte y más estable de todas las medidas hoy: marca 1 de
+  cada 6 favoritos por nivel y caza 1 de cada 5 tropiezos, con el favorito
+  ganando 40 % en vez de 53 %. En Europa +12,8 (40,8 contra 57,9 %); en
+  Sudamérica +7,3 (38,7 contra 48,1 %); en México +7,4. En el muy favorito
+  (1,0+ de ventaja), +12,8: 42,6 contra 58,3 %.
+- **Con el favorito de la CASA** (2026, 1.749 partidos de las 25 ligas con
+  cuota, la misma marca): el ocasional ganó 46 % (347), el del medio 53 %
+  (1.079) y el habitual 70 % (323). En el mismo tramo de la casa la diferencia
+  es más chica y está en el medio (casa 45-60 %): ocasional 48 % (138), medio
+  52 % (459), habitual 61 % (96). Bajo 45 %: 41, 45 y 44 %. Sobre 60 %: 82 %
+  (solo 22), 72 % y 83 %. Son tres meses: indicio, no prueba. (La tanda
+  anterior decía «ganó lo mismo» con 10 ligas y la cuenta de 5 años enteros;
+  esta cuenta, hecha solo con lo anterior y en las 25 ligas, la corrige.)
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide

@@ -75,7 +75,7 @@ import time
 import urllib.parse
 import urllib.request
 from bisect import bisect_left, bisect_right
-from collections import defaultdict
+from collections import defaultdict, deque
 from datetime import date, timedelta
 
 from backend.backtest_rival_resiste import _boot, _signo
@@ -112,6 +112,11 @@ SELECCIONES_TODAS = {1, 37}
 FIFA_ANTES, FIFA_DESPUES = 4, 1         # el convocado se va unos 4 días antes y vuelve al día siguiente
 # el mercado de pases de Europa, aproximado y de memoria (verano 01/07-02/09, invierno 01/01-02/02)
 MERCADO_EUROPA = (("01-01", "02-02"), ("07-01", "09-02"))
+# EL FAVORITO OCASIONAL (01/12/2026, usuario: «habría que medir cuánto sirve si lo marcamos»): de los
+# últimos `OCASIONAL_VENTANA` partidos de liga del equipo ANTERIORES a este, en qué parte fue favorito
+# por nivel. Se evalúa con `OCASIONAL_MIN` partidos previos o más. Los cortes, escritos antes de correr.
+OCASIONAL_VENTANA = 40
+OCASIONAL_MIN = 20
 PAIS = {39: "Inglaterra", 140: "España", 135: "Italia", 78: "Alemania", 61: "Francia", 94: "Portugal",
         88: "Países Bajos", 144: "Bélgica", 197: "Grecia", 203: "Turquía", 128: "Argentina", 1032: "Argentina",
         265: "Chile", 268: "Uruguay", 270: "Uruguay", 281: "Perú", 299: "Venezuela", 344: "Bolivia", 71: "Brasil",
@@ -137,6 +142,12 @@ SENALES = {
                        "el favorito no se juega nada y el rival sí"),
     "rivalNadaFavNo": (lambda c: None if c["favNada"] is None else c["rivalNada"] and not c["favNada"],
                        "el rival no se juega nada y el favorito sí"),
+    "ocasional20": (lambda c: None if c["vecesFav"] is None else c["vecesFav"] < 0.20,
+                    f"favorito ocasional: fue favorito en menos del 20 % de sus {OCASIONAL_VENTANA} anteriores (la fijada)"),
+    "ocasional10": (lambda c: None if c["vecesFav"] is None else c["vecesFav"] < 0.10, "…en menos del 10 %"),
+    "ocasional30": (lambda c: None if c["vecesFav"] is None else c["vecesFav"] < 0.30, "…en menos del 30 %"),
+    "habitual60": (lambda c: None if c["vecesFav"] is None else c["vecesFav"] >= 0.60,
+                   "contraste: favorito habitual, lo fue en el 60 % o más"),
     "fechaFifa": (lambda c: c["fechaFifa"],
                   "la liga se juega en fecha FIFA de su región (titulares convocados a la selección)"),
     "arranqueApertura4": (lambda c: c["arranqueApertura"], "primeras 4 fechas del Apertura (ligas con Apertura y Clausura)"),
@@ -375,15 +386,20 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
     cerca_int, cerca_copa = cercania(internacionales), cercania(copas)
 
     out = []
+    fue_fav = defaultdict(lambda: deque(maxlen=OCASIONAL_VENTANA))   # equipo -> ¿fue favorito? en sus anteriores
     for f in fx:
         dia = str(f["fecha"])[:10]
-        if dia < desde:
-            continue
         nl, nv = previo(f["local"], dia), previo(f["visita"], dia)
-        if nl is None or nv is None or abs(nl - nv) < FAVORITO_NIVEL:
-            continue
-        local = nl > nv
+        hay_fav = nl is not None and nv is not None and abs(nl - nv) >= FAVORITO_NIVEL
+        local = hay_fav and nl > nv
         fav, riv = (f["local"], f["visita"]) if local else (f["visita"], f["local"])
+        antes = fue_fav[fav]
+        veces_fav = sum(antes) / len(antes) if len(antes) >= OCASIONAL_MIN else None
+        if nl is not None and nv is not None:       # lo de este partido entra DESPUÉS de leer lo anterior
+            fue_fav[f["local"]].append(hay_fav and local)
+            fue_fav[f["visita"]].append(hay_fav and not local)
+        if dia < desde or not hay_fav:
+            continue
         gf, gc = (f["golesLocal"], f["golesVisita"]) if local else (f["golesVisita"], f["golesLocal"])
         jugados, restan = cuenta(f, fav)
         _, restan_rival = cuenta(f, riv)
@@ -394,7 +410,7 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
                     "temporada": f["temporada"], "region": REGION_DE[f["ligaId"]], "local": local,
                     "gana": gf > gc, "empata": gf == gc, "ventaja": abs(nl - nv),
                     "jugados": jugados, "restan": restan, "restanRival": restan_rival,
-                    "paron": (f["id"], fav) in tras_paron,
+                    "paron": (f["id"], fav) in tras_paron, "vecesFav": veces_fav,
                     "cierreApertura": cierre_fase(f, fav, True), "cierreFase": cierre_fase(f, fav, False),
                     "arranqueApertura": arranque_fase(f, fav, True), "arranqueClausura": arranque_fase(f, fav, False),
                     "fechaFifa": fecha_fifa(REGION_DE[f["ligaId"]], dia),

@@ -1557,6 +1557,15 @@ conversación se pierde en la siguiente.
      anterior al partido; va de la mano con el nivel largo (DEUDA 44). La
      corrida fue suelta y sin amistosos: si se adopta, pasa a un backtest con
      test y se repite en el servidor con `--padron`.
+   - **Sexta tanda: la marca «favorito ocasional» medida** (favorito por
+     nivel en menos del 20 % de sus 40 partidos de liga anteriores): el
+     favorito gana 39,7 % contra 53,0 % (+10,0 en el mismo tramo, IC +8,5 a
+     +11,5), marca el 16,6 %, caza el 20,3 % de los tropiezos, los 5 años y 25
+     ligas de 25. Con el favorito de la casa en 2026, el ocasional ganó 48 %
+     contra 61 % del habitual en el tramo 45-60 %. **Pendiente, a decidir por
+     el usuario**: llevarla al backend como dato del partido (`favoritoOcasional`
+     de los dos equipos, calculado, no preguntado al modelo), a la lectura
+     ciega y como serie en papel de la Simulación.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

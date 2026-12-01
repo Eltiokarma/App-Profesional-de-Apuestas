@@ -221,5 +221,17 @@ check("mercado de Europa: enero y agosto sí, octubre no, y fuera de Europa no s
       m({"region": "Europa", "fecha": "2024-01-20"}) and m({"region": "Europa", "fecha": "2024-08-15"})
       and m({"region": "Europa", "fecha": "2024-10-15"}) is False and m({"region": "Sudamérica", "fecha": "2024-01-20"}) is None)
 
+# el favorito ocasional: solo con lo anterior
+d1 = sorted((c for c in ct.casos(tu, nvl) if c["team"] == 1), key=lambda c: c["fecha"])
+check("ocasional: sin 20 partidos previos no se evalúa; el que siempre fue favorito es habitual",
+      all(c["vecesFav"] is None for c in d1[:20]) and all(c["vecesFav"] == 1.0 for c in d1[20:])
+      and ct.SENALES["habitual60"][0](d1[-1]) and ct.SENALES["ocasional20"][0](d1[-1]) is False
+      and ct.SENALES["ocasional20"][0](d1[0]) is None, [c["vecesFav"] for c in d1])
+sube = {**nvl, 12: [{"fecha": "2000-01-01T00:00:00Z", "nivel": 2.0}, {"fecha": "2024-06-25T00:00:00Z", "nivel": 9.0}]}
+d12 = [c for c in ct.casos(tu, sube) if c["team"] == 12 and c["fecha"] >= "2024-06-26"]
+check("ocasional: el último de la tabla que de pronto es favorito queda marcado, con lo anterior",
+      d12 and d12[0]["vecesFav"] is not None and d12[0]["vecesFav"] < 0.10 and ct.SENALES["ocasional20"][0](d12[0]),
+      [c["vecesFav"] for c in d12])
+
 print(f"\n{'TODO OK' if not fallos else f'{fallos} FALLA(S)'}")
 sys.exit(1 if fallos else 0)
