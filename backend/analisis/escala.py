@@ -201,17 +201,58 @@ def base_de(team_id: int, fecha: str | None) -> dict | None:
     reciente = _liga_reciente(team_id, hasta, desde, fuera)
     if reciente is not None and reciente != filas[0]["league_id"]:
         filas = sorted(filas, key=lambda f: f["league_id"] != reciente)
-    copas = []
+    copas, dejadas = [], []
     for f in filas:
         meta = liga_meta(f["league_id"])
         if es_copa(f["league_id"], meta.get("nombre")):
             copas.append(meta.get("nombre"))
             continue
+        if _dejo_la_liga(team_id, f["league_id"], hasta):
+            dejadas.append({"id": f["league_id"], "nombre": meta.get("nombre")})
+            continue
         return {"id": f["league_id"], "nombre": meta.get("nombre"), "pais": meta.get("pais"),
                 "partidos": f["n"], "categoria": categoria(f["league_id"], meta.get("nombre"))}
-    # solo copas: su liga no está en la base
-    return {"id": None, "nombre": None, "pais": None, "partidos": 0, "categoria": "fuera del padrón",
-            "soloCopa": copas[:3]}
+    # solo copas (o ligas que ya dejó): su liga de hoy no está en la base
+    out = {"id": None, "nombre": None, "pais": None, "partidos": 0, "categoria": "fuera del padrón",
+           "soloCopa": copas[:3]}
+    if dejadas:
+        out["dejoLaLiga"] = dejadas[0]
+    return out
+
+
+# LA LIGA DEL AÑO QUE SIGUE JUGÁNDOSE SIN EL EQUIPO YA NO ES SU BASE (incidencia
+# 1545, Huesca–Girona de Copa del Rey, 01/12/2026: el Huesca bajó de Segunda a
+# Primera Federación, que la base no sigue; el año todavía tenía su Segunda
+# 2025-26 y la escala lo daba «Segunda», misma base que el Girona, sin
+# ESCALA-LIGAS. La regla de la temporada en curso —824— no lo ve porque su liga
+# nueva no está en la base). Si la liga lleva DEJO_MIN_PARTIDOS terminados en
+# los últimos DEJO_DIAS días y el equipo no tiene NINGÚN partido de ella en esa
+# ventana ni en los DEJO_ADELANTE_DIAS siguientes, la dejó. En el receso la liga
+# no juega y la regla no dice nada: un equipo de LaLiga en agosto con solo
+# amistosos sigue siendo de LaLiga.
+DEJO_DIAS = 60
+DEJO_ADELANTE_DIAS = 30
+DEJO_MIN_PARTIDOS = 20   # unas dos jornadas de una liga de 20
+
+
+def _dejo_la_liga(team_id: int, liga_id: int, hasta: str) -> bool:
+    try:
+        d = datetime.strptime(hasta[:10], "%Y-%m-%d")
+        desde = (d - timedelta(days=DEJO_DIAS)).strftime("%Y-%m-%d")
+        adelante = (d + timedelta(days=DEJO_ADELANTE_DIAS)).strftime("%Y-%m-%d")
+        fila = saddb.query(
+            "sad",
+            """SELECT
+                 SUM(CASE WHEN date < ? AND (status_short IN ('FT','AET','PEN') OR status_long='Match Finished')
+                          THEN 1 ELSE 0 END) AS liga,
+                 SUM(CASE WHEN home_team_id=? OR away_team_id=? THEN 1 ELSE 0 END) AS equipo
+               FROM fixtures WHERE league_id=? AND date >= ? AND date < ?""",
+            (hasta, team_id, team_id, liga_id, desde, adelante))
+    except Exception:  # noqa: BLE001 — sin la base se queda la regla del año
+        return False
+    if not fila:
+        return False
+    return (fila[0]["liga"] or 0) >= DEJO_MIN_PARTIDOS and not (fila[0]["equipo"] or 0)
 
 
 _ORDEN = {"primera": 0, "segunda": 1, "fuera del padrón": 2}

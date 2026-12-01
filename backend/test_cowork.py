@@ -383,6 +383,43 @@ def main():
         _con.execute("DELETE FROM fixtures WHERE id BETWEEN 990824 AND 990864")
     check("824: con las últimas 5 de liga en LaLiga el ascendido tiene base LaLiga; con 4, todavía el año (Segunda)",
           (_b824 or {}).get("id") == 140 and (_b824b or {}).get("id") == 141, (_b824, _b824b))
+    # 1545 (Huesca, de Segunda a Primera Federación, que la base no sigue): su año
+    # es de Segunda, pero la Segunda lleva 25 partidos en los últimos 60 días sin
+    # él y solo juega la Copa del Rey → fuera del padrón, «dejó la Segunda».
+    # En el receso (la liga sin partidos) o con un partido de Segunda por jugarse,
+    # sigue siendo de Segunda.
+    _ins = ("INSERT INTO fixtures (id, date, status_short, status_long, league_id, league_season, "
+            "home_team_id, away_team_id, goals_home, goals_away) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    _f = lambda dias: (t0 - _dt.timedelta(days=dias)).strftime("%Y-%m-%d %H:%M:%S")  # noqa: E731
+    _ahora = t0.strftime("%Y-%m-%d %H:%M:%S")
+    with _sq.connect(os.path.join(tmp, "sad.db")) as _con:
+        for i in range(12):   # su Segunda 2025-26
+            _con.execute(_ins, (991545 + i, _f(150 + 7 * i), "FT", "Match Finished", 141, 2025, 990870, 990871, 1, 0))
+        for i in range(2):    # la Copa del Rey de esta temporada
+            _con.execute(_ins, (991560 + i, _f(5 + 20 * i), "FT", "Match Finished", 143, 2026, 990870, 990872, 2, 0))
+        for i in range(25):   # la Segunda 2026-27, sin él
+            _con.execute(_ins, (991570 + i, _f(2 + 2 * i), "FT", "Match Finished", 141, 2026, 990873, 990874, 1, 1))
+    from backend.analisis import escala as _esc1545
+    _b1545 = _esc1545.base_de(990870, _ahora)
+    with _sq.connect(os.path.join(tmp, "sad.db")) as _con:   # un partido de Segunda por jugarse: sigue en Segunda
+        _con.execute("INSERT INTO fixtures (id, date, status_short, status_long, league_id, league_season, "
+                     "home_team_id, away_team_id) VALUES (?,?,?,?,?,?,?,?)",
+                     (991600, (t0 + _dt.timedelta(days=6)).strftime("%Y-%m-%d %H:%M:%S"), "NS", "Not Started",
+                      141, 2026, 990870, 990873))
+    _b1545prox = _esc1545.base_de(990870, _ahora)
+    with _sq.connect(os.path.join(tmp, "sad.db")) as _con:   # receso: la Segunda no jugó en 60 días
+        _con.execute("DELETE FROM fixtures WHERE id BETWEEN 991570 AND 991600")
+    _b1545rec = _esc1545.base_de(990870, _ahora)
+    with _sq.connect(os.path.join(tmp, "sad.db")) as _con:
+        _con.execute("DELETE FROM fixtures WHERE id BETWEEN 991545 AND 991600")
+    check("1545: la Segunda del año sigue jugándose sin el equipo (solo copa) → fuera del padrón, «dejó» la "
+          "Segunda; rival de Segunda = categoría superior",
+          (_b1545 or {}).get("id") is None and (_b1545 or {}).get("categoria") == "fuera del padrón"
+          and ((_b1545 or {}).get("dejoLaLiga") or {}).get("id") == 141
+          and _esc1545.relacion(_b1545, {"id": 141, "pais": "Spain", "categoria": "segunda"})
+          == "rival de categoría superior", _b1545)
+    check("1545: con un partido de Segunda por jugarse, o en el receso (la liga sin partidos), sigue en Segunda",
+          (_b1545prox or {}).get("id") == 141 and (_b1545rec or {}).get("id") == 141, (_b1545prox, _b1545rec))
     check("misma base: misma liga · Apertura y Clausura del mismo país · sin dato",
           misma_base({"id": 140, "pais": "Spain"}, {"id": 140, "pais": "Spain"})
           and misma_base({"id": 268, "pais": "Uruguay"}, {"id": 270, "pais": "Uruguay"})
