@@ -2128,6 +2128,7 @@ def hoja_capturada(fixture_id: int, fx) -> dict:
 # una banca publicada con menos suplentes que esto es la parcial que la API
 # sube antes de la completa (1427): no alcanza para decir quién NO está
 BANCA_MIN_COMPLETA = 5
+TITULARES_HOJA_COMPLETA = 11
 
 
 def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dict]:
@@ -2257,7 +2258,12 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
         # Garcilaso con dos— y la completa después; con esa banca todo el que
         # faltaba «no estaba en la hoja» y el rehacer escribió «Ajeti, único
         # suplente» con 12 en la hoja final).
-        if len(h.get("titulares") or []) < 7 or len(h.get("banca") or []) < BANCA_MIN_COMPLETA:
+        # …y con los ONCE titulares (01/12/2026, incidencia 1543, Nacional Potosí–
+        # Oriente: la hoja de Nacional traía 10, sin Juan Batista, que arrancó y
+        # salió al 45'; noConvocado afirmó que no estaba en la hoja). Una hoja con
+        # un titular de menos está incompleta: el que falta puede ser cualquiera.
+        if len(h.get("titulares") or []) < TITULARES_HOJA_COMPLETA \
+                or len(h.get("banca") or []) < BANCA_MIN_COMPLETA:
             continue
         rival = "b" if lado == "a" else "a"
         otros = [j["nombre"] for j in en_hoja] + \

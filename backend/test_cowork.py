@@ -3076,6 +3076,11 @@ def main():
     _h1427 = {"b": {**_h1423["b"], "banca": [{"id": 40, "nombre": "D. Brooks", "titular": False}]}}
     check("1427: con una banca de menos de 5 suplentes (la parcial de la API) noConvocado no afirma ausentes",
           not [a for a in _feh(_p1423, _h1427, {}) if a.get("caso") == "noConvocado"])
+    # 1543 (Nacional Potosí–Oriente, 28/11/2026): la hoja con 10 titulares está incompleta
+    _h1543 = {"b": {**_h1423["b"], "titulares": _h1423["b"]["titulares"][:10]}}
+    check("1543: con una hoja de 10 titulares (la API se comió uno) noConvocado no afirma ausentes",
+          not [a for a in _feh(_p1423, _h1543, {}) if a.get("caso") == "noConvocado"]
+          and [a for a in _feh(_p1423, _h1423, {}) if a.get("caso") == "noConvocado"])
     # 1434 (17/11/2026, Kazajistán–Eslovaquia 1528986): tras el rehacer, las ramas del
     # TDE seguían nombrando de banco a Islamkhan y Kenzhebek, titulares en la hoja
     _h1434 = {"a": _hj([(1, "B. Islamkhan"), (2, "G. Kenzhebek"), (3, "I. Chesnokov")],
