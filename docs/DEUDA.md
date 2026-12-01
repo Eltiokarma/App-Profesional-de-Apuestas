@@ -1481,6 +1481,32 @@ conversación se pierde en la siguiente.
    buscar dónde el empate sale más de lo que la casa cobra; si se encuentra,
    recién ahí una serie en papel.
 
+46. **La caída del control y lo estacional** (01/12/2026, usuario: «solamente
+   cuando vemos el control ya nos damos cuenta de que puede ser estacional»).
+   Medido con `backend/backtest_cierre_torneo.py` (5 años, 25 ligas, 21.740
+   favoritos por nivel; `docs/METODO_APUESTA.md`, «¿La caída del control es
+   estacional?»): el cierre del torneo NO avisa (últimas 4 fechas +0,7 pts,
+   IC −1,4 a +3,0) ni la ventana 08/11-01/12 (−1,9); el ARRANQUE sí y se
+   repite (primeras 4 fechas +3,7, IC +1,1 a +6,3; Sudamérica en enero-marzo).
+   Pendientes:
+   - **Revisar los partes para mejorar el método de apuestas** (usuario,
+     01/12: «hay que dejar como pendiente revisar los partes y empezar a
+     estudiarlos»): por qué el método más nuevo (55 %+) queda casi a la par de
+     «solo en verde» en ROI; de dónde viene la caída del control por región,
+     por tipo de torneo (selecciones, internacionales, liga) y por tramo
+     (60 %+ contra menos), antes y después del 08/11; y si el elegido dejó de
+     ser el favorito de la casa desde las dos lecturas del 24/11.
+   - **Martingala 60 %+ ajustada**: sigue recuperando TODA la deuda de la
+     línea (`1 + perdida / (cuota − 1)`), lo que el 14/11 se corrigió a ⅓ en
+     la «fuera del medio». El escalón de −37 u y los saltos de la gráfica
+     salen de esa regla; mirar la fila (monto, cuota, línea) para descartar
+     una cuota mal capturada y decidir con el usuario si se pasa a ⅓ o se
+     retira.
+   - **El arranque como alerta por fecha**: volver a correr el backtest en
+     febrero de 2027 y decidir si entra al EFE (alertas por fecha) para el
+     muy favorito en sus primeras 4 fechas en Sudamérica.
+   - **Quién no se juega nada**: no medido (pide la tabla al día por formato).
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel

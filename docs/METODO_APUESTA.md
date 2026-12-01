@@ -1165,6 +1165,62 @@ no llega el nivel de 3 años, así que ahí la serie no apuesta; el contacto
 mira el 1X2. Las líneas de 1,5 y 3,5 no se capturan por ahora (decisión del
 usuario, 25/11).
 
+## ¿La caída del control es estacional? El cierre del torneo (01/12/2026)
+
+El usuario, con la curva de control cayendo desde el 08/11 y otro escalón el
+21/11: «puede ser estacional… se están cerrando muchos torneos y muchos eventos
+imprevistos suceden», y «lo que tenemos que fijarnos es cuándo no apostar».
+
+**Qué es el control.** 1 unidad a nuestro elegido en cada partido; como el
+elegido es el favorito de la casa en el 97,5 % de los partidos (medido el
+22/11), es «siempre al favorito». Ningún cambio de noviembre (skills, semáforo,
+alertas, medio, ciego) mueve a quién le apuesta: solo deciden las otras series.
+
+**Lo medido** (`backend/backtest_cierre_torneo.py --api`, 47.897 partidos de
+las 25 ligas nacionales de clubes del padrón, 21.740 con favorito por nivel
+previo de 0,5+, 01/12/2021 → 30/11/2026, 553 equipos; el favorito no gana el
+49,8 %). Con la señal contra sin ella en el mismo tramo de ventaja y condición,
+IC por bootstrap de equipos. Las señales se escribieron antes de correr.
+
+| señal | marca | falla con / sin | diferencia (IC 95 %) | caza | ¿se repite? |
+|---|---|---|---|---|---|
+| últimas 4 fechas del favorito (la fijada) | 12,2 % | 50,5 / 49,6 % | +0,7 (−1,4 a +3,0) | 12,4 % | no separa; por año +0,0 · +4,5 · −1,5 · −4,6 · +6,5 |
+| últimas 2 fechas | 5,9 % | 50,5 / 49,7 % | +0,8 (−2,4 a +3,6) | 6,0 % | no separa |
+| últimas 8 fechas | 24,5 % | 49,5 / 49,8 % | −0,2 (−2,0 a +1,5) | 24,4 % | no separa |
+| últimas 4 fechas del rival | 13,7 % | 49,3 / 49,8 % | −0,2 (−2,2 a +1,6) | 13,6 % | no separa |
+| entre el 08/11 y el 01/12 | 6,0 % | 48,0 / 49,9 % | −1,9 (−4,6 a +1,0) | 5,8 % | no separa |
+| **primeras 4 fechas del favorito** | 11,0 % | 53,5 / 49,3 % | **+3,7 (+1,1 a +6,3)** | 11,9 % | **sí**: +4,1 y +3,6 en las dos mitades; 2022-2026 todos en el sentido; 18 de 25 ligas (p 0,04) |
+| vuelta de un hueco de 12+ días en la liga | 7,7 % | 44,6 / 50,1 % | −4,8 (−7,8 a −1,5) | 6,9 % | al revés: el favorito gana MÁS (todos los años) |
+
+- **El cierre del torneo no avisa cuándo no apostar.** Ni en las últimas 2, 4 u
+  8 fechas, ni mirando al rival, ni en Europa (+1,6, IC −1,5 a +4,9) ni en
+  Sudamérica (−1,4, IC −4,6 a +1,7). Cambia de signo de un año a otro. México
+  sí separa (+11,5, IC +2,7 a +21,5) pero son 66 partidos de liguilla de una
+  liga, entre 21 cortes por región: observación.
+- **La ventana del 08/11 al 01/12 tampoco**: en 5 años el favorito por nivel
+  falló ahí un poco MENOS, y en 2026 también (43,3 % contra 50,3 %, −6,9). En
+  las ligas nacionales los favoritos por nivel no se cayeron en noviembre de
+  2026: la caída del control no es un fenómeno general del calendario. Queda
+  por mirar en los partes (pendiente, DEUDA 46) si viene de lo que el control
+  apuesta y esto no mide: selecciones (fecha FIFA de noviembre), torneos
+  internacionales, y el favorito de la casa donde no coincide con el del nivel.
+- **Lo estacional que sí hay es el ARRANQUE.** En sus primeras 4 fechas el
+  favorito no gana 53,5 % contra 49,3 %; el muy favorito (1,0+ de ventaja),
+  50,2 % contra 43,2 % (+6,9, IC +3,5 a +10,0). Está en Sudamérica (+4,4, IC
+  +2,0 a +7,3; enero, febrero y marzo separan los tres: +9,9 · +4,8 · +5,0) y
+  no en Europa (+1,1, IC −2,9 a +6,0). La lectura probable: el nivel viene de
+  la temporada anterior y el plantel cambió. Marca 1 de cada 9 favoritos y caza
+  1 de cada 8 tropiezos: es un aviso chico, no un filtro.
+- **Tras un parón el favorito gana más**, no menos: no es motivo para no entrar.
+
+**Lo que no midió**: quién ya no se juega nada (pide la tabla al día en cada
+formato de liga); el cierre del Apertura donde comparte liga y temporada con
+el Clausura (Perú, Colombia, México); la cuota, que no hay hacia atrás; y las
+temporadas abiertas (las 20 de 2026 en curso no entran al cierre: el cierre de
+este año se mide cuando terminen). No entra a ningún skill ni a ninguna serie:
+el arranque se vuelve a mirar en febrero de 2027, con el torneo empezando, y
+ahí se decide si va de alerta por fecha.
+
 ## Qué falta
 
 - Volver a medirlo con un mes de datos y sin huecos (se perdieron los datos
