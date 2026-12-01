@@ -365,6 +365,27 @@ check("regla posterior: cada código de REGLAS_CALCULADAS_DESDE es una alerta ca
       set(_desde) <= _calc and bool(re.search(r"alertas = marcar_posteriores\(alertas, ", _dto)),
       (sorted(set(_desde) - _calc), bool(re.search(r"alertas = marcar_posteriores\(alertas, ", _dto))))
 
+# 5-undecies · LA BASE DEL NIVEL DE UN EQUIPO SE DECIDE EN escala.base_de
+# (FALLAS.md clase 15; 1545, 01/12/2026: el Huesca, que bajó a una liga fuera de
+# la base, salía «Segunda» por la liga más frecuente del año). Las reglas que la
+# corrigen —la temporada en curso (824) y la liga que se juega sin el equipo
+# (1545)— viven ahí: una consulta que vuelva a contar las ligas de UN equipo
+# (`GROUP BY league_id` con su id en el WHERE) en otro módulo las saltea.
+_GROUP_LIGA = re.compile(r"GROUP BY\s+(?:\w+\.)?league_id")
+_POR_EQUIPO = re.compile(r"(?:home|away)_team_id\s*=\s*\?")
+_base_fuera = []
+for rel in fuentes():
+    if rel == os.path.join("backend", "analisis", "escala.py") or \
+            os.path.basename(rel).startswith(("backtest_", "fase0")):
+        continue
+    txt = leer(rel)
+    for m in _GROUP_LIGA.finditer(txt):
+        sql = txt[max(0, m.start() - 600):m.start()].split('"""')[-1].split("'''")[-1]
+        if _POR_EQUIPO.search(sql):
+            _base_fuera.append(f"{rel}:{txt.count(chr(10), 0, m.start()) + 1}")
+check("escala: la liga base de un equipo (sus ligas contadas con GROUP BY league_id) solo se calcula en "
+      "escala.base_de", not _base_fuera, _base_fuera)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
