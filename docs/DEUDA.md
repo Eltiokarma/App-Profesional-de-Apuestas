@@ -1505,7 +1505,24 @@ conversación se pierde en la siguiente.
    - **El arranque como alerta por fecha**: volver a correr el backtest en
      febrero de 2027 y decidir si entra al EFE (alertas por fecha) para el
      muy favorito en sus primeras 4 fechas en Sudamérica.
-   - **Quién no se juega nada**: no medido (pide la tabla al día por formato).
+   - **Segunda tanda, medida el mismo día** (pedido del usuario): el cierre
+     del Apertura no avisa (+0,0); los torneos internacionales cerca no le
+     bajan la victoria al favorito; el rival que ya no se juega nada lo hace
+     ganar más (−11,8, se repite); y el favorito que ya no se juega nada contra
+     uno que sí no gana 62 % contra 50 % (+12,5, IC +3,6 a +21,8), pero son 95
+     partidos en 5 años y la segunda mitad no separa: pista para las últimas
+     fechas, no regla.
+   - **Por qué cae la curva** (medido con el favorito de la casa en los 2.104
+     partidos del padrón con cuota, sin partes): del 28/10 al 07/11 el
+     favorito ganó 60 % y en todo otro tramo desde septiembre 55-56 %. La
+     Simulación arrancó en la mejor racha; desde el 08/11 el favorito gana lo
+     de siempre y la plana baja de a poco. **Falta** (con los partes): por qué
+     lo analizado cayó más que el padrón (53 % contra 56 %), es decir, la
+     mezcla de partidos de la agenda (Sudamérica y el favorito local son donde
+     más bajó).
+   - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
+     del control la misma curva en todo el padrón, para ver de un vistazo si
+     una caída es nuestra o de los favoritos en general.
 
 ## Siguientes pasos (en orden)
 

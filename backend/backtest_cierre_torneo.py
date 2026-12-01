@@ -34,13 +34,32 @@ Las señales, todas escritas ANTES de correr:
   partidos en su liga (fecha FIFA, receso), que no sea el arranque.
 - y la tabla por MES del año, por región, como descripción.
 
-Lo que NO mide (dicho antes de correr): quién ya no se juega nada (campeón,
-descendido, sin copa a la vista) —pide la tabla al día de cada partido en cada
-formato de liga—; el cierre del Apertura donde Apertura y Clausura comparten
-liga y temporada (Perú, Colombia, México: solo se ve el cierre del año;
-Uruguay y Paraguay sí, van con ligas separadas); y la cuota, que no hay hacia
-atrás. Una liga-temporada con partidos por jugarse no entra a las señales de
-cierre (no se sabe cuánto le queda a cada uno). Lee, no escribe.
+Segunda tanda (01/12/2026, usuario: «mide los que ya no se juegan nada, los
+cierres de apertura… también la ocurrencia de torneos internacionales»), con
+las definiciones también escritas antes de correr:
+
+- **Cierre del Apertura** (`cierreApertura4`, `cierreFase4`): en Sudamérica y
+  México, las últimas 4 fechas del favorito en la primera fase larga (8+
+  partidos) de una temporada con dos o más, y el cierre de las ligas que son
+  el Apertura (Uruguay 268, Paraguay 250). La fase de cada partido sale de las
+  fases de la liga y de los partidos jugados por equipo en cada una
+  (`/ligas/{id}` y `/standings?fase=`), repartidos en orden de fecha.
+- **Quién ya no se juega nada** (`favNada`, `rivalNada` y los cruces): en las
+  ligas de tabla única, con la tabla al día de ANTES del partido. Nada = ya
+  campeón, ya descendido, o las dos cosas a la vez: no alcanza ni ganando todo
+  al que hoy ocupa el último cupo internacional (`CUPOS`, 7 por defecto) y los
+  tres últimos no lo alcanzan ni ganando todo. Es matemática, no prensa: el
+  que «ya no pelea» sin estar cerrado no entra.
+- **Torneos internacionales** (`favAntesInt`, `favTrasInt`, `rivalEntreInt`):
+  el favorito juega Champions, Europa League, Conference, Libertadores o
+  Sudamericana en los 4 días siguientes, o lo hizo en los 4 anteriores. Se
+  compara contra los partidos de liga de los equipos que jugaron un torneo
+  internacional ese año sin uno cerca.
+
+Lo que NO mide: el reglamento fino de cada liga (cupos por copa, promedios del
+descenso, liguillas); la cuota, que no hay hacia atrás. Una liga-temporada con
+partidos por jugarse no entra a las señales de cierre ni a la tabla (no se
+sabe cuánto le queda a cada uno); sí su Apertura si ya terminó. Lee, no escribe.
 
     python -m backend.backtest_cierre_torneo --api --cache carpeta [--anos 5] [--json salida.json]
       (baja con SAD_API_BASE y el token de Cowork: fixtures por liga-temporada y /niveles por equipo)
@@ -53,8 +72,9 @@ import json
 import os
 import random
 import time
+import urllib.parse
 import urllib.request
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import date
 
@@ -75,6 +95,14 @@ REGIONES = {
     "México": {262},
 }
 REGION_DE = {lg: r for r, ligas in REGIONES.items() for lg in ligas}
+INTERNACIONALES = {2, 3, 848, 13, 11}   # Champions, Europa League, Conference, Libertadores, Sudamericana
+LIGAS_APERTURA = {268, 250}             # la liga ES el Apertura (Uruguay, Paraguay)
+REGIONES_APERTURA = ("Sudamérica", "México")
+FASE_LARGA = 8                          # partidos por equipo para que una fase cuente como torneo
+CUPOS = {71: 12, 72: 4}                 # último puesto con premio (copa internacional o ascenso); el resto, 7
+CUPO = 7
+DESCIENDEN = 3
+DIAS_INT = 4
 
 SENALES = {
     "cierre4": (lambda c: None if c["restan"] is None else c["restan"] <= 3,
@@ -88,6 +116,17 @@ SENALES = {
     "ventana": (lambda c: VENTANA[0] <= c["fecha"][5:] <= VENTANA[1], "entre el 08/11 y el 01/12 de su año"),
     "paron": (lambda c: None if c["restan"] is None else c["paron"],
               f"vuelta de un hueco de {PARON_DIAS}+ días sin partidos en la liga"),
+    "cierreApertura4": (lambda c: c["cierreApertura"], "últimas 4 fechas del Apertura (ligas con Apertura y Clausura)"),
+    "cierreFase4": (lambda c: c["cierreFase"], "últimas 4 fechas de cualquier fase larga (ligas con dos o más)"),
+    "favNada": (lambda c: c["favNada"], "el favorito ya no se juega nada (tabla única, matemático)"),
+    "rivalNada": (lambda c: c["rivalNada"], "el rival ya no se juega nada"),
+    "favNadaRivalNo": (lambda c: None if c["favNada"] is None else c["favNada"] and not c["rivalNada"],
+                       "el favorito no se juega nada y el rival sí"),
+    "rivalNadaFavNo": (lambda c: None if c["favNada"] is None else c["rivalNada"] and not c["favNada"],
+                       "el rival no se juega nada y el favorito sí"),
+    "favAntesInt": (lambda c: c["favAntesInt"], f"el favorito juega un torneo internacional en los {DIAS_INT} días siguientes"),
+    "favTrasInt": (lambda c: c["favTrasInt"], f"el favorito jugó un torneo internacional en los {DIAS_INT} días anteriores"),
+    "rivalEntreInt": (lambda c: c["rivalEntreInt"], f"el rival tiene un torneo internacional a {DIAS_INT} días o menos"),
 }
 
 
@@ -101,10 +140,60 @@ def _dias(a: str, b: str) -> int:
 
 # ── lo que se sabía antes de cada partido ────────────────────────────────────
 
-def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None = None, desde: str = "") -> list[dict]:
+def _fases_por_partido(por_eq: dict, fases: dict, abiertas: set) -> tuple[dict, set]:
+    """{(fixture, equipo): (n.º de fase larga, lo que le queda en la fase)} y las
+    liga-temporadas con dos o más fases largas. Los partidos de cada equipo se
+    reparten, en orden de fecha, entre las fases de su liga-temporada según los
+    que jugó en cada una; si no calzan, ese equipo queda sin fase."""
+    out, partidas = {}, set()
+    for clave, lista in fases.items():
+        lg, tp = (int(x) for x in clave.split("-"))
+        largas = [i for i, (_, pj) in enumerate(lista) if pj and max(pj.values()) >= FASE_LARGA]
+        if len(largas) < 2:
+            continue
+        partidas.add((lg, tp))
+        con_partidos = [i for i, (_, pj) in enumerate(lista) if pj]
+        for t in {int(t) for _, pj in lista for t in pj}:
+            ids = por_eq.get((lg, tp, t)) or []
+            if sum(int(pj.get(str(t), 0)) for _, pj in lista) != len(ids):
+                continue
+            k = 0
+            for i, (_, pj) in enumerate(lista):
+                n = int(pj.get(str(t), 0))
+                # la última fase con partidos de una temporada abierta puede estar a medias: no se sabe cuánto queda
+                confiable = not ((lg, tp) in abiertas and i == con_partidos[-1])
+                if i in largas and confiable:
+                    for j in range(n):
+                        out[(ids[k + j], t)] = (largas.index(i), n - j - 1)
+                k += n
+    return out, partidas
+
+
+def _nada(pts: dict, jug: dict, total: dict, t: int, cupo: int) -> bool | None:
+    """¿`t` ya no se juega nada, con la tabla de ANTES del partido? Campeón, descendido,
+    o sin alcanzar el último cupo y sin que lo alcancen los tres últimos."""
+    if t not in total:
+        return None
+    resta = {x: total[x] - jug.get(x, 0) for x in total}
+    orden = sorted(total, key=lambda x: -pts.get(x, 0))
+    p = pts.get(t, 0)
+    techo = {x: pts.get(x, 0) + 3 * resta[x] for x in total}
+    if all(p > techo[x] for x in total if x != t):
+        return True                                               # campeón
+    if techo[t] < pts.get(orden[-DESCIENDEN - 1], 0):
+        return True                                               # descendido
+    sin_cupo = techo[t] < pts.get(orden[min(cupo, len(orden)) - 1], 0)
+    a_salvo = all(p > techo[x] for x in orden[-DESCIENDEN:] if x != t) and t not in orden[-DESCIENDEN:]
+    return sin_cupo and a_salvo
+
+
+def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None = None, desde: str = "",
+          fases: dict | None = None, internacionales: list[dict] | None = None) -> list[dict]:
     """Un caso por partido con favorito por nivel. `fixtures`: {id, fecha, ligaId,
     temporada, local, visita, golesLocal, golesVisita}; `niveles[equipo]` =
-    [{fecha, nivel}]; `abiertas` = {(liga, temporada)} con partidos por jugarse."""
+    [{fecha, nivel}]; `abiertas` = {(liga, temporada)} con partidos por jugarse;
+    `fases["liga-temporada"]` = [[fase, {equipo: jugados}], …] en orden de fecha
+    ([] = una sola fase); `internacionales` = fixtures de `INTERNACIONALES`."""
     abiertas = abiertas or set()
     niv = {}
     for t, filas in niveles.items():
@@ -151,6 +240,65 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
             return None, None
         return n, total - n - 1
 
+    # la fase de cada partido (ligas con Apertura y Clausura)
+    fase_de, partidas = _fases_por_partido(orden_eq, fases or {}, abiertas)
+
+    def cierre_fase(f: dict, t: int, solo_apertura: bool) -> bool | None:
+        lg, tp = f["ligaId"], f["temporada"]
+        if REGION_DE[lg] not in REGIONES_APERTURA:
+            return None
+        if lg in LIGAS_APERTURA or (not solo_apertura and lg in (270, 252)):
+            r = cuenta(f, t)[1]
+            return None if r is None else r <= 3
+        if (lg, tp) not in partidas:
+            return None
+        x = fase_de.get((f["id"], t))
+        if x is None:
+            return None if (lg, tp) in abiertas else False       # liguilla o fase corta: no es cierre
+        return x[1] <= 3 and (x[0] == 0 or not solo_apertura)
+
+    # la tabla al día, en las ligas de tabla única ya cerradas
+    nada = {}
+    for (lg, tp), lista in por_lt.items():
+        if fases is None or fases.get(f"{lg}-{tp}") != [] or (lg, tp) in abiertas:
+            continue
+        total = {t: len(ids) for (l2, t2, t), ids in orden_eq.items() if (l2, t2) == (lg, tp)}
+        if not total or max(total.values()) - min(total.values()) > 2:
+            continue
+        pts, jug, i = defaultdict(int), defaultdict(int), 0
+        while i < len(lista):
+            dia = str(lista[i]["fecha"])[:10]
+            del_dia = [f for f in lista[i:] if str(f["fecha"])[:10] == dia]
+            for f in del_dia:                         # con la tabla de ANTES del día
+                for t in (f["local"], f["visita"]):
+                    nada[(f["id"], t)] = _nada(pts, jug, total, t, CUPOS.get(lg, CUPO))
+            for f in del_dia:
+                gl, gv = f["golesLocal"], f["golesVisita"]
+                pts[f["local"]] += 3 if gl > gv else 1 if gl == gv else 0
+                pts[f["visita"]] += 3 if gv > gl else 1 if gl == gv else 0
+                jug[f["local"]] += 1
+                jug[f["visita"]] += 1
+            i += len(del_dia)
+
+    # los torneos internacionales de cada equipo
+    dias_int = defaultdict(set)
+    for f in internacionales or []:
+        for t in (f["local"], f["visita"]):
+            dias_int[t].add(str(f["fecha"])[:10])
+    dias_int = {t: sorted(d) for t, d in dias_int.items()}
+    anos_int = {(t, d[:4]) for t, ds in dias_int.items() for d in ds}
+
+    def cerca_int(t: int, dia: str) -> tuple[bool | None, bool | None]:
+        """(antes de uno, después de uno) entre los equipos con torneo internacional ese año."""
+        if internacionales is None or (t, dia[:4]) not in anos_int:
+            return None, None
+        ds = dias_int[t]
+        i, j = bisect_left(ds, dia), bisect_right(ds, dia)
+        sig = ds[j] if j < len(ds) else None
+        ant = ds[i - 1] if i > 0 else None
+        return (sig is not None and 1 <= _dias(dia, sig) <= DIAS_INT,
+                ant is not None and 1 <= _dias(ant, dia) <= DIAS_INT)
+
     out = []
     for f in fx:
         dia = str(f["fecha"])[:10]
@@ -164,11 +312,18 @@ def casos(fixtures: list[dict], niveles: dict[int, list], abiertas: set | None =
         gf, gc = (f["golesLocal"], f["golesVisita"]) if local else (f["golesVisita"], f["golesLocal"])
         jugados, restan = cuenta(f, fav)
         _, restan_rival = cuenta(f, riv)
+        antes, tras = cerca_int(fav, dia)
+        r_antes, r_tras = cerca_int(riv, dia)
         out.append({"fixtureId": f["id"], "team": fav, "rival": riv, "fecha": dia, "liga": f["ligaId"],
                     "temporada": f["temporada"], "region": REGION_DE[f["ligaId"]], "local": local,
                     "gana": gf > gc, "empata": gf == gc, "ventaja": abs(nl - nv),
                     "jugados": jugados, "restan": restan, "restanRival": restan_rival,
-                    "paron": (f["id"], fav) in tras_paron})
+                    "paron": (f["id"], fav) in tras_paron,
+                    "cierreApertura": cierre_fase(f, fav, True), "cierreFase": cierre_fase(f, fav, False),
+                    "favNada": nada.get((f["id"], fav)),
+                    "rivalNada": None if nada.get((f["id"], fav)) is None else bool(nada.get((f["id"], riv))),
+                    "favAntesInt": antes, "favTrasInt": tras,
+                    "rivalEntreInt": None if r_antes is None else (r_antes or r_tras)})
     return out
 
 
@@ -348,6 +503,31 @@ def bajar(cache: str, anos: int = ANOS) -> None:
     abiertas = [list(par) for par, fs, abierta in res if abierta and fs]
     json.dump(fixtures, open(os.path.join(cache, "fixtures.json"), "w"))
     json.dump(abiertas, open(os.path.join(cache, "abiertas.json"), "w"))
+
+    # los torneos internacionales de clubes (solo para saber quién juega cuándo)
+    pares_int = [(lg, tp) for lg in sorted(INTERNACIONALES) for tp in range(hoy.year - anos - 1, hoy.year + 1)]
+    with ThreadPoolExecutor(4) as ex:
+        inter = [f for _, fs, _ in ex.map(temporada, pares_int) for f in fs]
+    json.dump(inter, open(os.path.join(cache, "internacionales.json"), "w"))
+
+    # las fases de cada liga-temporada y los partidos jugados por equipo en cada una
+    def fases_de(par):
+        lg, tp = par
+        meta = _get(base, token, f"/ligas/{lg}?temporada={tp}")
+        if meta is None:
+            return par, None
+        lista = []
+        for fase in meta.get("fases") or []:
+            tabla = _get(base, token, f"/ligas/{lg}/standings?temporada={tp}&fase={urllib.parse.quote(fase)}")
+            if tabla is None:
+                return par, None
+            lista.append([fase, {str(e["equipoId"]): e["partidosJugados"] for e in tabla if e["partidosJugados"]}])
+        return par, lista
+
+    con_partidos = sorted({(f["ligaId"], f["temporada"]) for f in fixtures})
+    with ThreadPoolExecutor(4) as ex:
+        fases = {f"{lg}-{tp}": lista for (lg, tp), lista in ex.map(fases_de, con_partidos) if lista is not None}
+    json.dump(fases, open(os.path.join(cache, "fases.json"), "w"))
     equipos = sorted({t for f in fixtures for t in (f["local"], f["visita"])})
     faltan = [t for t in equipos if not os.path.exists(os.path.join(cache, "n", f"{t}.json"))]
 
@@ -372,8 +552,13 @@ def correr_cache(cache: str, anos: int = ANOS) -> dict:
         ruta = os.path.join(cache, "n", f"{t}.json")
         if os.path.exists(ruta):
             niveles[t] = json.load(open(ruta))
-    r = evaluar(casos(fixtures, niveles, abiertas, _desde(anos)))
-    r.update({"partidos": len(fixtures), "abiertas": len(abiertas), "anos": anos})
+    def opcional(nombre):
+        ruta = os.path.join(cache, nombre)
+        return json.load(open(ruta)) if os.path.exists(ruta) else None
+    fases, inter = opcional("fases.json"), opcional("internacionales.json")
+    r = evaluar(casos(fixtures, niveles, abiertas, _desde(anos), fases, inter))
+    r.update({"partidos": len(fixtures), "abiertas": len(abiertas), "anos": anos,
+              "ligaTemporadasConFases": len(fases or {}), "partidosInternacionales": len(inter or [])})
     return r
 
 

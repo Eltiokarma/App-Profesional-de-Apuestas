@@ -115,5 +115,77 @@ v = ct.SENALES["ventana"][0]
 check("ventana: bordes incluidos", v({"fecha": "2025-11-08"}) and v({"fecha": "2025-12-01"})
       and not v({"fecha": "2025-11-07"}) and not v({"fecha": "2025-12-02"}))
 
+# ── segunda tanda: Apertura, quién no se juega nada, torneos internacionales ──
+
+def liga(lg, tp, equipos, jornadas, inicio, gana_local=True, fx0=1):
+    """Todos contra todos repetido: una fecha por semana, siempre gana el local (o empatan)."""
+    out, ronda, fx = [], equipos[:], fx0
+    for j in range(jornadas):
+        dia = (inicio + timedelta(days=7 * j)).isoformat()
+        for i in range(len(equipos) // 2):
+            a, b = ronda[i], ronda[-1 - i]
+            out.append({"id": fx, "fecha": dia + "T18:00:00Z", "ligaId": lg, "temporada": tp, "local": a, "visita": b,
+                        "golesLocal": 1, "golesVisita": 0 if gana_local else 1})
+            fx += 1
+        ronda = [ronda[0]] + [ronda[-1]] + ronda[1:-1]
+    return out
+
+
+eq = list(range(1, 13))
+nvl = {t: [{"fecha": "2000-01-01T00:00:00Z", "nivel": 8.0 - 0.5 * t}] for t in eq}
+
+# Apertura y Clausura en la misma liga-temporada: 11 fechas cada una y una final de 2
+ap = liga(281, 2024, eq, 22, date(2024, 2, 1))
+ap += [{"id": 9001 + i, "fecha": f"2024-07-1{i}T18:00:00Z", "ligaId": 281, "temporada": 2024, "local": 1, "visita": 2,
+        "golesLocal": 1, "golesVisita": 0} for i in range(2)]
+fases = {"281-2024": [["Apertura", {str(t): 11 for t in eq}], ["Clausura", {str(t): 11 for t in eq}],
+                      ["Final", {"1": 2, "2": 2}]]}
+ca = ct.casos(ap, nvl, fases=fases)
+de1 = sorted((c for c in ca if c["team"] == 1), key=lambda c: c["fecha"])
+check("apertura: las últimas 4 fechas del Apertura y ninguna otra",
+      [c["cierreApertura"] for c in de1] == [False] * 7 + [True] * 4 + [False] * 13, [c["cierreApertura"] for c in de1])
+check("fase: también el cierre del Clausura; la final no es cierre",
+      [c["cierreFase"] for c in de1] == [False] * 7 + [True] * 4 + [False] * 7 + [True] * 4 + [False] * 2)
+check("apertura: una liga de una sola fase no se evalúa",
+      all(c["cierreApertura"] is None for c in ct.casos(ap, nvl, fases={"281-2024": []})))
+check("apertura: Europa no entra", all(c["cierreApertura"] is None for c in ct.casos(
+    [{**f, "ligaId": 144} for f in ap], nvl, fases={"144-2024": fases["281-2024"]})))
+check("apertura: la fase a medias de una temporada abierta no se evalúa",
+      all(c["cierreFase"] is None for c in ct.casos(ap[:-2], nvl, {(281, 2024)}, fases={
+          "281-2024": fases["281-2024"][:2]}) if c["fecha"] >= "2024-04-18"))
+mal = {"281-2024": [["Apertura", {str(t): 10 for t in eq}], ["Clausura", {str(t): 11 for t in eq}]]}
+check("apertura: si los partidos no calzan con las fases, sin fase",
+      all(not c["cierreApertura"] for c in ct.casos(ap, nvl, fases=mal)))
+upa = ct.casos([{**f, "ligaId": 268} for f in ap[:-2]], nvl, fases={})
+check("apertura: la liga que ES el Apertura cuenta su cierre", sum(1 for c in upa if c["team"] == 1 and c["cierreApertura"]) == 4)
+
+# quién no se juega nada: la tabla de ANTES del partido
+pts = {1: 60, 2: 44, 3: 43, 4: 42, 5: 41, 6: 40, 7: 39, 8: 30, 9: 19, 10: 18, 11: 17, 12: 3}
+jug = {t: 20 for t in pts}
+tot = {t: 22 for t in pts}
+check("nada: el campeón", ct._nada(pts, jug, tot, 1, 7) is True)
+check("nada: el descendido", ct._nada(pts, jug, tot, 12, 7) is True)
+check("nada: el del medio sin cupo y a salvo", ct._nada(pts, jug, tot, 8, 7) is True)
+check("nada: el que pelea el cupo no", ct._nada(pts, jug, tot, 6, 7) is False)
+check("nada: el que pelea el descenso no", ct._nada(pts, jug, tot, 10, 7) is False)
+check("nada: con la temporada por delante, nadie", not any(ct._nada(pts, {t: 2 for t in pts}, tot, t, 7) for t in pts))
+tu = liga(39, 2024, eq, 22, date(2024, 2, 1))
+ct_u = ct.casos(tu, nvl, fases={"39-2024": []})
+check("nada: en la tabla única se evalúa, y la primera fecha nunca marca",
+      all(c["favNada"] is not None for c in ct_u) and not any(c["favNada"] for c in ct_u if c["jugados"] == 0))
+check("nada: sin las fases no se evalúa", all(c["favNada"] is None for c in ct.casos(tu, nvl)))
+check("nada: la liga con fases no se evalúa", all(c["favNada"] is None for c in ca))
+
+# torneos internacionales: 4 días antes o después, entre los que juegan uno ese año
+inter = [{"id": 1, "fecha": "2024-02-11T20:00:00Z", "ligaId": 2, "temporada": 2024, "local": 1, "visita": 999,
+          "golesLocal": 1, "golesVisita": 0}]
+ci = {c["fecha"]: c for c in ct.casos(tu, nvl, internacionales=inter) if c["team"] == 1}
+check("internacional: el de liga 3 días antes marca «antes»", ci["2024-02-08"]["favAntesInt"] and not ci["2024-02-08"]["favTrasInt"])
+check("internacional: el de liga 4 días después marca «tras»", ci["2024-02-15"]["favTrasInt"] and not ci["2024-02-15"]["favAntesInt"])
+check("internacional: lejos no marca", ci["2024-02-29"]["favAntesInt"] is False and ci["2024-02-29"]["favTrasInt"] is False)
+otro = [c for c in ct.casos(tu, nvl, internacionales=inter) if c["team"] == 2]
+check("internacional: el que no juega torneos ese año no se evalúa", otro and all(c["favAntesInt"] is None for c in otro))
+check("internacional: sin los partidos internacionales no se evalúa", all(c["favAntesInt"] is None for c in ct_u))
+
 print(f"\n{'TODO OK' if not fallos else f'{fallos} FALLA(S)'}")
 sys.exit(1 if fallos else 0)

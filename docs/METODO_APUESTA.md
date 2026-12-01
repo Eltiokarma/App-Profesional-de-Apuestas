@@ -1213,13 +1213,86 @@ IC por bootstrap de equipos. Las señales se escribieron antes de correr.
   1 de cada 8 tropiezos: es un aviso chico, no un filtro.
 - **Tras un parón el favorito gana más**, no menos: no es motivo para no entrar.
 
-**Lo que no midió**: quién ya no se juega nada (pide la tabla al día en cada
-formato de liga); el cierre del Apertura donde comparte liga y temporada con
-el Clausura (Perú, Colombia, México); la cuota, que no hay hacia atrás; y las
-temporadas abiertas (las 20 de 2026 en curso no entran al cierre: el cierre de
-este año se mide cuando terminen). No entra a ningún skill ni a ninguna serie:
-el arranque se vuelve a mirar en febrero de 2027, con el torneo empezando, y
-ahí se decide si va de alerta por fecha.
+### Segunda tanda: quién no se juega nada, el Apertura y los torneos internacionales
+
+El usuario, el mismo día: «mide los que ya no se juegan nada, los cierres de
+apertura… también la ocurrencia de torneos internacionales». Mismos partidos,
+definiciones escritas antes de correr (en el encabezado del script): la fase de
+cada partido sale de `/ligas/{id}` y `/standings?fase=`; «nada» es matemático,
+con la tabla de antes del partido, en las ligas de tabla única (ya campeón, ya
+descendido, o sin alcanzar el último cupo ni ser alcanzado por los tres
+últimos); y el torneo internacional (Champions, Europa League, Conference,
+Libertadores, Sudamericana; 7.698 partidos) a 4 días o menos, contra los
+partidos de liga de esos mismos equipos sin uno cerca.
+
+| señal | con la señal | falla con / sin | diferencia (IC 95 %) | ¿se repite? |
+|---|---|---|---|---|
+| últimas 4 fechas del Apertura | 752 (12,0 %) | 53,3 / 53,3 % | +0,0 (−3,3 a +3,5) | no separa |
+| últimas 4 de cualquier fase larga | 1.523 (22,1 %) | 51,9 / 53,4 % | −1,4 (−4,3 a +1,4) | no separa |
+| el favorito ya no se juega nada | 159 (2,0 %) | 56,0 / 50,1 % | +5,8 (−1,6 a +13,5) | no separa; Europa +10,5 (+0,5 a +19,3, 100) |
+| **el favorito nada y el rival sí** | 95 (1,2 %) | 62,1 / 50,1 % | **+12,5 (+3,6 a +21,8)** | separa; mitades +17,0 y +8,0 (la segunda no separa); Europa +19,9 (55), Sudamérica +2,6 (40) |
+| el rival ya no se juega nada | 317 (4,0 %) | 38,2 / 50,8 % | −11,8 (−18,0 a −6,5) | al revés y se repite: el favorito gana MÁS |
+| el favorito juega internacional en 4 días | 1.956 (15,2 %) | 38,7 / 44,3 % | −4,7 (−7,6 a −1,7) | al revés (Europa −5,9); Sudamérica +3,9 (−0,7 a +8,5), no separa |
+| el favorito jugó internacional hace 4 días | 2.376 (18,5 %) | 42,0 / 43,8 % | −1,1 (−3,8 a +1,5) | no separa |
+| el rival tiene internacional cerca | 1.120 (19,9 %) | 57,1 / 56,8 % | −0,0 (−3,3 a +3,1) | no separa |
+
+- **El cierre del Apertura no avisa**, igual que el cierre del año.
+- **El favorito que ya no se juega nada contra uno que sí** es el único aviso
+  de cuándo no apostar que salió de las dos tandas: no gana 62 % contra 50 %.
+  Son 95 partidos en 5 años (1 de cada 80 favoritos, caza el 1,5 % de los
+  tropiezos), casi todo en Europa, y la segunda mitad sola no separa: es una
+  pista para mirar a mano en las últimas fechas, no una regla.
+- **El rival que ya no se juega nada** hace ganar más al favorito (62 % contra
+  49 %), en las dos mitades y en las dos regiones.
+- **Los torneos internacionales no le bajan la victoria al favorito** en su
+  liga: en Europa gana más antes de jugar uno; en Sudamérica hay un indicio al
+  revés (+3,9) que no llega a separar.
+
+### Entonces, ¿por qué cae la curva? El favorito de la casa en todo el padrón
+
+El usuario: «si no es por fecha, es sorprendente que lo veamos gráficamente…
+no es una caída de nuestro modelo, es una caída de la gráfica en general».
+Para verlo sin los partes (el usuario pidió no bajarlos todavía): 1 unidad al
+favorito de la casa en TODOS los partidos del padrón con cuota 1X2 guardada
+(2.104 partidos, 02/09 → 30/11/2026: ligas nacionales, torneos internacionales
+de clubes y selecciones; corrida suelta, no está en el repo).
+
+| período | partidos | gana el favorito | empata | plana |
+|---|---|---|---|---|
+| 02/09-27/10 | 1.167 | 55,2 % | 22,5 % | −9,6 u |
+| **28/10-07/11** | 387 | **59,9 %** | 19,1 % | **+34,5 u** |
+| 08/11-20/11 | 204 | 56,4 % | 27,9 % | −4,5 u |
+| 21/11-30/11 | 346 | 55,2 % | 22,0 % | −14,3 u |
+
+- **Lo raro fueron los 11 días del arranque, no la caída.** El favorito de la
+  casa gana el 55-56 % en todos los tramos desde septiembre menos uno: del
+  28/10 al 07/11 ganó el 60 %. La Simulación cuenta desde el 28/10: empezó
+  justo en la mejor racha del favorito en tres meses, en todo el padrón y no
+  solo en lo que analizamos. Con el favorito por nivel sale lo mismo (55,5 % en
+  esos días de 2026, contra 46-55 % en los mismos días de 2022-2025).
+- **Desde el 08/11 el favorito gana lo de siempre** (55-56 %). Con eso, 1
+  unidad plana pierde de a poco —la cuota trae un margen medio del 7 %—: la
+  curva baja sin que el favorito esté fallando más que en septiembre y octubre.
+- **Dónde bajó más**: Sudamérica del 08/11 al 20/11 (el favorito ganó 47,4 % y
+  empató 34,7 %, 95 partidos; del 21/11 al 30/11, 51,4 %) y México (14 de 20
+  sin ganar, muy pocos). En Europa siguió ganando (62,7 % y 56,2 %). El
+  favorito LOCAL bajó (55,0 % y 53,7 %, contra 60,1 % en la racha) y el
+  visitante no (58,7 % y 58,1 %). El tramo de 60 %+ de la casa aguantó hasta el
+  20/11 (81,0 %) y aflojó después (71,3 %).
+- **El noviembre flojo de Sudamérica no es costumbre**: en los mismos días de
+  2022-2025 el favorito por nivel ganó ahí 50,0 · 39,7 · 50,0 · 46,5 %, y en
+  2026, 44,8 %. Está dentro de lo que ya pasaba.
+- Lo que queda sin explicar es por qué lo que analizamos cayó más que el
+  padrón (del 08/11 al 22/11 nuestro elegido ganó 53,1 % contra 56 % de todo el
+  padrón): eso es la mezcla de partidos de la agenda y pide los partes (DEUDA
+  46).
+
+**Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
+promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
+cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
+cuando terminen). No entra a ningún skill ni a ninguna serie: el arranque se
+vuelve a mirar en febrero de 2027, con el torneo empezando, y ahí se decide si
+va de alerta por fecha.
 
 ## Qué falta
 
