@@ -202,5 +202,24 @@ u1 = sorted((c for c in pa if c["team"] == 1), key=lambda c: c["fecha"])
 check("abierta con programados: cuenta lo que queda", [c["restan"] for c in u1][-3:] == [4, 3, 2], [c["restan"] for c in u1])
 check("país: sale del id de la liga", pa[0]["pais"] == "Inglaterra")
 
+# el arranque de cada fase y la fecha FIFA
+check("arranque: las 4 primeras del Apertura y las 4 primeras del Clausura, cada una en su señal",
+      [c["arranqueApertura"] for c in de1] == [True] * 4 + [False] * 20
+      and [c["arranqueClausura"] for c in de1] == [False] * 11 + [True] * 4 + [False] * 9,
+      ([c["arranqueApertura"] for c in de1], [c["arranqueClausura"] for c in de1]))
+sel = [{"id": 1, "fecha": "2024-02-11T20:00:00Z", "ligaId": 32, "temporada": 2024, "local": 900, "visita": 901,
+        "golesLocal": 1, "golesVisita": 0}]
+ff = {c["fecha"]: c["fechaFifa"] for c in ct.casos(tu, nvl, selecciones=sel) if c["team"] == 1}
+check("fecha FIFA: de 4 días antes a 1 después del partido de selecciones",
+      ff["2024-02-08"] and not ff["2024-02-01"] and not ff["2024-02-15"], ff)
+check("fecha FIFA: las selecciones de otra región no cuentan",
+      not any(c["fechaFifa"] for c in ct.casos(tu, nvl, selecciones=[{**sel[0], "ligaId": 34}])))
+check("fecha FIFA: el Mundial cuenta para todas", any(c["fechaFifa"] for c in ct.casos(tu, nvl, selecciones=[{**sel[0], "ligaId": 1}])))
+check("fecha FIFA: sin los partidos de selecciones no se evalúa", all(c["fechaFifa"] is None for c in ct_u))
+m = ct.SENALES["mercadoEuropa"][0]
+check("mercado de Europa: enero y agosto sí, octubre no, y fuera de Europa no se evalúa",
+      m({"region": "Europa", "fecha": "2024-01-20"}) and m({"region": "Europa", "fecha": "2024-08-15"})
+      and m({"region": "Europa", "fecha": "2024-10-15"}) is False and m({"region": "Sudamérica", "fecha": "2024-01-20"}) is None)
+
 print(f"\n{'TODO OK' if not fallos else f'{fallos} FALLA(S)'}")
 sys.exit(1 if fallos else 0)

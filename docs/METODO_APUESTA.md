@@ -1345,6 +1345,46 @@ no avisa. Los partidos de copa en sí no entran (están fuera de la Simulación)
 todavía a ningún skill ni serie: se vuelve a medir con el cierre de 2026
 terminado y con la cuota guardada, y ahí lo decide el usuario (DEUDA 46).
 
+### Cuarta tanda: la fecha FIFA, el arranque de cada fase y el mercado de pases
+
+El usuario, el mismo día: «habría que considerar cuando se convocan jugadores
+titulares a la selección», «tanto en el inicio y cierre hay variabilidad,
+¿tanto en clausura como apertura? yo diría que se puede asociar a cuando hay
+mercado de traspasos», «la gráfica de ganar local no es constante» y
+«deberíamos ajustar nuestro skill a regiones… analizar burbujas de todos los
+tipos para cada uno». Definiciones escritas antes de correr: fecha FIFA = hay
+partido de las selecciones de la región (2.465 partidos de eliminatorias,
+copas continentales, Nations League y Mundial) entre 4 días después y 1 día
+antes del partido de liga; arranque = primeras 4 fechas de la fase; mercado de
+Europa = del 01/01 al 02/02 y del 01/07 al 02/09 (de memoria, aproximado).
+
+| señal | con la señal | gana con / sin | diferencia en «no gana» (IC 95 %) | ¿se repite? |
+|---|---|---|---|---|
+| **primeras 4 fechas del Apertura** | 760 | 40,0 / 47,6 % | **+8,0 (+4,3 a +12,0)** | **sí**: los 5 años, 9 ligas de 9; muy favorito +10,1 |
+| primeras 4 fechas del Clausura | 694 | 47,8 / 47,2 % | −0,6 (−4,0 a +2,8) | no separa |
+| últimas 4 fechas del Apertura | 773 | 46,2 / 46,7 % | +0,6 (−2,9 a +3,9) | no separa |
+| liga en fecha FIFA | 1.390 | 47,3 / 50,4 % | +2,2 (−0,4 a +5,0) | no separa; **muy favorito +4,9 (+1,1 a +8,9)**, 50,9 contra 56,2 %, con más empates (28,3 contra 22,7 %) |
+| Europa con el mercado abierto | 2.139 | 54,3 / 54,8 % | +0,6 (−2,2 a +3,8) | no separa |
+
+- **El arranque que pesa es el del año, no el de cada torneo.** En el Apertura
+  el favorito gana 40 % contra 48 %; en el Clausura, lo mismo que siempre. Va
+  con la idea del mercado de pases grande (el de comienzo de año, tras el
+  receso largo), no con el de mitad de año; y en Europa el mercado abierto no
+  mueve nada. Por país: Colombia +12,3, Ecuador +10,7, Perú +8,1, Paraguay
+  +6,0, Uruguay +5,0, Argentina +3,8, México +3,8.
+- **La fecha FIFA le baja la victoria al muy favorito** (el que más convocados
+  pierde): gana 5 puntos menos y empata más. En el favorito común no separa.
+  Es por fechas, no por convocados contados: quién falta de verdad está en el
+  parte (bloque F), no acá.
+- **El favorito no gana siempre lo mismo.** Mes a mes, en 5 años, la victoria
+  del favorito por nivel varía 1,5 veces lo que daría la suerte sola (p 0,005;
+  Europa 2,1 y Sudamérica 2,4), y parte de eso es la mezcla de ligas de cada
+  mes. Con el favorito local solo no se distingue de la suerte (1,14; p 0,23).
+- **Burbujas por región**: hoy solo el reventón total corta por liga
+  (`backtest_burbuja` y `separacionLiga`); las otras familias (doble
+  oportunidad, márgenes, goles) y el reventón cruzado no. Queda como pendiente
+  con su plan (DEUDA 46).
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide

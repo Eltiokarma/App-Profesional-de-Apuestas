@@ -1529,6 +1529,24 @@ conversación se pierde en la siguiente.
      nacional a 7 días no avisan. **Pendiente**: volver a medir con el cierre
      de 2026 terminado y decidir si «cierre de año en Sudamérica y México»
      entra como alerta por fecha.
+   - **Cuarta tanda**: las primeras 4 fechas del Apertura separan y se
+     repiten (el favorito gana 40,0 % contra 47,6 %; 5 años, 9 ligas de 9); las
+     del Clausura no; el mercado de Europa abierto no; la liga en fecha FIFA
+     le baja 5 puntos al muy favorito. **Candidatas a alerta por fecha**, a
+     decidir por el usuario: «arranque del año en Sudamérica y México» y
+     «fecha FIFA con muy favorito».
+   - **Skills y burbujas por región** (usuario, 01/12: «deberíamos ajustar
+     nuestro skill a regiones, sea continentes o países, pero tendríamos que
+     analizar burbujas de todos los tipos para cada uno»). Hoy corta por liga
+     solo el reventón total (`backtest_burbuja --padron`, `separacionLiga`).
+     Plan: (1) agregar el corte por región y por país a `backtest_familias`,
+     `backtest_reventon_cruzado` y `backtest_semaforo_burbujas`, con la base
+     de cada región sacada de esa región; (2) correrlos con `--padron` en el
+     servidor (bajar las historias de `/constantes` de 600 equipos por la API
+     pesa cerca de 1 GB); (3) primero por región (Europa, Sudamérica, México)
+     y por país solo donde la región separe, porque por país quedan pocas
+     burbujas de cada tipo; (4) recién con eso, decidir qué cambia en cada
+     skill.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
