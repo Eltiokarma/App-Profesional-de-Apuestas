@@ -750,6 +750,42 @@ check("1371: el partido anterior del DTP es el de la Libertadores, no el 2-2 de 
 check("1371: F2 cuenta el descanso desde el último partido de Nacional (11 días, no 2)",
       _jug._congestion(NAC, "2026-11-10 23:00:00").get("diasDescanso") == 11,
       _jug._congestion(NAC, "2026-11-10 23:00:00"))
+# 1552 (Toluca–Cruz Azul 1653454, ida de semifinal de la Liguilla, 02/12/2026): las
+# amarillas de la fase regular no viajan a la Liguilla; la roja del último partido sí
+_MX, _CRU, _TOL, _OTR = 262, 8801, 8802, 8803
+con.executemany("INSERT INTO fixtures (id, date, status_short, status_long, league_id, league_season, league_round, "
+                "home_team_id, away_team_id) VALUES (?,?,?,'',?,2026,?,?,?)", [
+    (9901, "2026-10-01 02:00:00", "FT", _MX, "Apertura - 14", _CRU, _OTR),
+    (9902, "2026-10-08 02:00:00", "FT", _MX, "Apertura - 15", _OTR, _CRU),
+    (9903, "2026-10-15 02:00:00", "FT", _MX, "Apertura - 16", _CRU, _OTR),
+    (9904, "2026-10-22 02:00:00", "FT", _MX, "Apertura - 17", _OTR, _CRU),
+    (9905, "2026-11-26 02:00:00", "NS", _MX, "Apertura - Quarter-finals", _CRU, _OTR),
+    (9906, "2026-11-27 02:00:00", "FT", _MX, "Apertura - Quarter-finals", _OTR, _CRU),
+    (9907, "2026-11-30 02:00:00", "FT", _MX, "Apertura - Quarter-finals", _CRU, _OTR),
+    (9908, "2026-12-03 02:00:00", "NS", _MX, "Apertura - Semi-finals", _TOL, _CRU)])
+con.executemany("INSERT INTO fixture_eventos (fixture_id, minuto, tipo, detalle, equipo_id, jugador, jugador_id) "
+                "VALUES (?,?,?,?,?,?,?)", [
+    *[(f, 30, "Card", "Yellow Card", _CRU, "G. Piovi", 5552) for f in (9901, 9902, 9903, 9904)],
+    (9904, 80, "Card", "Red Card", _CRU, "J. Rojo", 5553),
+    (9906, 40, "Card", "Yellow Card", _CRU, "Otro", 5554),
+    (9907, 50, "Card", "Yellow Card", _CRU, "G. Piovi", 5552)])
+con.commit()
+_q1552 = sanciones.de_fixture(9908)["b"]
+check("1552: en la semifinal de la Liguilla, Piovi (4 de la fase regular + 1 en cuartos) no está sancionado, "
+      "el conteo es el de la Liguilla y la regla no se afirma",
+      not _q1552["sancionados"]
+      and next(a["amarillas"] for a in _q1552["amarillas"] if a["jugadorId"] == 5552) == 1
+      and _q1552["regla"] is None and "Liguilla" in (_q1552.get("sinRegla") or ""), _q1552)
+# la roja de la última fecha regular suspende el primer partido de la Liguilla
+con.execute("UPDATE fixtures SET status_short='NS' WHERE id IN (9906, 9907)")
+con.execute("UPDATE fixtures SET date='2026-11-25 02:00:00' WHERE id=9905")
+con.commit()
+_r1552 = sanciones.de_fixture(9905)["a"]
+check("1552: la roja del último partido de la fase regular sigue suspendiendo la ida de cuartos",
+      [x["jugadorId"] for x in _r1552["sancionados"]] == [5553] and not _r1552["amarillas"], _r1552)
+check("1552: la fase regular de la Liga MX sigue con «cada 5»",
+      sanciones.es_fase_final(262, "Apertura - Semi-finals") and not sanciones.es_fase_final(262, "Apertura - 17")
+      and not sanciones.es_fase_final(140, "Semi-finals"))
 check("1371: la vuelta de la Copa Perú no es un próximo del calendario de Nacional",
       76 not in {p.get("fixtureId") for p in _cal.calendario_de(NAC, 10)}, _cal.calendario_de(NAC, 10))
 

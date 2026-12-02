@@ -84,6 +84,27 @@ UMBRALES: dict[int, dict] = {
 
 UEFA = {2, 3, 848}
 
+# LA LIGUILLA EMPIEZA DE CERO (02/12/2026, incidencia 1552, Toluca–Cruz Azul
+# 1653454, ida de semifinal: la base sumaba a G. Piovi las amarillas de la fase
+# regular y lo daba suspendido por la 5.ª; El Futbolero (30/11) le contaba 2 en
+# la Liguilla, y jugó). En la Liga MX las amarillas de la fase regular se borran
+# antes de la fase final (Squawka, Clausura 2026; Medio Tiempo sobre el
+# reglamento 2020-21). El umbral DENTRO de la Liguilla no está confirmado en el
+# reglamento oficial (Squawka habla de 3): el conteo viaja y el ciclo no se
+# afirma. Solo las amarillas: la roja del último partido de la fase regular
+# sigue suspendiendo el primero de la Liguilla.
+FASE_FINAL_REINICIA = {
+    262: ("Liga MX: la Liguilla (cuartos, semis y final) arranca el conteo de amarillas de cero; el umbral de "
+          "la fase final no está confirmado: el conteo viaja, el ciclo no se afirma (confirmar en prensa)"),
+}
+_LIGUILLA = re.compile(r"quarter|semi|final", re.I)
+
+
+def es_fase_final(liga: int | None, ronda: str | None) -> bool:
+    """¿La ronda es de la fase final de una liga cuyo conteo de amarillas
+    arranca de cero ahí (`FASE_FINAL_REINICIA`)? 1552."""
+    return liga in FASE_FINAL_REINICIA and bool(_LIGUILLA.search(ronda or ""))
+
 _ROJA = re.compile(r"red card|second yellow|roja", re.I)
 _AMARILLA = re.compile(r"^yellow card$|^amarilla$", re.I)
 
@@ -420,7 +441,16 @@ def del_equipo(team_id: int, fx) -> dict:
     # AMARILLAS ACUMULADAS: solo con la regla de la competición y el conteo completo
     regla = UMBRALES.get(fx["league_id"])
     out["regla"] = regla["regla"] if regla else None
-    if not regla:
+    ronda = fx["league_round"] if "league_round" in fx.keys() else None
+    fase_final = es_fase_final(fx["league_id"], ronda)
+    if fase_final:
+        # 1552: en la Liguilla solo cuentan los partidos de la Liguilla, y sin umbral confirmado
+        previos = [p for p in previos if _LIGUILLA.search(p["league_round"] or "")]
+        ids = [p["id"] for p in previos]
+        regla = None
+        out["regla"] = None
+        out["sinRegla"] = FASE_FINAL_REINICIA[fx["league_id"]]
+    elif not regla:
         # SIN REGLA SE DICE (incidencia 1011, Ligue 1 y Paraguay: 4 y 5 amarillas
         # sin marca): el conteo viaja, el ciclo no se afirma
         out["sinRegla"] = ("sin la regla de amarillas de esta competición en `sanciones.UMBRALES`: el conteo "
@@ -458,6 +488,8 @@ def del_equipo(team_id: int, fx) -> dict:
     if len(cubiertos) < len(ids):
         out["conteoParcial"] = f"{len(cubiertos)} de {len(ids)} partidos de la competición con eventos en la base"
         return out
+    if fase_final:
+        return out   # 1552: sin umbral confirmado en la Liguilla, el ciclo no se afirma
     # EN EL UMBRAL SE DICE SI YA CUMPLIÓ (incidencia 1043, Monterrey: I. Tona
     # con 5 amarillas y suspensión cada 5, fuera de `sancionados` y sin nada
     # que dijera por qué): la amarilla del ciclo en un partido ANTERIOR al
