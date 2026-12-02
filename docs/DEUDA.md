@@ -1589,6 +1589,11 @@ conversación se pierde en la siguiente.
      termina en diciembre; volver a mirar con el Apertura de 2027. Y el
      semáforo solo no separó del 13 al 30/11 (46 % contra 45 %): si en
      diciembre tampoco, se revisa.
+   - **Los casos (02/12)**: medido con el largo de la racha, lo que avisa es
+     cómo viene el RIVAL, no el equipo; con el rival ganando 2+ nuestro
+     elegido no ganó 24 de 41. **Pendiente**: repetirlo con la K (pide el
+     servidor o bajar las historias) y, si el usuario quiere, llevar «el rival
+     viene ganando» a la tabla de cuándo no apostar de la Simulación.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

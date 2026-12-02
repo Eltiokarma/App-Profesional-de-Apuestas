@@ -1578,6 +1578,40 @@ en 60 %+ y se llama «Método verde sin alertas, casa 60 %+, sin cierre
 americano» (misma clave). «Método verde sin alertas fuera del medio» queda como
 estaba, para comparar.
 
+### Los casos: cómo viene el equipo y cómo viene el rival (02/12/2026)
+
+Idea del usuario: mirar cada partido como un caso —el equipo con su burbuja,
+el rival con su nivel «medio categorizado» y con su propia burbuja— y ver en
+cuáles el equipo no gana más de lo normal. Primera medición con el LARGO de la
+racha en vez de la K (corrida suelta, con lo ya bajado; rachas con liga, copa
+nacional y torneo internacional, sin amistosos). Definiciones fijadas antes:
+tipo del equipo por su costumbre de favorito (grande 60 %+, chico bajo 20 %);
+el equipo gana hace rato (3+ victorias), hace poco (1-2), sin racha (viene de
+empatar) o viene perdiendo; el rival más débil, parecido o más fuerte (0,5 de
+nivel); el rival ganando o perdiendo con 2+ seguidos. «Lo normal» es lo que no
+gana ese tipo de equipo ante un rival de esa fuerza y en esa condición.
+
+70.390 casos de equipo-partido en 5 años y 25 ligas; 66 celdas con 150+ casos.
+
+- **Cómo viene el EQUIPO casi no cambia nada** una vez contados su tipo, la
+  fuerza del rival y la localía: entre −2,0 y +1,1 puntos en los tres tipos.
+- **Cómo viene el RIVAL sí**: con el rival perdiendo 2+ seguidos el equipo
+  falla menos (grande −5,8 puntos, chico −3,1, mediano −0,9; las dos mitades);
+  con el rival ganando 2+ falla algo más (+2,2 · +2,3 · +1,5; las dos mitades).
+- El ejemplo del usuario (grande que gana hace rato contra rival más débil sin
+  racha): 880 casos, no gana 35 % contra 36 % normal. No avisa.
+- Celdas que avisan (5+ puntos y 3+ en las dos mitades): 3 de 66, lo que da la
+  casualidad con tantas celdas. Las 6 que van al revés tienen todas al rival
+  perdiendo: eso sí es un patrón.
+
+**Sobre nuestros elegidos** (el grupo de partes, 330 con historia del rival):
+el elegido no gana 59 % (24 de 41) con el rival ganando 2+, 48 % (105 de 219)
+sin racha y 34 % (24 de 70) con el rival perdiendo 2+. Dentro del verde sin
+alertas: 59 % (27) · 42 % (127) · 32 % (44). Marca el 12 % y caza el 16 % de
+los tropiezos. En la primera mitad casi no separó (58 contra 54 %) y en la
+segunda sí (59 contra 40 %): son 41 casos, indicio. No está estandarizado por
+la fuerza del elegido.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
