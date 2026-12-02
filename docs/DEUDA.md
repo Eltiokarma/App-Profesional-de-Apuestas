@@ -1645,6 +1645,17 @@ conversación se pierde en la siguiente.
    cuotas y la ventaja por fuerza (`despuesDelSello`) y el recibo trae el EFE
    de cada equipo (`efe`): tres llamadas menos por parte. Los especialistas
    quedan APAGADOS hasta que el usuario ponga `SAD_ESPECIALISTAS=1`.
+   **Tanda 2, hecha el 02/12**: el expediente del partido
+   (`GET /analisis/cowork/expediente/{id}`, `test_expediente`) junta en una
+   llamada lo que el analista leía en ocho, con las burbujas sin las listas
+   que el análisis no lee (en producción, de 90 KB a unos 13 por equipo); un
+   parte pasa de 14 llamadas a 4. Del prompt del batch y del encargo salieron
+   fechas, números de incidencia, anécdotas y párrafos repetidos (prompt de
+   72.400 a 68.900 caracteres; encargo de 12.500 a 9.500), sin tocar reglas:
+   comprobado que no se perdió ningún campo entre comillas invertidas ni
+   ningún código de alerta. **A mirar en la primera corrida tras publicar**:
+   que cada analista lea su encargo, que los partes lleguen completos y que
+   no suban los rechazos.
    **Orden propuesto**: (1) sin riesgo: sacar los comandos de `CLAUDE.md`,
    encargo por referencia, quitar del batch lo que el encargo ya anula, las
    cuotas en el sello del ciego, el EFE en el recibo, validaciones nuevas en

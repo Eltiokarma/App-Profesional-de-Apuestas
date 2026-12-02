@@ -21,15 +21,15 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   `anthropic-skills:diagnostico-tactico`, `anthropic-skills:sad-analysis`.
   Prensa con WebSearch/WebFetch (cargalos con ToolSearch
   `select:WebSearch,WebFetch`).
-- **Si el encargo dice «equipo con especialista: sí»** (02/12/2026): cargá
+- **Si el encargo dice «equipo con especialista: sí»**: cargá
   además `anthropic-skills:escribidor-escribano` y pasá por él TODA la prosa
   del parte antes de depositarlo (notas, lecturas, porqués, el texto de cada
   bloque): oraciones completas, cada sigla dicha en palabras la primera vez,
   sin relleno. El usuario va a leer ese parte de corrido. No cambia ningún
   número, puntaje ni alerta: solo cómo está escrito. Con «no», no lo cargues
   (cuesta tokens).
-- Orden: **UNA llamada para todo lo de la base: `GET analisis/cowork/expediente/{id}`**
-  (02/12/2026). Trae `antecedentes`, `fixture`, `tde`, `dtp`, `f1`,
+- Orden: **UNA llamada para todo lo de la base: `GET analisis/cowork/expediente/{id}`**.
+  Trae `antecedentes`, `fixture`, `tde`, `dtp`, `f1`,
   `bancoProbable`, `burbujas.local` y `burbujas.visita` (ya con el próximo
   rival) y `prediccion`: son las mismas respuestas de esas rutas. NO las pidas
   por separado, salvo la parte que venga con `error` (ahí sí, por su ruta:
@@ -42,8 +42,8 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   competición, calculados de la base— van en `fuera` con estado baja y
   motivo «sanción» salvo que la prensa diga que juega, y entonces la nota del
   equipo lo dice con la fuente —en una nota de bloque A-E, nunca `notas.F`,
-  que se rechaza (1276)—: si no, SANCION-SIN-DECLARAR) →
-  **el banco: `bancoProbable` del expediente (es UNA lista, 17/11/2026)** —antes del once es «probable» y se escribe así en las ramas del TDE, las vías
+  que se rechaza—: si no, SANCION-SIN-DECLARAR) →
+  **el banco: `bancoProbable` del expediente (es UNA lista)** —antes del once es «probable» y se escribe así en las ramas del TDE, las vías
   del DTP (banco ofensivo), B5 y la palanca de la matriz; con `fuente: hoja` son los
   suplentes reales y ningún titular va de banco; el titular habitual de
   `titularesHabitualesEnElBanco` se nombra primero— →
@@ -52,26 +52,13 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   **EL CIEGO: `POST analisis/cowork/{id}/ciego` con tus DOS LECTURAS
   `{"ganaLocal": 55, "ganaVisita": 20, "porque": "…"}` ANTES de abrir las
   cuotas** (docs/COWORK.md 3-bis; una vez, no se corrige; antes del sello
-  `cuotas/{id}` da 409 y la `ventajaPorFuerza` del TDE viene tapada). Cada
-  lectura es una sola pregunta sobre UN equipo: ¿gana o no gana?, en %
-  (no gana = empate o derrota). No repartís el empate: sale solo, 100 − las
-  dos. Si tus dos lecturas suman más de 100 se cruzan (los dos no pueden
-  ganar): el backend las calza con el empate del motor y el ciego queda
-  `cruzadas` —decí en el `porque` por qué leíste a los dos ganadores—.
-  Antes de escribir los números mirá el ESPEJO que te pasé (tu propio
-  historial, sin la casa): si el tramo de tu lectura del local o del
-  visitante dice `corto`, ese lado viene ganando más de lo que le das; si
-  dice `largo`, menos. Es una guía: el número lo pone tu lectura de ESTE
-  partido, y en el `porque` decí en una frase si el espejo te movió y
-  cuánto («espejo: local 40-59 corto, subí 4») → las cuotas y la `ventajaPorFuerza`, que ya vienen en `despuesDelSello` de la respuesta del sello (no las pidas aparte, salvo que traiga `error`) → el JSON del parte
+  `cuotas/{id}` da 409 y la `ventajaPorFuerza` del TDE viene tapada) → las cuotas y la `ventajaPorFuerza`, que ya vienen en `despuesDelSello` de la respuesta del sello (no las pidas aparte, salvo que traiga `error`) → el JSON del parte
   EXACTO al punto 7 (a = local).
   El gap, la μ y el 1X2 del motor (`unXDos`) están en `GET predicciones/{id}`
   (no existe `/estadisticas/gap`; μ son puntos: nunca un Poisson sobre μ;
   si el servidor todavía no trae `unXDos`, se calcula con
   `backend/analisis/unxdos_motor.probabilidades(μ_local, μ_visita)` —la misma
-  función— y se dice en `pronostico.motor`); P1a del TDE ya viene calculado en `tde/{id}`, y también `referencias.ventajaPorFuerza` (17/11/2026: la rama de ventaja la cita; el número del desenlace lo pone la fuerza). El
-  `desde` del DT con `desdeConfirmar: true` NO es dato: la llegada sale de
-  prensa o va vacía. Una ventana del TDE que cambia según quién marque va
+  función— y se dice en `pronostico.motor`); P1a del TDE ya viene calculado en `tde/{id}`, y también `referencias.ventajaPorFuerza` (la rama de ventaja la cita; el número del desenlace lo pone la fuerza). Una ventana del TDE que cambia según quién marque va
   en la rama: `reasignacion.siMarcaPrimero.ventana`, RELATIVA al gol que la
   abre como pide el TDE v0.1.21 («desde el gol +15»: el veredicto la cobra
   desde el minuto de ese gol) o en minutos de reloj («60-75'»); una ventana
@@ -79,13 +66,13 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   a la cadena UNA vez: re-depositar no la pisa (anti-hindsight). Las bajas
   de la base (`jugador_bajas`) pueden ser viejas: manda el parte médico de
   esta semana.
-- Lo que dejaron las autopsias del 11/10 y ya es campo: `reasignacion` en
+- `reasignacion` en
   CADA bloque del TDE con las dos ramas (`siMarcaPrimero`,
   `siRecibePrimero`); la ventana de una echada condicionada a ir ganando se
   ancla al minuto de la ventaja, no al reloj; COLAPSO EN CASCADA solo si el
   rival con D3 superior va a seguir atacando; la posesión y el rest defense
   valen contra ESTE rival y con ESTE once.
-- **La espina de la burbuja** (`lecturaSad.espina`, desde el 14/10): por
+- **La espina de la burbuja** (`lecturaSad.espina`): por
   equipo, adónde va su K TOTAL después de este partido —`positiva` (crece:
   gana) · `cero` (se reinicia: empata) · `negativa` (pierde); sin lectura
   propia, la del 1X2 con `"guia": "pronostico"` (sad v4.4: `neutra` salió)—, con
@@ -95,7 +82,7 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   burbujas (si no, el recibo avisa `ensayo.espina`). Si el equipo es otro en casa que afuera, leé la K
   de la condición de hoy (`familias.local` / `familias.visita`) y declaralo
   con `"guia": "condicion"`.
-- **La espina empieza en la tarjeta** (desde el 19/10): cada familia de
+- **La espina empieza en la tarjeta**: cada familia de
   `/burbujas` trae `espinaTarjeta` (la espina que da la tarjeta sola, `fuerte`
   o `debil`) y `GET /analisis/cowork/espina/calibracion` dice cuánto acierta y
   quién gana cuando el analista la contradice. La calibración te llega en el
@@ -110,38 +97,13 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   el `porque` empieza «contra el riesgo X porque…» y el ensayo lo nombra.
   El riesgo es de la burbuja: con racha negativa, ALTO = que reviente,
   o sea que el equipo deje de perder.
-- **Las otras burbujas** (`otrasFamilias` en `/burbujas`, desde el 17/10):
-  doble oportunidad, márgenes y goles ya contados en `lineas[]`. Narrativa:
-  su largo y su récord NO predicen el partido siguiente y en el récord se
-  sostienen, no revientan (REVENTON §15). Pero una GRANDE en su récord
-  (`cuidado`, alerta FAMILIA-RECORD) es CUIDADO con la carga, como K-EXTREMO:
-  nombrala en el ensayo y en el falsador. El
-  `perfilDc` (no pierde / no gana en la condición de hoy) SÍ agrega al 1X2
-  del motor (§15.1): miralo antes de fijar las probabilidades y contalo en el
-  párrafo de las burbujas del ensayo. Sin copiar números.
-- **¿Entrarías?** (21/11/2026, sad-analysis v4.8, 6-F): `pronostico.entrar`
-  con tu juicio del partido (entraria · dudo · noEntraria), y con dudo o
-  noEntraria, un motivo de la lista cerrada y el hecho de este partido. No
-  mueve el número; el recibo lo pide si falta.
-- **La matriz de escenarios va estructurada en `matriz`** (desde el 15/10):
-  por equipo, `ganar` / `empatar` / `perder` con las filas del skill y la
-  `probabilidad` estimada de cada escenario, que tiene que cuadrar con tu 1X2
-  (el recibo avisa en `matrizVsPronostico`).
-- **El pronóstico va en DOS LECTURAS** (24/11/2026): `pronostico.lecturas
+- **El pronóstico va en DOS LECTURAS**: `pronostico.lecturas
   {"ganaLocal": 52, "ganaVisita": 21}` —el % de que gane ESE equipo, cada
   uno por su lado— y el backend arma `pronostico.probabilidades` (empate =
   100 − las dos; si se cruzan, el del motor). No mandes `probabilidades`.
   Es cómo puede darse el partido: no olvides la pelota parada ni el gatillo
   del que pierde. Ya no va como documento.
-- **Goles acotados antes del marcador** (30/10/2026): `golesAcotados` de
-  `/burbujas?proximo={id}` de los dos equipos da el intervalo de dos goles de
-  cada uno y el marcador acotado (REVENTON §17, acierta lo que promete). El
-  marcador declarado va dentro, o la lectura dice qué hecho de este partido
-  lo saca, y entonces el falsador nombra la vía de gol que lo saca (sad-analysis
-  v4.3, 3.5 y 6-C). No mueve el 1X2. Es lectura, no apuesta.
-- **Quién pasó una llave NO se deduce del marcador** (29/10/2026, incidencia
-  774: Palmeiras pasó a la final de la Libertadores por penales y un parte lo
-  dio por eliminado, con el D3, el C4 y el ensayo encima). Un partido de
+- **Quién pasó una llave NO se deduce del marcador**. Un partido de
   copa que se fue a penales o a la vuelta de una llave: lo dice `eliminatoria`
   de `GET fixtures/{id}/ficha` (`avanzaLado`, `penales`, `global`) y el
   título del evento del timeline («Derrota 0-1 ante X · PASA por penales
@@ -157,9 +119,7 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   `notas` del bloque o en la lectura, NO como alerta con un código inventado:
   un código nuevo no lo cuenta nadie y ensucia la tira. En la corrida del
   13/10 aparecieron cuatro (DT-SUSPENDIDO, PLANTEL-DESMANTELADO, DC-TRAMPA,
-  BAJA-ORGANIZADOR). Un DT suspendido o ausente, además, va en
-  `dt.banco` con su fuente (ver `docs/COWORK.md`): sin eso el caso cae en
-  cuarentena automática cuando la ficha trae al reemplazo en el banco.
+  BAJA-ORGANIZADOR).
 - `POST $B/analisis/cowork` y LEÉ EL RECIBO ENTERO: `rechazos`, `faltan`,
   `perdido`, `ladosTde`, `discrepancias`. Con algo ahí: `GET` → corregir →
   `POST` del cuerpo entero (el POST reemplaza). La `cadena` se conserva del
