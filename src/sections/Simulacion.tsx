@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ApuestaSimulada, EstrategiaClave, EstrategiaSimulada, FrenoTramo, GrupoAlerta, GrupoSemaforo, Resultado1x2, ResumenAlerta, ResumenCiego, ResumenCostumbre, ResumenMarcador, ResumenMedio, ResumenSemaforo, SimulacionResumen, TablaCostumbre, TrasFallos } from '../api/types'
+import type { ApuestaSimulada, EstrategiaClave, EstrategiaSimulada, FrenoTramo, GrupoAlerta, GrupoSemaforo, Resultado1x2, ResumenAlerta, ResumenCiego, ResumenCierre, ResumenCostumbre, ResumenMarcador, ResumenMedio, ResumenSemaforo, SimulacionResumen, TablaCierre, TablaCostumbre, TrasFallos } from '../api/types'
 import { SemaforoChip } from '../components/SemaforoChip'
 import { getDataSource } from '../services/datasource'
 import { useAsync } from '../services/useAsync'
@@ -36,6 +36,7 @@ const COLOR: Record<Exclude<EstrategiaClave, 'kellyMedio' | 'kellyCuarto'>, stri
   // …y sin las dos alertas del verde sin alertas (DESCONFIAR y la burbuja en riesgo alto), sin el color
   metodo55SinAlertas: 'var(--sim-metodo-55-sin-alertas)',
   planaSinOcasional: 'var(--sim-plana-sin-ocasional)', planaHabitual: 'var(--sim-plana-habitual)',
+  metodoVerdeSinAlertasFueraMedioSinCierre: 'var(--sim-verde-sin-cierre)',
   // la primera serie de goles (25/11/2026): más de 2,5 con la casa en 60 %+, sin parejo ni equipos flojos
   golesMas25: 'var(--sim-goles-mas25)',
 }
@@ -44,7 +45,7 @@ const SKILL_CORTO: [string, string][] = [
   ['sad-analysis', 'sad'], ['efe-clasificador', 'EFE'], ['teorema-del-echado', 'TDE'], ['diagnostico-tactico', 'DTP'],
 ]
 const CORTO: Record<EstrategiaClave, string> = {
-  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+',
+  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', metodoVerdeSinAlertasFueraMedioSinCierre: '🟢 s/alertas s/medio s/cierre', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+',
 }
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
@@ -193,7 +194,7 @@ function ErrorSimulacion({ mensaje, recargar }: { mensaje: string; recargar: () 
 }
 
 function estrategiasVisibles(kelly: Kelly, claves: string[]): { clave: EstrategiaClave; color: string }[] {
-  const orden: EstrategiaClave[] = ['metodo55', 'metodo55SinAlertas', 'golesMas25', 'proporcional', 'metodoVerde', 'metodoVerdeSinAlertas', 'metodoVerdeSinAlertasFueraMedio',
+  const orden: EstrategiaClave[] = ['metodo55', 'metodo55SinAlertas', 'golesMas25', 'proporcional', 'metodoVerde', 'metodoVerdeSinAlertas', 'metodoVerdeSinAlertasFueraMedio', 'metodoVerdeSinAlertasFueraMedioSinCierre',
     'metodoFueraMedio', 'plana', 'plana60', 'planaSinOcasional', 'planaHabitual', kelly, 'martingala', 'martingalaCuidada', 'martingalaCuidadaSinAlertas',
     'martingala60', 'martingala60Ajustada', 'martingalaFueraMedio', 'mixtaFueraMedio', 'ganarFijo', 'ganarFijoSinAlertas']
   return orden.filter((clave) => claves.includes(clave)).map((clave) => ({
@@ -250,6 +251,7 @@ function ResumenSimulacion({ d, kelly, setKelly, isMobile }: { d: SimulacionResu
       {d.semaforo && <TablaSemaforo r={d.semaforo} isMobile={isMobile} />}
 
       {d.medio && <TablaMedio r={d.medio} isMobile={isMobile} />}
+      {d.cierreTorneo && <TablaCierreTorneo r={d.cierreTorneo} isMobile={isMobile} />}
       {d.costumbre && <TablaCostumbreFavorito r={d.costumbre} isMobile={isMobile} />}
 
       {d.marcador && <TablaMarcador r={d.marcador} isMobile={isMobile} />}
@@ -1094,7 +1096,8 @@ function EstrategiasDePartido({ a, kelly }: { a: ApuestaSimulada; kelly: Kelly }
                       ? 'no apuesta: toda la banca está en juego en otros partidos'
                       : ['proporcional', 'metodoVerde', 'metodoFueraMedio', 'martingalaFueraMedio', 'martingalaCuidada', 'mixtaFueraMedio', 'ganarFijo',
                           'metodoVerdeSinAlertas', 'metodoVerdeSinAlertasFueraMedio', 'martingalaCuidadaSinAlertas', 'ganarFijoSinAlertas',
-                          'metodo55', 'metodo55SinAlertas', 'golesMas25', 'planaSinOcasional', 'planaHabitual'].includes(v.clave) ? `no apuesta: ${r.motivo}`
+                          'metodo55', 'metodo55SinAlertas', 'golesMas25', 'planaSinOcasional', 'planaHabitual',
+                          'metodoVerdeSinAlertasFueraMedioSinCierre'].includes(v.clave) ? `no apuesta: ${r.motivo}`
                       : v.clave === 'plana60' || v.clave === 'martingala60' || v.clave === 'martingala60Ajustada' ? `no apuesta: el elegido tiene ${num(a.probabilidades[a.elegido], 0)} %, bajo el 60 %`
                       : v.clave.startsWith('kelly') ? `no apuesta: sin ventaja (mejor f* ${signo(100 * a.kelly.fraccion, 1)} % en ${RES[a.kelly.seleccion]})` : 'no apuesta: banca en cero'}
                   </span>
@@ -1146,6 +1149,45 @@ function TablaCostumbreFavorito({ r, isMobile }: { r: ResumenCostumbre; isMobile
                 <td style={{ ...celda, textAlign: 'left' }}>sin número</td>
                 <td style={celda}>{t.sinNumero}</td><td style={celda}></td><td style={celda}></td>
               </tr>
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </div>
+  )
+}
+
+/** El cierre de torneo en Sudamérica y México (02/12/2026): señal de NO apostar, con ella contra sin ella. */
+function TablaCierreTorneo({ r, isMobile }: { r: ResumenCierre; isMobile: boolean }) {
+  const celda: React.CSSProperties = { padding: '5px 6px', textAlign: 'right' }
+  const noGana = (g: TablaCierre['enCierre']) => (g.n ? `${g.n - g.aciertos} de ${g.n} · ${num(100 * (1 - (g.tasa ?? 0)), 1)} %` : '—')
+  const bloques: [string, TablaCierre][] = [[`desde el ${fecha(r.desde).split(' ').slice(0, 2).join(' ')} (cuenta)`, r.nuevo], ['todo lo simulado', r.todo]]
+  const filas: [string, keyof TablaCierre][] = [[`en cierre · le quedan ${r.fechas} partidos o menos`, 'enCierre'], ['esas ligas, fuera del cierre', 'fueraDelCierre'], ['el resto de ligas', 'otrasLigas']]
+  return (
+    <div style={{ ...tarjeta, marginTop: 12 }}>
+      <div style={{ ...rotulo, marginBottom: 4 }}>Cuándo no apostar · cierre de torneo en Sudamérica y México</div>
+      <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 8, lineHeight: 1.45 }}>
+        Cuántas veces NO gana nuestro elegido cuando a su equipo le quedan {r.fechas} partidos o menos de su torneo, contra las mismas ligas
+        fuera del cierre. Del 13/11 al 30/11, dentro de la mejor serie, no ganó 1 de cada 2 en esas ligas y 1 de cada 4 en el resto. La
+        regla salió de esos partidos: vale lo que pase desde la fecha de arriba. Una serie la sigue: la mejor, sin el cierre.
+      </div>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ borderCollapse: 'collapse', width: '100%', font: isMobile ? '500 10px var(--mono)' : '500 11px var(--mono)', color: 'var(--t2)', fontVariantNumeric: 'tabular-nums' }}>
+          <thead>
+            <tr style={{ color: 'var(--t3)' }}>
+              <th style={{ ...celda, textAlign: 'left', fontWeight: 600 }}>el elegido</th>
+              <th style={{ ...celda, fontWeight: 600 }}>no gana</th>
+            </tr>
+          </thead>
+          {bloques.map(([titulo, t]) => (
+            <tbody key={titulo}>
+              <tr><td colSpan={2} style={{ ...celda, textAlign: 'left', paddingTop: 9, font: '700 9.5px var(--mono)', color: 'var(--t3)', letterSpacing: '.4px' }}>{titulo.toUpperCase()}</td></tr>
+              {filas.map(([nombre, k]) => (
+                <tr key={k} style={{ borderTop: '1px solid var(--line)' }}>
+                  <td style={{ ...celda, textAlign: 'left' }}>{nombre}</td>
+                  <td style={celda}>{noGana(t[k])}</td>
+                </tr>
+              ))}
             </tbody>
           ))}
         </table>

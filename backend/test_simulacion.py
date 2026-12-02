@@ -185,7 +185,7 @@ for _sk, _antes, _despues in (("sad-analysis", "v4.4", "v4.5"), ("teorema-del-ec
 
 # 8) el armado desde la base corre sobre la demo (sin partes desde el 28/10: vacío, no un error)
 out = sim.simulacion()
-check("simulacion() responde con las veinticuatro estrategias (las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 24, out.keys())
+check("simulacion() responde con las veinticinco estrategias (las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 25, out.keys())
 check("simulacion() trae desde y nota", out["desde"] == sim.DESDE and out["nota"])
 
 # 9) de punta a punta: un parte de verdad en la base, depositado antes del pitazo
@@ -912,6 +912,28 @@ check("costumbre: «nuevo» cuenta solo desde el 02/12",
       sum(x["n"] for x in _rc["nuevo"]["bandas"]) == 3 and _rc["desde"] == sim.COSTUMBRE_DESDE, _rc["nuevo"])
 _emp = sim.simular([{**_cos(9, 3, 0.75), "probabilidades": {"local": 30, "empate": 40, "visita": 30}}])
 check("costumbre: con el empate elegido no hay número", _emp["apuestas"][0]["costumbre"]["elegido"] is None)
+
+# el cierre de torneo en Sudamérica y México (02/12/2026): señal de no apostar
+def _ci(fid, dia, quedan, resultado="local"):
+    return {"fixtureId": fid, "pitazo": f"2026-12-0{dia} 20:00:00", "probabilidades": {"local": 68, "empate": 20, "visita": 12},
+            "cuotas": {"local": 1.4, "empate": 4.6, "visita": 8.0}, "resultado": resultado, "semaforo": {"estado": "confirma"},
+            "cierre": None if quedan is None else {"local": quedan, "visita": 9}}
+
+
+_oi = sim.simular([_ci(1, 3, 2, "empate"), _ci(2, 4, 5), _ci(3, 5, None), _ci(4, 1, 0)])
+_pi = {a["fixtureId"]: a for a in _oi["apuestas"]}
+check("cierre: cada apuesta dice lo que le queda al elegido y si está en cierre",
+      _pi[1]["cierreTorneo"] == {"restan": 2, "activo": True} and _pi[2]["cierreTorneo"] == {"restan": 5, "activo": False}
+      and _pi[3]["cierreTorneo"] == {"restan": None, "activo": False}, _pi[1]["cierreTorneo"])
+_k = "metodoVerdeSinAlertasFueraMedioSinCierre"
+check("cierre: la serie nueva no apuesta en cierre y sí fuera de él y en el resto de ligas",
+      _pi[1]["porEstrategia"][_k]["monto"] == 0 and "cierre de torneo" in _pi[1]["porEstrategia"][_k]["motivo"]
+      and _pi[2]["porEstrategia"][_k]["monto"] > 0 and _pi[3]["porEstrategia"][_k]["monto"] > 0
+      and _pi[1]["porEstrategia"]["metodoVerdeSinAlertasFueraMedio"]["monto"] > 0, _pi[1]["porEstrategia"][_k])
+_rt = _oi["cierreTorneo"]
+check("cierre: la tabla separa en cierre, fuera del cierre y el resto, y «nuevo» cuenta desde el 03/12",
+      _rt["todo"]["enCierre"]["n"] == 2 and _rt["todo"]["enCierre"]["aciertos"] == 1 and _rt["todo"]["fueraDelCierre"]["n"] == 1
+      and _rt["todo"]["otrasLigas"]["n"] == 1 and _rt["nuevo"]["enCierre"]["n"] == 1 and _rt["desde"] == sim.CIERRE_DESDE, _rt)
 
 print("\nTODO OK" if not fallas else f"\n{fallas} FALLA(S)")
 sys.exit(1 if fallas else 0)

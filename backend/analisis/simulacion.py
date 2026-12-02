@@ -69,6 +69,7 @@ from threading import Lock
 
 from backend import db as saddb
 from backend.analisis import ciego as _ciego
+from backend.analisis import cierre as _cierre
 from backend.analisis import costumbre as _cost
 from backend.analisis import semaforo as _sem, veredicto as _vered
 from backend.analisis.escala import copas_nacionales
@@ -281,6 +282,12 @@ SIN_ALERTAS_DESDE = "2026-11-25 05:00:00"   # 00:00 de Lima del 25/11/2026
 # con su tabla por bandas, y dos series PLANAS —para leerlas contra el control—: sin el favorito
 # ocasional (bajo 20 %) y solo con el habitual (50 % o más). Los dos cortes salieron de esos 5
 # años: lo que vale es lo que pase desde `COSTUMBRE_DESDE`.
+# EL CIERRE DE TORNEO EN SUDAMÉRICA Y MÉXICO (02/12/2026, usuario: «vamos con eso»): una señal de
+# NO apostar medida sobre nuestro elegido (backend/analisis/cierre.py). En las 372 cerradas del
+# 13/11-30/11, dentro del verde sin alertas fuera del medio el elegido no ganó 50 % en esas ligas
+# (48, casi todas en cierre) y 27 % en el resto (95), en las dos mitades. La serie nueva es la
+# mejor serie sin esas apuestas. La regla salió de esos partidos: vale lo que pase desde `CIERRE_DESDE`.
+CIERRE_DESDE = "2026-12-03 05:00:00"       # 00:00 de Lima del 03/12/2026
 COSTUMBRE_OCASIONAL = 20.0
 COSTUMBRE_HABITUAL = 50.0
 COSTUMBRE_DESDE = "2026-12-02 05:00:00"    # 00:00 de Lima del 02/12/2026
@@ -380,6 +387,10 @@ ESTRATEGIAS = (
     ("metodoVerdeSinAlertasFueraMedio", "Método verde sin alertas fuera del medio",
      f"el método verde sin alertas, y además sin apostar cuando la casa le da al elegido entre {MEDIO[0]:g} % y "
      f"{MEDIO[1]:g} %. La regla salió de los partidos hasta el 24/11: vale lo que pase desde el 25/11"),
+    ("metodoVerdeSinAlertasFueraMedioSinCierre", "Método verde sin alertas fuera del medio, sin cierre americano",
+     f"el método verde sin alertas fuera del medio, y además sin apostar cuando al elegido le quedan "
+     f"{_cierre.CIERRE_FECHAS} partidos o menos de su torneo en una liga de Sudamérica o México. La regla salió de "
+     "los partidos hasta el 30/11: vale lo que pase desde el 03/12"),
     ("martingalaCuidadaSinAlertas", "Martingala cuidada verde sin alertas",
      f"la martingala cuidada ({100 * PROPORCION_CUIDADA:g} % de la banca por ciclo, duplica y corta a "
      f"{CORTE_CUIDADA} derrotas, sin el medio) apostando solo en verde, sin DESCONFIAR y sin la burbuja del "
@@ -400,17 +411,21 @@ _CUIDADAS = ("martingalaCuidada", "martingalaCuidadaSinAlertas")
 _GANAR_FIJO = ("ganarFijo", "ganarFijoSinAlertas")
 # las que no apuestan fuera del verde, con DESCONFIAR ni con la burbuja del elegido en riesgo alto
 _SIN_ALERTAS = ("metodoVerdeSinAlertas", "metodoVerdeSinAlertasFueraMedio", "martingalaCuidadaSinAlertas",
-                "ganarFijoSinAlertas")
+                "ganarFijoSinAlertas", "metodoVerdeSinAlertasFueraMedioSinCierre")
+# las que no apuestan con el elegido en cierre de torneo de Sudamérica o México
+_SIN_CIERRE = ("metodoVerdeSinAlertasFueraMedioSinCierre",)
 # las que, tras perder, apuestan lo que recupera según la cuota (no duplican)
 _AJUSTADAS = ("martingala60Ajustada", "martingalaFueraMedio")
 # las que no apuestan en el medio (lo que la casa le da al elegido, 45-60 %)
 _FUERA_MEDIO = ("metodoFueraMedio", "martingalaFueraMedio", "martingalaCuidada", "mixtaFueraMedio", "ganarFijo",
-                "metodoVerdeSinAlertasFueraMedio", "martingalaCuidadaSinAlertas", "ganarFijoSinAlertas")
+                "metodoVerdeSinAlertasFueraMedio", "martingalaCuidadaSinAlertas", "ganarFijoSinAlertas",
+                "metodoVerdeSinAlertasFueraMedioSinCierre")
 # las ajustadas que buscan solo una parte de la deuda de la línea en cada apuesta
 _RECUPERA_PARTE = {"martingalaFueraMedio": RECUPERA_FUERA_MEDIO}
 # las series con el freno por tramo (anotan todo partido cerrado del tramo)
 _CON_FRENO = ("proporcional", "metodoVerde", "metodoFueraMedio", "metodoVerdeSinAlertas",
-              "metodoVerdeSinAlertasFueraMedio", "metodo55", "metodo55SinAlertas")
+              "metodoVerdeSinAlertasFueraMedio", "metodo55", "metodo55SinAlertas",
+              "metodoVerdeSinAlertasFueraMedioSinCierre")
 _SOLO_ALTA = ("plana60", "martingala60", "martingala60Ajustada")
 # las planas que miran la costumbre de favorito del elegido: {clave: (corte en %, cómo se llama lo que queda fuera)}
 _COSTUMBRE = {"planaSinOcasional": (COSTUMBRE_OCASIONAL, "favorito ocasional"),
@@ -661,6 +676,25 @@ def resumen_marcador(cerradas: list[dict]) -> dict:
             "criterio": criterio_marcador(nuevo["alineado"], nuevo["resto"]),
             "nota": ("el marcador más probable del modelo de goles (el de la lista de Partidos), con la historia "
                      "anterior al partido: el mismo al minuto 0. Se juzga el win rate; la cuota es información")}
+
+
+def resumen_cierre(cerradas: list[dict]) -> dict:
+    """La señal de no apostar del cierre de torneo: el elegido con ella contra sin ella,
+    en todo lo simulado y desde `CIERRE_DESDE`. «Sin» son los partidos de esas mismas
+    ligas fuera del cierre; el resto del mundo va aparte."""
+    inicio = _utc(CIERRE_DESDE)
+
+    def grupo(fs: list[dict]) -> dict:
+        k = sum(1 for f in fs if f["resultado"] == f["elegido"])
+        return {"n": len(fs), "aciertos": k, "tasa": round(k / len(fs), 4) if fs else None, "intervalo": _wilson(k, len(fs))}
+
+    def tabla(fs: list[dict]) -> dict:
+        ct = lambda f: f.get("cierreTorneo") or {}  # noqa: E731
+        return {"enCierre": grupo([f for f in fs if ct(f).get("activo")]),
+                "fueraDelCierre": grupo([f for f in fs if ct(f).get("restan") is not None and not ct(f).get("activo")]),
+                "otrasLigas": grupo([f for f in fs if ct(f).get("restan") is None])}
+    return {"desde": CIERRE_DESDE, "fechas": _cierre.CIERRE_FECHAS,
+            "todo": tabla(cerradas), "nuevo": tabla([f for f in cerradas if _utc(f["pitazo"]) >= inicio])}
 
 
 def resumen_costumbre(cerradas: list[dict]) -> dict:
@@ -994,6 +1028,11 @@ def _apostar(e: dict, clave: str, fila: dict, t: datetime) -> None:
             fila["porEstrategia"][clave] = {"seleccion": None, "monto": 0.0, "ganancia": None, "banca": None,
                                             "linea": None, "motivo": motivo}
             return
+    if clave in _SIN_CIERRE and (fila.get("cierreTorneo") or {}).get("activo"):
+        fila["porEstrategia"][clave] = {
+            "seleccion": None, "monto": 0.0, "ganancia": None, "banca": None, "linea": None,
+            "motivo": f"cierre de torneo: al elegido le quedan {fila['cierreTorneo']['restan']} partidos"}
+        return
     if clave in _COSTUMBRE:
         corte, nombre = _COSTUMBRE[clave]
         c = (fila.get("costumbre") or {}).get("elegido")
@@ -1175,7 +1214,10 @@ def _fila_apuesta(a: dict) -> tuple[dict, float]:
                  "rival": round(100 * c_ri["parte"], 1) if c_ri else None,
                  "partidos": c_el["partidos"] if c_el else None,
                  "banda": _cost.banda(c_el["parte"]) if c_el else None}
-    return ({**a, "costumbre": costumbre, "semaforo": sem, "probabilidades": {k: round(100 * p[k], 1) for k in CLAVES},
+    quedan = (a.get("cierre") or {}).get(elegido) if elegido != "empate" else None
+    cierre_torneo = {"restan": quedan, "activo": quedan is not None and quedan <= _cierre.CIERRE_FECHAS}
+    a = {k: v for k, v in a.items() if k != "cierre"}       # el insumo crudo no viaja: va `cierreTorneo`
+    return ({**a, "costumbre": costumbre, "cierreTorneo": cierre_torneo, "semaforo": sem, "probabilidades": {k: round(100 * p[k], 1) for k in CLAVES},
              "mercado": mer, "enElMedio": en_el_medio(mer[elegido]), "elegido": elegido,
              "kelly": {"seleccion": sel_k, "fraccion": round(f, 4),
                        "valor": round(p[sel_k] * a["cuotas"][sel_k] - 1, 4)},
@@ -1296,6 +1338,8 @@ def simular(apuestas: list[dict]) -> dict:
         "medio": resumen_medio(cerradas),
         # la costumbre de ser favorito del elegido (01/12/2026): la tabla por bandas, para aprender a confiar
         "costumbre": resumen_costumbre(cerradas),
+        # el cierre de torneo en Sudamérica y México (02/12/2026): la señal de no apostar, con y sin
+        "cierreTorneo": resumen_cierre(cerradas),
         # el 1X2 CIEGO (22/11/2026): la lectura sin la casa contra la casa, por acierto
         "ciego": _ciego.resumen(cerradas),
         # lo más nuevo arriba en la pantalla
@@ -1536,7 +1580,7 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
     if ids:
         for r in saddb.query(
                 "sad",
-                "SELECT f.id, f.date, f.status_short, f.home_team_id, f.away_team_id, f.league_id, "
+                "SELECT f.id, f.date, f.status_short, f.home_team_id, f.away_team_id, f.league_id, f.league_season, "
                 "ht.name AS home_name, at.name AS away_name, "
                 "l.name AS liga FROM fixtures f JOIN teams ht ON ht.id=f.home_team_id "
                 "JOIN teams at ON at.id=f.away_team_id LEFT JOIN leagues l ON l.id=f.league_id "
@@ -1560,6 +1604,9 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
     goles = _vered.goles_totales(ids)
     largos = niveles_largos({i: (fx[i]["home_team_id"], fx[i]["away_team_id"], fx[i]["date"]) for i in ids})
     copas = copas_nacionales(ids)
+    # lo que le queda a cada equipo de su torneo (02/12/2026), solo en las ligas de Sudamérica y México
+    cierres = _cierre.de_partidos({i: (fx[i]["league_id"], fx[i]["league_season"], fx[i]["home_team_id"],
+                                       fx[i]["away_team_id"]) for i in ids})
     # la costumbre de ser favorito de los dos equipos (01/12/2026), con lo anterior a cada partido
     costumbres = _cost.de_partidos({i: (fx[i]["home_team_id"], fx[i]["away_team_id"], str(fx[i]["date"])) for i in ids})
     ciegos = _ciego.de_varios(ids)
@@ -1621,6 +1668,7 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
             "ciego": ciegos.get(fid),
             "goles": datos_goles(goles_casa.get(fid), goles.get(fid), largos.get(fid)),
             "costumbre": costumbres.get(fid),
+            "cierre": cierres.get(fid),
         })
     return apuestas, excluidos, fx
 

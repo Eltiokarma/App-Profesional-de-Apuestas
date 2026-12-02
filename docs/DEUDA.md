@@ -1582,6 +1582,14 @@ conversación se pierde en la siguiente.
      el cierre de torneo en Sudamérica y México y el favorito local del
      partido parejo. Falta estudiar las apuestas que pierde la mejor serie
      (pide los partes, que el usuario todavía no autorizó a bajar).
+   - **Hecho el 02/12: el cierre de torneo como señal de NO apostar**
+     (`backend/analisis/cierre.py`, `test_cierre`): cada apuesta lleva
+     `cierreTorneo`, la tabla «Cuándo no apostar» lo cuenta con y sin, y la
+     serie «verde sin alertas fuera del medio, sin cierre americano» se lee
+     contra la mejor. Cuenta desde el 03/12. **Pendiente**: el cierre de 2026
+     termina en diciembre; volver a mirar con el Apertura de 2027. Y el
+     semáforo solo no separó del 13 al 30/11 (46 % contra 45 %): si en
+     diciembre tampoco, se revisa.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

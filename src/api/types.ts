@@ -2808,6 +2808,8 @@ export type EstrategiaClave = 'proporcional' | 'metodoVerde' | 'metodoFueraMedio
   | 'golesMas25'
   /** la costumbre de ser favorito (01/12/2026): la plana sin el favorito ocasional y la plana del habitual */
   | 'planaSinOcasional' | 'planaHabitual'
+  /** la mejor serie sin el cierre de torneo de Sudamérica y México (02/12/2026) */
+  | 'metodoVerdeSinAlertasFueraMedioSinCierre'
 export type Resultado1x2 = 'local' | 'empate' | 'visita'
 
 /** El freno de un tramo de confianza del método, sobre sus últimos 50 partidos cerrados */
@@ -2875,6 +2877,8 @@ export interface ApuestaSimulada {
   semaforo?: SemaforoElegido
   /** la casa (sin margen) le da al elegido entre 45 % y 60 % (13/11/2026) */
   enElMedio?: boolean
+  /** lo que le queda al elegido de su torneo, en ligas de Sudamérica y México (02/12/2026); activo = 3 o menos */
+  cierreTorneo?: { restan: number | null; activo: boolean }
   /** en qué % de sus 40 partidos de liga anteriores fue favorito por nivel (01/12/2026); null sin número */
   costumbre?: { elegido: number | null; rival: number | null; partidos: number | null; banda: string | null }
   /** el 1X2 ciego del partido (22/11/2026); null si no hay */
@@ -3079,6 +3083,10 @@ export interface ResumenCiego {
 
 /** Las puntas contra el medio de lo que la casa le da al elegido (13/11/2026). */
 export interface GruposMedio { puntaBaja: GrupoSemaforo; medio: GrupoSemaforo; puntaAlta: GrupoSemaforo; puntas: GrupoSemaforo }
+export interface GrupoAcierto { n: number; aciertos: number; tasa: number | null; intervalo: number[] | null }
+export interface TablaCierre { enCierre: GrupoAcierto; fueraDelCierre: GrupoAcierto; otrasLigas: GrupoAcierto }
+/** el cierre de torneo en Sudamérica y México (02/12/2026): señal de NO apostar, con ella contra sin ella */
+export interface ResumenCierre { desde: string; fechas: number; todo: TablaCierre; nuevo: TablaCierre }
 export interface TablaCostumbre {
   sinNumero: number
   bandas: { banda: string; n: number; aciertos: number; tasa: number | null; intervalo: number[] | null; casa: number | null }[]
@@ -3198,6 +3206,7 @@ export interface SimulacionApuesta {
   /** las puntas contra el medio (13/11/2026) */
   medio?: ResumenMedio
   costumbre?: ResumenCostumbre
+  cierreTorneo?: ResumenCierre
   /** el 1X2 ciego contra la casa, por acierto (22/11/2026) */
   ciego?: ResumenCiego
   porVersion: { version: string; partidos: number; aciertos: number; estrategias: Partial<Record<EstrategiaClave, { apostado: number; ganancia: number; apuestas: number; roi: number | null }>> }[]
