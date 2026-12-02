@@ -1505,6 +1505,25 @@ dos cortes salieron de los 5 años: vale lo que pase desde el 02/12. Con el
 empate elegido o sin 20 partidos previos no hay número y esas series no
 apuestan. Es guía de cuánto confiar, no probabilidad.
 
+### La fusión con el verde sin alertas: probada y retirada (02/12/2026)
+
+Se probaron dos series que le sumaban la costumbre de favorito al «Método verde
+sin alertas» (368 apuestas, 64,9 % de acierto). Sin el favorito ocasional: 297
+apuestas, 65,3 %; las 71 que sacó habían ganado 45 (63 %), casi lo mismo que
+las que dejó. Solo el habitual: 177 apuestas, 68,4 %. La costumbre no avisa
+nada encima del semáforo y las alertas, y las dos series se retiraron el mismo
+día. La causa: la Simulación apuesta al favorito de la CASA, y la costumbre
+corrige a nuestro nivel, no a la casa.
+
+**La lección, dicha por el usuario** («otra vez nos fuimos por el lado de
+querer encontrar al ganador y ver el value, y no cuándo no apostar»): la
+costumbre nació como aviso de cuándo no apostar al favorito POR NIVEL, una
+apuesta que no hacemos; al llevarla a la Simulación se volvió un filtro de
+favoritos («el habitual gana más») y se la juzgó por ROI y contra lo que la
+casa le daba. Una señal de no apostar se mide sobre NUESTRO elegido: cuánto más
+pierde o empata con ella que sin ella, qué parte marca, qué parte de los
+tropiezos caza y si se repite.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide

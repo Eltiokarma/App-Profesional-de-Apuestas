@@ -1094,7 +1094,7 @@ function EstrategiasDePartido({ a, kelly }: { a: ApuestaSimulada; kelly: Kelly }
                       ? 'no apuesta: toda la banca está en juego en otros partidos'
                       : ['proporcional', 'metodoVerde', 'metodoFueraMedio', 'martingalaFueraMedio', 'martingalaCuidada', 'mixtaFueraMedio', 'ganarFijo',
                           'metodoVerdeSinAlertas', 'metodoVerdeSinAlertasFueraMedio', 'martingalaCuidadaSinAlertas', 'ganarFijoSinAlertas',
-                          'metodo55', 'metodo55SinAlertas', 'golesMas25'].includes(v.clave) ? `no apuesta: ${r.motivo}`
+                          'metodo55', 'metodo55SinAlertas', 'golesMas25', 'planaSinOcasional', 'planaHabitual'].includes(v.clave) ? `no apuesta: ${r.motivo}`
                       : v.clave === 'plana60' || v.clave === 'martingala60' || v.clave === 'martingala60Ajustada' ? `no apuesta: el elegido tiene ${num(a.probabilidades[a.elegido], 0)} %, bajo el 60 %`
                       : v.clave.startsWith('kelly') ? `no apuesta: sin ventaja (mejor f* ${signo(100 * a.kelly.fraccion, 1)} % en ${RES[a.kelly.seleccion]})` : 'no apuesta: banca en cero'}
                   </span>

@@ -1574,6 +1574,14 @@ conversación se pierde en la siguiente.
      casa); es una señal aparte. **Pendiente**: revisar la tabla con 60
      cerradas nuevas; si acompaña, decidir si pasa a la lista de Partidos y a
      una serie del método (no plana).
+   - **La fusión, probada y retirada (02/12)**: la costumbre no suma encima
+     del verde sin alertas (las 71 apuestas que sacaba ganaban 63 %). Quedan
+     las dos planas de la costumbre, a decidir si también salen. **Lo que
+     sigue**: señales de NO apostar medidas sobre nuestro elegido, no filtros
+     de favoritos; candidatas ya medidas con el favorito de la casa en 2026:
+     el cierre de torneo en Sudamérica y México y el favorito local del
+     partido parejo. Falta estudiar las apuestas que pierde la mejor serie
+     (pide los partes, que el usuario todavía no autorizó a bajar).
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
