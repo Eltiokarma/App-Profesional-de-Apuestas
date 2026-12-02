@@ -1612,6 +1612,10 @@ los tropiezos. En la primera mitad casi no separó (58 contra 54 %) y en la
 segunda sí (59 contra 40 %): son 41 casos, indicio. No está estandarizado por
 la fuerza del elegido.
 
+**Decisión del usuario (02/12/2026)**: queda como aprendizaje. Aporta poco (unos
+3 fallos menos de cada 100 apuestas) y no se lleva a la Simulación ni se sigue
+midiendo.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
