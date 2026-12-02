@@ -930,6 +930,11 @@ check("cierre: la serie nueva no apuesta en cierre y sí fuera de él y en el re
       _pi[1]["porEstrategia"][_k]["monto"] == 0 and "cierre de torneo" in _pi[1]["porEstrategia"][_k]["motivo"]
       and _pi[2]["porEstrategia"][_k]["monto"] > 0 and _pi[3]["porEstrategia"][_k]["monto"] > 0
       and _pi[1]["porEstrategia"]["metodoVerdeSinAlertasFueraMedio"]["monto"] > 0, _pi[1]["porEstrategia"][_k])
+_baja = sim.simular([{**_ci(7, 3, None), "probabilidades": {"local": 42, "empate": 28, "visita": 30},
+                      "cuotas": {"local": 2.6, "empate": 3.2, "visita": 2.9}}])["apuestas"][0]["porEstrategia"]
+check("la serie del favorito claro no apuesta al elegido con la casa bajo 45 %, y «fuera del medio» sí",
+      _baja[_k]["monto"] == 0 and "bajo 45 %" in _baja[_k]["motivo"] and _baja["metodoVerdeSinAlertasFueraMedio"]["monto"] > 0,
+      _baja[_k])
 _rt = _oi["cierreTorneo"]
 check("cierre: la tabla separa en cierre, fuera del cierre y el resto, y «nuevo» cuenta desde el 03/12",
       _rt["todo"]["enCierre"]["n"] == 2 and _rt["todo"]["enCierre"]["aciertos"] == 1 and _rt["todo"]["fueraDelCierre"]["n"] == 1

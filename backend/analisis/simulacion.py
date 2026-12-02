@@ -387,10 +387,15 @@ ESTRATEGIAS = (
     ("metodoVerdeSinAlertasFueraMedio", "Método verde sin alertas fuera del medio",
      f"el método verde sin alertas, y además sin apostar cuando la casa le da al elegido entre {MEDIO[0]:g} % y "
      f"{MEDIO[1]:g} %. La regla salió de los partidos hasta el 24/11: vale lo que pase desde el 25/11"),
-    ("metodoVerdeSinAlertasFueraMedioSinCierre", "Método verde sin alertas fuera del medio, sin cierre americano",
-     f"el método verde sin alertas fuera del medio, y además sin apostar cuando al elegido le quedan "
-     f"{_cierre.CIERRE_FECHAS} partidos o menos de su torneo en una liga de Sudamérica o México. La regla salió de "
-     "los partidos hasta el 30/11: vale lo que pase desde el 03/12"),
+    # SOLO EL FAVORITO CLARO (02/12/2026, usuario: «vamos 1», priorizar el acierto): la serie caía y 6 de
+    # sus 11 pérdidas del 26-30/11 eran elegidos a los que la casa les daba menos de 45 %. Esa punta
+    # baja entró a «fuera del medio» porque paga, no porque acierte: en el grupo del 13-30/11 no ganó
+    # 14 de 35 (40 %), contra 16 de 70 (23 %) con la casa en 60 %+. La clave se conserva.
+    ("metodoVerdeSinAlertasFueraMedioSinCierre", f"Método verde sin alertas, casa {MEDIO[1]:g} %+, sin cierre americano",
+     f"el método verde sin alertas apostando solo cuando la casa le da al elegido {MEDIO[1]:g} % o más (ni el medio "
+     f"ni el elegido bajo {MEDIO[0]:g} %), y sin apostar cuando al elegido le quedan {_cierre.CIERRE_FECHAS} partidos "
+     "o menos de su torneo en una liga de Sudamérica o México. Busca acierto: las reglas salieron de los partidos "
+     "hasta el 30/11 y vale lo que pase desde el 03/12"),
     ("martingalaCuidadaSinAlertas", "Martingala cuidada verde sin alertas",
      f"la martingala cuidada ({100 * PROPORCION_CUIDADA:g} % de la banca por ciclo, duplica y corta a "
      f"{CORTE_CUIDADA} derrotas, sin el medio) apostando solo en verde, sin DESCONFIAR y sin la burbuja del "
@@ -1032,6 +1037,11 @@ def _apostar(e: dict, clave: str, fila: dict, t: datetime) -> None:
         fila["porEstrategia"][clave] = {
             "seleccion": None, "monto": 0.0, "ganancia": None, "banca": None, "linea": None,
             "motivo": f"cierre de torneo: al elegido le quedan {fila['cierreTorneo']['restan']} partidos"}
+        return
+    if clave in _SIN_CIERRE and fila["mercado"][fila["elegido"]] < MEDIO[0]:
+        fila["porEstrategia"][clave] = {
+            "seleccion": None, "monto": 0.0, "ganancia": None, "banca": None, "linea": None,
+            "motivo": f"la casa le da {fila['mercado'][fila['elegido']]:.0f} % al elegido: bajo {MEDIO[0]:g} %"}
         return
     if clave in _COSTUMBRE:
         corte, nombre = _COSTUMBRE[clave]

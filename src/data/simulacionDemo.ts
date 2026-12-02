@@ -2013,8 +2013,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   },
   {
    "clave": "metodoVerdeSinAlertasFueraMedioSinCierre",
-   "nombre": "Método verde sin alertas fuera del medio, sin cierre americano",
-   "descripcion": "el método verde sin alertas fuera del medio, y además sin apostar cuando al elegido le quedan 3 partidos o menos de su torneo en una liga de Sudamérica o México. La regla salió de los partidos hasta el 30/11: vale lo que pase desde el 03/12",
+   "nombre": "Método verde sin alertas, casa 60 %+, sin cierre americano",
+   "descripcion": "el método verde sin alertas apostando solo cuando la casa le da al elegido 60 % o más (ni el medio ni el elegido bajo 45 %), y sin apostar cuando al elegido le quedan 3 partidos o menos de su torneo en una liga de Sudamérica o México. Busca acierto: las reglas salieron de los partidos hasta el 30/11 y vale lo que pase desde el 03/12",
    "banca": 99.0,
    "ganancia": -1.0,
    "apostado": 1.0,
