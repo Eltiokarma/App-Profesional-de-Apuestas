@@ -3060,11 +3060,11 @@ class DtBody(BaseModel):
 
 
 @app.get(API + "/analisis/cowork/especialistas")
-def cowork_especialistas(dias: int = Query(default=21, ge=1, le=120)):
+def cowork_especialistas(dias: int = Query(default=10, ge=1, le=120), limite: int = Query(default=24, ge=1, le=100)):
     """Los equipos con especialista y sus partidos ya jugados sin entrada en su
     historia: lo que la corrida de veredictos tiene que escribir. 0 tokens."""
     from backend.analisis import especialista
-    return especialista.pendientes(dias)
+    return especialista.pendientes(dias, limite)
 
 
 class HistoriaBody(BaseModel):

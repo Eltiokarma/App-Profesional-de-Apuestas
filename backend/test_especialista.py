@@ -36,8 +36,11 @@ from backend.analisis import especialista as esp  # noqa: E402
 jug = dbmod.query("sad", "SELECT id, home_team_id, away_team_id FROM fixtures WHERE status_short='FT' ORDER BY date DESC LIMIT 2")
 por = dbmod.query_one("sad", "SELECT id, home_team_id FROM fixtures WHERE goals_home IS NULL LIMIT 1")
 fid, local, visita = jug[0]["id"], jug[0]["home_team_id"], jug[0]["away_team_id"]
-esp.ESPECIALISTAS.clear()
-esp.ESPECIALISTAS[local] = "Equipo de prueba"
+check("sin tocar nada: los equipos salen de las ligas con especialista (la demo no las trae: vacío)",
+      isinstance(esp.equipos(), dict))
+esp.LIGAS = {}
+esp.EXTRA = {local: "Equipo de prueba"}
+esp._CACHE["equipos"] = {}
 TEXTO = ("El equipo llegaba como favorito y empató en su estadio, porque el rival cerró las bandas en el segundo tiempo. "
          "El análisis esperaba dominio por fuera y eso se cumplió solo hasta el descanso, cuando llegó el único gol. ") * 2
 
@@ -57,7 +60,8 @@ check("el equipo que no juega ese partido no entra", "no juega" in falla(esp.gua
       or local in (jug[1]["home_team_id"], jug[1]["away_team_id"]))
 check("texto corto: rechazado", "caracteres" in falla(esp.guardar, fid, local, "Muy corto."))
 if por:
-    esp.ESPECIALISTAS[por["home_team_id"]] = "Otro"
+    esp.EXTRA[por["home_team_id"]] = "Otro"
+    esp._CACHE["equipos"] = {}
     check("partido sin jugar: rechazado", "todavía no tiene marcador" in falla(esp.guardar, por["id"], por["home_team_id"], TEXTO))
 try:
     esp.guardar(999999999, local, TEXTO)
@@ -78,7 +82,25 @@ check("un equipo sin especialista: lista vacía y especialista false",
       esp.historia(visita) == {"equipoId": visita, "especialista": False, "nombre": None, "entradas": []})
 p = esp.pendientes(3650)
 check("pendientes: la lista de equipos y ningún partido que ya tiene entrada",
-      {e["id"] for e in p["equipos"]} == set(esp.ESPECIALISTAS) and (local, fid) not in {(x["equipoId"], x["fixtureId"]) for x in p["pendientes"]}, p["equipos"])
+      {e["id"] for e in p["equipos"]} == set(esp.equipos()) and "quedan" in p and (local, fid) not in {(x["equipoId"], x["fixtureId"]) for x in p["pendientes"]}, p["equipos"])
+
+liga_demo = dbmod.query_one("sad", "SELECT league_id FROM fixtures LIMIT 1")["league_id"]
+esp.LIGAS = {liga_demo: "Liga demo"}
+esp._CACHE["equipos"] = {}
+from backend.analisis.parte import _conectar as _con_parte  # noqa: E402
+
+terminados = [r["id"] for r in dbmod.query("sad", "SELECT id FROM fixtures WHERE status_short='FT' ORDER BY date DESC LIMIT 8")]
+check("sin parte no hay nada que escribir: los pendientes salen vacíos", esp.pendientes(3650)["pendientes"] == [])
+with _con_parte() as con:
+    for i in terminados:
+        con.execute("INSERT OR IGNORE INTO parte_cowork (fixture_id, parte_json, creado_en, actualizado_en) VALUES (?, '{}', 'x', 'x')", (i,))
+check("con parte, el partido jugado aparece como pendiente, con el dato del rival",
+      any(x["fixtureId"] == terminados[1] and "rivalConEspecialista" in x for x in esp.pendientes(3650)["pendientes"]))
+check("con una liga: todos sus equipos tienen especialista", {local, visita} <= set(esp.equipos()), esp.equipos())
+check("tope de pendientes: no pasa del límite y dice cuántos quedan",
+      len(esp.pendientes(3650, 3)["pendientes"]) == 3 and esp.pendientes(3650, 3)["quedan"] > 0)
+esp.LIGAS = {}
+esp._CACHE["equipos"] = {}
 
 # por HTTP: la corrida escribe y lee, la web solo lee
 from fastapi.testclient import TestClient  # noqa: E402

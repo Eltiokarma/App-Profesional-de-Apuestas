@@ -1596,18 +1596,21 @@ conversación se pierde en la siguiente.
      ganando 2+ nuestro elegido no ganó 24 de 41). No entra a la Simulación ni
      se repite con la K, salvo que el usuario lo retome.
    - **El experto por equipo (02/12)**: idea del usuario (un especialista por
-     equipo que da el veredicto final de «hoy no apostar» después de leer los
-     skills). La comprobación previa dijo que hoy tendría poco de donde
-     aprender, así que se empieza por la MEMORIA. **Hecho**: la historia
-     escrita por equipo (`backend/analisis/especialista.py`,
-     `test_especialista`): Barcelona, Manchester City, Alianza Lima y
-     Universitario. Tras cada partido cerrado, la corrida de veredictos
-     escribe la entrada con el skill `escribidor-escribano` y la deposita; el
-     parte de esos equipos también pasa por ese skill; se lee en la pantalla
-     Equipo. **Pendiente**: confirmar con el usuario si «Manchester» es el
-     City; mirar las primeras entradas y ajustar el encargo; con 15 partidos
-     por equipo, ver si los fallos se repiten y recién ahí armar el veredicto
-     del especialista, en un espacio aparte del parte.
+     equipo, realista y no hincha, que da el veredicto final de «hoy no
+     apostar» después de leer los skills). La comprobación previa dijo que hoy
+     tendría poco de donde aprender, así que se empieza por la MEMORIA.
+     **Hecho**: la historia escrita por equipo (`backend/analisis/especialista.py`,
+     `test_especialista`) para TODOS los equipos de la Premier y La Liga, para
+     poder cruzar lo que dice cada lado. Tras cada partido cerrado con parte,
+     la corrida de veredictos escribe la entrada con el skill
+     `escribidor-escribano` y la deposita; el parte de esos equipos también
+     pasa por ese skill; se lee en la pantalla Equipo. La historia hacia atrás
+     la puede escribir un agente de fuera con `docs/HISTORIA_EQUIPOS_HACIA_ATRAS.md`
+     (el skill está copiado en `docs/skills/escribidor-escribano/`).
+     **Pendiente**: leer las primeras entradas y ajustar el encargo; con 15
+     partidos por equipo, ver si los fallos se repiten y recién ahí armar la
+     opinión del especialista antes del partido y el cruce de las dos, en un
+     espacio aparte del parte.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

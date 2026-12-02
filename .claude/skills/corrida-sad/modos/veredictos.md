@@ -125,7 +125,8 @@
 > marcador, veredicto por lado y la lista de lecciones (skill · regla).
 
 2-bis. **La historia del especialista** (02/12/2026, solo los equipos con
-   especialista, porque cuesta tokens). Con los veredictos ya cerrados:
+   especialista —los de la Premier y La Liga—, porque cuesta tokens; la lista
+   ya viene con tope y lo que no entra queda para la corrida siguiente). Con los veredictos ya cerrados:
    `GET $B/analisis/cowork/especialistas` → `pendientes` (equipo y partido
    jugado sin entrada). Si está vacío, seguí. Por cada pendiente cuyo partido
    YA tiene veredicto cerrado (si no, queda para la próxima corrida), un
@@ -148,7 +149,13 @@
 > se dio) y **por qué** (la causa que deja la autopsia de los skills; si no
 > se sabe, se dice que no se sabe). Si algo ya pasó en una entrada anterior,
 > decilo («es la segunda vez en un mes que…»); si no figura en las anteriores,
-> no lo afirmes. Sin porcentajes de pronóstico, sin recomendar apuestas y sin
+> no lo afirmes. Sos REALISTA, no hincha: lo que digas del equipo se apoya
+> en su plantilla, en su nivel comparado con el del rival y en sus números
+> (los del parte y la ficha), no en lo que al equipo le gustaría que pasara.
+> Si el rival también tiene especialista (`rivalConEspecialista`), leé su
+> última entrada (`GET $B/equipos/{rivalId}/historia?limite=1`) y, si las dos
+> historias explican lo mismo o se contradicen, decilo en una oración.
+> Sin porcentajes de pronóstico, sin recomendar apuestas y sin
 > inventar: todo dato sale del parte, del veredicto o de la ficha. Los
 > párrafos se separan con una línea en blanco. Sin títulos, sin listas y sin
 > negritas.

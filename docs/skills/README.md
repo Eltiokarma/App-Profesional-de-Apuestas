@@ -76,3 +76,5 @@ el diseño: **un caso elegido porque pasó algo no prueba nada.** Cualquier
 acumulación automática que mezcle las dos poblaciones infla la tasa de acierto
 y produce exactamente el error que la calibración del TDE ya detectó una vez
 (11% real contra 31% mezclado).
+
+- `escribidor-escribano/`: el criterio de redacción (copia del 02/12/2026). Lo usan la historia de los equipos con especialista y sus partes; la copia está acá para que un agente de fuera la lea sin tener el skill instalado.
