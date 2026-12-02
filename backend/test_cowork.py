@@ -2162,6 +2162,17 @@ def main():
     check("583: con la total en su franja alta, K-EXTREMO-CONDICION no dice «la total no está en extremo»",
           any(x["codigo"] == "K-CERCA-EXTREMO" for x in _a583) and "no está en extremo" not in _c583.get("detalle", "")
           and "K-CERCA-EXTREMO" in _c583.get("detalle", ""), _a583)
+    # 1551 (02/12/2026, Barcelona–Atlético 1570555): con riesgo «alto», K-CERCA-EXTREMO no dice «el
+    # modelo no lo puntúa como riesgo» (se leía como «sin riesgo» al lado de 1X2-CARGA-CONTRA-RIESGO)
+    _a1551 = alertas_extremo({"a": {"extremo": {"cerca": True, "motivos": ["sobre el 95 %"]}, "actual": {"k": 44.64},
+                                    "riesgo": {"nivel": "alto"}}}, {"a": "Barcelona"})
+    _k1551 = alertas_extremo({"a": {"extremo": {"activo": True, "motivos": ["récord"]}, "actual": {"k": 50.0},
+                                    "riesgo": {"nivel": "alto"}}}, {"a": "Barcelona"})
+    check("1551: K-CERCA-EXTREMO y K-EXTREMO nombran el riesgo calculado de la burbuja y no lo niegan",
+          len(_a1551) == 1 and "riesgo calculado de esta burbuja: alto" in _a1551[0]["detalle"]
+          and "no lo puntúa" not in _a1551[0]["detalle"]
+          and "riesgo calculado de esta burbuja: alto" in _k1551[0]["detalle"]
+          and "NO cargar" in _k1551[0]["detalle"], (_a1551, _k1551))
     # Cagliari 19/10/2026: total en 0, K de VISITA en su récord → la tira lo dice (tipo dato)
     _cg = {"b": {"actual": None, "extremo": None,
                  "condicion": {"familia": "visita", "actual": {"k": 8.97}, "extremo": {"activo": True, "motivos": ["racha récord: 3 en 132"]}}},
