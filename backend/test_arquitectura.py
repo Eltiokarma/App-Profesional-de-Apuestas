@@ -386,6 +386,24 @@ for rel in fuentes():
 check("escala: la liga base de un equipo (sus ligas contadas con GROUP BY league_id) solo se calcula en "
       "escala.base_de", not _base_fuera, _base_fuera)
 
+# 5-duodecies · QUIÉN PASÓ UNA LLAVE SE DECIDE EN backend/eliminatoria.py
+# (FALLAS.md clase 7; 774, Palmeiras pasó por penales y el parte lo dio por
+# eliminado; 846, partido único resuelto en los 90'). La prórroga copiada por la
+# API (1384), el global empatado con dueño (1535) y la fase final a partido único
+# (1485) viven ahí, con `avanza` null antes que adivinado. Un módulo que vuelva a
+# leer la prórroga o los penales de la base (`extratime_*`, `penalty_*`) para
+# decidir un pase se saltea esas reglas. Fuera de eliminatoria solo los escriben
+# la ingesta y la demo.
+_LLAVE = re.compile(r"\b(?:extratime|penalty)_(?:home|away)\b")
+_LLAVE_PERMITIDOS = {os.path.join("backend", "eliminatoria.py"), os.path.join("backend", "seed_demo.py")}
+_llave_fuera = sorted({rel for rel in fuentes()
+                       if rel not in _LLAVE_PERMITIDOS
+                       and not rel.startswith(os.path.join("backend", "ingesta") + os.sep)
+                       and not os.path.basename(rel).startswith(("backtest_", "fase0"))
+                       and _LLAVE.search(leer(rel))})
+check("llaves: la prórroga y los penales de la base (extratime_*, penalty_*) solo los lee backend/eliminatoria.py",
+      not _llave_fuera, _llave_fuera)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
