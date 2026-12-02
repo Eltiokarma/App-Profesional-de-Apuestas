@@ -2131,6 +2131,20 @@ BANCA_MIN_COMPLETA = 5
 TITULARES_HOJA_COMPLETA = 11
 
 
+def _quien_nombra(hallados: list[dict]) -> str:
+    """«DTP nombra», «TDE nombra», «DTP y el TDE nombran», «DTP y el EFE nombran»…
+    según de dónde salió cada mención (`donde`)."""
+    fuentes = []
+    for x in hallados:
+        f = "TDE" if x["donde"].startswith("tde") else "EFE" if x["donde"].startswith("efe") else "DTP"
+        if f not in fuentes:
+            fuentes.append(f)
+    fuentes.sort(key=["DTP", "TDE", "EFE"].index)
+    if len(fuentes) == 1:
+        return f"{fuentes[0]} nombra"
+    return ", el ".join(fuentes[:-1]) + f" y el {fuentes[-1]} nombran"
+
+
 def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dict]:
     """FUERA-EN-LA-HOJA (10/11/2026, incidencias 1213 y 1225, decisión del
     usuario). Dos caras de la misma falla —el parte da por fuera de la cancha a
@@ -2211,6 +2225,13 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
     textos_tde += [(b.get("equipo"), "tde.vias", (v or {}).get("detalle") or "")
                    for b in bloques_tde(parte.get("tde") or {})
                    for v in b.get("vias") or [] if isinstance(v, dict)]
+    # Y LA NOTA DEL BLOQUE B DEL EFE (02/12/2026, incidencia 1548, Liverpool–
+    # Sunderland 1557493: el B5 de los dos lados seguía dando «banco probable por
+    # rol (Rigg medio, O'Nien defensor, …)» con los dos titulares en la hoja, y
+    # sin EFE-RECOMPUTO-PENDIENTE nada pedía reescribirla). El B5 es el banco.
+    textos_tde += [(lado_b, "efe.B", _txt((((eqs.get(lado_b) or {}).get("bloques") or {}).get("B") or {}).get("nota")))
+                   for lado_b in LADOS
+                   if isinstance((((eqs.get(lado_b) or {}).get("bloques") or {}).get("B")), dict)]
     for lado in LADOS:
         tit = [j["nombre"] for j in (hoja.get(lado) or {}).get("titulares") or []]
         if not tit:
@@ -2233,14 +2254,13 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
             out.append({
                 "codigo": "FUERA-EN-LA-HOJA", "equipo": lado, "tipo": "dato", "caso": "dtpBanco",
                 "detalle": f"{nombres.get(lado, lado)}: el "
-                           + ("DTP y el TDE nombran" if any(x["donde"].startswith("tde") for x in hallados)
-                              and any(not x["donde"].startswith("tde") for x in hallados)
-                              else "TDE nombra" if any(x["donde"].startswith("tde") for x in hallados)
-                              else "DTP nombra")
+                           + _quien_nombra(hallados)
                            + " como banco a "
                            + "; ".join(f"{x['nombre']} ({x['donde']})" for x in hallados)
                            + ", titular(es) en la hoja oficial. Las vías de gol y las ramas se escribieron sobre "
-                             "otro once: rehacer el M2 y las ramas del TDE con la hoja (GET /analisis/cowork/dtp/{id}).",
+                             "otro once: rehacer el M2 y las ramas del TDE con la hoja (GET /analisis/cowork/dtp/{id})"
+                           + (" y la nota del bloque B del EFE (B5, el banco)"
+                              if any(x["donde"] == "efe.B" for x in hallados) else "") + ".",
                 "titulares": hallados,
             })
     # EL BANCO QUE NO ESTÁ EN LA HOJA (15/11/2026, incidencia 1423, Gales
@@ -2268,9 +2288,11 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
         rival = "b" if lado == "a" else "a"
         otros = [j["nombre"] for j in en_hoja] + \
                 [j["nombre"] for k in ("titulares", "banca") for j in (hoja.get(rival) or {}).get(k) or []]
+        # ausente es que NADIE de la hoja pueda ser él (`puede_ser`, 1549: «Manin»
+        # del plantel es el «Manin Gonzaga» del banco de la hoja)
         ausentes = [j for j in (eqs.get(lado) or {}).get("plantel") or [] if isinstance(j, dict) and _txt(j.get("nombre"))
-                    and not any(_identidad.misma_persona(_txt(j.get("nombre")), j.get("jugadorId"),
-                                                         x["nombre"], x.get("id")) for x in en_hoja)]
+                    and not any(_identidad.puede_ser(_txt(j.get("nombre")), j.get("jugadorId"),
+                                                     x["nombre"], x.get("id")) for x in en_hoja)]
         hallados, vistos = [], set()
         for foco, donde, texto in textos + textos_tde:
             for trozo in _dtp.nombrados_de_banco(_txt(texto)):

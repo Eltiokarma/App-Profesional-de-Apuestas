@@ -3124,6 +3124,42 @@ def main():
     check("1543: con una hoja de 10 titulares (la API se comió uno) noConvocado no afirma ausentes",
           not [a for a in _feh(_p1423, _h1543, {}) if a.get("caso") == "noConvocado"]
           and [a for a in _feh(_p1423, _h1423, {}) if a.get("caso") == "noConvocado"])
+    # 1549 (02/12/2026, Rayo Majadahonda–Mallorca 1651675): «Manin» del plantel es el
+    # «Manin Gonzaga» del banco de la hoja: noConvocado no lo da por fuera de la hoja
+    _h1549 = {"a": _hj([(10 + k, f"T{k}") for k in range(11)],
+                       [(184233, "Manin Gonzaga"), (41, "Raúl Hernández"), (42, "Tarsi Aguado"),
+                        (43, "Jeremy Jorge"), (44, "Iñigo Ramos Galvez")])}
+    _p1549 = lambda quien: {"equipos": {"a": {"plantel": [{"nombre": quien}]}},
+                            "dtp": {"bloques": [{"equipo": "a", "apertura": {"m2": {"viasGol": {
+                                "foco": [f"banco (fuente: hoja): {quien}, Raúl Hernández, Tarsi Aguado"]}}}}]}}
+    check("1549: un nombre de una palabra que es parte de uno de la hoja («Manin» / «Manin Gonzaga») no es "
+          "noConvocado; uno que no está en la hoja («Kalumba») sí",
+          not [a for a in _feh(_p1549("Manin"), _h1549, {}) if a.get("caso") == "noConvocado"]
+          and [a for a in _feh(_p1549("Kalumba"), _h1549, {}) if a.get("caso") == "noConvocado"])
+    # 1546 (02/12/2026, Sabadell–Sporting 1651678): «fuente: hoja» no nombra a Konrad de la Fuente
+    _h1546 = {"b": _hj([(1, "Konrad de la Fuente"), (2, "N. Otero")], [(3, "J. Gaspar")])}
+    _d1546 = lambda t: {"dtp": {"bloques": [{"equipo": "b", "apertura": {"m2": {"viasGol": {"foco": [t]}}}}]}}
+    check("1546: la palabra común en minúscula («fuente: hoja») no es el apellido del titular; «Fuente» con "
+          "mayúscula sí",
+          _feh(_d1546("banco (fuente: hoja): Gaspar"), _h1546, {}) == []
+          and len(_feh(_d1546("banco: Fuente y Gaspar"), _h1546, {})) == 1)
+    # 1547 (02/12/2026, Barcelona–Atlético 1570555): la lista «banco: …» de una vía del
+    # TDE termina en el «)» que la abrió o en « · », no en el renglón siguiente
+    _h1547 = {"a": _hj([(1, "Raphinha"), (2, "Dani Olmo"), (3, "Pedri")], [(4, "Ferran Torres"), (5, "Fermín López")])}
+    _d1547 = {"tde": {"bloques": [{"equipo": "a", "ie": 5, "vias": [{"detalle":
+        "pelota parada (banco: Ferran, Fermín) · media distancia de Raphinha, Olmo y Pedri"}]}]}}
+    check("1547: los titulares del renglón que sigue a «(banco: …)» no se dan por suplentes",
+          _feh(_d1547, _h1547, {}) == [], _feh(_d1547, _h1547, {}))
+    # 1548 (02/12/2026, Liverpool–Sunderland 1557493): la nota B (B5) del EFE con el banco
+    # probable de antes de la hoja también se mira
+    _h1548 = {"b": _hj([(1, "D. Rigg"), (2, "L. O'Nien"), (3, "W. Isidor")], [(4, "A. Talbi")])}
+    _d1548 = {"equipos": {"b": {"bloques": {"B": {"declarado": True, "score": 4, "nota":
+        "B5 sin dato: el banco probable por rol (Rigg medio, O'Nien defensor, Talbi extremo) no tiene goles"}}}}}
+    _a1548 = _feh(_d1548, _h1548, {"b": "Sunderland"})
+    check("1548: los titulares de la hoja que la nota B del EFE da de banco probable → dtpBanco con donde efe.B",
+          len(_a1548) == 1 and _a1548[0]["caso"] == "dtpBanco"
+          and [(x["nombre"], x["donde"]) for x in _a1548[0]["titulares"]] == [("D. Rigg", "efe.B"), ("L. O'Nien", "efe.B")]
+          and "EFE nombra" in _a1548[0]["detalle"] and "bloque B del EFE" in _a1548[0]["detalle"], _a1548)
     # 1434 (17/11/2026, Kazajistán–Eslovaquia 1528986): tras el rehacer, las ramas del
     # TDE seguían nombrando de banco a Islamkhan y Kenzhebek, titulares en la hoja
     _h1434 = {"a": _hj([(1, "B. Islamkhan"), (2, "G. Kenzhebek"), (3, "I. Chesnokov")],
@@ -4282,6 +4318,15 @@ def main():
           and not any("no figura" in m for m in _rh1537b["motivos"])
           and any("Storm" in m and "banco" in m for m in _rh1537b["motivos"])
           and not any("no figura" in m for m in _rh1537c["motivos"]), (_rh1537, _rh1537b, _rh1537c))
+    # 1549 (02/12/2026): el duelo nombra a «Manin», del plantel, y la hoja lo trae como
+    # «Manin Gonzaga» en la banca: no es «no figura en la hoja» (puede_ser)
+    _b1549 = _cp1537.deepcopy(_b15)
+    _b1549["apertura"]["m2"]["piezas"] = []
+    _b1549["apertura"]["m2"]["duelosCarril"] = [{"carril": "izquierdo", "duelo": "Lat1 y Ext1 contra Tit1 y Manin"}]
+    _of1549 = {**_of1537, "b": {**_of1537["b"], "banca": ["Suplente Dos", "Manin Gonzaga"], "plantel": ["Tit1", "Manin"]}}
+    _rh1549 = _d15.rehacer(_b1549, _of1549)
+    check("1549: el duelo con «Manin» del plantel y «Manin Gonzaga» en la hoja no lo da por fuera de la hoja",
+          not any("no figura" in m for m in _rh1549["motivos"]), _rh1549)
     _av15 = _d15.avisos_carril(_x15, {"a": "Local"})
     check("v1.5: aviso con un solo carril de banda y con un mismatch sin vuelta",
           len(_av15) == 2 and "carril" in _av15[0]["costara"] and "vuelta" in _av15[1]["costara"], _av15)

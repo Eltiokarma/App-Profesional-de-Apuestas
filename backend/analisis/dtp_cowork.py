@@ -1642,6 +1642,23 @@ _BANCO_DOS_PUNTOS = re.compile(r"\b(?i:banco|banca|suplentes?|recambios?)\b[^:.;
 _BANCO_PARENTESIS = re.compile(r"\b(?i:banco|banca|suplentes?|recambios?)\b[^().;:]{0,30}\(([^)]*)\)")
 _BANCO_DE = re.compile(r"\b(?i:banco) de ((?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]*)")
 _CONDICIONAL = re.compile(r"\bsi\b", re.I)
+_NOMBRE_PROPIO = re.compile(r"(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]{2,}")
+_FIN_RENGLON = re.compile(r"\s[·|•]\s|\n")
+
+
+def _hasta_fin_de_renglon(lista: str) -> str:
+    """La lista hasta « · », « | », «•» o un salto, y hasta el «)» que no abrió
+    ella (el que cierra el paréntesis donde empezó «banco: …»). 1547."""
+    lista = _FIN_RENGLON.split(lista, maxsplit=1)[0]
+    nivel = 0
+    for i, c in enumerate(lista):
+        if c == "(":
+            nivel += 1
+        elif c == ")":
+            nivel -= 1
+            if nivel < 0:
+                return lista[:i]
+    return lista
 
 
 def nombrados_de_banco(texto: str) -> list[str]:
@@ -1652,7 +1669,21 @@ def nombrados_de_banco(texto: str) -> list[str]:
     cada trozo lo decide `identidad.menciona` (incidencia 1225: Leipzig–City
     nombraba «banco ofensivo: Ndiaye, Anderson, O'Reilly», titulares los tres)."""
     texto = sin_salientes(texto or "")
-    trozos = [m.group(1) for rx in (_BANCO_DOS_PUNTOS, _BANCO_PARENTESIS, _BANCO_DE) for m in rx.finditer(texto)]
+    # la lista de «banco: …» termina donde termina su renglón: en « · », « | » o
+    # un salto, y en el «)» que cierra el paréntesis que la abrió (02/12/2026,
+    # incidencia 1547, Barcelona–Atlético 1570555: tras «(banco: …)» de una vía
+    # del TDE el detector siguió con «· 7. media distancia: Raphinha, Olmo y
+    # Pedri» y los dio de suplentes, titulares los tres)
+    trozos = [_hasta_fin_de_renglon(m.group(1)) for m in _BANCO_DOS_PUNTOS.finditer(texto)]
+    for m in _BANCO_PARENTESIS.finditer(texto):
+        # un paréntesis sin un solo nombre es una nota sobre la lista, no la
+        # lista: va la que sigue (1548, Liverpool: «banco probable por rol
+        # (bancoProbable, fuente probable) Ngumoha (extremo, …), Isak (9, …)»)
+        if _NOMBRE_PROPIO.search(m.group(1)):
+            trozos.append(m.group(1))
+        else:
+            trozos.append(_hasta_fin_de_renglon(re.split(r"[.;:]", texto[m.end():].lstrip(" :"), maxsplit=1)[0]))
+    trozos += [m.group(1) for m in _BANCO_DE.finditer(texto)]
     trozos += [m.group(0) for m in _EN_BANCO.finditer(texto)]
     out = []
     for t in trozos:
@@ -2195,7 +2226,7 @@ def rehacer(bloque: dict, oficial: dict | None) -> dict | None:
                 continue
             crudo_d = sin_alternativas(sin_ausentes(sin_en_banco(crudo_d)))
             for n in _suplentes_nombrados(plantel, en_hoja, _plano(crudo_d), crudo_d):
-                if n not in duelo_fuera and not any(_identidad.mismo_jugador(n, h) for h in en_hoja):
+                if n not in duelo_fuera and not any(_identidad.puede_ser(n, None, h, None) for h in en_hoja):
                     duelo_fuera.append(n)
         if duelo_fuera:
             motivos.append(f"duelo del M2: {', '.join(duelo_fuera)} no figura en la hoja del partido "

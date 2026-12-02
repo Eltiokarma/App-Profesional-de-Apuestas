@@ -278,6 +278,27 @@ def misma_persona(nombre_uno: str, id_uno, nombre_otro: str, id_otro) -> bool:
     return mismo_jugador(nombre_uno or "", nombre_otro or "")
 
 
+def puede_ser(nombre_uno: str, id_uno, nombre_otro: str, id_otro) -> bool:
+    """¿PODRÍA ser la misma persona? Para afirmar que alguien NO está (en la
+    hoja, en una lista) hace falta que nadie de ahí pueda ser él, y eso es más
+    ancho que `misma_persona`, que exige dos palabras para afirmar que SÍ
+    (02/12/2026, incidencia 1549, Rayo Majadahonda–Mallorca 1651675: el parte
+    tenía «Manin» en el plantel y la hoja «Manin Gonzaga» en el banco;
+    noConvocado lo dio por fuera de la hoja). Con los dos ids manda el id; sin
+    ellos, `misma_persona` o un nombre de UNA palabra (4 letras o más: un apodo
+    o un nombre de pila suelto) que es una de las palabras del otro."""
+    a, b = _id(id_uno), _id(id_otro)
+    if a and b:
+        return a == b
+    if mismo_jugador(nombre_uno or "", nombre_otro or ""):
+        return True
+    t1, t2 = tokens(nombre_uno), tokens(nombre_otro)
+    for corto, largo in ((t1, t2), (t2, t1)):
+        if len(corto) == 1 and len(corto[0]) >= 4 and corto[0] in largo:
+            return True
+    return False
+
+
 def id_cruzado(nombre_hoja: str, pid: int, plantel: dict) -> int | None:
     """LA HOJA TRAE EL ID DE UNO CON EL NOMBRE DE OTRO (10/11/2026, incidencia
     1330, aprobada por el usuario): Pasto con 305596 —Paraszhidisz en la
@@ -410,8 +431,16 @@ def menciona(nombre: str, frase: str, nombre_suelto: bool = False) -> bool:
     hallados = list(re.finditer(r"[^\W_][\w'’]*", limpio))
     crudo = [m.group(0) for m in hallados]
     palabras = [plano(w).replace(" ", "") for w in crudo]
+    # EL APELLIDO SE ESCRIBE CON MAYÚSCULA (02/12/2026, incidencia 1546,
+    # Sabadell–Sporting 1651678: «banco (fuente: hoja)» nombraba a Konrad de la
+    # Fuente, y lo mismo pasa con Campos, Ramos, Fuentes o Torres). En una
+    # frase que usa mayúsculas, la palabra en minúscula es la palabra común, no
+    # el apellido. Un texto entero en minúsculas no dice nada: ahí cuenta igual.
+    con_mayusculas = any(c.isupper() for c in limpio)
     for k, w in enumerate(palabras):
         if w not in apell:
+            continue
+        if con_mayusculas and not crudo[k][:1].isupper():
             continue
         # la mitad de un apellido con guion de OTRO no lo nombra (1466:
         # «Thomas-Asante entra» no es «B. Thomas»)
