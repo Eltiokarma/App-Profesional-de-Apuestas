@@ -1090,13 +1090,19 @@ def alertas_extremo(reventon: dict | None, nombres: dict) -> list[dict]:
         ext = ((reventon or {}).get(lado) or {}).get("extremo") or {}
         act = ((reventon or {}).get(lado) or {}).get("actual") or {}
         k = act.get("k")
+        # EL RIESGO DE ESTA BURBUJA SE NOMBRA, NO SE NIEGA (02/12/2026, incidencia
+        # 1551, Barcelona–Atlético 1570555: «el modelo no lo puntúa como riesgo» se
+        # leía como «sin riesgo» al lado de un riesgo «alto» en 1X2-CARGA-CONTRA-
+        # RIESGO). Lo que no puntúa es la K sola; el riesgo calculado va escrito.
+        nivel = ((((reventon or {}).get(lado) or {}).get("riesgo") or {}).get("nivel")) or ""
+        riesgo_txt = (f"la K sola no suma puntos al riesgo (riesgo calculado de esta burbuja: {nivel})"
+                      if nivel else "la K sola no suma puntos al riesgo")
         if ext.get("cerca") and not ext.get("activo") and k is not None:
             out.append({
                 "codigo": "K-CERCA-EXTREMO", "equipo": lado, "tipo": "dato",
                 "detalle": f"{nombres.get(lado, lado)}: burbuja K {k:+.2f} en la franja más alta de su "
-                           f"historia ({' · '.join(ext.get('motivos') or [])}). No es récord y el modelo "
-                           "no lo puntúa como riesgo, pero queda poco margen: no cargar fuerte a que la "
-                           "racha siga",
+                           f"historia ({' · '.join(ext.get('motivos') or [])}). No es récord y "
+                           f"{riesgo_txt}, pero queda poco margen: no cargar fuerte a que la racha siga",
                 "inflada": ext.get("inflada"),
             })
             continue
@@ -1105,8 +1111,8 @@ def alertas_extremo(reventon: dict | None, nombres: dict) -> list[dict]:
         out.append({
             "codigo": "K-EXTREMO", "equipo": lado, "tipo": "estructural",
             "detalle": f"{nombres.get(lado, lado)}: burbuja K {k:+.2f} en su máximo histórico "
-                       f"({' · '.join(ext.get('motivos') or [])}). El modelo no lo puntúa como "
-                       "riesgo (la tasa de reventón no sube con la K), pero es terreno sin "
+                       f"({' · '.join(ext.get('motivos') or [])}). {riesgo_txt[:1].upper() + riesgo_txt[1:]} "
+                       "(la tasa de reventón no sube con la K), pero es terreno sin "
                        "precedente: NO cargar la apuesta a que la racha siga. Cowork tiene que "
                        "declararlo en lecturaSad.reventon y en el pronóstico"
                        + (" · INFLADA: la mitad o más de la racha son amistosos —cuentan, pero el "

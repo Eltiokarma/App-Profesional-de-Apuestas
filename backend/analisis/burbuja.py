@@ -450,12 +450,12 @@ def _extremo(k_abs: float, partidos: int, base: dict, n_cond: int, signo: str,
                        f"reventaron (máximo previo {max_p})")
     texto = ""
     if k_rec or r_rec:
-        texto = ("EXTREMO: la burbuja está en su máximo histórico. El modelo no lo puntúa como riesgo "
+        texto = ("EXTREMO: la burbuja está en su máximo histórico. La K sola no suma puntos al riesgo "
                  "(la tasa de reventón no sube con la K), pero es terreno sin precedente para este "
                  "equipo: no cargar la apuesta a que la racha siga")
     elif cerca:
         texto = (f"CERCA DEL EXTREMO: la burbuja está en la franja más alta de su historia (por encima "
-                 f"del {CERCA_PCT} % de las que reventaron). El modelo no lo puntúa como riesgo, pero "
+                 f"del {CERCA_PCT} % de las que reventaron). La K sola no suma puntos al riesgo, pero "
                  "queda poco margen antes del récord: no cargar fuerte a que la racha siga")
     inflada = None
     # o la racha récord solo es récord contando los amistosos (Saint-Étienne,

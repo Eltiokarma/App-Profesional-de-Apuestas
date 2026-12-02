@@ -282,9 +282,9 @@ export function extremoDe(kAbs: number, partidos: number, base: HistorialSignoDT
   else if (cerca && kCerca) motivos.push(`K ${kTxt}: más ${lado} que el ${pctK} % de las ${n} burbujas ${signo} que reventaron (récord previo ${maxTxt}, a ${r2(base.kPico.max - kAbs)})`)
   if (cerca && rCerca) motivos.push(`${partidos} partidos seguidos: más que el ${pctR} % de las ${n} burbujas ${signo} que reventaron (máximo previo ${base.partidos.max})`)
   const texto = kRecord || rachaRecord
-    ? 'EXTREMO: la burbuja está en su máximo histórico. El modelo no lo puntúa como riesgo (la tasa de reventón no sube con la K), pero es terreno sin precedente para este equipo: no cargar la apuesta a que la racha siga'
+    ? 'EXTREMO: la burbuja está en su máximo histórico. La K sola no suma puntos al riesgo (la tasa de reventón no sube con la K), pero es terreno sin precedente para este equipo: no cargar la apuesta a que la racha siga'
     : cerca
-      ? `CERCA DEL EXTREMO: la burbuja está en la franja más alta de su historia (por encima del ${CERCA_PCT} % de las que reventaron). El modelo no lo puntúa como riesgo, pero queda poco margen antes del récord: no cargar fuerte a que la racha siga`
+      ? `CERCA DEL EXTREMO: la burbuja está en la franja más alta de su historia (por encima del ${CERCA_PCT} % de las que reventaron). La K sola no suma puntos al riesgo, pero queda poco margen antes del récord: no cargar fuerte a que la racha siga`
       : ''
   let inflada: ExtremoBurbujaDTO['inflada'] = null
   // o la racha récord solo es récord contando los amistosos (Saint-Étienne 2 de 7, Elversberg 1 de 3)
