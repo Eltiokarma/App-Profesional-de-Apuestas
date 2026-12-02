@@ -3516,6 +3516,54 @@ def cowork_expediente(fixture_id: int, request: Request):
     }
 
 
+# lo que el cierre de un partido no lee del parte (02/12/2026): ni el prompt «VALIDAR LO DE
+# AYER» ni el encargo del veredicto los nombran, y entre todos pesan unos 38 KB por parte
+_PARTE_SIN_PARA_CIERRE = ("desconfianza", "vsMercado", "entrada")
+
+
+def _parte_para_cierre(p: dict) -> dict:
+    p = {k: v for k, v in p.items() if k not in _PARTE_SIN_PARA_CIERRE}
+    if isinstance(p.get("timeline"), dict):
+        p["timeline"] = {k: v for k, v in p["timeline"].items() if k != "eventos"}
+    if isinstance(p.get("equipos"), dict):
+        p["equipos"] = {lado: ({k: v for k, v in e.items() if k not in ("disponibilidad", "plantel")}
+                               if isinstance(e, dict) else e) for lado, e in p["equipos"].items()}
+    return p
+
+
+@app.get(API + "/analisis/cowork/expediente-veredicto/{fixture_id}")
+def cowork_expediente_veredicto(fixture_id: int):
+    """EL EXPEDIENTE DEL CIERRE (02/12/2026, ahorro de tokens): lo que el analista
+    del veredicto leía en tres llamadas, en una. `parte` es el GET del parte sin
+    lo que el cierre no lee (los eventos del timeline, la disponibilidad y el
+    plantel de cada equipo, `desconfianza`, `vsMercado` y `entrada`); `objetivo`
+    es `…/objetivo` y `ficha` es `fixtures/{id}/ficha`, las dos enteras. Una
+    parte que no se pudo armar viaja con `error` y se pide por su ruta."""
+    from backend.analisis import parte as cowork
+    d = cowork.dto(fixture_id)
+    if not d:
+        raise HTTPException(404, f"no hay parte de Cowork para el fixture {fixture_id}")
+
+    def parte(fn):
+        try:
+            return fn()
+        except HTTPException as e:
+            return {"error": str(e.detail)}
+        except Exception as e:  # noqa: BLE001 — una parte caída no tumba el expediente: se pide por su ruta
+            return {"error": f"no se pudo armar: {e}"}
+
+    return {
+        "fixtureId": fixture_id,
+        "parte": _parte_para_cierre(d),
+        "objetivo": parte(lambda: cowork_objetivo(fixture_id)),
+        "ficha": parte(lambda: fixture_ficha(fixture_id)),
+        "nota": ("reemplaza a GET analisis/cowork/{id}, …/{id}/objetivo y fixtures/{id}/ficha: no las pidas aparte "
+                 "salvo la parte que traiga `error`. El parte viene sin `timeline.eventos`, sin `disponibilidad` ni "
+                 "`plantel` de cada equipo y sin `desconfianza`, `vsMercado` ni `entrada`; si necesitás alguno, "
+                 "está en GET analisis/cowork/{id}."),
+    }
+
+
 @app.post(API + "/analisis/cowork/{fixture_id}/ciego")
 def cowork_ciego(fixture_id: int, body: dict = Body(...)):
     """EL CIEGO: la lectura propia del analista ANTES de ver la cuota. Desde el

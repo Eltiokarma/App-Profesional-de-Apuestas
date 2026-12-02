@@ -1956,6 +1956,26 @@ paths:
                   prediccion: { type: object }
                   nota: { type: string }
         '404': { description: El partido no está en la base }
+  /analisis/cowork/expediente-veredicto/{fixtureId}:
+    get:
+      summary: El expediente del cierre, lo que el veredicto lee en una llamada (02/12/2026)
+      description: 'Junta el parte (sin `timeline.eventos`, sin `disponibilidad` ni `plantel` de cada equipo y sin `desconfianza`, `vsMercado` ni `entrada`), lo objetivo del caso (`…/objetivo`) y la ficha del partido (`fixtures/{id}/ficha`). Una parte que no se pudo armar trae `error`.'
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: El expediente del cierre
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fixtureId: { type: integer }
+                  parte: { type: object }
+                  objetivo: { type: object }
+                  ficha: { type: object }
+                  nota: { type: string }
+        '404': { description: El partido no tiene parte }
   /analisis/cowork/especialistas:
     get:
       summary: Los equipos con especialista (los de la Premier y La Liga) y sus partidos jugados sin entrada (02/12/2026)

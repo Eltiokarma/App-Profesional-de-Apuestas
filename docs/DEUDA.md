@@ -1656,6 +1656,17 @@ conversación se pierde en la siguiente.
    ningún código de alerta. **A mirar en la primera corrida tras publicar**:
    que cada analista lea su encargo, que los partes lleguen completos y que
    no suban los rechazos.
+   **Tanda 3, hecha el 02/12 (la parte segura)**: el expediente del cierre
+   (`GET /analisis/cowork/expediente-veredicto/{id}`): el parte, lo objetivo y
+   la ficha en una llamada en vez de tres, con el parte sin lo que el cierre
+   no lee (un parte mediano pesa 155 KB al leerlo; salen unos 38). **Queda
+   sin hacer, a decidir por el usuario**: que el servidor arme el plantel
+   desde la base y el analista mande solo los ajustes (es el mayor ahorro de
+   texto escrito, pero cambia cómo se arma la tabla F1), los sancionados a
+   `fuera` solos (hoy tiene la excepción «la prensa dice que juega») y heredar
+   P1a, F1 y F2 del TDE como ya se hace con C1 y SOB2 (pisa lo declarado
+   cuando discrepa: mueve el índice). También sin tocar: `reventonCalculado`
+   (24 KB por parte) y el modo `rehacer`, que lee el parte entero.
    **Orden propuesto**: (1) sin riesgo: sacar los comandos de `CLAUDE.md`,
    encargo por referencia, quitar del batch lo que el encargo ya anula, las
    cuotas en el sello del ciego, el EFE en el recibo, validaciones nuevas en
