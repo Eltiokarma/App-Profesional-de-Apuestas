@@ -323,6 +323,12 @@ def main():
     r = c.post(f"{A}/analisis/cowork", json=_parte(sin_ficha))
     check("deposita el parte", r.status_code == 200, r.text[:300])
     rec = r.json()
+    _dto = c.get(f"{A}/analisis/cowork/{rec['fixtureId']}").json()
+    check("el recibo ya trae el EFE de cada equipo, igual al del GET (una llamada menos)",
+          set(rec.get("efe") or {}) == {"a", "b"}
+          and all(rec["efe"][l]["porcentaje"] == _dto["equipos"][l]["porcentaje"]
+                  and rec["efe"][l]["clasificacion"] == _dto["equipos"][l]["clasificacion"] for l in ("a", "b")),
+          rec.get("efe"))
     check("el recibo dice el partido de NUESTRA base", rec["partido"] == f"{fx['a']} vs {fx['b']}",
           rec.get("partido"))
     check("el recibo cuenta los jugadores", rec["jugadores"] == {"a": 16, "b": 16}, rec.get("jugadores"))

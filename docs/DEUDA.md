@@ -1636,6 +1636,15 @@ conversación se pierde en la siguiente.
      y D, cuatro índices del TDE (S1, S2, C3, P1c), CALENDARIO EXIGENTE,
      EJE-DEBUTANTE, y copiar a mano el plantel, los sancionados, P1a/F1/F2 y
      el 1X2 del motor.
+   **Tanda 1, hecha el 02/12** (sin riesgo para el análisis): la lista de
+   comandos salió de `CLAUDE.md` a `docs/COMANDOS.md` (de 24.000 a 10.200
+   caracteres en cada agente); los encargos de partes, veredictos e historia
+   viven en `modos/encargo-*.md` y la corrida los manda por referencia, con la
+   calibración y el espejo en un archivo común; el punto 2 del prompt pasó a
+   un anexo que el analista no lee; la respuesta del sello del ciego trae las
+   cuotas y la ventaja por fuerza (`despuesDelSello`) y el recibo trae el EFE
+   de cada equipo (`efe`): tres llamadas menos por parte. Los especialistas
+   quedan APAGADOS hasta que el usuario ponga `SAD_ESPECIALISTAS=1`.
    **Orden propuesto**: (1) sin riesgo: sacar los comandos de `CLAUDE.md`,
    encargo por referencia, quitar del batch lo que el encargo ya anula, las
    cuotas en el sello del ciego, el EFE en el recibo, validaciones nuevas en

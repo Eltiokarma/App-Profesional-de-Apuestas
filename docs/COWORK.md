@@ -785,72 +785,12 @@ Sale de las mismas constantes que validan el depósito, así que no puede estar
 desactualizado. Si algo de este prompt y el contrato no coinciden, manda el
 contrato — y decilo al terminar.
 
-## 2. QUÉ PARTIDOS (0 deducción: lo decide la base)
+## 2. QUÉ PARTIDOS
 
-  GET {base}/analisis/cowork/agenda?limite=<<5>>&liga=<<>>
-
-ALCANCE: <<todo el padrón / «España» / «Perú» / …>>. Si el alcance nombra un
-país o una liga, pasalo TAL CUAL en `liga=` (texto: casa por país o por nombre
-—«España» trae LaLiga; «Copa del Rey» no existe en el padrón y la agenda lo va
-a decir con `ligasQueCasan: []`, no lo busques por otro lado—). Si el alcance
-es «todo», dejá `liga=` vacío. No deduzcas el alcance de una palabra suelta:
-si no lo entendés, decilo y pará.
-
-SIN `fecha` la agenda es «desde ahora y por 24 h», a la hora que se corra:
-mandada a las 23:00 de Lima trae los de mañana, mandada a las 06:00 trae los
-de hoy. NO pases `fecha=` salvo que el usuario te dé un día concreto.
-
-El padrón es el mismo que el de las cuotas en vivo: primeras divisiones de
-cada país y los seis torneos internacionales EN FASE DECISIVA (de octavos en
-adelante). La fase de grupos / fase liga (Europa League un jueves son
-dieciocho partidos) y las segundas divisiones quedan FUERA por defecto y van a
-`descartados` con ese motivo; entran solo si el usuario lo pide, con
-`grupos=true` / `segundas=true`. Las copas nacionales quedan fuera a
-propósito. Cada candidato viene con su `prioridad`, su `motivo` y su `ronda`.
-
-TOPE POR CORRIDA: el `limite` es también el tope de partes de ESTA corrida.
-Una corrida de dieciséis partes en una sola conversación se cuelga antes de
-terminar (pasó el 16/09). Hacé los de `porHacer`, cerrá, y el usuario vuelve a
-mandar el prompt: la agenda trae `yaHechos` y seguís donde quedó.
-
-Mirá también `corte`: dice cuántos candidatos quedaron FUERA solo por el
-`limite` y de qué ligas. Si ves ahí una liga que el usuario esperaba, decilo al
-terminar — se arregla subiendo el límite, no cambiando el padrón. Y los
-`descartados` traen el motivo Y el id de la liga: si una debería entrar, decí
-su id.
-
-Devuelve `analizar` (los que tocan, ya ordenados por prioridad y con su
-`fixtureId`), `enEspera` y `descartados` con su motivo. Usá `analizar` tal
-cual. No re-ordenes, no agregues partidos por tu cuenta.
-
-Cada candidato trae `conflicto`: vacío casi siempre. Si dice que un equipo
-«también figura en» otro partido a pocas horas, uno de los dos fixtures está
-mal (un aplazado que la ingesta no marcó, o un duplicado). Si chocan LOS DOS
-equipos, la agenda ya lo manda a `descartados` con el motivo; si choca uno
-solo, se queda en la lista y lo decidís vos: analizalo si la fecha se
-confirma en prensa, y si no, saltalo y anotá el `conflicto` en el cierre.
-Nunca gastes una sesión en un partido que otra fuente dice que no se juega.
-
-RETOMAR DONDE SE CORTÓ: cada candidato trae `tieneParte`, `onceCerrado` y
-`conVeredicto`, y la agenda trae `porHacer` (los que faltan) y `yaHechos`. Si
-la corrida anterior se quedó sin tokens, arrancá por `porHacer` y NO vuelvas a
-analizar los de `yaHechos`: re-depositar un parte lo reemplaza entero.
-
-SI CORRÉS DE DÍA para cubrir lo que el batch no subió, NO uses el día
-natural: `fecha=` trae también los partidos que ya arrancaron. La agenda sin
-`fecha` (o con `desdeAhora=true&horas=<<10>>`) devuelve solo los que TODAVÍA
-NO EMPEZARON, que son los únicos que se pueden analizar sin el resultado a la
-vista, y `porHacer` ya viene filtrado a los que no tienen parte. Elegir así sigue siendo selección ciega (lo dice
-`notaSeleccion`). Y `GET {base}/analisis/cowork/latido` es el monitor: dice
-cuántos partes entraron en la ventana, qué faltó de la agenda de ayer
-(`coberturaDeAyer.faltaron`) y qué casos vencieron sin veredicto.
-
-Si el endpoint falla o devuelve `analizar` vacío: NO inventes un fixtureId.
-Terminá el turno diciendo qué respondió la API. Sin fixtureId no hay parte que
-depositar, y un id adivinado ensucia el partido de otro.
-
-Si un partido de la lista ya se jugó cuando llegás a él, lo saltás y lo
-anotás: un análisis con el resultado a la vista no sirve para calibrar nada.
+La selección ya está hecha: tu partido es el que te pasó la corrida. Cómo se
+elige (la agenda, los límites y los descartes) está en el anexo «ANEXO DEL
+BATCH — QUÉ PARTIDOS», después del punto 10; lo lee quien arma la corrida, no
+el analista de un partido.
 
 ## 3. UNA SESIÓN LIMPIA POR PARTIDO
 
@@ -893,7 +833,9 @@ margen a los números de la casa** (usuario, 22/11/2026).
    en el `porque` decís en una frase si el espejo te movió («espejo: 50-59
    corto, subí 4»). Con los primeros 31 (22/11): el elegido al que le diste
    50-59 ganó 10 de 10 y al empate le diste 26 % con 3 empates en 31.
-3. Recién ahí abrí `cuotas/{id}`. Antes del sello, con tu token, las cuotas de
+3. Recién ahí mirá las cuotas. La respuesta del sello ya las trae en
+   `despuesDelSello.cuotas`, junto con `despuesDelSello.ventajaPorFuerza`: usá
+   esas y no pidas `cuotas/{id}` ni el TDE de nuevo (solo si viene `error`). Antes del sello, con tu token, las cuotas de
    un partido por jugarse responden 409 y la `ventajaPorFuerza` del TDE viene
    tapada (`pendienteCiego`): volvé a pedir el TDE después del sello.
 
@@ -1901,6 +1843,78 @@ cuántos quedaron esperando once, y qué se rompió.
 ```
 
 ---
+
+# ANEXO DEL BATCH — QUÉ PARTIDOS (lo lee quien arma la corrida)
+
+Era el punto 2 del prompt. Se sacó de ahí el 02/12/2026 porque cada analista
+de un partido lo leía sin usarlo: la corrida ya le pasa su partido.
+
+## QUÉ PARTIDOS (0 deducción: lo decide la base)
+
+  GET {base}/analisis/cowork/agenda?limite=<<5>>&liga=<<>>
+
+ALCANCE: <<todo el padrón / «España» / «Perú» / …>>. Si el alcance nombra un
+país o una liga, pasalo TAL CUAL en `liga=` (texto: casa por país o por nombre
+—«España» trae LaLiga; «Copa del Rey» no existe en el padrón y la agenda lo va
+a decir con `ligasQueCasan: []`, no lo busques por otro lado—). Si el alcance
+es «todo», dejá `liga=` vacío. No deduzcas el alcance de una palabra suelta:
+si no lo entendés, decilo y pará.
+
+SIN `fecha` la agenda es «desde ahora y por 24 h», a la hora que se corra:
+mandada a las 23:00 de Lima trae los de mañana, mandada a las 06:00 trae los
+de hoy. NO pases `fecha=` salvo que el usuario te dé un día concreto.
+
+El padrón es el mismo que el de las cuotas en vivo: primeras divisiones de
+cada país y los seis torneos internacionales EN FASE DECISIVA (de octavos en
+adelante). La fase de grupos / fase liga (Europa League un jueves son
+dieciocho partidos) y las segundas divisiones quedan FUERA por defecto y van a
+`descartados` con ese motivo; entran solo si el usuario lo pide, con
+`grupos=true` / `segundas=true`. Las copas nacionales quedan fuera a
+propósito. Cada candidato viene con su `prioridad`, su `motivo` y su `ronda`.
+
+TOPE POR CORRIDA: el `limite` es también el tope de partes de ESTA corrida.
+Una corrida de dieciséis partes en una sola conversación se cuelga antes de
+terminar (pasó el 16/09). Hacé los de `porHacer`, cerrá, y el usuario vuelve a
+mandar el prompt: la agenda trae `yaHechos` y seguís donde quedó.
+
+Mirá también `corte`: dice cuántos candidatos quedaron FUERA solo por el
+`limite` y de qué ligas. Si ves ahí una liga que el usuario esperaba, decilo al
+terminar — se arregla subiendo el límite, no cambiando el padrón. Y los
+`descartados` traen el motivo Y el id de la liga: si una debería entrar, decí
+su id.
+
+Devuelve `analizar` (los que tocan, ya ordenados por prioridad y con su
+`fixtureId`), `enEspera` y `descartados` con su motivo. Usá `analizar` tal
+cual. No re-ordenes, no agregues partidos por tu cuenta.
+
+Cada candidato trae `conflicto`: vacío casi siempre. Si dice que un equipo
+«también figura en» otro partido a pocas horas, uno de los dos fixtures está
+mal (un aplazado que la ingesta no marcó, o un duplicado). Si chocan LOS DOS
+equipos, la agenda ya lo manda a `descartados` con el motivo; si choca uno
+solo, se queda en la lista y lo decidís vos: analizalo si la fecha se
+confirma en prensa, y si no, saltalo y anotá el `conflicto` en el cierre.
+Nunca gastes una sesión en un partido que otra fuente dice que no se juega.
+
+RETOMAR DONDE SE CORTÓ: cada candidato trae `tieneParte`, `onceCerrado` y
+`conVeredicto`, y la agenda trae `porHacer` (los que faltan) y `yaHechos`. Si
+la corrida anterior se quedó sin tokens, arrancá por `porHacer` y NO vuelvas a
+analizar los de `yaHechos`: re-depositar un parte lo reemplaza entero.
+
+SI CORRÉS DE DÍA para cubrir lo que el batch no subió, NO uses el día
+natural: `fecha=` trae también los partidos que ya arrancaron. La agenda sin
+`fecha` (o con `desdeAhora=true&horas=<<10>>`) devuelve solo los que TODAVÍA
+NO EMPEZARON, que son los únicos que se pueden analizar sin el resultado a la
+vista, y `porHacer` ya viene filtrado a los que no tienen parte. Elegir así sigue siendo selección ciega (lo dice
+`notaSeleccion`). Y `GET {base}/analisis/cowork/latido` es el monitor: dice
+cuántos partes entraron en la ventana, qué faltó de la agenda de ayer
+(`coberturaDeAyer.faltaron`) y qué casos vencieron sin veredicto.
+
+Si el endpoint falla o devuelve `analizar` vacío: NO inventes un fixtureId.
+Terminá el turno diciendo qué respondió la API. Sin fixtureId no hay parte que
+depositar, y un id adivinado ensucia el partido de otro.
+
+Si un partido de la lista ya se jugó cuando llegás a él, lo saltás y lo
+anotás: un análisis con el resultado a la vista no sirve para calibrar nada.
 
 # PROMPT CORTO — "LLEGÓ EL ONCE"
 

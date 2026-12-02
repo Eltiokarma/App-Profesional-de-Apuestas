@@ -30,6 +30,9 @@ from backend import db as saddb
 
 # las ligas cuyos equipos tienen especialista, y equipos sueltos que se quieran sumar
 LIGAS = {39: "Premier League", 140: "La Liga"}
+# APAGADO por defecto (02/12/2026, usuario: «todavía no hagas merge, hay que ver cómo ahorramos
+# tokens primero»): sin `SAD_ESPECIALISTAS=1` ningún equipo tiene especialista, la corrida no
+# escribe historias y ningún parte pasa por el skill de redacción. Lo ya escrito se sigue leyendo.
 EXTRA: dict[int, str] = {}
 _CACHE: dict = {"cuando": 0.0, "equipos": {}}
 CACHE_S = 3600
@@ -38,7 +41,10 @@ CACHE_S = 3600
 def equipos() -> dict[int, str]:
     """{equipo: nombre} de los que tienen especialista: los que juegan la temporada
     vigente de cada liga de `LIGAS`, más `EXTRA`. Sin base, solo `EXTRA`."""
+    import os
     import time
+    if os.environ.get("SAD_ESPECIALISTAS") != "1":
+        return {}
     if _CACHE["equipos"] and time.monotonic() - _CACHE["cuando"] < CACHE_S:
         return _CACHE["equipos"]
     out = dict(EXTRA)

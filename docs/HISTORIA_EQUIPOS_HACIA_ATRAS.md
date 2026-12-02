@@ -54,7 +54,9 @@ escribe en un archivo, en un commit ni en la respuesta.
 
 Las rutas `/analisis/cowork/especialistas`, `/equipos/{id}/historia` y el
 depósito de la historia existen en esta rama, pero puede que todavía no estén
-publicadas. Se nota porque responden 404 o 403. En ese caso el trabajo se hace
+publicadas, o que los especialistas sigan apagados en el servidor. Se nota
+porque responden 404 o 403, porque la lista de equipos sale vacía o porque el
+depósito responde «no tiene especialista». En ese caso el trabajo se hace
 igual, de esta otra manera, y no se deposita nada:
 
 1. Armá la lista vos: los equipos salen de

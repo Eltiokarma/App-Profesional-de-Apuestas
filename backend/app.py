@@ -3203,9 +3203,19 @@ def cowork_depositar(payload: dict):
     F3, F4, y los nombres/fecha del partido. Ver docs/COWORK.md."""
     from backend.analisis import parte as cowork
     try:
-        return cowork.guardar(payload)
+        recibo = cowork.guardar(payload)
     except cowork.ParteInvalido as e:
         raise HTTPException(422, str(e))
+    # EL EFE CALCULADO, EN EL RECIBO (02/12/2026, ahorro de tokens): el analista releía el
+    # parte entero con un GET solo para decir el EFE % de cada equipo en su respuesta final.
+    try:
+        equipos = (cowork.dto(int(recibo["fixtureId"])) or {}).get("equipos") or {}
+        recibo["efe"] = {lado: {"equipo": e.get("nombre"), "porcentaje": e.get("porcentaje"),
+                                "clasificacion": e.get("clasificacion")}
+                         for lado, e in equipos.items() if isinstance(e, dict)}
+    except Exception:  # noqa: BLE001 — el recibo vale igual sin el resumen: se lee con el GET de siempre
+        pass
+    return recibo
 
 
 @app.get(API + "/analisis/cowork/reventones")
@@ -3461,12 +3471,21 @@ def cowork_ciego(fixture_id: int, body: dict = Body(...)):
     try:
         # si las dos lecturas se cruzan (suman más de 100), el empate del MOTOR las
         # calza: sale del nivel de los dos, no de la cuota (24/11/2026)
-        return _ciego.sellar(fixture_id, body, hay_parte=cowork.existe_vigente(fixture_id),
-                             empate_motor=lambda: _ciego.empate_motor(fixture_id))
+        sello = _ciego.sellar(fixture_id, body, hay_parte=cowork.existe_vigente(fixture_id),
+                              empate_motor=lambda: _ciego.empate_motor(fixture_id))
     except _ciego.CiegoYaSellado as e:
         raise HTTPException(409, {"detail": str(e), "ciego": e.existente})
     except _ciego.CiegoInvalido as e:
         raise HTTPException(422, str(e))
+    # LO QUE EL SELLO ABRE, EN LA MISMA RESPUESTA (02/12/2026, ahorro de tokens): el analista
+    # pedía después las cuotas y otra vez los insumos del TDE solo por la ventaja por fuerza.
+    # Dos llamadas menos por partido; si algo falla, el sello ya quedó y se pide como antes.
+    try:
+        from backend.analisis import tde as _tde
+        despues = {"cuotas": cuotas(fixture_id), "ventajaPorFuerza": _tde._ventaja_por_fuerza(fixture_id)}
+    except Exception as e:  # noqa: BLE001 — el sello no depende de esto: se avisa y se pide aparte
+        despues = {"error": f"no se pudo adjuntar: {e}"}
+    return {**sello, "despuesDelSello": despues} if isinstance(sello, dict) else sello
 
 
 @app.get(API + "/analisis/cowork/{fixture_id}/ciego")

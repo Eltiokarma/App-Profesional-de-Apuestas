@@ -9,6 +9,7 @@ import sys
 import tempfile
 
 os.environ["SAD_SIN_HILOS"] = "1"
+os.environ.pop("SAD_ESPECIALISTAS", None)
 
 fallos = 0
 
@@ -36,8 +37,10 @@ from backend.analisis import especialista as esp  # noqa: E402
 jug = dbmod.query("sad", "SELECT id, home_team_id, away_team_id FROM fixtures WHERE status_short='FT' ORDER BY date DESC LIMIT 2")
 por = dbmod.query_one("sad", "SELECT id, home_team_id FROM fixtures WHERE goals_home IS NULL LIMIT 1")
 fid, local, visita = jug[0]["id"], jug[0]["home_team_id"], jug[0]["away_team_id"]
-check("sin tocar nada: los equipos salen de las ligas con especialista (la demo no las trae: vacío)",
-      isinstance(esp.equipos(), dict))
+esp.EXTRA = {local: "x"}
+check("apagado por defecto: sin SAD_ESPECIALISTAS=1 nadie tiene especialista y no hay pendientes",
+      esp.equipos() == {} and esp.pendientes(3650)["pendientes"] == [])
+os.environ["SAD_ESPECIALISTAS"] = "1"
 esp.LIGAS = {}
 esp.EXTRA = {local: "Equipo de prueba"}
 esp._CACHE["equipos"] = {}
