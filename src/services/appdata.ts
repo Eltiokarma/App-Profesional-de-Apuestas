@@ -501,6 +501,14 @@ export interface PartidoCalendarioUI extends PartidoCalendarioDTO {
   binEtiqueta: string
 }
 
+/** La historia escrita del equipo por su especialista; null si el equipo no tiene. */
+export async function loadHistoriaEquipo(teamKey: string) {
+  const equipoId = TEAM_NUM[teamKey]
+  if (equipoId == null) return null
+  const h = await getDataSource().historiaEquipo(equipoId)
+  return h.especialista ? h : null
+}
+
 export async function loadCalendarioSad(teamKey: string, n = 4): Promise<PartidoCalendarioUI[]> {
   const equipoId = TEAM_NUM[teamKey]
   if (equipoId == null) return []

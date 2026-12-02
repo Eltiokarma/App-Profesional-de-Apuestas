@@ -1907,6 +1907,74 @@ paths:
                     description: '{lado: {nombre, corregidoEn, por}}: el DT con que se ESCRIBIÓ el parte, sellado la primera vez que se corrige DESPUÉS del pitazo (27/10/2026, incidencia 712). `dtEquivocado` lo sigue mirando y el caso sigue en cuarentena: la corrección arregla el dato, no el análisis. Antes del pitazo no se sella nada'
         '404': { description: no hay parte para ese fixture }
         '422': { description: sin lados en el cuerpo }
+  /equipos/{equipoId}/historia:
+    get:
+      summary: La historia escrita del equipo por su especialista (02/12/2026)
+      description: 'Una entrada por partido jugado de un equipo con especialista: qué se esperaba, qué pasó y por qué, en prosa pasada por el skill escribidor-escribano. Lo más nuevo primero. Si el equipo no tiene especialista, `especialista` es false y la lista sale vacía.'
+      parameters:
+        - { name: equipoId, in: path, required: true, schema: { type: integer } }
+        - { name: limite, in: query, schema: { type: integer, default: 30, minimum: 1, maximum: 200 } }
+      responses:
+        '200':
+          description: La historia
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HistoriaEquipo' }
+  /analisis/cowork/especialistas:
+    get:
+      summary: Los equipos con especialista y sus partidos jugados sin entrada (02/12/2026)
+      parameters:
+        - { name: dias, in: query, schema: { type: integer, default: 21, minimum: 1, maximum: 120 } }
+      responses:
+        '200':
+          description: Equipos y pendientes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dias: { type: integer }
+                  equipos: { type: array, items: { type: object, properties: { id: { type: integer }, nombre: { type: string } } } }
+                  pendientes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        fixtureId: { type: integer }
+                        equipoId: { type: integer }
+                        equipo: { type: string }
+                        fecha: { type: string }
+                        partido: { type: string }
+  /analisis/cowork/{fixtureId}/historia:
+    post:
+      summary: Deposita la entrada de la historia de un equipo con especialista (02/12/2026)
+      description: 'Solo equipos con especialista y partidos ya jugados; el texto va entre 300 y 6000 caracteres. Volver a depositarla la reemplaza. Abierto al token de Cowork.'
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [equipoId, texto]
+              properties:
+                equipoId: { type: integer }
+                texto: { type: string }
+      responses:
+        '200':
+          description: Guardada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  equipoId: { type: integer }
+                  fixtureId: { type: integer }
+                  reemplazo: { type: boolean }
+                  caracteres: { type: integer }
+        '404': { description: El partido no está en la base }
+        '422': { description: El equipo no tiene especialista, no juega ese partido, el partido no se jugó o el texto no cumple el largo }
   /analisis/cowork/{fixtureId}/banco-desmentido:
     post:
       summary: El DT del banco que trae la API está mal en un lado — lo hace el usuario, no el agente
@@ -2255,6 +2323,24 @@ components:
         enCierre: { $ref: '#/components/schemas/GrupoAcierto' }
         fueraDelCierre: { $ref: '#/components/schemas/GrupoAcierto' }
         otrasLigas: { $ref: '#/components/schemas/GrupoAcierto' }
+    HistoriaEquipo:
+      type: object
+      properties:
+        equipoId: { type: integer }
+        especialista: { type: boolean }
+        nombre: { type: string, nullable: true }
+        entradas:
+          type: array
+          items:
+            type: object
+            properties:
+              fixtureId: { type: integer }
+              fecha: { type: string }
+              partido: { type: string }
+              marcador: { type: string, nullable: true }
+              texto: { type: string }
+              escritoEn: { type: string }
+              actualizadoEn: { type: string, nullable: true }
     TablaCostumbre:
       type: object
       properties:

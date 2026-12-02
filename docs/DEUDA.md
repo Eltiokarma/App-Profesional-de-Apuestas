@@ -1597,11 +1597,17 @@ conversación se pierde en la siguiente.
      se repite con la K, salvo que el usuario lo retome.
    - **El experto por equipo (02/12)**: idea del usuario (un especialista por
      equipo que da el veredicto final de «hoy no apostar» después de leer los
-     skills). Comprobación previa hecha: con resultados solos casi nada propio
-     del equipo se repite, y las lecciones por equipo son pocas (7 partidos el
-     que más). **A decidir por el usuario**: empezar a guardar la memoria por
-     equipo sin costo, o una prueba con pocos equipos sabiendo que tarda
-     meses en poder medirse; y dónde va su veredicto (en el parte o aparte).
+     skills). La comprobación previa dijo que hoy tendría poco de donde
+     aprender, así que se empieza por la MEMORIA. **Hecho**: la historia
+     escrita por equipo (`backend/analisis/especialista.py`,
+     `test_especialista`): Barcelona, Manchester City, Alianza Lima y
+     Universitario. Tras cada partido cerrado, la corrida de veredictos
+     escribe la entrada con el skill `escribidor-escribano` y la deposita; el
+     parte de esos equipos también pasa por ese skill; se lee en la pantalla
+     Equipo. **Pendiente**: confirmar con el usuario si «Manchester» es el
+     City; mirar las primeras entradas y ajustar el encargo; con 15 partidos
+     por equipo, ver si los fallos se repiten y recién ahí armar el veredicto
+     del especialista, en un espacio aparte del parte.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

@@ -3087,6 +3087,9 @@ export interface GrupoAcierto { n: number; aciertos: number; tasa: number | null
 export interface TablaCierre { enCierre: GrupoAcierto; fueraDelCierre: GrupoAcierto; otrasLigas: GrupoAcierto }
 /** el cierre de torneo en Sudamérica y México (02/12/2026): señal de NO apostar, con ella contra sin ella */
 export interface ResumenCierre { desde: string; fechas: number; todo: TablaCierre; nuevo: TablaCierre }
+/** la historia escrita de un equipo por su especialista (02/12/2026): una entrada por partido jugado */
+export interface EntradaHistoriaDTO { fixtureId: number; fecha: string; partido: string; marcador: string | null; texto: string; escritoEn: string; actualizadoEn: string | null }
+export interface HistoriaEquipoDTO { equipoId: number; especialista: boolean; nombre: string | null; entradas: EntradaHistoriaDTO[] }
 export interface TablaCostumbre {
   sinNumero: number
   bandas: { banda: string; n: number; aciertos: number; tasa: number | null; intervalo: number[] | null; casa: number | null }[]

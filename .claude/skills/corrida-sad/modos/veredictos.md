@@ -124,6 +124,40 @@
 > `POST $B/analisis/cowork/{id}/veredicto` y leé `rechazos`. Respuesta final:
 > marcador, veredicto por lado y la lista de lecciones (skill · regla).
 
+2-bis. **La historia del especialista** (02/12/2026, solo los equipos con
+   especialista, porque cuesta tokens). Con los veredictos ya cerrados:
+   `GET $B/analisis/cowork/especialistas` → `pendientes` (equipo y partido
+   jugado sin entrada). Si está vacío, seguí. Por cada pendiente cuyo partido
+   YA tiene veredicto cerrado (si no, queda para la próxima corrida), un
+   subagente con este encargo:
+
+> Escribí la entrada de la HISTORIA de {equipo} (equipo {equipoId}) sobre el
+> partido {id}. La va a leer el usuario, de corrido, para conocer a su equipo:
+> tiene que entenderse sola. Cargá `anthropic-skills:escribidor-escribano`
+> (herramienta Skill) ANTES de escribir y seguilo entero: es un texto de
+> corrido para un documento.
+>
+> Leé `GET $B/analisis/cowork/{id}` (el parte y su veredicto), la ficha
+> (`GET $B/fixtures/{id}/ficha`) y las entradas anteriores del equipo
+> (`GET $B/equipos/{equipoId}/historia?limite=5`). No busques en internet: usá
+> lo que el parte y el veredicto ya traen.
+>
+> La entrada cuenta, en 3 a 5 párrafos (entre 300 y 6000 caracteres), desde el
+> lado de {equipo}: **qué se esperaba** (lo que nuestro análisis decía antes
+> del partido, en palabras, no en siglas), **qué pasó** (el marcador y cómo
+> se dio) y **por qué** (la causa que deja la autopsia de los skills; si no
+> se sabe, se dice que no se sabe). Si algo ya pasó en una entrada anterior,
+> decilo («es la segunda vez en un mes que…»); si no figura en las anteriores,
+> no lo afirmes. Sin porcentajes de pronóstico, sin recomendar apuestas y sin
+> inventar: todo dato sale del parte, del veredicto o de la ficha. Los
+> párrafos se separan con una línea en blanco. Sin títulos, sin listas y sin
+> negritas.
+>
+> Antes de depositar, hacé la pasada del Escribano (otra lectura, en el orden
+> del skill) y corregí lo que encuentre. `POST $B/analisis/cowork/{id}/historia`
+> con `{"equipoId": {equipoId}, "texto": "…"}`. Respuesta final: una línea con
+> el equipo, el partido y los caracteres depositados.
+
 3. Depositá lo roto como incidencias (`.claude/skills/corrida-sad/incidencias.md`). Respuesta final,
    tres líneas: veredictos cerrados, lecciones por skill, y
    qué no se pudo cerrar y por qué.

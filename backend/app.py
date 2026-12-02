@@ -99,6 +99,9 @@ _COWORK_PERMITIDO = tuple(
         # EL 1X2 CIEGO (22/11/2026): la lectura propia, sellada ANTES de ver la
         # cuota. Escribe SOLO su tabla, una vez por partido: 0 tokens, 0 cuota
         ("POST", r"/analisis/cowork/\d+/ciego"),
+        # LA HISTORIA DEL ESPECIALISTA (02/12/2026): la entrada escrita de un equipo con
+        # especialista sobre un partido ya jugado. Escribe SOLO su tabla: 0 cuota
+        ("POST", r"/analisis/cowork/\d+/historia"),
         # el estudio de un reventón hacia atrás: escribe SOLO su tabla, 0 cuota
         ("POST", r"/analisis/cowork/reventones/\d+/\d+/estudio"),
         # APERTURA DELIBERADA (18/10/2026): las corridas depositan lo que vieron
@@ -1716,6 +1719,14 @@ def equipo_calendario(equipo_id: int, n: int = Query(default=4, ge=1, le=10)):
     return cal.calendario_de(equipo_id, n)
 
 
+@app.get(API + "/equipos/{equipo_id}/historia")
+def equipo_historia(equipo_id: int, limite: int = Query(default=30, ge=1, le=200)):
+    """La historia escrita del equipo por su especialista, lo más nuevo primero.
+    `especialista` false = el equipo no tiene: la lista sale vacía."""
+    from backend.analisis import especialista
+    return especialista.historia(equipo_id, limite)
+
+
 @app.get(API + "/equipos/{equipo_id}/burbujas")
 def equipo_burbujas(equipo_id: int, antesDe: int | None = None, proximo: int | None = None):
     """Reventón de la burbuja (docs/REVENTON.md): cuándo la K de resultado del
@@ -3046,6 +3057,33 @@ def cowork_revision_abrir(skill: str, cohorte: str = Query(default="vigente")):
 class DtBody(BaseModel):
     a: dict | str | None = None
     b: dict | str | None = None
+
+
+@app.get(API + "/analisis/cowork/especialistas")
+def cowork_especialistas(dias: int = Query(default=21, ge=1, le=120)):
+    """Los equipos con especialista y sus partidos ya jugados sin entrada en su
+    historia: lo que la corrida de veredictos tiene que escribir. 0 tokens."""
+    from backend.analisis import especialista
+    return especialista.pendientes(dias)
+
+
+class HistoriaBody(BaseModel):
+    equipoId: int
+    texto: str = ""
+
+
+@app.post(API + "/analisis/cowork/{fixture_id}/historia")
+def cowork_historia(fixture_id: int, body: HistoriaBody):
+    """Deposita la entrada de la historia de un equipo con especialista sobre un
+    partido ya jugado (qué se esperaba, qué pasó y por qué), escrita con el skill
+    `escribidor-escribano`. Volver a depositarla la reemplaza."""
+    from backend.analisis import especialista
+    try:
+        return especialista.guardar(fixture_id, body.equipoId, body.texto)
+    except especialista.HistoriaInvalida as e:
+        raise HTTPException(422, str(e))
+    except KeyError:
+        raise HTTPException(404, f"el fixture {fixture_id} no está en nuestra base")
 
 
 @app.post(API + "/analisis/cowork/{fixture_id}/dt")

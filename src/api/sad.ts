@@ -1,5 +1,5 @@
 // Endpoints del backend SAD (contrato: docs/openapi.yaml).
-import type { BurbujasEquipoDTO, LecturaListaPartido, LigasAnalizadasDTO, SemaforoElegido, SimulacionApuesta, SimulacionApuestasPagina, SimulacionApuestasParams, SimulacionResumen } from './types'
+import type { HistoriaEquipoDTO, BurbujasEquipoDTO, LecturaListaPartido, LigasAnalizadasDTO, SemaforoElegido, SimulacionApuesta, SimulacionApuestasPagina, SimulacionApuestasParams, SimulacionResumen } from './types'
 import { ApiError, apiDelete, apiGet, apiPost, qs } from './client'
 import type {
   CausaIncidencia,
@@ -150,6 +150,9 @@ export const SadApi = {
    *  ya calculado de nuestra base (0 tokens). */
   calendario: (equipoId: number, n?: number) =>
     apiGet<PartidoCalendarioDTO[]>(`/equipos/${equipoId}/calendario` + qs({ n })),
+  /** La historia escrita del equipo por su especialista (02/12/2026). */
+  historiaEquipo: (equipoId: number, limite?: number) =>
+    apiGet<HistoriaEquipoDTO>(`/equipos/${equipoId}/historia` + qs({ limite })),
   /** Reventón de la burbuja (docs/REVENTON.md): guía calculada, 0 tokens. */
   burbujas: (equipoId: number, antesDe?: number, proximo?: number) => apiGet<BurbujasEquipoDTO>(`/equipos/${equipoId}/burbujas` + qs({ antesDe, proximo })),
 

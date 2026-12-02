@@ -58,6 +58,7 @@ import type {
   RevisionSkillDTO,
   DerrotasFavoritoDTO,
   LeccionItem,
+  HistoriaEquipoDTO,
   PartidoCalendarioDTO,
   PlantillaDTO,
   PreflightEfeDTO,
@@ -181,6 +182,8 @@ export interface SadDataSource {
   /** Calendario SAD: próximos partidos con el mapa de rivales (bloque G del EFE)
    *  ya calculado — la misma lectura en todas las pantallas, sin IA. */
   calendario(equipoId: number, n?: number): Promise<PartidoCalendarioDTO[]>
+  /** La historia escrita del equipo por su especialista: una entrada por partido jugado. */
+  historiaEquipo(equipoId: number, limite?: number): Promise<HistoriaEquipoDTO>
   /** Reventón de la burbuja (docs/REVENTON.md): cuándo la K de resultado suele
    *  volver a cero, calculado de la historia del equipo. Guía, no probabilidad. */
   burbujas(equipoId: number, antesDe?: number): Promise<BurbujasEquipoDTO>
@@ -750,6 +753,22 @@ class MockDataSource implements SadDataSource {
   async estadoDtp(fixtureId: number, equipoFoco: number): Promise<GeneracionEfeDTO> {
     const reg = this._dtp.get(`${fixtureId}:${equipoFoco}`)
     return reg ? { estado: 'listo', registro: reg } : { estado: 'nada' }
+  }
+
+  async historiaEquipo(equipoId: number): Promise<HistoriaEquipoDTO> {
+    // demo: una entrada de muestra, para ver cómo se lee la historia en la pantalla
+    return {
+      equipoId, especialista: true, nombre: 'Equipo de muestra',
+      entradas: [{
+        fixtureId: 900001, fecha: '2026-11-29 20:00:00', partido: 'Equipo de muestra vs Rival de muestra', marcador: '1-1',
+        texto: 'El equipo llegaba como favorito claro y con cuatro victorias seguidas, pero empató en su estadio. '
+          + 'El análisis esperaba que dominara por las bandas, porque el rival defendía con una línea de cuatro muy cerrada.\n\n'
+          + 'El plan se cumplió solo en el primer tiempo: el gol llegó por la derecha a los veinte minutos. Después el rival '
+          + 'cambió a cinco defensores y el equipo dejó de encontrar espacio por fuera, sin un plan alternativo por el centro.\n\n'
+          + 'Es la segunda vez en un mes que este equipo se queda sin respuesta cuando el rival cierra las bandas en el segundo tiempo.',
+        escritoEn: '2026-11-30 03:10:00', actualizadoEn: null,
+      }],
+    }
   }
 
   async calendario(equipoId: number, n = 4): Promise<PartidoCalendarioDTO[]> {
@@ -1395,6 +1414,7 @@ class HttpDataSource implements SadDataSource {
   estadoDtp = (fixtureId: number, equipoFoco: number) => SadApi.estadoDtp(fixtureId, equipoFoco)
   cadena = (equipoId: number, limit?: number) => SadApi.cadena(equipoId, limit)
   calendario = (equipoId: number, n?: number) => SadApi.calendario(equipoId, n)
+  historiaEquipo = (equipoId: number, limite?: number) => SadApi.historiaEquipo(equipoId, limite)
   burbujas = (equipoId: number, antesDe?: number) => SadApi.burbujas(equipoId, antesDe)
   equipoStats = (equipoId: number) => SadApi.equipoStats(equipoId)
   plantilla = (equipoId: number) => SadApi.plantilla(equipoId)

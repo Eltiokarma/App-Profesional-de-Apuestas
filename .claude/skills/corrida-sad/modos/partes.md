@@ -41,6 +41,10 @@
    y con esa se fija la hora tope del encargo. Descartá
    los que arrancan en menos de 60 minutos: un parte no se escribe con el
    pitazo encima y JAMÁS después del pitazo.
+2-bis. **Equipos con especialista** (02/12/2026): pedí UNA vez
+   `GET $B/analisis/cowork/especialistas` y, en el encargo de cada partido,
+   agregá «equipo con especialista: sí» si el local o el visitante está en
+   `equipos`, y «equipo con especialista: no» en el resto.
 3. **Un subagente por partido, en paralelo** (herramienta Agent, tipo
    `general-purpose`), **en tandas de a 8 como mucho** (decisión del usuario,
    10/11/2026, incidencia 1353: con ~20 subagentes leyendo a la vez el servidor
@@ -76,6 +80,13 @@
 >   `anthropic-skills:diagnostico-tactico`, `anthropic-skills:sad-analysis`.
 >   Prensa con WebSearch/WebFetch (cargalos con ToolSearch
 >   `select:WebSearch,WebFetch`).
+> - **Si el encargo dice «equipo con especialista: sí»** (02/12/2026): cargá
+>   además `anthropic-skills:escribidor-escribano` y pasá por él TODA la prosa
+>   del parte antes de depositarlo (notas, lecturas, porqués, el texto de cada
+>   bloque): oraciones completas, cada sigla dicha en palabras la primera vez,
+>   sin relleno. El usuario va a leer ese parte de corrido. No cambia ningún
+>   número, puntaje ni alerta: solo cómo está escrito. Con «no», no lo cargues
+>   (cuesta tokens).
 > - Orden: `GET analisis/cowork/antecedentes/{id}` (con ese prefijo; sin él da 403 al
 >   token acotado, incidencia 1177) → `fixtures/{id}` → `analisis/cowork/
 >   tde/{id}` → `analisis/cowork/dtp/{id}` → **`analisis/cowork/f1/{id}`**
