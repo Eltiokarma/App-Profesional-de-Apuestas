@@ -1505,23 +1505,60 @@ dos cortes salieron de los 5 años: vale lo que pase desde el 02/12. Con el
 empate elegido o sin 20 partidos previos no hay número y esas series no
 apuestan. Es guía de cuánto confiar, no probabilidad.
 
-### La fusión con el verde sin alertas (02/12/2026)
+### La fusión con el verde sin alertas: probada y retirada (02/12/2026)
 
-El usuario, con la pantalla a la vista: «lo que queremos es refinar algo que
-esté en simulación y que sea mejor que cualquier otra cosa. Si el método solo
-en verde se para mejor, habría que fusionarlo». En la pantalla de ese día (768
-apuestas del control): control 57,0 % de acierto (ROI +0,9 %); plana sin
-favorito ocasional 58,8 % (592 apuestas, +1,9 %); plana del habitual 64,6 %
-(285, +3,4 %); método verde sin alertas 64,9 % (368, +5,9 %) y, fuera del
-medio, 69,3 % (231, +7,6 %). La costumbre sola mejora al control y queda
-debajo del verde sin alertas; su historia en la pantalla es limpia (los cortes
-salieron de 5 años sin partes), y la del verde sin alertas hasta el 24/11 es
-la muestra con que se armó.
+Se probaron dos series que le sumaban la costumbre de favorito al «Método verde
+sin alertas» (368 apuestas, 64,9 % de acierto). Sin el favorito ocasional: 297
+apuestas, 65,3 %; las 71 que sacó habían ganado 45 (63 %), casi lo mismo que
+las que dejó. Solo el habitual: 177 apuestas, 68,4 %. La costumbre no avisa
+nada encima del semáforo y las alertas, y las dos series se retiraron el mismo
+día. La causa: la Simulación apuesta al favorito de la CASA, y la costumbre
+corrige a nuestro nivel, no a la casa.
 
-Dos series nuevas juntan los dos filtros, con el 1 % y el freno del método:
-«Método verde sin alertas, sin favorito ocasional» y «Método verde sin
-alertas, favorito habitual». Se leen contra «Método verde sin alertas»: si
-juntas aciertan más, la costumbre avisa algo que el semáforo y las alertas no.
+**La lección, dicha por el usuario** («otra vez nos fuimos por el lado de
+querer encontrar al ganador y ver el value, y no cuándo no apostar»): la
+costumbre nació como aviso de cuándo no apostar al favorito POR NIVEL, una
+apuesta que no hacemos; al llevarla a la Simulación se volvió un filtro de
+favoritos («el habitual gana más») y se la juzgó por ROI y contra lo que la
+casa le daba. Una señal de no apostar se mide sobre NUESTRO elegido: cuánto más
+pierde o empata con ella que sin ella, qué parte marca, qué parte de los
+tropiezos caza y si se repite.
+
+### Cuándo no apostar, medido sobre NUESTRO elegido (02/12/2026)
+
+Con permiso del usuario se bajó UN grupo de partes («solo un grupo, para
+cuidar el consumo de tokens»): los 400 con veredicto de partidos desde el
+08/11, 372 apuestas cerradas del 13/11 al 30/11 (corrida suelta con
+`contacto.armar`). El elegido no ganó el 45 % (167); en el verde sin alertas,
+el 40 % (90 de 225); y fuera del medio, el 35 % (50 de 143). Cada señal, con
+ella contra sin ella, y en las dos mitades (13-20/11 · 21-30/11):
+
+| señal de no apostar | dónde | no gana con / sin | marca | caza | mitades (con vs sin) |
+|---|---|---|---|---|---|
+| **Sudamérica o México** (en esos días, el 89 % en cierre de torneo) | la mejor serie | **50 % (48) / 27 % (95)** | 34 % | 48 % | 50 vs 17 · 50 vs 30 |
+| lo mismo | verde sin alertas | 49 % (83) / 35 % (142) | 37 % | 46 % | 56 vs 30 · 47 vs 36 |
+| lo mismo | todos | 52 % (150) / 40 % (222) | 40 % | 47 % | 57 vs 35 · 50 vs 41 |
+| partido parejo (casa 45-60 %) | verde sin alertas | 49 % (82) / 35 % (143) | 36 % | 44 % | 57 vs 32 · 46 vs 36 |
+| burbuja del elegido en riesgo alto | todos | 52 % (112) / 42 % (260) | 30 % | 35 % | 50 vs 45 · 52 vs 41 |
+| semáforo fuera de verde | todos | 46 % (68) / 45 % (304) | 18 % | 19 % | 50 vs 46 · 44 vs 44 |
+| DESCONFIAR activo | todos | 51 % (35) / 44 % (337) | 9 % | 11 % | 29 vs 48 · 57 vs 43 |
+| elegido local en partido parejo | todos | 49 % (96) / 44 % (48) | — | — | 44 vs 67 · 51 vs 36: se da vuelta |
+
+- **El aviso más fuerte de estos días es el cierre de torneo americano**:
+  dentro de la mejor serie el elegido no gana 1 de cada 2 ahí y 1 de cada 4
+  afuera, en las dos mitades. En el grupo casi todo partido de Sudamérica y
+  México estaba en cierre (134 de 150), así que acá no se separa «cierre» de
+  «región»; con el favorito de la casa en septiembre-octubre, fuera del cierre,
+  esas ligas ganaban 56 %.
+- **El medio y la burbuja en riesgo alto se sostienen** como avisos. **El
+  semáforo solo no separó** en estos 18 días, y DESCONFIAR tampoco de forma
+  estable.
+- **El favorito local del partido parejo no se confirma** sobre nuestros
+  elegidos (se da vuelta entre mitades): se descarta.
+- De las alertas del parte dentro del verde sin alertas, solo dos se apartan y
+  con pocos casos: FACTOR-X (no gana 12 de 21) y COLAPSO-EN-CASCADA (2 de 21).
+- Son 18 días y el cierre se había visto antes en esos mismos días con todo el
+  padrón: no es una muestra aparte. Vale lo que pase en adelante.
 
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la

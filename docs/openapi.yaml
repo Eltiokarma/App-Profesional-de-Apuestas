@@ -2242,6 +2242,19 @@ components:
         codigo: { type: string }
         texto: { type: string, description: 'la razón en palabras' }
         peso: { type: number, description: '> 0 pesa contra el elegido; < 0, a favor' }
+    GrupoAcierto:
+      type: object
+      properties:
+        n: { type: integer }
+        aciertos: { type: integer }
+        tasa: { type: number, nullable: true }
+        intervalo: { type: array, nullable: true, items: { type: number } }
+    TablaCierre:
+      type: object
+      properties:
+        enCierre: { $ref: '#/components/schemas/GrupoAcierto' }
+        fueraDelCierre: { $ref: '#/components/schemas/GrupoAcierto' }
+        otrasLigas: { $ref: '#/components/schemas/GrupoAcierto' }
     TablaCostumbre:
       type: object
       properties:
@@ -2323,7 +2336,7 @@ components:
           items:
             type: object
             properties:
-              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual, metodoVerdeSinAlertasSinOcasional, metodoVerdeSinAlertasHabitual], description: 'las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
+              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual, metodoVerdeSinAlertasFueraMedioSinCierre], description: 'las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
               nombre: { type: string }
               descripcion: { type: string }
               banca: { type: number }
@@ -2491,6 +2504,14 @@ components:
                 estado: { type: string, enum: [en_observacion, prometedor, no_se_sostiene, confirmado, sin_contacto] }
                 texto: { type: string }
             nota: { type: string }
+        cierreTorneo:
+          type: object
+          description: 'el cierre de torneo en Sudamérica y México (02/12/2026, backend/analisis/cierre.py): señal de NO apostar. El elegido con ella (le quedan `fechas` partidos o menos de su torneo) contra sin ella (esas mismas ligas, fuera del cierre) y el resto de ligas aparte; en toda la historia y desde `desde` (la regla salió de los partidos anteriores)'
+          properties:
+            desde: { type: string }
+            fechas: { type: integer }
+            todo: { $ref: '#/components/schemas/TablaCierre' }
+            nuevo: { $ref: '#/components/schemas/TablaCierre' }
         costumbre:
           type: object
           description: 'la costumbre de ser favorito del elegido (01/12/2026, backend/analisis/costumbre.py): de sus 40 partidos de liga anteriores, la parte en que fue favorito por nivel. La tabla por bandas, para aprender a confiar en el número: en toda la historia y desde `desde` (los cortes de las dos series planas salieron de 5 años de partidos anteriores). Guía, no probabilidad'
@@ -2616,6 +2637,12 @@ components:
                 nullable: true
                 description: 'el 1X2 ciego del partido (22/11/2026), null si no hay'
               enElMedio: { type: boolean, description: 'la casa (sin margen) le da al elegido entre 45 % y 60 % (13/11/2026)' }
+              cierreTorneo:
+                type: object
+                description: 'lo que le queda al elegido de su torneo (02/12/2026), solo en ligas de Sudamérica y México; `restan` null fuera de ellas o con el empate elegido'
+                properties:
+                  restan: { type: integer, nullable: true }
+                  activo: { type: boolean, description: 'le quedan 3 partidos o menos: no apostar' }
               costumbre:
                 type: object
                 description: 'la costumbre de ser favorito (01/12/2026): en qué % de sus 40 partidos de liga anteriores el elegido (y su rival) fue favorito por nivel; null sin 20 partidos previos o con el empate elegido'

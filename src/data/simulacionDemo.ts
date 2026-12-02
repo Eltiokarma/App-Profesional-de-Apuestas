@@ -2012,135 +2012,19 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    ]
   },
   {
-   "clave": "metodoVerdeSinAlertasSinOcasional",
-   "nombre": "Método verde sin alertas, sin favorito ocasional",
-   "descripcion": "el método verde sin alertas, y además sin apostar cuando el elegido fue favorito por nivel en menos del 20 % de sus 40 partidos de liga anteriores (o no tiene ese número)",
-   "banca": 103.62,
-   "ganancia": 3.62,
-   "apostado": 6.12,
-   "apuestas": 6,
-   "ganadas": 5,
-   "roi": 0.5911,
+   "clave": "metodoVerdeSinAlertasFueraMedioSinCierre",
+   "nombre": "Método verde sin alertas fuera del medio, sin cierre americano",
+   "descripcion": "el método verde sin alertas fuera del medio, y además sin apostar cuando al elegido le quedan 3 partidos o menos de su torneo en una liga de Sudamérica o México. La regla salió de los partidos hasta el 30/11: vale lo que pase desde el 03/12",
+   "banca": 99.0,
+   "ganancia": -1.0,
+   "apostado": 1.0,
+   "apuestas": 1,
+   "ganadas": 0,
+   "roi": -1.0,
    "caidaMaxima": 0.01,
    "quebro": null,
-   "exposicionMaxima": 2.05,
-   "montoMaximo": 1.04,
-   "lineas": null,
-   "tramos": [
-    {
-     "tramo": "<40",
-     "n": 1,
-     "aciertos": 0,
-     "tasa": 0.0,
-     "pide": 0.3846,
-     "z": -0.79,
-     "pausado": false
-    },
-    {
-     "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
-     "pausado": false
-    },
-    {
-     "tramo": "50-59",
-     "n": 4,
-     "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
-     "pausado": false
-    },
-    {
-     "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
-     "pausado": false
-    }
-   ],
-   "serie": [
-    {
-     "fixtureId": null,
-     "pitazo": null,
-     "banca": 100.0
-    },
-    {
-     "fixtureId": 900001,
-     "pitazo": "2026-10-28 15:00:00",
-     "banca": 101.05
-    },
-    {
-     "fixtureId": 900002,
-     "pitazo": "2026-10-28 15:00:00",
-     "banca": 101.05
-    },
-    {
-     "fixtureId": 900003,
-     "pitazo": "2026-10-28 19:45:00",
-     "banca": 102.06
-    },
-    {
-     "fixtureId": 900004,
-     "pitazo": "2026-10-28 20:00:00",
-     "banca": 102.06
-    },
-    {
-     "fixtureId": 900005,
-     "pitazo": "2026-10-29 19:30:00",
-     "banca": 102.83
-    },
-    {
-     "fixtureId": 900006,
-     "pitazo": "2026-10-29 20:00:00",
-     "banca": 102.83
-    },
-    {
-     "fixtureId": 900007,
-     "pitazo": "2026-11-11 19:00:00",
-     "banca": 103.53
-    },
-    {
-     "fixtureId": 900008,
-     "pitazo": "2026-11-11 21:00:00",
-     "banca": 102.49
-    },
-    {
-     "fixtureId": 900009,
-     "pitazo": "2026-11-12 01:00:00",
-     "banca": 102.49
-    },
-    {
-     "fixtureId": 900012,
-     "pitazo": "2026-11-13 19:45:00",
-     "banca": 103.62
-    },
-    {
-     "fixtureId": 900013,
-     "pitazo": "2026-11-13 21:00:00",
-     "banca": 103.62
-    }
-   ]
-  },
-  {
-   "clave": "metodoVerdeSinAlertasHabitual",
-   "nombre": "Método verde sin alertas, favorito habitual",
-   "descripcion": "el método verde sin alertas, apostando solo cuando el elegido fue favorito por nivel en el 50 % o más de sus 40 partidos de liga anteriores",
-   "banca": 100.42,
-   "ganancia": 0.42,
-   "apostado": 3.02,
-   "apuestas": 3,
-   "ganadas": 2,
-   "roi": 0.1392,
-   "caidaMaxima": 0.01,
-   "quebro": null,
-   "exposicionMaxima": 1.01,
-   "montoMaximo": 1.01,
+   "exposicionMaxima": 1.0,
+   "montoMaximo": 1.0,
    "lineas": null,
    "tramos": [
     {
@@ -2209,37 +2093,37 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     {
      "fixtureId": 900005,
      "pitazo": "2026-10-29 19:30:00",
-     "banca": 100.75
+     "banca": 100.0
     },
     {
      "fixtureId": 900006,
      "pitazo": "2026-10-29 20:00:00",
-     "banca": 100.75
+     "banca": 100.0
     },
     {
      "fixtureId": 900007,
      "pitazo": "2026-11-11 19:00:00",
-     "banca": 101.44
+     "banca": 100.0
     },
     {
      "fixtureId": 900008,
      "pitazo": "2026-11-11 21:00:00",
-     "banca": 100.42
+     "banca": 99.0
     },
     {
      "fixtureId": 900009,
      "pitazo": "2026-11-12 01:00:00",
-     "banca": 100.42
+     "banca": 99.0
     },
     {
      "fixtureId": 900012,
      "pitazo": "2026-11-13 19:45:00",
-     "banca": 100.42
+     "banca": 99.0
     },
     {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
-     "banca": 100.42
+     "banca": 99.0
     }
    ]
   },
@@ -2656,13 +2540,7 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 0,
      "roi": null
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "apostado": 1.0,
-     "ganancia": 1.05,
-     "apuestas": 1,
-     "roi": 1.05
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "apostado": 0.0,
      "ganancia": 0.0,
      "apuestas": 0,
@@ -2819,17 +2697,11 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 0,
      "roi": null
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "apostado": 2.0311,
-     "ganancia": 1.7759,
-     "apuestas": 2,
-     "roi": 0.8744
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "apostado": 1.0,
-     "ganancia": 0.75,
-     "apuestas": 1,
-     "roi": 0.75
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
     },
     "martingalaCuidadaSinAlertas": {
      "apostado": 0.0,
@@ -2982,17 +2854,11 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 1,
      "roi": -1.0
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "apostado": 3.0885,
-     "ganancia": 0.7913,
-     "apuestas": 3,
-     "roi": 0.2562
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "apostado": 2.0219,
-     "ganancia": -0.3293,
-     "apuestas": 2,
-     "roi": -0.1629
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "apostado": 1.0,
+     "ganancia": -1.0,
+     "apuestas": 1,
+     "roi": -1.0
     },
     "martingalaCuidadaSinAlertas": {
      "apostado": 1.0,
@@ -3492,6 +3358,56 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "sinNumero": 0
   }
  },
+ "cierreTorneo": {
+  "desde": "2026-12-03 05:00:00",
+  "fechas": 3,
+  "todo": {
+   "enCierre": {
+    "n": 4,
+    "aciertos": 3,
+    "tasa": 0.75,
+    "intervalo": [
+     0.3006,
+     0.9544
+    ]
+   },
+   "fueraDelCierre": {
+    "n": 0,
+    "aciertos": 0,
+    "tasa": null,
+    "intervalo": null
+   },
+   "otrasLigas": {
+    "n": 7,
+    "aciertos": 3,
+    "tasa": 0.4286,
+    "intervalo": [
+     0.1582,
+     0.7495
+    ]
+   }
+  },
+  "nuevo": {
+   "enCierre": {
+    "n": 0,
+    "aciertos": 0,
+    "tasa": null,
+    "intervalo": null
+   },
+   "fueraDelCierre": {
+    "n": 0,
+    "aciertos": 0,
+    "tasa": null,
+    "intervalo": null
+   },
+   "otrasLigas": {
+    "n": 0,
+    "aciertos": 0,
+    "tasa": null,
+    "intervalo": null
+   }
+  }
+ },
  "ciego": {
   "desde": "2026-11-22 05:00:00",
   "n": 0,
@@ -3639,6 +3555,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": null,
     "total": null,
     "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -3817,19 +3737,11 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en rojo: no apostar"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
-     "banca": 103.62,
-     "linea": null,
-     "motivo": "semáforo en rojo: no apostar"
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "seleccion": null,
-     "monto": 0.0,
-     "ganancia": 0.0,
-     "banca": 100.42,
+     "banca": 99.0,
      "linea": null,
      "motivo": "semáforo en rojo: no apostar"
     },
@@ -3922,6 +3834,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": null,
     "total": null,
     "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": 0,
+    "activo": true
    },
    "enElMedio": true,
    "elegido": "local",
@@ -4100,21 +4016,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": "local",
-     "monto": 1.0249,
-     "ganancia": 1.1274,
-     "banca": 103.62,
-     "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
-     "banca": 100.42,
+     "banca": 99.0,
      "linea": null,
-     "motivo": "no es favorito habitual: fue favorito en el 42 % de sus anteriores, bajo 50 %"
+     "motivo": "cierre de torneo: al elegido le quedan 0 partidos"
     },
     "martingalaCuidadaSinAlertas": {
      "seleccion": null,
@@ -4205,6 +4113,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.52,
     "total": null,
     "nivelLargo": 5.7
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -4383,21 +4295,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": "local",
-     "monto": 1.0249,
-     "ganancia": null,
-     "banca": null,
-     "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": null,
      "banca": null,
      "linea": null,
-     "motivo": "no es favorito habitual: fue favorito en el 42 % de sus anteriores, bajo 50 %"
+     "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
     },
     "martingalaCuidadaSinAlertas": {
      "seleccion": null,
@@ -4497,6 +4401,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": null,
     "total": null,
     "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": 3,
+    "activo": true
    },
    "enElMedio": false,
    "elegido": "local",
@@ -4675,19 +4583,11 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en rojo: no apostar"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
-     "banca": 102.49,
-     "linea": null,
-     "motivo": "semáforo en rojo: no apostar"
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "seleccion": null,
-     "monto": 0.0,
-     "ganancia": 0.0,
-     "banca": 100.42,
+     "banca": 99.0,
      "linea": null,
      "motivo": "semáforo en rojo: no apostar"
     },
@@ -4780,6 +4680,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.5,
     "total": 4,
     "nivelLargo": 5.6
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": false,
    "elegido": "local",
@@ -4958,19 +4862,11 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": ""
     },
-    "metodoVerdeSinAlertasSinOcasional": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": "local",
-     "monto": 1.0353,
-     "ganancia": -1.0353,
-     "banca": 102.49,
-     "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "seleccion": "local",
-     "monto": 1.0144,
-     "ganancia": -1.0144,
-     "banca": 100.42,
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 99.0,
      "linea": null,
      "motivo": ""
     },
@@ -5063,6 +4959,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.42,
     "total": 3,
     "nivelLargo": 6.4
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -5241,21 +5141,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 57 % al elegido: en el medio (45-60 %)"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": "local",
-     "monto": 1.0283,
-     "ganancia": 0.6992,
-     "banca": 103.53,
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
      "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "seleccion": "local",
-     "monto": 1.0075,
-     "ganancia": 0.6851,
-     "banca": 101.44,
-     "linea": null,
-     "motivo": ""
+     "motivo": "la casa le da 57 % al elegido: en el medio (45-60 %)"
     },
     "martingalaCuidadaSinAlertas": {
      "seleccion": null,
@@ -5355,6 +5247,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": null,
     "total": null,
     "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": 0,
+    "activo": true
    },
    "enElMedio": false,
    "elegido": "local",
@@ -5533,19 +5429,11 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en amarillo"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
-     "banca": 102.83,
-     "linea": null,
-     "motivo": "semáforo en amarillo"
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "seleccion": null,
-     "monto": 0.0,
-     "ganancia": 0.0,
-     "banca": 100.75,
+     "banca": 100.0,
      "linea": null,
      "motivo": "semáforo en amarillo"
     },
@@ -5638,6 +5526,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.6,
     "total": 2,
     "nivelLargo": 5.9
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -5816,21 +5708,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 55 % al elegido: en el medio (45-60 %)"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": "local",
-     "monto": 1.0206,
-     "ganancia": 0.7654,
-     "banca": 102.83,
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
      "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
-     "seleccion": "local",
-     "monto": 1.0,
-     "ganancia": 0.75,
-     "banca": 100.75,
-     "linea": null,
-     "motivo": ""
+     "motivo": "la casa le da 55 % al elegido: en el medio (45-60 %)"
     },
     "martingalaCuidadaSinAlertas": {
      "seleccion": null,
@@ -5926,6 +5810,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.62,
     "total": 1,
     "nivelLargo": 4.9
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -6104,15 +5992,7 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en amarillo"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": null,
-     "monto": 0.0,
-     "ganancia": 0.0,
-     "banca": 102.06,
-     "linea": null,
-     "motivo": "semáforo en amarillo"
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
@@ -6209,6 +6089,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.58,
     "total": 2,
     "nivelLargo": 5.8
+   },
+   "cierreTorneo": {
+    "restan": 3,
+    "activo": true
    },
    "enElMedio": true,
    "elegido": "local",
@@ -6387,21 +6271,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 48 % al elegido: en el medio (45-60 %)"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": "local",
-     "monto": 1.0105,
-     "ganancia": 1.0105,
-     "banca": 102.06,
-     "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
      "banca": 100.0,
      "linea": null,
-     "motivo": "no es favorito habitual: fue favorito en el 45 % de sus anteriores, bajo 50 %"
+     "motivo": "cierre de torneo: al elegido le quedan 3 partidos"
     },
     "martingalaCuidadaSinAlertas": {
      "seleccion": null,
@@ -6497,6 +6373,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.55,
     "total": 3,
     "nivelLargo": 6.1
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -6675,15 +6555,7 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en amarillo"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": null,
-     "monto": 0.0,
-     "ganancia": 0.0,
-     "banca": 101.05,
-     "linea": null,
-     "motivo": "semáforo en amarillo"
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
@@ -6780,6 +6652,10 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "cuotaMas": 1.9,
     "total": 3,
     "nivelLargo": 5.4
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
    },
    "enElMedio": true,
    "elegido": "local",
@@ -6958,21 +6834,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 47 % al elegido: en el medio (45-60 %)"
     },
-    "metodoVerdeSinAlertasSinOcasional": {
-     "seleccion": "local",
-     "monto": 1.0,
-     "ganancia": 1.05,
-     "banca": 101.05,
-     "linea": null,
-     "motivo": ""
-    },
-    "metodoVerdeSinAlertasHabitual": {
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
      "seleccion": null,
      "monto": 0.0,
      "ganancia": 0.0,
      "banca": 100.0,
      "linea": null,
-     "motivo": "no es favorito habitual: fue favorito en el 40 % de sus anteriores, bajo 50 %"
+     "motivo": "la casa le da 47 % al elegido: en el medio (45-60 %)"
     },
     "martingalaCuidadaSinAlertas": {
      "seleccion": null,

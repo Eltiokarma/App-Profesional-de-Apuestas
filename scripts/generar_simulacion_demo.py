@@ -93,6 +93,8 @@ def armar() -> list[dict]:
             "semaforo": sem.semaforo(probs, {"a": ea, "b": eb}, mercado, marcador),
             "marcador": _marcador(fid, probs),
             "costumbre": _costumbre(fid, mercado),
+            # inventado pero fijo: uno de cada tres partidos es de una liga con cierre, y de esos la mitad está en cierre
+            "cierre": {"local": fid % 6, "visita": (fid + 2) % 6} if fid % 3 == 0 else None,
             "goles": sim.datos_goles({"probMas": GOLES[fid][0], "cuotaMas": GOLES[fid][1]} if fid in GOLES else None,
                                      GOLES[fid][2] if fid in GOLES else None, GOLES[fid][3] if fid in GOLES else None),
         })

@@ -40,6 +40,7 @@ python -m backend.test_jev       # adaptador de Jev (System One): sin clave corr
 python -m backend.test_coherencia # guardrail semántico del parte (Jev): etiqueta la prosa, el código compara con el número
 python -m backend.test_simulacion # simulación de apuesta: plana (control), Kelly entero/½/¼ y martingala desde el 28/10/2026, con la versión de cada skill
 python -m backend.test_costumbre  # la costumbre de ser favorito (01/12/2026): parte de sus 40 partidos de liga anteriores en que un equipo fue favorito por nivel; número de la Simulación
+python -m backend.test_cierre     # el cierre de torneo en Sudamérica y México (02/12/2026): lo que le queda al equipo de su torneo; señal de NO apostar de la Simulación
 python -m backend.test_semaforo   # el semáforo del elegido por las ESPINAS (13/11/2026; antes 11/11): dónde no meter plata, no la cuota; la regla vive en docs/METODO_APUESTA.md y no entra al parte
 python -m backend.backtest_semaforo_razones --desde-json partes.json # el semáforo CALIBRADO POR RAZONES hacia atrás: peso de cada razón previa del parte en los verdes perdidos, verde→amarillo y amarillo→verde, comprobado por corte temporal; --tabla da los PESOS de semaforo.py (25/11/2026) · test_backtest_semaforo_razones
 python -m backend.test_ciego      # el 1X2 ciego: sellado antes de ver la cuota (las cuotas tapadas a Cowork hasta el sello) y medido contra la casa por acierto (22/11/2026)
