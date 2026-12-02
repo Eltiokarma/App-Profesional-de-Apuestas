@@ -50,6 +50,28 @@ escribe en un archivo, en un commit ni en la respuesta.
 4. Comprobá cada depósito con `GET $SAD_API_BASE/equipos/{equipoId}/historia?limite=1`.
 5. Repetí desde el paso 1 hasta que `pendientes` salga vacío.
 
+## Si el servidor todavía no tiene las rutas nuevas
+
+Las rutas `/analisis/cowork/especialistas`, `/equipos/{id}/historia` y el
+depósito de la historia existen en esta rama, pero puede que todavía no estén
+publicadas. Se nota porque responden 404 o 403. En ese caso el trabajo se hace
+igual, de esta otra manera, y no se deposita nada:
+
+1. Armá la lista vos: los equipos salen de
+   `GET $SAD_API_BASE/ligas/39/standings` (Premier League) y
+   `GET $SAD_API_BASE/ligas/140/standings` (La Liga). Los partidos jugados de
+   cada equipo salen de
+   `GET $SAD_API_BASE/fixtures?equipoId={id}&estado=finalizado&orden=asc&desde=2026-09-01&limit=200`.
+2. Un partido entra solo si tiene parte: `GET $SAD_API_BASE/analisis/cowork/{fixtureId}`
+   responde 200 y trae `veredicto`. Con 404, ese partido se saltea.
+3. Como no hay historia guardada, llevá vos la cuenta de las entradas que ya
+   escribiste de cada equipo, para poder decir si algo se repite.
+4. Entregá todas las entradas en UN archivo llamado `historia_hacia_atras.json`,
+   como respuesta al dueño del proyecto y sin subirlo al repositorio. Es una
+   lista de objetos con esta forma:
+   `{"fixtureId": 123, "equipoId": 50, "equipo": "Manchester City", "fecha": "2026-10-04", "texto": "…"}`.
+   Con ese archivo, las entradas se depositan después tal cual.
+
 ## Reglas de cada entrada
 
 - De 3 a 5 párrafos, entre 300 y 6000 caracteres, separados por una línea en
