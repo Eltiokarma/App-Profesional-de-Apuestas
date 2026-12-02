@@ -1616,6 +1616,30 @@ la fuerza del elegido.
 3 fallos menos de cada 100 apuestas) y no se lleva a la Simulación ni se sigue
 midiendo.
 
+### El experto por equipo: la comprobación previa (02/12/2026)
+
+Idea del usuario: un especialista por equipo (el del Barcelona, el de Alianza
+Lima) que lee lo que dicen los skills, recuerda la historia del equipo y da el
+veredicto final de «hoy no apostar», sin porcentaje. Antes de armarlo, la
+pregunta previa: ¿cada equipo falla por razones PROPIAS que se repiten?
+
+- **Con las lecciones que ya hay** (`/analisis/cowork/lecciones`, una consulta:
+  4.408 lecciones de 450 partidos y 444 equipos): no se puede responder. El
+  equipo con más partidos analizados tiene 7 y 353 equipos tienen 1 o 2; y la
+  etiqueta del modo de fallo dice «lectura» en 206 de 223: no distingue razones.
+- **Con 5 años de resultados** (21.740 favoritos por nivel; el efecto propio de
+  cada equipo en la primera mitad contra la segunda): cuánto falla un equipo en
+  general se repite (r +0,63, 213 equipos); cuánto peor le va de visita que al
+  resto, apenas (r +0,16, 181 equipos, en el borde); con poca ventaja (r +0,11)
+  y con torneo internacional cerca (r −0,11 y −0,08), no. Cierre, arranque,
+  copa, fecha FIFA y parón no dan casos suficientes por equipo para medirlo.
+
+**Lectura**: de los resultados solos un experto puede aprender cuánto falla su
+equipo y poco más; el «cuándo y por qué» propio de cada equipo no se repite en
+las estadísticas, o no hay partidos para verlo. Lo que el experto sepa de más
+tiene que salir de lo cualitativo (plantel, DT, bajas, contexto), que es lo que
+ya escriben los skills, y de una memoria por equipo que hoy es muy corta.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide

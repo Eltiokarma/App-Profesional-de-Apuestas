@@ -1595,6 +1595,13 @@ conversación se pierde en la siguiente.
      RIVAL avisa poco: saca unos 3 fallos de cada 100 apuestas (con el rival
      ganando 2+ nuestro elegido no ganó 24 de 41). No entra a la Simulación ni
      se repite con la K, salvo que el usuario lo retome.
+   - **El experto por equipo (02/12)**: idea del usuario (un especialista por
+     equipo que da el veredicto final de «hoy no apostar» después de leer los
+     skills). Comprobación previa hecha: con resultados solos casi nada propio
+     del equipo se repite, y las lecciones por equipo son pocas (7 partidos el
+     que más). **A decidir por el usuario**: empezar a guardar la memoria por
+     equipo sin costo, o una prueba con pocos equipos sabiendo que tarda
+     meses en poder medirse; y dónde va su veredicto (en el parte o aparte).
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
