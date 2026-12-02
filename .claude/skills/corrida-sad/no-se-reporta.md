@@ -351,3 +351,14 @@
   base lo da «fuera del padrón» con `dejoLaLiga`. Se reporta si
   `GET /equipos/{id}/burbujas` → `escala.equipo` todavía muestra la liga
   vieja cuando esa liga ya juega la temporada nueva sin él.
+  Y desde la pasada del 02/12 (tarde): el motivo «once: N titulares que no
+  estaban en el XI de referencia» de DTP-REHACER **no nombra a los que la
+  apertura ya anunció** en `senalXi` o `rolesReasignados` (1553, Medellín:
+  Loboa, anunciado al doble pivote). Es la regla de `dtp_cowork.rehacer` y no
+  un conteo corto. Se reporta solo con el `xiReferencia` y la `senalXi`
+  ORIGINALES copiados en el detalle, y si el que falta no está nombrado en
+  ninguno de los dos. Y **«f1 no trae las filas `delOnceOficial`»** (1550,
+  Arosa–Celta): `GET …/f1/{id}` las arma con el once capturado. Antes de
+  reportarlo, mirá en `xi.{lado}.capturadoEn` del parte que el once ya
+  estuviera, y copiá en el detalle la hora de tu consulta y las claves que
+  leíste.
