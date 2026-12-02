@@ -425,6 +425,18 @@ check("DT de la base: `entrenadores` solo lo escribe jugadores.guardar_entrenado
       "y un DT por equipo", not _dt_fuera and not _dt_dentro and bool(_g) and not _g_reglas,
       (_dt_fuera, _dt_dentro, _g_reglas))
 
+# 5-quaterdecies · «NO ESTÁ EN LA HOJA» SE AFIRMA CON identidad.puede_ser (FALLAS.md
+# clase 1; 1549, 02/12/2026, Rayo Majadahonda–Mallorca: «Manin» del plantel y
+# «Manin Gonzaga» en la banca; `mismo_jugador` no afirma con un nombre de una
+# palabra, y negarlo con él daba por ausente al que estaba). Un `not any(...)`
+# sobre la hoja con misma_persona o mismo_jugador vuelve a abrir eso.
+_NIEGA_HOJA = re.compile(r"not any\(\s*_?identidad\.(?:misma_persona|mismo_jugador)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)"
+                         r"\s*for\s+\w+\s+in\s+en_hoja\b")
+_niega_hoja = sorted(f"{rel}:{leer(rel).count(chr(10), 0, m.start()) + 1}"
+                     for rel in fuentes() for m in _NIEGA_HOJA.finditer(leer(rel)))
+check("identidad: «nadie de la hoja es él» se dice con identidad.puede_ser, no negando misma_persona/mismo_jugador",
+      not _niega_hoja, _niega_hoja)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)

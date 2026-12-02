@@ -367,5 +367,18 @@ check("1530: la partícula no junta a dos personas («R. Demil» no es «Rik De 
 check("1530: con el apellido pegado, dos pilas enteras distintas siguen siendo dos (1096)",
       not idn.mismo_dt("Andrés Demil", "Rik De Mil"))
 
+# 1546 (Sabadell–Sporting 1651678, 02/12/2026): la palabra común en minúscula no es el apellido
+check("1546: «fuente: hoja» no menciona a Konrad de la Fuente; «Fuente» con mayúscula sí; un texto todo en "
+      "minúsculas cuenta igual",
+      not idn.menciona("Konrad de la Fuente", "banco (fuente: hoja): Manin", nombre_suelto=True)
+      and idn.menciona("Konrad de la Fuente", "banco: Fuente y Gaspar", nombre_suelto=True)
+      and idn.menciona("Konrad de la Fuente", "entra fuente por la izquierda"))
+# 1549 (Rayo Majadahonda–Mallorca 1651675, 02/12/2026): para decir que NO está alcanza con que pueda ser
+check("1549: «Manin» puede ser «Manin Gonzaga» (puede_ser), aunque mismo_jugador no lo afirme",
+      idn.puede_ser("Manin", None, "Manin Gonzaga", 184233) and not idn.mismo_jugador("Manin", "Manin Gonzaga"))
+check("1549: con los dos ids manda el id; una palabra corta (<4) o que no está en el otro nombre no alcanza",
+      not idn.puede_ser("Manin", 1, "Manin Gonzaga", 184233) and not idn.puede_ser("Leo", None, "Leo Messi", 154)
+      and not idn.puede_ser("Kalumba", None, "Manin Gonzaga", 184233) and idn.puede_ser("Choco", None, "Choco", None))
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)
