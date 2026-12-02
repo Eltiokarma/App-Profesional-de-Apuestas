@@ -1560,6 +1560,24 @@ ella contra sin ella, y en las dos mitades (13-20/11 · 21-30/11):
 - Son 18 días y el cierre se había visto antes en esos mismos días con todo el
   padrón: no es una muestra aparte. Vale lo que pase en adelante.
 
+### Por qué cayó la serie nueva, y el cambio (02/12/2026)
+
+La serie «verde sin alertas fuera del medio, sin cierre americano» bajó de 130
+a 120 al final. Sus candidatas en el grupo de partes: del 13 al 20/11 el
+elegido no ganó 5 de 25; del 21 al 25/11, 14 de 52; del 26 al 30/11, 11 de 28,
+todas en Europa (el 29/11, 7 de 13). De esas 11, 6 eran elegidos a los que la
+casa les daba menos de 45 % y 5 favoritos de 60 %+ (Real Madrid–Alavés con
+83 %, Hamburgo–Bayern con 72 %). El tramo plano del final es el freno, que
+pausó los dos tramos en que la serie apuesta.
+
+En todo el grupo, sin el cierre americano: con la casa en 60 %+ el elegido no
+ganó 16 de 70 (23 %); con la casa bajo 45 %, 14 de 35 (40 %). La punta baja
+entró a «fuera del medio» porque paga, no porque acierte. Decisión del usuario
+(«vamos 1»): **priorizar el acierto**. La serie pasa a apostar solo con la casa
+en 60 %+ y se llama «Método verde sin alertas, casa 60 %+, sin cierre
+americano» (misma clave). «Método verde sin alertas fuera del medio» queda como
+estaba, para comparar.
+
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
