@@ -1615,6 +1615,36 @@ conversación se pierde en la siguiente.
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
 
+47. **Ahorro de tokens: lo auditado** (02/12/2026, usuario: «hay que ver cómo
+   ahorramos tokens primero»; no hacer merge de los especialistas hasta
+   decidirlo). Dos auditorías de solo lectura:
+   - **Qué carga cada agente.** Un subagente de partes carga ~490.000
+     caracteres de instrucciones: los cuatro skills el 77 % (377.000; la
+     rúbrica del EFE 88.000, el TDE 114.000, el DTP 88.000, sad-analysis
+     77.000), el prompt del batch de `docs/COWORK.md` el 16 % (76.700) y
+     `CLAUDE.md` el 5 % (24.000, de los cuales 14.900 son la lista de
+     comandos). Un subagente de veredictos, ~250.000 (tres skills enteros).
+     Mantenimiento puede leer hasta ~310.000 (DEUDA 124.000, FALLAS 76.000,
+     REGLAS 40.000). El orquestador además escribe el encargo entero (12.000)
+     en cada una de las 50 llamadas.
+   - **Qué hace el analista que puede hacer el código.** Un parte son 14
+     llamadas a la API como mínimo; con un «expediente» del partido en una
+     sola respuesta, las cuotas dentro del sello del ciego y el EFE dentro del
+     recibo, quedan 4. `/burbujas` trae 16 KB por equipo que el prompt no usa.
+     El recibo ya valida unas 40 reglas que el prompt además explica (12-15 KB).
+     Calculable y hoy lo hace el modelo: bloque E y C3 del EFE, parte de A, B
+     y D, cuatro índices del TDE (S1, S2, C3, P1c), CALENDARIO EXIGENTE,
+     EJE-DEBUTANTE, y copiar a mano el plantel, los sancionados, P1a/F1/F2 y
+     el 1X2 del motor.
+   **Orden propuesto**: (1) sin riesgo: sacar los comandos de `CLAUDE.md`,
+   encargo por referencia, quitar del batch lo que el encargo ya anula, las
+   cuotas en el sello del ciego, el EFE en el recibo, validaciones nuevas en
+   el recibo; (2) el expediente del partido y el prompt partido y sin
+   historia; (3) valores por defecto al depositar y el objetivo del veredicto
+   en una llamada; (4) solo con medición y decisión del usuario: insumos del
+   EFE y del TDE calculados, extractos de los skills para el veredicto,
+   saltar la búsqueda del DT.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
