@@ -1927,6 +1927,35 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/HistoriaEquipo' }
+  /analisis/cowork/expediente/{fixtureId}:
+    get:
+      summary: El expediente del partido, todo lo de la base para el análisis en una llamada (02/12/2026)
+      description: 'Junta las respuestas de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/equipos/{id}/burbujas?proximo=` de los dos equipos y `predicciones`, armadas con esas mismas rutas. `bancoProbable` va una sola vez; las burbujas vienen sin `reventones`, `historialPorPeriodo` ni `otrasFamilias.familias`. Una parte que no se pudo armar trae `error`. No trae cuotas y respeta el 1X2 ciego.'
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: El expediente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fixtureId: { type: integer }
+                  fixture: { type: object }
+                  antecedentes: { type: object }
+                  tde: { type: object }
+                  dtp: { type: object }
+                  f1: { type: object }
+                  bancoProbable: { type: object, nullable: true }
+                  burbujas:
+                    type: object
+                    properties:
+                      local: { type: object }
+                      visita: { type: object }
+                  prediccion: { type: object }
+                  nota: { type: string }
+        '404': { description: El partido no está en la base }
   /analisis/cowork/especialistas:
     get:
       summary: Los equipos con especialista (los de la Premier y La Liga) y sus partidos jugados sin entrada (02/12/2026)

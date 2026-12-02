@@ -779,6 +779,16 @@ Token: << SAD_TOKEN_COWORK >>   → cabecera `Authorization: Bearer <token>`
 Anclá la fecha real con la herramienta de hora del sistema. No asumas qué día
 es. Zona de referencia: America/Lima.
 
+TODO LO DE LA BASE, EN UNA LLAMADA (02/12/2026):
+  GET {base}/analisis/cowork/expediente/{fixtureId}
+Trae `antecedentes`, `fixture`, `tde`, `dtp`, `f1`, `bancoProbable`, las
+burbujas de los dos equipos (`burbujas.local`, `burbujas.visita`, ya con el
+próximo rival) y `prediccion`: las mismas respuestas de las rutas que este
+prompt nombra más abajo. Donde diga `tde/{id}`, `dtp/{id}`, `f1/{id}`,
+`/burbujas?proximo=`, `predicciones/{id}` o `antecedentes/{id}`, leé esa parte
+del expediente y no vuelvas a pedirla; solo si una parte trae `error` se pide
+por su ruta.
+
 ANTES DE NADA, LEÉ EL CONTRATO:
   GET {base}/analisis/cowork/contrato
 Sale de las mismas constantes que validan el depósito, así que no puede estar

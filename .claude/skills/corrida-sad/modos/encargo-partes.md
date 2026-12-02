@@ -28,21 +28,26 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   sin relleno. El usuario va a leer ese parte de corrido. No cambia ningún
   número, puntaje ni alerta: solo cómo está escrito. Con «no», no lo cargues
   (cuesta tokens).
-- Orden: `GET analisis/cowork/antecedentes/{id}` (con ese prefijo; sin él da 403 al
-  token acotado, incidencia 1177) → `fixtures/{id}` → `analisis/cowork/
-  tde/{id}` → `analisis/cowork/dtp/{id}` → **`analisis/cowork/f1/{id}`**
+- Orden: **UNA llamada para todo lo de la base: `GET analisis/cowork/expediente/{id}`**
+  (02/12/2026). Trae `antecedentes`, `fixture`, `tde`, `dtp`, `f1`,
+  `bancoProbable`, `burbujas.local` y `burbujas.visita` (ya con el próximo
+  rival) y `prediccion`: son las mismas respuestas de esas rutas. NO las pidas
+  por separado, salvo la parte que venga con `error` (ahí sí, por su ruta:
+  `analisis/cowork/antecedentes/{id}`, `fixtures/{id}`, `analisis/cowork/tde/{id}`,
+  `…/dtp/{id}`, `…/f1/{id}`, `equipos/{equipoId}/burbujas?proximo={id}`,
+  `predicciones/{id}`). Donde el prompt o este encargo nombran una de esas
+  rutas, leé esa parte del expediente. Del expediente: **`f1`**
   (la tabla F1 sale de acá, con `jugadorId`; los `decisivo` no pueden
   faltar; los `sancionados` —roja o amarillas en el último partido de esta
   competición, calculados de la base— van en `fuera` con estado baja y
   motivo «sanción» salvo que la prensa diga que juega, y entonces la nota del
   equipo lo dice con la fuente —en una nota de bloque A-E, nunca `notas.F`,
   que se rechaza (1276)—: si no, SANCION-SIN-DECLARAR) →
-  **el banco: `bancoProbable` de cualquiera de los tres (`tde`, `dtp`, `f1`; es UNA lista,
-  17/11/2026)** —antes del once es «probable» y se escribe así en las ramas del TDE, las vías
+  **el banco: `bancoProbable` del expediente (es UNA lista, 17/11/2026)** —antes del once es «probable» y se escribe así en las ramas del TDE, las vías
   del DTP (banco ofensivo), B5 y la palanca de la matriz; con `fuente: hoja` son los
   suplentes reales y ningún titular va de banco; el titular habitual de
   `titularesHabitualesEnElBanco` se nombra primero— →
-  `equipos/{id}/burbujas?proximo={id}` de los dos → `predicciones/{id}`
+  las burbujas de los dos y la predicción, que ya vienen en el expediente
   → prensa (DT de ESTA semana, bajas, once probable; sin buscar cuotas) →
   **EL CIEGO: `POST analisis/cowork/{id}/ciego` con tus DOS LECTURAS
   `{"ganaLocal": 55, "ganaVisita": 20, "porque": "…"}` ANTES de abrir las

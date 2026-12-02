@@ -3459,6 +3459,63 @@ def cowork_tde(fixture_id: int, request: Request):
     return _con_banco(d, fixture_id)
 
 
+def _burbujas_resumen(b: dict) -> dict:
+    """La respuesta de /burbujas sin las listas que el análisis no lee: los reventones
+    uno por uno y el historial por período de cada familia, y el detalle de las otras
+    familias (quedan sus `lineas`, `perfilDc` y `condicion`). En producción eran 90 KB
+    por equipo y quedan unos 13: mismos números de riesgo, extremo, espina y goles."""
+    for fam in (b.get("familias") or {}).values():
+        if isinstance(fam, dict):
+            fam.pop("reventones", None)
+            fam.pop("historialPorPeriodo", None)
+    if isinstance(b.get("otrasFamilias"), dict):
+        b["otrasFamilias"].pop("familias", None)
+    return b
+
+
+@app.get(API + "/analisis/cowork/expediente/{fixture_id}")
+def cowork_expediente(fixture_id: int, request: Request):
+    """EL EXPEDIENTE DEL PARTIDO (02/12/2026, ahorro de tokens): todo lo que el
+    analista leía de la base en ocho llamadas, en una. Son las MISMAS respuestas
+    de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/burbujas?proximo=`
+    de los dos equipos y `predicciones` —se arman llamando a esas mismas rutas—,
+    con `bancoProbable` una sola vez y las burbujas sin las listas que el
+    análisis no lee. Una parte que no se pudo armar viaja con `error` y se pide
+    por su ruta de siempre. Respeta el 1X2 ciego: no trae cuotas, y la ventaja
+    por fuerza del TDE viene tapada hasta el sello. 0 tokens, 0 requests."""
+    f = get_fixture(fixture_id)
+
+    def parte(fn):
+        try:
+            return fn()
+        except HTTPException as e:
+            return {"error": str(e.detail)}
+        except Exception as e:  # noqa: BLE001 — una parte caída no tumba el expediente: se pide por su ruta
+            return {"error": f"no se pudo armar: {e}"}
+
+    tde, dtp, f1 = (parte(lambda: cowork_tde(fixture_id, request)), parte(lambda: cowork_dtp(fixture_id)),
+                    parte(lambda: cowork_f1(fixture_id)))
+    banco = None
+    for d in (tde, dtp, f1):      # es UNA lista, repetida en las tres: viaja una vez
+        if isinstance(d, dict) and "bancoProbable" in d:
+            b = d.pop("bancoProbable")
+            banco = banco if banco is not None else b
+    return {
+        "fixtureId": fixture_id,
+        "fixture": parte(lambda: fixture_dto(f)),
+        "antecedentes": parte(lambda: cowork_antecedentes(fixture_id, 5)),
+        "tde": tde, "dtp": dtp, "f1": f1, "bancoProbable": banco,
+        "burbujas": {
+            "local": parte(lambda: _burbujas_resumen(equipo_burbujas(f["home_team_id"], None, fixture_id))),
+            "visita": parte(lambda: _burbujas_resumen(equipo_burbujas(f["away_team_id"], None, fixture_id))),
+        },
+        "prediccion": parte(lambda: prediccion(fixture_id)),
+        "nota": ("reemplaza a antecedentes, fixtures/{id}, tde, dtp, f1, las dos /burbujas?proximo= y predicciones: "
+                 "no las pidas aparte salvo la parte que traiga `error`. Las burbujas vienen sin `reventones`, "
+                 "`historialPorPeriodo` ni `otrasFamilias.familias`; `bancoProbable` va una sola vez, arriba."),
+    }
+
+
 @app.post(API + "/analisis/cowork/{fixture_id}/ciego")
 def cowork_ciego(fixture_id: int, body: dict = Body(...)):
     """EL CIEGO: la lectura propia del analista ANTES de ver la cuota. Desde el
