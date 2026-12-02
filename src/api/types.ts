@@ -2808,8 +2808,6 @@ export type EstrategiaClave = 'proporcional' | 'metodoVerde' | 'metodoFueraMedio
   | 'golesMas25'
   /** la costumbre de ser favorito (01/12/2026): la plana sin el favorito ocasional y la plana del habitual */
   | 'planaSinOcasional' | 'planaHabitual'
-  /** la fusión (02/12/2026): el verde sin alertas más la costumbre de favorito del elegido */
-  | 'metodoVerdeSinAlertasSinOcasional' | 'metodoVerdeSinAlertasHabitual'
 export type Resultado1x2 = 'local' | 'empate' | 'visita'
 
 /** El freno de un tramo de confianza del método, sobre sus últimos 50 partidos cerrados */

@@ -185,7 +185,7 @@ for _sk, _antes, _despues in (("sad-analysis", "v4.4", "v4.5"), ("teorema-del-ec
 
 # 8) el armado desde la base corre sobre la demo (sin partes desde el 28/10: vacío, no un error)
 out = sim.simulacion()
-check("simulacion() responde con las veintiséis estrategias (las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 26, out.keys())
+check("simulacion() responde con las veinticuatro estrategias (las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 24, out.keys())
 check("simulacion() trae desde y nota", out["desde"] == sim.DESDE and out["nota"])
 
 # 9) de punta a punta: un parte de verdad en la base, depositado antes del pitazo
@@ -886,7 +886,6 @@ def _cos(fid, hora, parte_local, resultado="local", partidos=40):
     c = None if parte_local is None else {"partidos": partidos, "favorito": round(partidos * parte_local), "parte": parte_local}
     return {"fixtureId": fid, "pitazo": f"2026-12-0{hora} 20:00:00", "probabilidades": {"local": 55, "empate": 25, "visita": 20},
             "cuotas": {"local": 1.9, "empate": 3.4, "visita": 4.2}, "resultado": resultado,
-            "semaforo": {"estado": "confirma"},
             "costumbre": {"local": c, "visita": {"partidos": 40, "favorito": 4, "parte": 0.1}}}
 
 
@@ -911,11 +910,6 @@ check("costumbre: la tabla por bandas cuenta partidos y aciertos, y lo sin núme
       and _b["60-100"]["n"] == 2 and _b["60-100"]["aciertos"] == 2 and _rc["todo"]["sinNumero"] == 1, _rc["todo"])
 check("costumbre: «nuevo» cuenta solo desde el 02/12",
       sum(x["n"] for x in _rc["nuevo"]["bandas"]) == 3 and _rc["desde"] == sim.COSTUMBRE_DESDE, _rc["nuevo"])
-check("fusión: el verde sin alertas con costumbre no apuesta al ocasional ni sin número, y el habitual solo desde 50 %",
-      _pe[1]["metodoVerdeSinAlertasSinOcasional"]["monto"] == 0 and _pe[4]["metodoVerdeSinAlertasSinOcasional"]["monto"] == 0
-      and _pe[2]["metodoVerdeSinAlertasSinOcasional"]["monto"] > 0 and _pe[2]["metodoVerdeSinAlertasHabitual"]["monto"] == 0
-      and _pe[3]["metodoVerdeSinAlertasHabitual"]["monto"] > 0 and _pe[3]["metodoVerdeSinAlertas"]["monto"] > 0,
-      {i: (_pe[i]["metodoVerdeSinAlertasSinOcasional"], _pe[i]["metodoVerdeSinAlertasHabitual"]) for i in (1, 2, 3)})
 _emp = sim.simular([{**_cos(9, 3, 0.75), "probabilidades": {"local": 30, "empate": 40, "visita": 30}}])
 check("costumbre: con el empate elegido no hay número", _emp["apuestas"][0]["costumbre"]["elegido"] is None)
 

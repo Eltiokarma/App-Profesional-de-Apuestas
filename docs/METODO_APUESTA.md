@@ -1505,24 +1505,6 @@ dos cortes salieron de los 5 años: vale lo que pase desde el 02/12. Con el
 empate elegido o sin 20 partidos previos no hay número y esas series no
 apuestan. Es guía de cuánto confiar, no probabilidad.
 
-### La fusión con el verde sin alertas (02/12/2026)
-
-El usuario, con la pantalla a la vista: «lo que queremos es refinar algo que
-esté en simulación y que sea mejor que cualquier otra cosa. Si el método solo
-en verde se para mejor, habría que fusionarlo». En la pantalla de ese día (768
-apuestas del control): control 57,0 % de acierto (ROI +0,9 %); plana sin
-favorito ocasional 58,8 % (592 apuestas, +1,9 %); plana del habitual 64,6 %
-(285, +3,4 %); método verde sin alertas 64,9 % (368, +5,9 %) y, fuera del
-medio, 69,3 % (231, +7,6 %). La costumbre sola mejora al control y queda
-debajo del verde sin alertas; su historia en la pantalla es limpia (los cortes
-salieron de 5 años sin partes), y la del verde sin alertas hasta el 24/11 es
-la muestra con que se armó.
-
-Dos series nuevas juntan los dos filtros, con el 1 % y el freno del método:
-«Método verde sin alertas, sin favorito ocasional» y «Método verde sin
-alertas, favorito habitual». Se leen contra «Método verde sin alertas»: si
-juntas aciertan más, la costumbre avisa algo que el semáforo y las alertas no.
-
 **Lo que no midió**: el reglamento fino de cada liga (cupos por copa,
 promedios, liguillas); el que «ya no pelea» sin estar cerrado en la tabla; la
 cuota hacia atrás; y las 20 temporadas abiertas de 2026 (su cierre se mide
