@@ -1589,9 +1589,81 @@ conversación se pierde en la siguiente.
      termina en diciembre; volver a mirar con el Apertura de 2027. Y el
      semáforo solo no separó del 13 al 30/11 (46 % contra 45 %): si en
      diciembre tampoco, se revisa.
+   - **Los casos (02/12): queda como aprendizaje, no se mide** (usuario:
+     «déjalo como aprendizaje, no midamos, parece que aportará poco»). Con el
+     largo de la racha, cómo viene el equipo casi no avisa y cómo viene el
+     RIVAL avisa poco: saca unos 3 fallos de cada 100 apuestas (con el rival
+     ganando 2+ nuestro elegido no ganó 24 de 41). No entra a la Simulación ni
+     se repite con la K, salvo que el usuario lo retome.
+   - **El experto por equipo (02/12)**: idea del usuario (un especialista por
+     equipo, realista y no hincha, que da el veredicto final de «hoy no
+     apostar» después de leer los skills). La comprobación previa dijo que hoy
+     tendría poco de donde aprender, así que se empieza por la MEMORIA.
+     **Hecho**: la historia escrita por equipo (`backend/analisis/especialista.py`,
+     `test_especialista`) para TODOS los equipos de la Premier y La Liga, para
+     poder cruzar lo que dice cada lado. Tras cada partido cerrado con parte,
+     la corrida de veredictos escribe la entrada con el skill
+     `escribidor-escribano` y la deposita; el parte de esos equipos también
+     pasa por ese skill; se lee en la pantalla Equipo. La historia hacia atrás
+     la puede escribir un agente de fuera con `docs/HISTORIA_EQUIPOS_HACIA_ATRAS.md`
+     (el skill está copiado en `docs/skills/escribidor-escribano/`).
+     **Pendiente**: leer las primeras entradas y ajustar el encargo; con 15
+     partidos por equipo, ver si los fallos se repiten y recién ahí armar la
+     opinión del especialista antes del partido y el cruce de las dos, en un
+     espacio aparte del parte.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
+
+47. **Ahorro de tokens: lo auditado** (02/12/2026, usuario: «hay que ver cómo
+   ahorramos tokens primero»; no hacer merge de los especialistas hasta
+   decidirlo). Dos auditorías de solo lectura:
+   - **Qué carga cada agente.** Un subagente de partes carga ~490.000
+     caracteres de instrucciones: los cuatro skills el 77 % (377.000; la
+     rúbrica del EFE 88.000, el TDE 114.000, el DTP 88.000, sad-analysis
+     77.000), el prompt del batch de `docs/COWORK.md` el 16 % (76.700) y
+     `CLAUDE.md` el 5 % (24.000, de los cuales 14.900 son la lista de
+     comandos). Un subagente de veredictos, ~250.000 (tres skills enteros).
+     Mantenimiento puede leer hasta ~310.000 (DEUDA 124.000, FALLAS 76.000,
+     REGLAS 40.000). El orquestador además escribe el encargo entero (12.000)
+     en cada una de las 50 llamadas.
+   - **Qué hace el analista que puede hacer el código.** Un parte son 14
+     llamadas a la API como mínimo; con un «expediente» del partido en una
+     sola respuesta, las cuotas dentro del sello del ciego y el EFE dentro del
+     recibo, quedan 4. `/burbujas` trae 16 KB por equipo que el prompt no usa.
+     El recibo ya valida unas 40 reglas que el prompt además explica (12-15 KB).
+     Calculable y hoy lo hace el modelo: bloque E y C3 del EFE, parte de A, B
+     y D, cuatro índices del TDE (S1, S2, C3, P1c), CALENDARIO EXIGENTE,
+     EJE-DEBUTANTE, y copiar a mano el plantel, los sancionados, P1a/F1/F2 y
+     el 1X2 del motor.
+   **Tanda 1, hecha el 02/12** (sin riesgo para el análisis): la lista de
+   comandos salió de `CLAUDE.md` a `docs/COMANDOS.md` (de 24.000 a 10.200
+   caracteres en cada agente); los encargos de partes, veredictos e historia
+   viven en `modos/encargo-*.md` y la corrida los manda por referencia, con la
+   calibración y el espejo en un archivo común; el punto 2 del prompt pasó a
+   un anexo que el analista no lee; la respuesta del sello del ciego trae las
+   cuotas y la ventaja por fuerza (`despuesDelSello`) y el recibo trae el EFE
+   de cada equipo (`efe`): tres llamadas menos por parte. Los especialistas
+   quedan APAGADOS hasta que el usuario ponga `SAD_ESPECIALISTAS=1`.
+   **Tanda 2, hecha el 02/12**: el expediente del partido
+   (`GET /analisis/cowork/expediente/{id}`, `test_expediente`) junta en una
+   llamada lo que el analista leía en ocho, con las burbujas sin las listas
+   que el análisis no lee (en producción, de 90 KB a unos 13 por equipo); un
+   parte pasa de 14 llamadas a 4. Del prompt del batch y del encargo salieron
+   fechas, números de incidencia, anécdotas y párrafos repetidos (prompt de
+   72.400 a 68.900 caracteres; encargo de 12.500 a 9.500), sin tocar reglas:
+   comprobado que no se perdió ningún campo entre comillas invertidas ni
+   ningún código de alerta. **A mirar en la primera corrida tras publicar**:
+   que cada analista lea su encargo, que los partes lleguen completos y que
+   no suban los rechazos.
+   **Orden propuesto**: (1) sin riesgo: sacar los comandos de `CLAUDE.md`,
+   encargo por referencia, quitar del batch lo que el encargo ya anula, las
+   cuotas en el sello del ciego, el EFE en el recibo, validaciones nuevas en
+   el recibo; (2) el expediente del partido y el prompt partido y sin
+   historia; (3) valores por defecto al depositar y el objetivo del veredicto
+   en una llamada; (4) solo con medición y decisión del usuario: insumos del
+   EFE y del TDE calculados, extractos de los skills para el veredicto,
+   saltar la búsqueda del DT.
 
 ## Siguientes pasos (en orden)
 

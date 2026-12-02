@@ -99,6 +99,9 @@ _COWORK_PERMITIDO = tuple(
         # EL 1X2 CIEGO (22/11/2026): la lectura propia, sellada ANTES de ver la
         # cuota. Escribe SOLO su tabla, una vez por partido: 0 tokens, 0 cuota
         ("POST", r"/analisis/cowork/\d+/ciego"),
+        # LA HISTORIA DEL ESPECIALISTA (02/12/2026): la entrada escrita de un equipo con
+        # especialista sobre un partido ya jugado. Escribe SOLO su tabla: 0 cuota
+        ("POST", r"/analisis/cowork/\d+/historia"),
         # el estudio de un reventón hacia atrás: escribe SOLO su tabla, 0 cuota
         ("POST", r"/analisis/cowork/reventones/\d+/\d+/estudio"),
         # APERTURA DELIBERADA (18/10/2026): las corridas depositan lo que vieron
@@ -1716,6 +1719,14 @@ def equipo_calendario(equipo_id: int, n: int = Query(default=4, ge=1, le=10)):
     return cal.calendario_de(equipo_id, n)
 
 
+@app.get(API + "/equipos/{equipo_id}/historia")
+def equipo_historia(equipo_id: int, limite: int = Query(default=30, ge=1, le=200)):
+    """La historia escrita del equipo por su especialista, lo más nuevo primero.
+    `especialista` false = el equipo no tiene: la lista sale vacía."""
+    from backend.analisis import especialista
+    return especialista.historia(equipo_id, limite)
+
+
 @app.get(API + "/equipos/{equipo_id}/burbujas")
 def equipo_burbujas(equipo_id: int, antesDe: int | None = None, proximo: int | None = None):
     """Reventón de la burbuja (docs/REVENTON.md): cuándo la K de resultado del
@@ -3048,6 +3059,33 @@ class DtBody(BaseModel):
     b: dict | str | None = None
 
 
+@app.get(API + "/analisis/cowork/especialistas")
+def cowork_especialistas(dias: int = Query(default=10, ge=1, le=120), limite: int = Query(default=24, ge=1, le=100)):
+    """Los equipos con especialista y sus partidos ya jugados sin entrada en su
+    historia: lo que la corrida de veredictos tiene que escribir. 0 tokens."""
+    from backend.analisis import especialista
+    return especialista.pendientes(dias, limite)
+
+
+class HistoriaBody(BaseModel):
+    equipoId: int
+    texto: str = ""
+
+
+@app.post(API + "/analisis/cowork/{fixture_id}/historia")
+def cowork_historia(fixture_id: int, body: HistoriaBody):
+    """Deposita la entrada de la historia de un equipo con especialista sobre un
+    partido ya jugado (qué se esperaba, qué pasó y por qué), escrita con el skill
+    `escribidor-escribano`. Volver a depositarla la reemplaza."""
+    from backend.analisis import especialista
+    try:
+        return especialista.guardar(fixture_id, body.equipoId, body.texto)
+    except especialista.HistoriaInvalida as e:
+        raise HTTPException(422, str(e))
+    except KeyError:
+        raise HTTPException(404, f"el fixture {fixture_id} no está en nuestra base")
+
+
 @app.post(API + "/analisis/cowork/{fixture_id}/dt")
 def cowork_corregir_dt(fixture_id: int, body: DtBody):
     """Cambia SOLO el `dt` de uno o los dos lados; el resto del parte queda
@@ -3165,9 +3203,19 @@ def cowork_depositar(payload: dict):
     F3, F4, y los nombres/fecha del partido. Ver docs/COWORK.md."""
     from backend.analisis import parte as cowork
     try:
-        return cowork.guardar(payload)
+        recibo = cowork.guardar(payload)
     except cowork.ParteInvalido as e:
         raise HTTPException(422, str(e))
+    # EL EFE CALCULADO, EN EL RECIBO (02/12/2026, ahorro de tokens): el analista releía el
+    # parte entero con un GET solo para decir el EFE % de cada equipo en su respuesta final.
+    try:
+        equipos = (cowork.dto(int(recibo["fixtureId"])) or {}).get("equipos") or {}
+        recibo["efe"] = {lado: {"equipo": e.get("nombre"), "porcentaje": e.get("porcentaje"),
+                                "clasificacion": e.get("clasificacion")}
+                         for lado, e in equipos.items() if isinstance(e, dict)}
+    except Exception:  # noqa: BLE001 — el recibo vale igual sin el resumen: se lee con el GET de siempre
+        pass
+    return recibo
 
 
 @app.get(API + "/analisis/cowork/reventones")
@@ -3411,6 +3459,63 @@ def cowork_tde(fixture_id: int, request: Request):
     return _con_banco(d, fixture_id)
 
 
+def _burbujas_resumen(b: dict) -> dict:
+    """La respuesta de /burbujas sin las listas que el análisis no lee: los reventones
+    uno por uno y el historial por período de cada familia, y el detalle de las otras
+    familias (quedan sus `lineas`, `perfilDc` y `condicion`). En producción eran 90 KB
+    por equipo y quedan unos 13: mismos números de riesgo, extremo, espina y goles."""
+    for fam in (b.get("familias") or {}).values():
+        if isinstance(fam, dict):
+            fam.pop("reventones", None)
+            fam.pop("historialPorPeriodo", None)
+    if isinstance(b.get("otrasFamilias"), dict):
+        b["otrasFamilias"].pop("familias", None)
+    return b
+
+
+@app.get(API + "/analisis/cowork/expediente/{fixture_id}")
+def cowork_expediente(fixture_id: int, request: Request):
+    """EL EXPEDIENTE DEL PARTIDO (02/12/2026, ahorro de tokens): todo lo que el
+    analista leía de la base en ocho llamadas, en una. Son las MISMAS respuestas
+    de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/burbujas?proximo=`
+    de los dos equipos y `predicciones` —se arman llamando a esas mismas rutas—,
+    con `bancoProbable` una sola vez y las burbujas sin las listas que el
+    análisis no lee. Una parte que no se pudo armar viaja con `error` y se pide
+    por su ruta de siempre. Respeta el 1X2 ciego: no trae cuotas, y la ventaja
+    por fuerza del TDE viene tapada hasta el sello. 0 tokens, 0 requests."""
+    f = get_fixture(fixture_id)
+
+    def parte(fn):
+        try:
+            return fn()
+        except HTTPException as e:
+            return {"error": str(e.detail)}
+        except Exception as e:  # noqa: BLE001 — una parte caída no tumba el expediente: se pide por su ruta
+            return {"error": f"no se pudo armar: {e}"}
+
+    tde, dtp, f1 = (parte(lambda: cowork_tde(fixture_id, request)), parte(lambda: cowork_dtp(fixture_id)),
+                    parte(lambda: cowork_f1(fixture_id)))
+    banco = None
+    for d in (tde, dtp, f1):      # es UNA lista, repetida en las tres: viaja una vez
+        if isinstance(d, dict) and "bancoProbable" in d:
+            b = d.pop("bancoProbable")
+            banco = banco if banco is not None else b
+    return {
+        "fixtureId": fixture_id,
+        "fixture": parte(lambda: fixture_dto(f)),
+        "antecedentes": parte(lambda: cowork_antecedentes(fixture_id, 5)),
+        "tde": tde, "dtp": dtp, "f1": f1, "bancoProbable": banco,
+        "burbujas": {
+            "local": parte(lambda: _burbujas_resumen(equipo_burbujas(f["home_team_id"], None, fixture_id))),
+            "visita": parte(lambda: _burbujas_resumen(equipo_burbujas(f["away_team_id"], None, fixture_id))),
+        },
+        "prediccion": parte(lambda: prediccion(fixture_id)),
+        "nota": ("reemplaza a antecedentes, fixtures/{id}, tde, dtp, f1, las dos /burbujas?proximo= y predicciones: "
+                 "no las pidas aparte salvo la parte que traiga `error`. Las burbujas vienen sin `reventones`, "
+                 "`historialPorPeriodo` ni `otrasFamilias.familias`; `bancoProbable` va una sola vez, arriba."),
+    }
+
+
 @app.post(API + "/analisis/cowork/{fixture_id}/ciego")
 def cowork_ciego(fixture_id: int, body: dict = Body(...)):
     """EL CIEGO: la lectura propia del analista ANTES de ver la cuota. Desde el
@@ -3423,12 +3528,21 @@ def cowork_ciego(fixture_id: int, body: dict = Body(...)):
     try:
         # si las dos lecturas se cruzan (suman más de 100), el empate del MOTOR las
         # calza: sale del nivel de los dos, no de la cuota (24/11/2026)
-        return _ciego.sellar(fixture_id, body, hay_parte=cowork.existe_vigente(fixture_id),
-                             empate_motor=lambda: _ciego.empate_motor(fixture_id))
+        sello = _ciego.sellar(fixture_id, body, hay_parte=cowork.existe_vigente(fixture_id),
+                              empate_motor=lambda: _ciego.empate_motor(fixture_id))
     except _ciego.CiegoYaSellado as e:
         raise HTTPException(409, {"detail": str(e), "ciego": e.existente})
     except _ciego.CiegoInvalido as e:
         raise HTTPException(422, str(e))
+    # LO QUE EL SELLO ABRE, EN LA MISMA RESPUESTA (02/12/2026, ahorro de tokens): el analista
+    # pedía después las cuotas y otra vez los insumos del TDE solo por la ventaja por fuerza.
+    # Dos llamadas menos por partido; si algo falla, el sello ya quedó y se pide como antes.
+    try:
+        from backend.analisis import tde as _tde
+        despues = {"cuotas": cuotas(fixture_id), "ventajaPorFuerza": _tde._ventaja_por_fuerza(fixture_id)}
+    except Exception as e:  # noqa: BLE001 — el sello no depende de esto: se avisa y se pide aparte
+        despues = {"error": f"no se pudo adjuntar: {e}"}
+    return {**sello, "despuesDelSello": despues} if isinstance(sello, dict) else sello
 
 
 @app.get(API + "/analisis/cowork/{fixture_id}/ciego")

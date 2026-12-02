@@ -153,7 +153,7 @@ compara.
      cada una va en su PR de ≤ 10 archivos o ~400 líneas.
 5. **Validá todo**: `npm run build`, `npm run test:motor`, `test:kview`,
    `test:burbuja`, `test:familias` y TODOS los `python -m backend.test_*` de
-   `CLAUDE.md` (test_api, test_cowork, test_jugadores, test_ficha,
+   `docs/COMANDOS.md` (test_api, test_cowork, test_jugadores, test_ficha,
    test_en_vivo, test_dtp, test_calendario, test_cronologia, test_preflight,
    test_burbuja, test_familias, test_coherencia, test_modo_fallo, test_jev,
    test_backtest_burbuja, test_backtest_1x2, test_backtest_familias,

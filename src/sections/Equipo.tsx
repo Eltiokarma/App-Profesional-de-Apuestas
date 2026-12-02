@@ -14,7 +14,7 @@ import { binBadge, FUSED_KEY, K_TYPE_GROUPS, K_WINDOW_OPTS, lastQ, signedVal, si
 import type { FusedK } from '../motor/types'
 import type { JugadorDTO } from '../api/types'
 import { esBajaReal } from '../api/types'
-import { loadBurbujas, loadCalendarioSad, loadPlantilla, loadReventon, loadTeamFixtures, loadTeamStats, loadCadena } from '../services/appdata'
+import { loadBurbujas, loadCalendarioSad, loadHistoriaEquipo, loadPlantilla, loadReventon, loadTeamFixtures, loadTeamStats, loadCadena } from '../services/appdata'
 import { useAsync } from '../services/useAsync'
 import type { SadStore } from '../store'
 
@@ -36,6 +36,8 @@ export function Equipo({ store, teamKey, isMobile }: Props) {
   const cadena = useAsync(() => loadCadena(teamKey), teamKey)
   // el mismo calendario que lee el EFE (bloque G), sin gastar un token
   const cal = useAsync(() => loadCalendarioSad(teamKey), teamKey)
+  // la historia escrita por el especialista del equipo (solo algunos equipos la tienen)
+  const hist = useAsync(() => loadHistoriaEquipo(teamKey), teamKey)
   // reventón de la burbuja (docs/REVENTON.md): calculado de la historia, 0 tokens
   const rev = useAsync(() => loadReventon(teamKey), teamKey)
 
@@ -471,6 +473,29 @@ export function Equipo({ store, teamKey, isMobile }: Props) {
             )}
           </aside>
         </div>
+      )}
+      {hist.data && (
+        <section style={{ marginTop: 14, padding: 16, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)', minWidth: 0 }}>
+          <div style={{ font: '700 12px var(--sans)', marginBottom: 4 }}>Historia del equipo · especialista de {hist.data.nombre ?? T?.name ?? teamKey}</div>
+          <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 12, lineHeight: 1.45 }}>
+            Después de cada partido, qué se esperaba, qué pasó y por qué. Lo más nuevo va primero.
+          </div>
+          {hist.data.entradas.length === 0 && (
+            <div style={{ font: '500 12px var(--sans)', color: 'var(--t3)' }}>Todavía no hay entradas: se escriben al cerrar cada partido.</div>
+          )}
+          {hist.data.entradas.map((e) => (
+            <article key={e.fixtureId} style={{ padding: '12px 0', borderTop: '1px solid var(--line)' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'baseline', marginBottom: 6 }}>
+                <span style={{ font: '700 12.5px var(--sans)' }}>{e.partido}</span>
+                {e.marcador && <span style={{ font: '700 12px var(--mono)', fontVariantNumeric: 'tabular-nums' }}>{e.marcador}</span>}
+                <span style={{ font: '500 10.5px var(--mono)', color: 'var(--t3)', fontVariantNumeric: 'tabular-nums' }}>{e.fecha.slice(0, 10)}</span>
+              </div>
+              {e.texto.split(/\n\s*\n/).map((p, i) => (
+                <p key={i} style={{ margin: '0 0 8px', font: '400 13px/1.55 var(--sans)', color: 'var(--t2)', overflowWrap: 'anywhere' }}>{p}</p>
+              ))}
+            </article>
+          ))}
+        </section>
       )}
     </div>
   )

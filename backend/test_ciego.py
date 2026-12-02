@@ -136,6 +136,10 @@ def http():
     check("cowork: sella el ciego (200, el token acotado puede)", r.status_code == 200, r.text[:300])
     s = r.json().get("ciego") or {}
     check("el sellado trae elegido y la hora", s.get("elegido") == "local" and s.get("selladoEn"), s)
+    ds = r.json().get("despuesDelSello") or {}
+    check("la respuesta del sello ya trae las cuotas y la ventaja por fuerza (dos llamadas menos)",
+          isinstance(ds.get("cuotas"), list) and isinstance(ds.get("ventajaPorFuerza"), dict)
+          and ds["cuotas"] == c.get(f"{A}/cuotas/{fx}", headers=cw).json(), ds)
     r = c.post(f"{A}/analisis/cowork/{fx}/ciego", json={**body, "local": 30, "visita": 42}, headers=cw)
     check("el primero manda: un segundo ciego → 409 con el sellado",
           r.status_code == 409 and (r.json()["detail"].get("ciego") or {}).get("local") == 47.0, r.text[:300])
