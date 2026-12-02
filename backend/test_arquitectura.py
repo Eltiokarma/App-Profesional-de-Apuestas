@@ -404,6 +404,27 @@ _llave_fuera = sorted({rel for rel in fuentes()
 check("llaves: la prórroga y los penales de la base (extratime_*, penalty_*) solo los lee backend/eliminatoria.py",
       not _llave_fuera, _llave_fuera)
 
+# 5-terdecies · EL DT DE LA BASE SE ESCRIBE EN UN SOLO LUGAR (FALLAS.md clase 2;
+# deudas 2 y 6: 17 de 22 DT salientes el 16/09; 1019, «Bolívia» guardado como DT;
+# 1128, el interinato viejo de /coachs contra el corte visto en el banco).
+# `jugadores.guardar_entrenador` es el único que escribe `entrenadores`: filtra lo
+# que no es un DT (`nombres_que_no_son_dt`), elige con `elegir_entrenador` (la
+# alineación manda) y deja UN DT por equipo (borra antes de insertar). Los que lo
+# leen (`jugadores`, `calendario`, `ficha_tactica`) cuentan con esa fila única.
+# Otro escritor se saltaría las tres reglas y dejaría dos DT para un equipo.
+_ESCRIBE_DT = re.compile(r"(?:INSERT(?:\s+OR\s+\w+)?\s+INTO|UPDATE|DELETE\s+FROM)\s+entrenadores\b", re.I)
+_GUARDA_DT = os.path.join("backend", "ingesta", "jugadores.py")
+_dt_fuera = sorted(f"{rel}:{leer(rel).count(chr(10), 0, m.start()) + 1}"
+                   for rel in fuentes() if rel not in (_GUARDA_DT, os.path.join("backend", "seed_demo.py"))
+                   for m in _ESCRIBE_DT.finditer(leer(rel)))
+_fn_dt = _funciones(_GUARDA_DT)
+_dt_dentro = sorted(n for n, src in _fn_dt.items() if _ESCRIBE_DT.search(src) and n != "guardar_entrenador")
+_g = _fn_dt.get("guardar_entrenador", "")
+_g_reglas = [r for r in ("nombres_que_no_son_dt(", "elegir_entrenador(", "DELETE FROM entrenadores") if r not in _g]
+check("DT de la base: `entrenadores` solo lo escribe jugadores.guardar_entrenador, con el filtro, la elección "
+      "y un DT por equipo", not _dt_fuera and not _dt_dentro and bool(_g) and not _g_reglas,
+      (_dt_fuera, _dt_dentro, _g_reglas))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
