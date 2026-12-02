@@ -73,6 +73,7 @@ Tres lugares donde vive una guardia:
 - **Casos:** deudas 2 y 6 (17 de 22 DT salientes el 16/09; la alineación rancia de Santa Fe–Cali; Pellegrini Ripamonti).
 - **Guardia:**
   - **Una inicial que no es de ninguna pila del otro separa** (1428, 15/11/2026, Defensor: la hoja «A. Rodríguez», el interino Andrés, casaba con «Héctor Ignacio Rodríguez Peña» de /coachs y la base registraba a Héctor «desde la alineación» con la llegada del interino): `identidad.pilas_distintas_dt` mira también las iniciales, y con ella `mismo_dt`, `mismo_nombre_dt` y `jugadores.elegir_entrenador`. Tests en `backend/test_identidad.py` y `backend/test_jugadores.py`.
+  - **Un solo escritor** (02/12/2026, prevención del mantenimiento): la tabla `entrenadores` la escribe solo `ingesta/jugadores.guardar_entrenador`, que filtra lo que no es un DT, elige con `elegir_entrenador` y deja un DT por equipo; quienes la leen (`jugadores`, `calendario`, `ficha_tactica`) cuentan con esa fila única. Lo cuida `backend/test_arquitectura.py` (5-terdecies).
   - **Refresco diario:** `jugadores --dt-agenda`; la alineación vale solo si es de los últimos 3 partidos.
   - **Alertas** `DT-DISCREPANCIA` y `DT-SIN-DT`.
   - **Cuarentena automática** que enseña.
