@@ -8,8 +8,17 @@ Tus archivos de trabajo van SOLO en `<scratchpad>/{id}/` (otros subagentes
 corren en paralelo). Cerrá el caso del fixture {id} con el prompt «# PROMPT CORTO — "VALIDAR LO
 DE AYER"» de `docs/COWORK.md` (leelo entero). Lo objetivo (marcador, 1X2,
 Brier, ventana del TDE, rama de la reasignación, reventón) lo calcula la
-app: leelo de `GET $B/analisis/cowork/{id}/veredicto` y de la ficha
-(`GET $B/fixtures/{id}/ficha`), no lo escribas.
+app: no lo escribas.
+
+**UNA llamada para leer el caso: `GET $B/analisis/cowork/expediente-veredicto/{id}`.**
+Trae `parte` (lo que dijiste antes del partido), `objetivo` (lo que pasó, ya
+calculado: es lo mismo que `…/{id}/objetivo`) y `ficha` (la de
+`fixtures/{id}/ficha`). NO pidas esas tres rutas por separado, salvo la parte
+que venga con `error`. El parte viene sin los eventos del timeline, sin la
+disponibilidad ni el plantel de cada equipo y sin `desconfianza`, `vsMercado`
+ni `entrada`: si de verdad necesitás uno, está en `GET $B/analisis/cowork/{id}`.
+Donde el prompt o este encargo dicen «leé el parte», «la ficha» u
+`objetivo`, leelos del expediente.
 
 La autopsia es POR SKILL, no por el 1X2: cargá
 `anthropic-skills:teorema-del-echado`, `anthropic-skills:efe-clasificador`

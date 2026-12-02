@@ -10,6 +10,7 @@ ver la cuota, y medida contra la casa por acierto.
 
     python -m backend.test_ciego
 """
+import json
 import os
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -162,6 +163,23 @@ def http():
         check(f"deposita el parte de {fid}", rr.status_code == 200, rr.text[:300])
         faltan = [f["bloque"] for f in rr.json().get("faltan") or []]
         check(f"recibo de {fid}: avisa «ciego» solo si falta", ("ciego" in faltan) == (fid == otro), faltan)
+    # el expediente del cierre (02/12/2026): parte recortado, objetivo y ficha en una llamada
+    ev = c.get(f"{A}/analisis/cowork/expediente-veredicto/{fx}", headers=cw)
+    check("la corrida lee el expediente del cierre", ev.status_code == 200, ev.text[:200])
+    ej, entero = ev.json(), c.get(f"{A}/analisis/cowork/{fx}", headers=cw).json()
+    check("trae el parte, lo objetivo y la ficha, sin errores",
+          {"parte", "objetivo", "ficha", "nota"} <= set(ej)
+          and not any(isinstance(ej[k], dict) and "error" in ej[k] for k in ("objetivo", "ficha")), sorted(ej))
+    check("el parte viene sin lo que el cierre no lee",
+          "eventos" not in (ej["parte"].get("timeline") or {}) and "desconfianza" not in ej["parte"]
+          and all("plantel" not in e and "disponibilidad" not in e for e in ej["parte"]["equipos"].values()))
+    check("lo que el cierre sí lee queda igual que en el GET del parte",
+          all(ej["parte"].get(k) == entero.get(k) for k in ("pronostico", "tde", "dtp", "lecturaSad", "matriz", "alertas", "xi", "documentos"))
+          and all(ej["parte"]["equipos"][l].get("bloques") == entero["equipos"][l].get("bloques")
+                  and ej["parte"]["equipos"][l].get("fuera") == entero["equipos"][l].get("fuera") for l in ("a", "b")))
+    check("lo objetivo es lo de su ruta", ej["objetivo"] == c.get(f"{A}/analisis/cowork/{fx}/objetivo", headers=cw).json())
+    check("pesa menos que el parte entero más lo objetivo", len(ev.text) < len(json.dumps(entero)) + len(json.dumps(ej["objetivo"])) + len(json.dumps(ej["ficha"])))
+    check("sin parte: 404", c.get(f"{A}/analisis/cowork/expediente-veredicto/999999999", headers=cw).status_code == 404)
     d = cowork.dto(fx)
     check("el parte trae el ciego sellado", (d.get("ciego") or {}).get("local") == 47.0, d.get("ciego"))
     check("un parte sin ciego trae ciego null", cowork.dto(otro).get("ciego") is None)
