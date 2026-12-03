@@ -596,6 +596,23 @@ def main():
     _rj655 = _r655(990655, 990601)
     check("655: la roja del suplente que no entró no cuenta; la del titular (70) y la del que entró (80) sí",
           sorted(r["minuto"] for r in _rj655) == [70, 80], _rj655)
+    # 1561 (03/12/2026, FC Cartagena–Elche 1651668): Buonanotte salió al 63' y vio la roja
+    # al 89' desde el banco; la del que entró en su lugar sí cuenta, y la API puede invertir los campos
+    with _sq.connect(os.path.join(tmp, "sad.db")) as _con:
+        _con.executemany("INSERT INTO alineaciones (fixture_id, team_id, player_id, jugador, titular) VALUES (?,?,?,?,?)",
+                         [(991561, 990601, 11, "Buonanotte", 1), (991561, 990601, 12, "Osorio", 0),
+                          (991561, 990601, 21, "Otro", 1), (991561, 990601, 22, "Suplente", 0)])
+        _con.executemany("INSERT INTO fixture_eventos (fixture_id, minuto, extra, tipo, detalle, equipo_id, jugador, "
+                         "jugador_id, asistente_id) VALUES (?,?,?,?,?,?,?,?,?)",
+                         [(991561, 63, 0, "subst", "Substitution 1", 990601, "Buonanotte", 11, 12),
+                          (991561, 70, 0, "subst", "Substitution 2", 990601, "Suplente", 22, 21),
+                          (991561, 89, 0, "Card", "Red Card", 990601, "Buonanotte", 11, None),
+                          (991561, 95, 0, "Card", "Red Card", 990601, "Otro", 21, None),
+                          (991561, 100, 0, "Card", "Red Card", 990601, "Osorio", 12, None)])
+    _rj1561 = _r655(991561, 990601)
+    check("1561: la roja del sustituido (89', desde el banco) y la del que salió con los campos invertidos (95') no "
+          "cuentan; la del que entró (100') sí",
+          [r["minuto"] for r in _rj1561] == [100], _rj1561)
     # 940 (Conquense, M. Koita): la roja con el id REAL de un titular que en la
     # hoja tiene id negativo cuenta (se busca por nombre en la hoja)
     with _sq.connect(os.path.join(tmp, "sad.db")) as _con:

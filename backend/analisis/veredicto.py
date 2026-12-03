@@ -164,10 +164,33 @@ def _en_cancha(fixture_id: int) -> dict:
             titulares.setdefault(t["team_id"], set()).add(t["player_id"])
     out = {}
     for equipo, ids in titulares.items():
-        entradas = [(c["minuto"] or 0, {c["jugador_id"], c["asistente_id"]}) for c in cambios if c["equipo_id"] == equipo]
-        out[equipo] = (lambda ids, entradas: lambda jid, minuto: jid in ids or any(
-            m <= minuto and jid in quienes for m, quienes in entradas))(ids, entradas)
+        entradas = sorted(((c["minuto"] or 0, c["jugador_id"], c["asistente_id"]) for c in cambios
+                           if c["equipo_id"] == equipo), key=lambda e: e[0])
+        out[equipo] = (lambda ids, entradas: lambda jid, minuto: jid in _dentro(ids, entradas, minuto))(ids, entradas)
     return out
+
+
+def _dentro(titulares: set, entradas: list, minuto: int) -> set:
+    """Quiénes están en cancha al `minuto`: los titulares y, cambio por cambio,
+    sale el que estaba dentro y entra el otro, en cualquiera de los dos campos
+    de la API (que a veces los invierte). EL SUSTITUIDO YA NO ESTÁ (03/12/2026,
+    incidencia 1561, FC Cartagena–Elche 1651668: Buonanotte salió al 63' y vio
+    la roja al 89' desde el banco, y los tramos ponían al Elche con diez del 89'
+    al 118'). Un cambio con los dos ids desconocidos los deja a los dos como
+    estaban antes: dentro (655: lo que no se sabe no saca a nadie)."""
+    dentro = set(titulares)
+    for m, a, b in entradas:
+        if m > minuto:
+            break
+        if a in dentro and b not in dentro:
+            dentro.discard(a)
+            dentro.add(b)
+        elif b in dentro and a not in dentro:
+            dentro.discard(b)
+            dentro.add(a)
+        elif a not in dentro and b not in dentro:
+            dentro.update(x for x in (a, b) if x)
+    return dentro
 
 
 def _id_en_la_hoja(fixture_id: int, equipo_id, nombre) -> int | None:
