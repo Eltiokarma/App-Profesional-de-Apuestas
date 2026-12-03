@@ -437,6 +437,21 @@ _niega_hoja = sorted(f"{rel}:{leer(rel).count(chr(10), 0, m.start()) + 1}"
 check("identidad: «nadie de la hoja es él» se dice con identidad.puede_ser, no negando misma_persona/mismo_jugador",
       not _niega_hoja, _niega_hoja)
 
+# 5-quindecies · LA LISTA DEL BANCO SE LEE EN UN SOLO LUGAR (FALLAS.md clase 3;
+# 1547, 1548, 1556, 1557, 1558, 02-03/12/2026: nueve FUERA-EN-LA-HOJA falsas en
+# dos días, todas por cómo se corta «banco: …» o «banco (…)»). Las reglas —el
+# renglón, el «)» que la abrió, «sin … ni …», «arranca», el banco de otro partido
+# con el verbo en pasado— viven en dtp_cowork (nombrados_de_banco y sus
+# _BANCO_*). Un regex nuevo que capture la lista después de «banco:» o dentro de
+# «banco (…)» en otro módulo se saltaría todas.
+_LISTA_BANCO = re.compile(r"re\.compile\(r?[\"'][^\n]*banc[oa][^\n]*(?::\\s|\\\(\()")
+_lista_fuera = sorted(f"{rel}:{leer(rel).count(chr(10), 0, m.start()) + 1}"
+                      for rel in fuentes() if rel != os.path.join("backend", "analisis", "dtp_cowork.py")
+                      for m in _LISTA_BANCO.finditer(leer(rel)))
+_dtp_listas = len(_LISTA_BANCO.findall(leer(os.path.join("backend", "analisis", "dtp_cowork.py"))))
+check("banco: la lista de «banco: …» y «banco (…)» solo se captura en dtp_cowork (nombrados_de_banco)",
+      not _lista_fuera and _dtp_listas >= 2, (_lista_fuera, _dtp_listas))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
