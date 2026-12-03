@@ -385,6 +385,23 @@ def main():
     check("1438: el duelo con dos del equipo en bandas opuestas del grid sale en rolesVsGrid (los cuatro)",
           set(_r1438) == {"I. Perišić", "J. Gvardiol", "J. Stanišić", "M. Baturina"}
           and "bandas" in _r1438["I. Perišić"], _r1438)
+    # 1555 (03/12/2026, Paranaense–São Paulo 1492480): «Ferreira» (4:1, izquierda) y «D. Ferreira»
+    # (3:3, derecha) en el mismo equipo: el duelo que dice «Ferreira» no es de los dos
+    _cas1555 = [(n if n not in ("M. Baturina", "L. Modrić") else {"M. Baturina": "Ferreira", "L. Modrić": "D. Ferreira"}[n], g)
+                for n, g in _cas1438]
+    _cas1555 = [(n, "3:3" if n == "D. Ferreira" else g) for n, g in _cas1555]
+    _por1555 = {1: 1, 2: 4, 3: 3, 4: 3, 5: 1}
+    _of1555 = {**_of1438, "casillas": [{"nombre": n, "grid": g, "carril": _car1391(g, _por1555)} for n, g in _cas1555]}
+    check("1555: «Ferreira» con dos Ferreira en el grid (4:1 y 3:3) no junta a los dos en el duelo",
+          _dc646.roles_vs_grid(_duelos("Gvardiol y Ferreira contra Coufal y Hopi", "Sučić contra Sláma"), _of1555) == [],
+          _dc646.roles_vs_grid(_duelos("Gvardiol y Ferreira contra Coufal y Hopi", "Sučić contra Sláma"), _of1555))
+    # 1560 (03/12/2026, Vasco–Vitória 1492489): la banda de ORIGEN en la aposición no es la de hoy
+    _b1560 = lambda linea: {"equipo": "a", "apertura": {"m1": {"sistema": "4-2-3-1", "xiReferencia": "",
+                                                               "rolesReasignados": [linea]}}}
+    check("1560: «Gvardiol, lateral derecho en la base, por la izquierda» con Gvardiol en 2:1 (izquierda) no sale; "
+          "«Gvardiol, de lateral derecho» sí",
+          _dc646.roles_vs_grid(_b1560("J. Gvardiol, lateral derecho en la base, por la izquierda"), _of1438) == []
+          and len(_dc646.roles_vs_grid(_b1560("J. Gvardiol, de lateral derecho"), _of1438)) == 1)
     # 1458 (21/11/2026, 1650505): UN motivo por duelo, con los jugadores en `jugadores`
     check("1458: dos duelos cruzados dan dos motivos, no cuatro", len(_rr1438) == 2
           and _rr1438[0]["jugadores"] == ["J. Gvardiol", "I. Perišić"], _rr1438)

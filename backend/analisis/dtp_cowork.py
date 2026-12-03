@@ -1881,6 +1881,13 @@ def _roles_declarados(linea: str) -> list[tuple[list[str], str, str]]:
     # alternativo», y el grid los dio de volantes, 4:2 y 4:3; solo se leía
     # «X de central» y rolesVsGrid salió vacío). «Nombres, rol(es) …» vale como
     # «Nombres de rol …»
+    # …SALVO QUE LA APOSICIÓN SEA EL ROL DE ORIGEN (03/12/2026, incidencia 1560,
+    # Vasco–Vitória 1492489: «Jamerson, lateral derecho en la base, …» se leía
+    # como «de lateral derecho» hoy, con la apertura poniéndolo por la izquierda):
+    # el rol queda, la banda de origen se va, y vale la que diga el resto
+    linea = re.sub(rf"^\s*([^,;:()]+?)\s*,\s*(?!de\s)({_ROL})(?:es|s)?(?:\s+(?:derech|izquierd)\w*)?"
+                   r"\s+(?:en la base|de origen|de oficio|habitual|natural)\b[^,;:()]*,?\s*",
+                   lambda m: f"{m.group(1)} de {m.group(2)} ", linea, flags=re.IGNORECASE)
     linea = re.sub(rf"^\s*([^,;:()]+?)\s*,\s*(?!de\s)({_ROL})(?:es|s)?\b",
                    lambda m: f"{m.group(1)} de {m.group(2)}", linea, flags=re.IGNORECASE)
     if re.search(r"\bsi\b|\bsegun\b|\bsegún\b|\bo\b|/", re.split(r"\bsiendo\b|\(", (linea or "").lower())[0]):
@@ -2031,7 +2038,12 @@ def roles_vs_grid(bloque: dict, of: dict) -> list[dict]:
             # Liverpool–Wanderers 1650504: «A. Garcia» del duelo, fuera de la hoja,
             # casaba por el apellido con el titular «M. García»): quién es quién,
             # identidad.menciona
-            if c.get("carril") in ("izquierda", "derecha") and _identidad.menciona(c["nombre"], texto):
+            # …ni la que puede ser de dos del equipo (03/12/2026, incidencia 1555,
+            # Paranaense–São Paulo 1492480: «Ferreira», n.º 11 en 4:1, y «D. Ferreira»,
+            # n.º 48 en 3:3: el duelo los juntaba a los dos y salía DTP-REHACER falso)
+            if c.get("carril") in ("izquierda", "derecha") and _identidad.menciona(c["nombre"], texto) \
+                    and not _identidad.mencion_compartida(
+                        c["nombre"], [o["nombre"] for o in casillas if o is not c], texto):
                 en_duelo.append(c)
         bandas = {c["carril"] for c in en_duelo}
         # si la casilla escrita de alguno ya se contradijo (1391/1419), esa es la
