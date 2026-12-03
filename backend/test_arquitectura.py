@@ -452,6 +452,36 @@ _dtp_listas = len(_LISTA_BANCO.findall(leer(os.path.join("backend", "analisis", 
 check("banco: la lista de «banco: …» y «banco (…)» solo se captura en dtp_cowork (nombrados_de_banco)",
       not _lista_fuera and _dtp_listas >= 2, (_lista_fuera, _dtp_listas))
 
+# 5-sexdecies · LA ROJA QUE CAMBIA EL NÚMERO EN CANCHA SE LEE EN UN SOLO LUGAR
+# (FALLAS.md clase 7; prevención del mantenimiento, 03/12/2026). Quién quedó con
+# diez sale de `veredicto._rojas`, que junta las reglas de cinco incidencias: la
+# roja al DT no cuenta (155), la roja sin id se busca en la hoja (730), la del
+# suplente que no entró no cuenta (655), la del id distinto al de la hoja se
+# busca por nombre (940) y la del ya sustituido tampoco (1561, `_dentro`). Otro
+# módulo que lea las tarjetas de la ficha para contar jugadores se saltaría las
+# cinco. Fuera de veredicto solo las leen las SANCIONES, donde la roja del banco
+# también suspende:
+_TARJETAS_SQL = re.compile(r"tipo\s*=\s*'Card'|lower\(\s*(?:\w+\.)?tipo\s*\)\s*=\s*'card'"
+                           r"|tipo\s+IN\s*\([^)]*'Card'", re.I)
+_LEEN_TARJETAS = {
+    os.path.join("backend", "analisis", "veredicto.py"): "_rojas: el número en cancha (tramos del TDE)",
+    os.path.join("backend", "sanciones.py"): "_tarjetas_de: el ciclo de amarillas y la roja que suspende",
+    os.path.join("backend", "jugadores.py"): "sanciones_de_ficha: la roja del último partido suspende",
+}
+_tarjetas_fuera = sorted(f"{rel}:{leer(rel).count(chr(10), 0, m.start()) + 1}"
+                         for rel in fuentes() if rel not in _LEEN_TARJETAS and not rel.startswith(
+                             (os.path.join("backend", "ingesta") + os.sep,))
+                         and os.path.basename(rel) not in ("demo.py", "seed_demo.py")
+                         for m in _TARJETAS_SQL.finditer(leer(rel)))
+check("tarjetas: las de la ficha se leen solo en veredicto._rojas (número en cancha) y en las sanciones",
+      not _tarjetas_fuera, _tarjetas_fuera)
+check("tarjetas: cada lector permitido existe y sigue leyéndolas (si se fue, sale de la lista)",
+      all(_TARJETAS_SQL.search(leer(rel)) for rel in _LEEN_TARJETAS),
+      [rel for rel in _LEEN_TARJETAS if not _TARJETAS_SQL.search(leer(rel))])
+check("tarjetas: _rojas pasa por _en_cancha (655, 940, 1561)",
+      re.search(r"def _rojas\(.*?_en_cancha\(", leer(os.path.join("backend", "analisis", "veredicto.py")), re.S)
+      is not None)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
