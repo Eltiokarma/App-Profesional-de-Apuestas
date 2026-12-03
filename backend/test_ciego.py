@@ -201,6 +201,29 @@ def http():
     r = c.post(f"{A}/analisis/cowork/{otro}/ciego", json=body, headers=cw)
     check("aplazado: el ciego se sella antes del parte nuevo (200)", r.status_code == 200, r.text[:300])
     check("aplazado: con el ciego sellado la casa se abre", c.get(f"{A}/cuotas/{otro}", headers=cw).status_code == 200)
+    # 1563 (03/12/2026): Rubio Ñu–Cerro Porteño tenía el ciego sellado el 29/11 y se
+    # jugó el 03/12; el POST respondía «ya está sellado» y la casa quedaba abierta
+    # antes de la lectura nueva. El sello de OTRA fecha no manda: se reemplaza.
+    from backend.analisis import ciego as _cg
+    primero = _cg.de(otro)
+    otra_vez = (datetime.now(timezone.utc) + timedelta(days=15)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+    sad = sqlite3.connect(os.path.join(tmp, "sad.db"))
+    sad.execute("UPDATE fixtures SET date=? WHERE id=?", (otra_vez, otro))
+    sad.commit()
+    sad.close()
+    check("1563: aplazado con ciego de la fecha vieja: la casa se tapa otra vez",
+          c.get(f"{A}/cuotas/{otro}", headers=cw).status_code == 409)
+    nuevo = {**body, "porque": "la lectura de la fecha nueva, sin la casa"}
+    r = c.post(f"{A}/analisis/cowork/{otro}/ciego", json=nuevo, headers=cw)
+    check("1563: el ciego de la fecha nueva se sella (200) y reemplaza al viejo",
+          r.status_code == 200 and (r.json().get("ciego") or {}).get("porque") == nuevo["porque"], r.text[:300])
+    with _cg._conectar() as _con:
+        arch = _con.execute("SELECT fila_json FROM parte_ciego_anterior WHERE fixture_id=?", (otro,)).fetchall()
+    check("1563: el sello viejo queda guardado en parte_ciego_anterior, no se borra",
+          len(arch) == 1 and primero and primero["porque"] in arch[0][0], arch)
+    check("1563: con el sello nuevo la casa se abre", c.get(f"{A}/cuotas/{otro}", headers=cw).status_code == 200)
+    r = c.post(f"{A}/analisis/cowork/{otro}/ciego", json=nuevo, headers=cw)
+    check("1563: el de ESTA fecha sigue mandando (409)", r.status_code == 409, r.text[:200])
     check("la simulación trae el bloque del ciego",
           "ciego" in c.get(f"{A}/analisis/simulacion", headers=ma).json())
     # LAS DOS LECTURAS (24/11/2026): una por equipo; si se cruzan, el empate del motor las calza
