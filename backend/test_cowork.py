@@ -3208,6 +3208,13 @@ def main():
               "dtp": {"bloques": [{"equipo": "b", "apertura": {"m2": {"viasGol": {"foco": ["banco: Ruan Sales"]}}}}]}}
     check("1554: el nombre del plantel en otro orden («Sales Ruan» / «Ruan Sales Oliveira») no es noConvocado",
           not [a for a in _feh(_p1554, _h1554, {}) if a.get("caso") == "noConvocado"])
+    # 1559 (03/12/2026, Grêmio–Mirassol 1492485): el recibo nombra el bloque de donde salió la mención
+    from backend.analisis.parte import _donde_fuera_en_la_hoja as _dfh
+    _b1559, _c1559 = _dfh(_a1548[0])
+    _b1559d, _ = _dfh(_a1225[0])
+    check("1559: la FUERA-EN-LA-HOJA de la nota B del EFE va al bloque equipos.b.bloques.B (no «dtp») y el arreglo "
+          "la nombra; la del DTP sigue en «dtp»",
+          _b1559 == "equipos.b.bloques.B" and "bloque B del EFE" in _c1559 and _b1559d == "dtp", (_b1559, _c1559, _b1559d))
     # 1434 (17/11/2026, Kazajistán–Eslovaquia 1528986): tras el rehacer, las ramas del
     # TDE seguían nombrando de banco a Islamkhan y Kenzhebek, titulares en la hoja
     _h1434 = {"a": _hj([(1, "B. Islamkhan"), (2, "G. Kenzhebek"), (3, "I. Chesnokov")],
