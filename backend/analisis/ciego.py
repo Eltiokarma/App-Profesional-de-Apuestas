@@ -23,6 +23,7 @@ El ciego es el 1X2 del analista ANTES de ver la cuota, sellado:
 """
 from __future__ import annotations
 
+import json
 import math
 import sqlite3
 from datetime import datetime, timezone
@@ -47,6 +48,13 @@ CREATE TABLE IF NOT EXISTS parte_ciego (
     porque TEXT NOT NULL,
     pitazo TEXT,
     sellado_en TEXT NOT NULL
+);
+-- el sello de OTRA fecha del partido que un aplazado reemplazó (1563): se
+-- guarda entero, no se borra
+CREATE TABLE IF NOT EXISTS parte_ciego_anterior (
+    fixture_id INTEGER NOT NULL,
+    fila_json TEXT NOT NULL,
+    reemplazado_en TEXT NOT NULL
 );
 """
 
@@ -235,9 +243,9 @@ def normalizar(body: dict, empate_motor=None) -> dict:
 def sellar(fixture_id: int, body: dict, hay_parte: bool, empate_motor=None) -> dict:
     """Sella el ciego. Antes del pitazo y antes del parte; el primero manda."""
     previo = de(fixture_id)
-    if previo:
-        raise CiegoYaSellado(previo)
     pitazo = _pitazo(fixture_id)
+    if previo and not _de_otra_fecha(previo, pitazo):
+        raise CiegoYaSellado(previo)
     if pitazo is None:
         raise CiegoInvalido(f"el fixture {fixture_id} no está en nuestra base")
     if _ahora() >= pitazo:
@@ -248,6 +256,12 @@ def sellar(fixture_id: int, body: dict, hay_parte: bool, empate_motor=None) -> d
     c = normalizar(body, empate_motor)
     ahora = efedb.ahora()
     with _conectar() as con:
+        if previo:
+            # EL SELLO DE OTRA FECHA NO MANDA (1563): se guarda aparte y el de esta fecha lo reemplaza
+            viejo = con.execute("SELECT * FROM parte_ciego WHERE fixture_id=?", (fixture_id,)).fetchone()
+            con.execute("INSERT INTO parte_ciego_anterior (fixture_id, fila_json, reemplazado_en) VALUES (?,?,?)",
+                        (fixture_id, json.dumps(dict(viejo), ensure_ascii=False), ahora))
+            con.execute("DELETE FROM parte_ciego WHERE fixture_id=?", (fixture_id,))
         con.execute("INSERT INTO parte_ciego (fixture_id, local, empate, visita, porque, pitazo, sellado_en, "
                     "gana_local, gana_visita, cruzadas, empate_motor) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                     (fixture_id, c["local"], c["empate"], c["visita"], c["porque"],
@@ -256,6 +270,26 @@ def sellar(fixture_id: int, body: dict, hay_parte: bool, empate_motor=None) -> d
     return {"fixtureId": fixture_id, "ciego": de(fixture_id),
             "siguiente": "ya podés abrir las cuotas (`GET cuotas/{id}`) y seguir con el parte: "
                          "el ciego queda como está, y tu 1X2 publicado va en `pronostico.probabilidades`"}
+
+
+def _de_otra_fecha(sello: dict, pitazo: datetime | None) -> bool:
+    """¿El ciego se selló para OTRA fecha del partido? Misma regla que el parte
+    (`parte.dias_movido`, 1491): el pitazo con que se selló y el de hoy se
+    separan más de DIAS_PARTE_RANCIO. Un sello así no es el ciego de esta fecha:
+    no abre la casa y se reemplaza (03/12/2026, incidencia 1563, Rubio Ñu–Cerro
+    Porteño 1632079: sellado el 29/11, jugado el 03/12; el POST respondía «ya
+    está sellado» y la ficha abría la ventaja por fuerza, que sale de la cuota,
+    antes de la lectura nueva)."""
+    from backend.analisis import parte as _parte   # parte importa este módulo
+    if not sello or pitazo is None or not sello.get("pitazo"):
+        return False
+    return _parte.dias_movido(sello["pitazo"], pitazo.strftime("%Y-%m-%d %H:%M:%S")) is not None
+
+
+def vigente(fixture_id: int) -> dict | None:
+    """El ciego sellado PARA ESTA FECHA del partido (sin el de una fecha vieja)."""
+    c = de(fixture_id)
+    return None if c is None or _de_otra_fecha(c, _pitazo(fixture_id)) else c
 
 
 def _hay_parte(fixture_id: int) -> bool:
@@ -277,7 +311,7 @@ def tapado(fixture_id: int) -> bool:
     pitazo = _pitazo(fixture_id)
     if pitazo is None or _ahora() >= pitazo:
         return False
-    return de(fixture_id) is None and not _hay_parte(fixture_id)
+    return vigente(fixture_id) is None and not _hay_parte(fixture_id)
 
 
 def mensaje_tapado(fixture_id: int) -> str:

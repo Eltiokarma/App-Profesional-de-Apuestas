@@ -1807,7 +1807,9 @@ paths:
         EL 1X2 CIEGO (22/11/2026, usuario: «no tenemos porcentaje propio anotado y calibrándose»).
         La lectura propia del partido SIN la casa: K, burbujas, EFE, TDE, DTP y prensa. Se sella
         antes del pitazo y antes del parte (con el parte depositado, 422: el parte trae la casa a la
-        vista); el primero manda (409 con el sellado). Abre al token de Cowork las cuotas del partido
+        vista); el primero manda (409 con el sellado), salvo el sellado para OTRA fecha del partido
+        (aplazado, `aRehacer`): ese no abre la casa y el sello nuevo lo reemplaza, guardado en
+        `parte_ciego_anterior` (1563). Abre al token de Cowork las cuotas del partido
         y la `ventajaPorFuerza` del TDE. Se mide contra la casa por acierto en `ciego` de
         `GET /analisis/simulacion` (docs/METODO_APUESTA.md, «El 1X2 ciego»).
       parameters:
@@ -1852,7 +1854,7 @@ paths:
                       cuotas: { type: array, items: { type: object } }
                       ventajaPorFuerza: { type: object }
                       error: { type: string }
-        '409': { description: 'ya hay un ciego sellado: `{detail: {detail, ciego}}`' }
+        '409': { description: 'ya hay un ciego sellado para esta fecha del partido: `{detail: {detail, ciego}}`' }
         '422': { description: 'no suma 100, una lectura fuera de 0-100, dos arriba empatados, cruzadas sin motor, sin porqué, después del pitazo o con el parte ya depositado' }
     get:
       summary: El 1X2 ciego sellado del partido

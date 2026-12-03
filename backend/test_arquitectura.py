@@ -482,6 +482,20 @@ check("tarjetas: _rojas pasa por _en_cancha (655, 940, 1561)",
       re.search(r"def _rojas\(.*?_en_cancha\(", leer(os.path.join("backend", "analisis", "veredicto.py")), re.S)
       is not None)
 
+# 5-septendecies · «¿HAY CIEGO?» SE PREGUNTA POR ESTA FECHA (FALLAS.md clase 8;
+# 1563, 03/12/2026, Rubio Ñu–Cerro Porteño: el ciego sellado el 29/11 para la
+# fecha vieja abría la casa y bloqueaba la lectura nueva del 03/12). Fuera de
+# ciego.py, decidir con `ciego.de(...) is None` se saltea al aplazado: se usa
+# `ciego.vigente`. `de` queda para MOSTRAR el sello (el dto del parte).
+_CIEGO_DE_DECIDE = re.compile(r"ciego\.de\([^()]*(?:\([^()]*\)[^()]*)*\)\s*is\s+(?:not\s+)?None")
+_ciego_de = sorted(f"{rel}:{leer(rel).count(chr(10), 0, m.start()) + 1}"
+                   for rel in fuentes() if rel != os.path.join("backend", "analisis", "ciego.py")
+                   for m in _CIEGO_DE_DECIDE.finditer(leer(rel)))
+check("ciego: «¿hay ciego para este partido?» se pregunta con ciego.vigente, no con ciego.de(...) is None",
+      not _ciego_de, _ciego_de)
+check("ciego: tapado pregunta por el ciego vigente (1563)",
+      re.search(r"def tapado\(.*?vigente\(", leer(os.path.join("backend", "analisis", "ciego.py")), re.S) is not None)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)

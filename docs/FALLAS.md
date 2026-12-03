@@ -238,6 +238,7 @@ Tres lugares donde vive una guardia:
 - **Guardia:**
   - **El cierre de un partido jugado no se reescribe callado (1246):** un re-depósito que cambia `dtp.bloques[].cierre` sale en `cierreModificado` y en el `aviso` del recibo (Gimnasia–Belgrano: un rehacer apurado cambió goles y asistencias del cierre contra Río Cuarto).
   - **La apertura del DTP se corrige solo antes del pitazo y solo por lo que su recibo marcó (1120, aprobada el 10/11/2026):** la apertura guarda en `reciboAlCongelar` las marcas de `faltan`/`rechazos` del depósito que la congeló; un re-depósito que corrige alguna la reemplaza con `aperturaCorregidaEn` y el motivo (`parte._sellar_o_corregir_apertura_dtp`). Sin marca corregida o ya jugado, manda la primera (test en `test_cowork`, «1120:»).
+  - **El ciego de esta fecha, no el de la fecha vieja (1563, 03/12/2026, Rubio Ñu–Cerro Porteño: sellado el 29/11 y jugado el 03/12):** el sello de otra fecha del partido (`parte.dias_movido`, la regla del parte de la 1491) no abre la casa ni bloquea el nuevo; el nuevo lo reemplaza y el viejo queda en `parte_ciego_anterior` (`ciego.vigente`, `ciego._de_otra_fecha`). Test en `backend/test_ciego.py` (1563); `backend/test_arquitectura.py` (5-septendecies) exige que fuera de `ciego.py` «¿hay ciego?» se pregunte con `ciego.vigente`.
   - **Nivel previo:** `backtest_burbuja.nivel_rival_previo`, con su test anti-fuga.
   - **Vista al día del partido:** `antesDe=<fixture>` en `/constantes`, `/niveles` y `/burbujas`.
   - **Corte temporal** en todos los backtests; la guardia de 15-35 % de empates.

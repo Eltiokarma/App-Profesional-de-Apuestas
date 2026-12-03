@@ -4270,7 +4270,8 @@ def guardar(payload: dict) -> dict:
                              "el pronóstico",
         })
     # EL 1X2 CIEGO (22/11/2026): la lectura propia, sellada antes de ver la cuota
-    if _ciego.de(parte["fixtureId"]) is None:
+    # el sello de otra fecha (aplazado) no es el ciego de esta (1563)
+    if _ciego.vigente(parte["fixtureId"]) is None:
         faltan.append({
             "bloque": "ciego",
             "costara": "este partido no tiene 1X2 ciego: tu lectura sin la casa no queda anotada y no se "
