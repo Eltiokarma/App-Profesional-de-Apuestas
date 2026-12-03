@@ -296,6 +296,11 @@ def puede_ser(nombre_uno: str, id_uno, nombre_otro: str, id_otro) -> bool:
     for corto, largo in ((t1, t2), (t2, t1)):
         if len(corto) == 1 and len(corto[0]) >= 4 and corto[0] in largo:
             return True
+        # EN OTRO ORDEN Y CON UN APELLIDO MÁS (03/12/2026, incidencia 1554,
+        # Bragantino–Fluminense 1492482: «Sales Ruan» de la base y «Ruan Sales
+        # Oliveira» de la hoja): todas las palabras enteras del corto están en el largo
+        if len(corto) >= 2 and all(len(x) > 1 for x in corto) and set(corto) <= set(largo):
+            return True
     return False
 
 

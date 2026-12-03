@@ -3171,6 +3171,26 @@ def main():
           len(_a1548) == 1 and _a1548[0]["caso"] == "dtpBanco"
           and [(x["nombre"], x["donde"]) for x in _a1548[0]["titulares"]] == [("D. Rigg", "efe.B"), ("L. O'Nien", "efe.B")]
           and "EFE nombra" in _a1548[0]["detalle"] and "bloque B del EFE" in _a1548[0]["detalle"], _a1548)
+    # 1556/1557/1558 (03/12/2026): lo que NO es el banco de hoy dentro de una lista de banco
+    _h1556 = {"a": _hj([(1, "J. Calleri"), (2, "Luciano"), (3, "T. Borbas"), (4, "A. Vega"), (5, "Paulinho")],
+                       [(6, "Ferreira"), (7, "Erick")])}
+    _d1556 = lambda t: {"dtp": {"bloques": [{"equipo": "a", "apertura": {"m2": {"viasGol": {"foco": [t]}}}}]}}
+    check("1556: «— sin Calleri, Luciano … ni Artur, que no viajaron» dentro del renglón del banco no los da de suplentes",
+          _feh(_d1556("banco: Ferreira y Erick — sin Calleri, Luciano, Lucas Moura ni Artur, que no viajaron"),
+               _h1556, {}) == [])
+    check("1557: «recambio de oficio con minutos (arranca T. Borbas de 9)» no da de banco al que arranca",
+          _feh(_d1556("recambio de oficio con minutos (arranca T. Borbas de 9)"), _h1556, {}) == [])
+    check("1558: «el banco de la hoja decidió (Vega penal, Paulinho asistió)», de otro partido, no da de banco a los "
+          "titulares de hoy; «banco: Vega» sí suena",
+          _feh(_d1556("en la vuelta ante Atlas el banco de la hoja decidió (Vega penal, Paulinho asistió)"), _h1556, {}) == []
+          and len(_feh(_d1556("banco: Vega"), _h1556, {})) == 1)
+    # 1554 (03/12/2026, Bragantino–Fluminense 1492482): «Sales Ruan» del plantel es el «Ruan Sales Oliveira» de la hoja
+    _h1554 = {"b": _hj([(10 + k, f"T{k}") for k in range(11)],
+                       [(681309, "Ruan Sales Oliveira"), (41, "S1"), (42, "S2"), (43, "S3"), (44, "S4")])}
+    _p1554 = {"equipos": {"b": {"plantel": [{"nombre": "Sales Ruan"}]}},
+              "dtp": {"bloques": [{"equipo": "b", "apertura": {"m2": {"viasGol": {"foco": ["banco: Ruan Sales"]}}}}]}}
+    check("1554: el nombre del plantel en otro orden («Sales Ruan» / «Ruan Sales Oliveira») no es noConvocado",
+          not [a for a in _feh(_p1554, _h1554, {}) if a.get("caso") == "noConvocado"])
     # 1434 (17/11/2026, Kazajistán–Eslovaquia 1528986): tras el rehacer, las ramas del
     # TDE seguían nombrando de banco a Islamkhan y Kenzhebek, titulares en la hoja
     _h1434 = {"a": _hj([(1, "B. Islamkhan"), (2, "G. Kenzhebek"), (3, "I. Chesnokov")],

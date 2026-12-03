@@ -1644,6 +1644,9 @@ _BANCO_DE = re.compile(r"\b(?i:banco) de ((?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉ�
 _CONDICIONAL = re.compile(r"\bsi\b", re.I)
 _NOMBRE_PROPIO = re.compile(r"(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]{2,}")
 _FIN_RENGLON = re.compile(r"\s[·|•]\s|\n")
+_BANCO_DE_ANTES = re.compile(r"\b\w{3,}(?:ó|aron|ieron)\b", re.I)   # 1558: un verbo en pasado
+_SIN_EN_LISTA = re.compile(r"\s[—–]\s|(?<![\wÀ-ÿ])(?i:sin)\b")                 # 1556
+_ARRANCA = re.compile(r"\b(?:arranca|titular)\b(?!\s+(?:en\s+el\s+banco|en\s+la\s+banca|de\s+suplente))", re.I)  # 1557
 
 
 def _hasta_fin_de_renglon(lista: str) -> str:
@@ -1674,8 +1677,14 @@ def nombrados_de_banco(texto: str) -> list[str]:
     # incidencia 1547, Barcelona–Atlético 1570555: tras «(banco: …)» de una vía
     # del TDE el detector siguió con «· 7. media distancia: Raphinha, Olmo y
     # Pedri» y los dio de suplentes, titulares los tres)
-    trozos = [_hasta_fin_de_renglon(m.group(1)) for m in _BANCO_DOS_PUNTOS.finditer(texto)]
+    trozos = [_hasta_fin_de_renglon(m.group(1)) for m in _BANCO_DOS_PUNTOS.finditer(texto)
+              if not _BANCO_DE_ANTES.search(texto[m.start():m.start(1)])]
     for m in _BANCO_PARENTESIS.finditer(texto):
+        # el banco de OTRO partido, con el verbo en pasado (03/12/2026, incidencia
+        # 1558, Toluca–Cruz Azul: «en la vuelta ante Atlas el banco de la hoja
+        # decidió (Vega penal, Paulinho asistió…)», titulares hoy los dos)
+        if _BANCO_DE_ANTES.search(texto[m.start():m.start(1)]):
+            continue
         # un paréntesis sin un solo nombre es una nota sobre la lista, no la
         # lista: va la que sigue (1548, Liverpool: «banco probable por rol
         # (bancoProbable, fuente probable) Ngumoha (extremo, …), Isak (9, …)»)
@@ -1687,8 +1696,13 @@ def nombrados_de_banco(texto: str) -> list[str]:
     trozos += [m.group(0) for m in _EN_BANCO.finditer(texto)]
     out = []
     for t in trozos:
-        for item in re.split(r",|\s+y\s+|\s+e\s+", t):
-            if item.strip() and not _CONDICIONAL.search(item):
+        # lo que va después de «sin» (o de una raya) es lo que NO está (03/12/2026,
+        # incidencia 1556, Paranaense–São Paulo: «banco: … — sin Calleri, Luciano,
+        # Lucas Moura ni Artur, que no viajaron» daba de suplentes a los ausentes)
+        t = _SIN_EN_LISTA.split(t, maxsplit=1)[0]
+        for item in re.split(r",|\s+y\s+|\s+e\s+|\s+ni\s+", t):
+            # «(arranca T. Borbas de 9)» dice que arranca, no que es banco (1557)
+            if item.strip() and not _CONDICIONAL.search(item) and not _ARRANCA.search(item):
                 out.append(item.strip())
     return out
 
