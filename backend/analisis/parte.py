@@ -2151,6 +2151,30 @@ def _quien_nombra(hallados: list[dict]) -> str:
     return ", el ".join(fuentes[:-1]) + f" y el {fuentes[-1]} nombran"
 
 
+def _donde_fuera_en_la_hoja(a: dict) -> tuple[str, str]:
+    """Qué bloque del parte reescribir por una FUERA-EN-LA-HOJA, según de dónde
+    salió cada mención (03/12/2026, incidencia 1559, Grêmio–Mirassol 1492485:
+    el recibo decía «dtp» para un caso de la nota B del EFE, y el arreglo
+    hablaba solo de las vías de gol del DTP)."""
+    if a.get("caso") == "fuera":
+        return (f"equipos.{a['equipo']}.fuera",
+                "la hoja oficial manda: sacar de `fuera` a quien está en ella (o dejarlo como duda con la fuente)")
+    dondes = [x.get("donde") or "" for x in (a.get("titulares") or a.get("jugadores") or [])]
+    partes, arreglos = [], []
+    if any(not d.startswith(("tde", "efe")) for d in dondes) or not dondes:
+        partes.append("dtp")
+        arreglos.append("las vías de gol y las ramas del DTP")
+    if any(d.startswith("tde") for d in dondes):
+        partes.append("tde")
+        arreglos.append("las ramas y las vías del TDE")
+    if any(d.startswith("efe") for d in dondes):
+        partes.append(f"equipos.{a['equipo']}.bloques.B")
+        arreglos.append("la nota del bloque B del EFE (B5)")
+    return (" + ".join(partes),
+            "la hoja oficial manda: reescribir " + ", ".join(arreglos[:-1])
+            + (" y " if len(arreglos) > 1 else "") + arreglos[-1] + " con su banco real")
+
+
 def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dict]:
     """FUERA-EN-LA-HOJA (10/11/2026, incidencias 1213 y 1225, decisión del
     usuario). Dos caras de la misma falla —el parte da por fuera de la cancha a
@@ -4081,10 +4105,9 @@ def guardar(payload: dict) -> dict:
     try:
         for a in alertas_fuera_en_la_hoja(parte, hoja_capturada(fx["id"], fx),
                                           {"a": fx["home_name"], "b": fx["away_name"]}):
-            faltan.append({"bloque": f"equipos.{a['equipo']}.fuera" if a["caso"] == "fuera" else "dtp",
-                           "codigo": a["codigo"], "costara": a["detalle"],
-                           "comoSeArregla": "la hoja oficial manda: sacar de `fuera` a quien está en ella, y "
-                                            "reescribir las vías de gol y las ramas del DTP con su banco real"})
+            bloque, arreglo = _donde_fuera_en_la_hoja(a)
+            faltan.append({"bloque": bloque, "codigo": a["codigo"], "costara": a["detalle"],
+                           "comoSeArregla": arreglo})
     except Exception:  # noqa: BLE001 — un aviso nunca tumba el depósito
         pass
     if not any((parte.get("cadena") or {}).get(l) for l in LADOS):
@@ -5827,7 +5850,9 @@ def dto(fixture_id: int) -> dict | None:
                                + (f" de la rama {h['rama']}" if h.get("rama") else "")
                                + f" del TDE: se declaró {h['declarado']} y el DTP dice "
                                f"{h['valor']} ({h['de']}). Manda el DTP —el skill prohíbe re-estimarlo—: "
-                               "se corrige el indicador del TDE al del DTP (al rehacer con el once, el "
+                               "el GET ya lo muestra heredado, pero lo declarado sigue siendo otro: "
+                               "re-depositá el TDE con el valor del DTP (o el GET tal cual) y la alerta "
+                               "se calla (1559; al rehacer con el once, el "
                                "DTP NO vuelve atrás para callar esta alerta, incidencia 634); si el DTP "
                                "está mal, se corrige el DTP",
                 })
