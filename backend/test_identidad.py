@@ -380,5 +380,10 @@ check("1549: con los dos ids manda el id; una palabra corta (<4) o que no está 
       not idn.puede_ser("Manin", 1, "Manin Gonzaga", 184233) and not idn.puede_ser("Leo", None, "Leo Messi", 154)
       and not idn.puede_ser("Kalumba", None, "Manin Gonzaga", 184233) and idn.puede_ser("Choco", None, "Choco", None))
 
+# 1554 (Bragantino–Fluminense 1492482, 03/12/2026): el mismo nombre en otro orden y con un apellido más
+check("1554: «Sales Ruan» puede ser «Ruan Sales Oliveira»; «J. Sales» (una inicial) no alcanza",
+      idn.puede_ser("Sales Ruan", None, "Ruan Sales Oliveira", 681309)
+      and not idn.puede_ser("J. Sales", None, "Ruan Sales Oliveira", 681309))
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)
