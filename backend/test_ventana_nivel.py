@@ -293,6 +293,52 @@ _ac = {"local": {"equipo": "Galatasaray"}, "visita": {"equipo": "Konyaspor"}, "m
 check("1108: la marca viaja también desde el equipo (la tarjeta de /burbujas)",
       _goles.desde_equipo(_ac, False).get("porVentana") is True
       and "porVentana" not in _goles.desde_equipo({k: x for k, x in _ac.items() if k not in _v}, True))
+
+# FALLAS clase 15 (prevención del mantenimiento, 04/12/2026): el reventón que
+# el parte calcula al leer (`reventonCalculado`) marcaba la escala «como en
+# /burbujas» pero no la ventana: el rival «muy favorito» salía sin
+# `nivelConAmistosos` aunque la tarjeta de /burbujas lo trajera (1104). Con la
+# MISMA historia y los mismos niveles, el parte lleva la misma marca, y los
+# puntos no se mueven. burbuja.analizar y los lectores de la base van
+# sustituidos: lo que se mide es el cableado del parte.
+import backend.app as _app  # noqa: E402
+from backend import jugadores as _jug  # noqa: E402
+from backend.analisis import burbuja as _bur, familias as _famm, parte as _parte  # noqa: E402
+
+
+def _fam_falsa(*_a, **_k):
+    fam = {"actual": {"signo": "+", "k": 9.0, "partidos": 4}, "riesgo": {"nivel": "bajo", "puntos": -2},
+           "rival": {"tramo": "zona", "aFavor": 1.36, "favorito": "muy favorito"}, "extremo": None}
+    return {"familias": {"total": fam, "local": dict(fam, rival=dict(fam["rival"])),
+                         "visita": dict(fam, rival=dict(fam["rival"]))},
+            "estabilidad": {"grado": "sin dato"}, "partidos": 20, "aviso": ""}
+
+
+_orig = (_bur.analizar, _app.constantes_de, _app.niveles_de, _jug.plantilla_de, _famm.describir)
+_bur.analizar = _fam_falsa
+_app.constantes_de = lambda *a, **k: []
+_app.niveles_de = lambda *a, **k: [{"nivel": 2.5, "bin": 5}]
+_jug.plantilla_de = lambda *a, **k: None
+_famm.describir = lambda *a, **k: {}
+try:
+    _rc15 = _parte._reventon_calculado({"id": 3000, "date": "2026-10-30 17:00:00", "league_id": 203,
+                                        "home_team_id": GAL, "away_team_id": KON,
+                                        "home_name": "Galatasaray", "away_name": "Konyaspor"})
+finally:
+    _bur.analizar, _app.constantes_de, _app.niveles_de, _jug.plantilla_de, _famm.describir = _orig
+_ra = ((_rc15 or {}).get("a") or {}).get("rival") or {}
+_rb = ((_rc15 or {}).get("b") or {}).get("rival") or {}
+check("clase 15: el rival «muy favorito» del reventonCalculado lleva nivelConAmistosos, como /burbujas",
+      (_ra.get("nivelConAmistosos") or {}).get("equipo") == 6
+      and (_ra.get("nivelConAmistosos") or {}).get("rival") == 2, _rc15)
+check("clase 15: del otro lado el conteo va girado (equipo = Konyaspor, rival = Galatasaray)",
+      (_rb.get("nivelConAmistosos") or {}).get("equipo") == 2
+      and (_rb.get("nivelConAmistosos") or {}).get("rival") == 6, _rb)
+check("clase 15: la condición de hoy lleva la misma marca",
+      ((((_rc15 or {}).get("a") or {}).get("condicion") or {}).get("rival") or {}).get("nivelConAmistosos"), _rc15)
+check("clase 15: los puntos y el riesgo no se mueven",
+      ((_rc15 or {}).get("a") or {}).get("riesgo") == {"nivel": "bajo", "puntos": -2}
+      and _ra.get("aFavor") == 1.36, _rc15)
 # 1333 (10/11/2026, decisión del usuario): ESTADIO COMPARTIDO. Nacional Potosí–
 # Real Potosí, los dos de local en el Víctor Agustín Ugarte (1645538): el motor
 # sumó la localía (49 % local contra 37 % del mercado). Blooming–Oriente en el

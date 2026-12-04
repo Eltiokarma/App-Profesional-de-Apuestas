@@ -1020,6 +1020,18 @@ def _reventon_calculado(fx) -> dict | None:
     jugado = str(fx["date"])[:10] < hoy
     lados = (("a", fx["home_team_id"], fx["away_team_id"], fx["away_name"], "L"),
              ("b", fx["away_team_id"], fx["home_team_id"], fx["home_name"], "V"))
+    # LA VENTANA DEL NIVEL DE CADA LADO, leída UNA vez (FALLAS clase 15,
+    # prevención del mantenimiento 04/12/2026): la diferencia de nivel del
+    # rival («favorito», «muy favorito») lleva `nivelConAmistosos` como en
+    # /burbujas (1104, Strasbourg con −3 por «rival muy favorito» y 6
+    # amistosos). Solo marca: los puntos y el riesgo no se mueven.
+    from backend.analisis import ventana_nivel as _vn
+    ventanas = {}
+    for t in (fx["home_team_id"], fx["away_team_id"]):
+        try:
+            ventanas[t] = _vn.composicion(t, antes)
+        except Exception:  # noqa: BLE001 — sin la ventana no hay marca; el reventón sale igual
+            ventanas[t] = None
     out = {}
     for lado, tid, rid, rival, cond in lados:
         try:
@@ -1041,6 +1053,7 @@ def _reventon_calculado(fx) -> dict | None:
                 _escala.marcar(r["familias"], esc)
             except Exception:  # noqa: BLE001 — sin escala, como en /burbujas
                 pass
+            _vn.marcar_rival(r["familias"], ventanas.get(tid), ventanas.get(rid))
             fam = r["familias"]["total"]
             # LA K DE LA CONDICIÓN DE HOY, al lado de la total (15/10/2026,
             # Boca–Vasco: la total estaba en 0 tras un 2-2 y el parte leyó, con
