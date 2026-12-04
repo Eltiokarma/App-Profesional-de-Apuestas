@@ -3201,6 +3201,23 @@ def main():
           "titulares de hoy; «banco: Vega» sí suena",
           _feh(_d1556("en la vuelta ante Atlas el banco de la hoja decidió (Vega penal, Paulinho asistió)"), _h1556, {}) == []
           and len(_feh(_d1556("banco: Vega"), _h1556, {})) == 1)
+    # 1566 (04/12/2026, Brentford–Arsenal 1557489): la nota B dice quiénes FALTAN y quiénes ARRANCAN
+    _h1566 = {"a": _hj([(1, "A. Hickey"), (2, "R. Henry"), (3, "V. Gyökeres"), (4, "Mikel Merino"), (5, "E. Eze")],
+                       [(6, "F. Carvalho"), (7, "M. Jensen")])}
+    check("1566: «faltan los recambios de lateral (Hickey, Henry)» no los da de banco; «banco: Hickey» sí suena",
+          _feh(_d1556("en defensa faltan los recambios de lateral (Hickey, Henry) y Collins"), _h1566, {}) == []
+          and _feh(_d1556("faltan Hickey y Henry: banco: Carvalho, Jensen"), _h1566, {}) == []
+          and len(_feh(_d1556("recambios de lateral (Hickey, Henry)"), _h1566, {})) == 1)
+    check("1566: «banco por rol (Gyökeres, Eze y Merino arrancan de titulares)» no da de banco a ninguno de los tres",
+          _feh(_d1556("B5 ✅ banco por rol (Gyökeres, Eze y Merino arrancan de titulares): según la hoja: Carvalho, "
+                      "Jensen"), _h1566, {}) == [])
+    from backend.analisis.dtp_cowork import nombrados_de_banco as _ndb
+    _n1566 = _ndb("B5 ✅ banco por rol: Fábio Carvalho (mediapunta, 2 goles entrando), Jensen (interior) según la "
+                  "hoja; B6 ✅ Kelleher. B2 sin fuente · en defensa faltan los recambios de lateral (Hickey, Henry) y "
+                  "Collins: ningún lateral de oficio en el banco.")
+    check("1566: en la nota real de Brentford el banco sigue siendo Carvalho y Jensen, sin Hickey ni Henry",
+          any("Carvalho" in x for x in _n1566) and any("Jensen" in x for x in _n1566)
+          and not any("Hickey" in x or "Henry" in x for x in _n1566), _n1566)
     # 1554 (03/12/2026, Bragantino–Fluminense 1492482): «Sales Ruan» del plantel es el «Ruan Sales Oliveira» de la hoja
     _h1554 = {"b": _hj([(10 + k, f"T{k}") for k in range(11)],
                        [(681309, "Ruan Sales Oliveira"), (41, "S1"), (42, "S2"), (43, "S3"), (44, "S4")])}
