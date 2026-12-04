@@ -4635,7 +4635,7 @@ components:
       properties:
         actual: { type: object, nullable: true, description: 'la burbuja abierta (signo, k, partidos, kPico, desde, aplicaAlProximo)' }
         riesgo: { type: object, nullable: true, description: 'nivel, puntos, motivos, confianza, confianzaMotivos, movimiento (guía de adónde va la K)' }
-        rival: { type: object, nullable: true, description: 'nivelProximo, medianaReventon, distancia, enZona, tramo' }
+        rival: { type: object, nullable: true, description: 'el mismo rival de /burbujas (nivelProximo, medianaReventon, distancia, enZona, tramo, aFavor, favorito; nivelConAmistosos con favorito ≠ no y 3+ amistosos en una ventana del nivel, FALLAS clase 15)' }
         extremo: { $ref: '#/components/schemas/ExtremoBurbuja', nullable: true, description: 'la alerta de extremo de la familia total; activa ⇒ el parte trae la alerta K-EXTREMO' }
         condicion:
           type: object

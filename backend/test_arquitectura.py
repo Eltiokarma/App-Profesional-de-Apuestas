@@ -496,6 +496,70 @@ check("ciego: «¿hay ciego para este partido?» se pregunta con ciego.vigente, 
 check("ciego: tapado pregunta por el ciego vigente (1563)",
       re.search(r"def tapado\(.*?vigente\(", leer(os.path.join("backend", "analisis", "ciego.py")), re.S) is not None)
 
+# 5-octodecies · LA DIFERENCIA DE NIVEL VIAJA CON LA MARCA DE SU VENTANA
+# (FALLAS.md clase 15: «un cálculo nuevo que use la diferencia de nivel trae la
+# marca de la ventana o no sale»; prevención del mantenimiento, 04/12/2026: el
+# reventonCalculado del parte copiaba `rival.favorito` sin `nivelConAmistosos`,
+# que /burbujas sí traía desde la 1104). Dos reglas, leídas del árbol:
+# (a) toda función que llama a `burbuja.analizar` y expone su rival llama
+#     también a `ventana_nivel.marcar_rival`; la que lo usa solo para MEDIR
+#     va abajo con su motivo;
+# (b) la fiabilidad de μ sin la ventana (`fiabilidad_mu_partido`, y la de la
+#     liga sola, `fiabilidad_mu`) se pide solo dentro de la cadena de app.py que
+#     termina en `fiabilidad_mu_fixture` (860: la ventana con 6 amistosos baja
+#     «alta» a «media»).
+_ANALIZAR_SIN_MARCA = {
+    # el veredicto mide el reventón con el tramo y el riesgo del día: no
+    # muestra `favorito` ni lo cobra, y marcar no mueve puntos
+    ("backend/analisis/veredicto.py", "_reventon_lado"),
+}
+
+
+def _funciones_que_llaman(rel: str, nombre: str) -> dict[str, set[str]]:
+    """{función que contiene una llamada a `nombre`: nombres de todo lo que
+    llama esa función}."""
+    out: dict[str, set[str]] = {}
+    arbol = _ast.parse(leer(rel))
+    for fn in _ast.walk(arbol):
+        if not isinstance(fn, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+            continue
+        llamados = set()
+        for n in _ast.walk(fn):
+            if isinstance(n, _ast.Call):
+                f = n.func
+                llamados.add(f.attr if isinstance(f, _ast.Attribute) else getattr(f, "id", ""))
+        if nombre in llamados:
+            out[fn.name] = llamados
+    return out
+
+
+_analizar_sin_marca, _analizar_vistos = [], set()
+for _rel in fuentes():
+    _txt = leer(_rel)
+    if "burbuja.analizar(" not in _txt or os.path.basename(_rel).startswith("backtest_"):
+        continue
+    for _fn, _llama in _funciones_que_llaman(_rel, "analizar").items():
+        _clave = (_rel.replace(os.sep, "/"), _fn)
+        _analizar_vistos.add(_clave)
+        if "marcar_rival" not in _llama and _clave not in _ANALIZAR_SIN_MARCA:
+            _analizar_sin_marca.append(f"{_rel}:{_fn}")
+check("clase 15: quien expone el rival de burbuja.analizar lo marca con ventana_nivel.marcar_rival",
+      not _analizar_sin_marca, _analizar_sin_marca)
+check("clase 15: cada excepción de la lista sigue llamando a burbuja.analizar (si se fue, sale de la lista)",
+      _ANALIZAR_SIN_MARCA <= _analizar_vistos, sorted(_ANALIZAR_SIN_MARCA - _analizar_vistos))
+_FIA_PERMITIDAS = {"fiabilidad_mu_partido": {("backend/app.py", "fiabilidad_mu_fixture")},
+                   "fiabilidad_mu": {("backend/app.py", "fiabilidad_mu_partido")}}
+_fia_fuera = []
+for _rel in fuentes():
+    for _nom, _perm in _FIA_PERMITIDAS.items():
+        if _nom + "(" not in leer(_rel):
+            continue
+        for _fn in _funciones_que_llaman(_rel, _nom):
+            if (_rel.replace(os.sep, "/"), _fn) not in _perm:
+                _fia_fuera.append(f"{_rel}:{_fn} → {_nom}")
+check("clase 15: la fiabilidad de μ se pide con la ventana (app.fiabilidad_mu_fixture), no la de la liga sola",
+      not _fia_fuera, _fia_fuera)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
