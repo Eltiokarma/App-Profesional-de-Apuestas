@@ -1939,8 +1939,23 @@ def main():
           len(_al743) == 1 and _al743[0]["equipo"] == "b" and _al743[0]["titulares"] == ["Zeta Desconocido"], _al743)
     check("EFE v1.11: ONCE-SIN-FILA-F1 pide rehacer la F1 aunque sea uno (sin el «con 3 o más» viejo)",
           _al743 and "AUNQUE SEA UNO" in _al743[0]["detalle"] and "con 3 o más" not in _al743[0]["detalle"], _al743)
+    # 1564 (04/12/2026, Recoleta–Luqueño 1632078): el once alternativo de la FICHA (once caras
+    # nuevas, el banco con los de la tabla) deja el bloque F en conflicto, pero las dos alertas suenan
     c.post(f"{A}/analisis/cowork/{sin_ficha}/xi", json={"b": {
-        "once": [f"B Jugador{n}" for n in (1, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15)], "fuente": "rueda de prensa"}})
+        "once": [f"Alterno Numero{n}" for n in range(1, 12)],
+        "banca": [f"B Jugador{n}" for n in (2, 6, 7, 10, 11, 12, 15)], "fuente": "ficha de API-Football"}})
+    _al1564 = {x["codigo"]: x for x in c.get(f"{A}/analisis/cowork/{sin_ficha}").json()["alertas"]
+               if x.get("equipo") == "b"}
+    _r1564 = _al1564.get("EFE-RECOMPUTO-PENDIENTE") or {}
+    check("1564: once alternativo de la ficha → EFE-RECOMPUTO-PENDIENTE con los 8 titulares fijos y el arquero, y "
+          "ONCE-SIN-FILA-F1 con los 11 titulares sin fila",
+          _r1564.get("onceAlternativo") is True and len(_r1564.get("titulares") or []) == 8
+          and _r1564.get("arquero") == "B Jugador1"
+          and len((_al1564.get("ONCE-SIN-FILA-F1") or {}).get("titulares") or []) == 11, _al1564)
+    # el lado de la ficha no se pisa sin `reemplazar` (vuelve el once de antes para lo que sigue)
+    c.post(f"{A}/analisis/cowork/{sin_ficha}/xi", json={"b": {
+        "once": [f"B Jugador{n}" for n in (1, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15)], "fuente": "rueda de prensa",
+        "reemplazar": True}})
 
     # EFE-RECOMPUTO-PENDIENTE (17/11/2026, 1068 paso 2): con el once oficial, 3+ titulares
     # fijos que no arrancan (o el arquero titular) piden rehacer B y F del EFE
@@ -1973,6 +1988,28 @@ def main():
           _p1467.alerta_recomputo_efe("a", _eq, _disp, None) is None)
     check("1467: con la foto igual a los puntajes de ahora la frase no calla",
           _p1467.alerta_recomputo_efe("a", _eq, _disp, {"B": [2, False]}) is not None)
+    # 1564 (04/12/2026, Recoleta–Luqueño 1632078): once alternativo de la ficha antes de la final
+    # de copa; casó 1 de 11 y el bloque F quedó en conflicto: la alerta igual suena
+    _tab = [{"nombre": n, "rol": r, "zona": z} for n, r, z in (
+        ("O. Toledo", "TF", "GK"), ("L. Monzón", "TF", "DEF"), ("P. Rios", "TF", "DEF"), ("J. Franco", "TF", "MID"),
+        ("N. Ferreira", "SUP", "GK"), ("N. Marotta", "TH", "DEF"), ("C. Garay", "TH", "MID"),
+        ("M. Shupp", "ROT", "MID"), ("M. Cañete", "ROT", "ATK"), ("P. Charpentier", "ROT", "ATK"),
+        ("F. Echeguren", "TH", "DEF"))]
+    _dc = {"resuelto": False, "conflicto": "el once recibido casa con 1 de 11", "jugadores": _tab}
+    _once = ["H. López", "T. Vidal", "J. Núñez", "K. Parzajuk", "F. Galeano", "L. Cardozo", "E. Garcia",
+             "F. Echeguren", "A. Marsegno", "L. Mendoza", "G. Guggiari"]
+    _xi = {"once": _once, "banca": ["N. Ferreira", "N. Marotta", "C. Garay", "M. Shupp", "M. Cañete",
+                                    "P. Charpentier"], "fuente": "ficha de API-Football"}
+    _eqc = {"bloques": {"B": {"score": 3, "declarado": True, "nota": "B5 ✅"}}}
+    _a1564 = _p1467.alerta_recomputo_efe("a", _eqc, _dc, None, _xi)
+    check("1564: once alternativo de la ficha (la hoja entera casa con la tabla) → EFE-RECOMPUTO-PENDIENTE con "
+          "los titulares fijos y el arquero",
+          _a1564 is not None and _a1564["titulares"] == ["O. Toledo", "L. Monzón", "P. Rios", "J. Franco"]
+          and _a1564.get("arquero") == "O. Toledo" and _a1564.get("onceAlternativo") is True, _a1564)
+    check("1564: con un once que no es de la ficha, o una hoja que no casa con la tabla, sigue callada (el conflicto manda)",
+          _p1467.alerta_recomputo_efe("a", _eqc, _dc, None, {**_xi, "fuente": "rueda de prensa"}) is None
+          and _p1467.alerta_recomputo_efe("a", _eqc, _dc, None, {**_xi, "banca": []}) is None
+          and _p1467.alerta_recomputo_efe("a", _eqc, _dc, None, None) is None)
     _prev = {"actualizado_en": "2026-11-21 09:00:00", "efe_antes_once_json": None,
              "xi_json": json.dumps({"a": {"capturadoEn": "2026-11-21 10:00:00"},
                                     "b": {"capturadoEn": "2026-11-21 08:00:00"}}),
