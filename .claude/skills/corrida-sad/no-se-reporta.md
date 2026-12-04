@@ -362,3 +362,10 @@
   reportarlo, mirá en `xi.{lado}.capturadoEn` del parte que el once ya
   estuviera, y copiá en el detalle la hora de tu consulta y las claves que
   leíste.
+  Y desde la pasada del 04/12 (noche): **el autogol o el penal que la salida
+  de una rama del TDE clasifica `otra_via`** aunque nazca de la vía escrita
+  (1565, Paranaense–São Paulo: el autogol de Benavídez tras la entrada por la
+  espalda del carrilero). Es la disciplina 61 del TDE (v0.1.23) y la app la
+  aplica en `veredicto._otra_via` (1271). Si el veredicto cree que ese gol
+  debería leerse como la vía, va como lección del TDE (la decide el usuario
+  en Aprendizaje), no como incidencia.
