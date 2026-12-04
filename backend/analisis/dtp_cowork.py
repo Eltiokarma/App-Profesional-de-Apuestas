@@ -1647,6 +1647,17 @@ _FIN_RENGLON = re.compile(r"\s[·|•]\s|\n")
 _BANCO_DE_ANTES = re.compile(r"\b\w{3,}(?:ó|aron|ieron)\b", re.I)   # 1558: un verbo en pasado
 _SIN_EN_LISTA = re.compile(r"\s[—–]\s|(?<![\wÀ-ÿ])(?i:sin)\b")                 # 1556
 _ARRANCA = re.compile(r"\b(?:arranca|titular)\b(?!\s+(?:en\s+el\s+banco|en\s+la\s+banca|de\s+suplente))", re.I)  # 1557
+# 1566: la lista entera dice que arrancan («(Gyökeres, Eze y Merino arrancan de titulares)»)
+_ARRANCAN_TODOS = re.compile(r"\b(?:arrancan|son\s+titulares|de\s+titulares)\b", re.I)
+# 1566: la cláusula que abre la lista dice que FALTAN («faltan los recambios de lateral (Hickey, Henry)»)
+_FALTAN = re.compile(r"\b(?:faltan?|no\s+est[áa]n?|ausentes?|no\s+viaj\w*|no\s+convocad\w*)\b", re.I)
+
+
+def _clausula_falta(texto: str, inicio: int) -> bool:
+    """¿La cláusula que abre la lista (desde el último punto, punto y coma o
+    « · » hasta la lista) dice que esos jugadores faltan? (1566)"""
+    previo = re.split(r"[.;]|\s[·|•]\s|\n", texto[:inicio])[-1]
+    return bool(_FALTAN.search(previo))
 
 
 def _hasta_fin_de_renglon(lista: str) -> str:
@@ -1678,8 +1689,13 @@ def nombrados_de_banco(texto: str) -> list[str]:
     # del TDE el detector siguió con «· 7. media distancia: Raphinha, Olmo y
     # Pedri» y los dio de suplentes, titulares los tres)
     trozos = [_hasta_fin_de_renglon(m.group(1)) for m in _BANCO_DOS_PUNTOS.finditer(texto)
-              if not _BANCO_DE_ANTES.search(texto[m.start():m.start(1)])]
+              if not _BANCO_DE_ANTES.search(texto[m.start():m.start(1)]) and not _clausula_falta(texto, m.start(1))]
     for m in _BANCO_PARENTESIS.finditer(texto):
+        # lo que FALTA no es el banco (04/12/2026, incidencia 1566, Brentford–Arsenal
+        # 1557489: «en defensa faltan los recambios de lateral (Hickey, Henry)» los
+        # daba de suplentes, y noConvocado pedía rehacer por dos que nadie contaba)
+        if _clausula_falta(texto, m.start(1)):
+            continue
         # el banco de OTRO partido, con el verbo en pasado (03/12/2026, incidencia
         # 1558, Toluca–Cruz Azul: «en la vuelta ante Atlas el banco de la hoja
         # decidió (Vega penal, Paulinho asistió…)», titulares hoy los dos)
@@ -1700,6 +1716,10 @@ def nombrados_de_banco(texto: str) -> list[str]:
         # incidencia 1556, Paranaense–São Paulo: «banco: … — sin Calleri, Luciano,
         # Lucas Moura ni Artur, que no viajaron» daba de suplentes a los ausentes)
         t = _SIN_EN_LISTA.split(t, maxsplit=1)[0]
+        # «banco por rol (Gyökeres, Eze y Merino arrancan de titulares)» dice quiénes
+        # NO son el banco: la lista entera, no solo el último nombre (1566, Arsenal)
+        if _ARRANCAN_TODOS.search(t):
+            continue
         for item in re.split(r",|\s+y\s+|\s+e\s+|\s+ni\s+", t):
             # «(arranca T. Borbas de 9)» dice que arranca, no que es banco (1557)
             if item.strip() and not _CONDICIONAL.search(item) and not _ARRANCA.search(item):
