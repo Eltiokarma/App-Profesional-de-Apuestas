@@ -4893,7 +4893,35 @@ def efe_antes_del_once(previo) -> dict:
     return guardado
 
 
-def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict | None = None) -> dict | None:
+def _once_alternativo(disp: dict, xi_lado: dict | None) -> dict | None:
+    """EL ONCE ALTERNATIVO DE LA FICHA (04/12/2026, incidencia 1564, Recoleta–
+    Luqueño 1632078: antes de la final de copa del 06/12 Recoleta sacó once
+    suplentes; el once casó 1 de 11 con la tabla, el bloque F quedó congelado
+    por `conflicto` y EFE-RECOMPUTO-PENDIENTE se calló con los seis titulares
+    fijos y el arquero fuera). El conflicto existe para no cerrar el bloque F
+    con la hoja de otro partido o con nombres escritos distinto. Si el once es
+    de la FICHA de este partido y la hoja entera (once y banco) casa con
+    MINIMO_CASADOS de la tabla, la hoja es de este equipo y se escribe igual:
+    lo que no casa es una rotación, y la tabla se marca con quién arrancó."""
+    if disp.get("resuelto") or not disp.get("conflicto") or not xi_lado:
+        return None
+    once = [_txt(n) for n in xi_lado.get("once") or [] if _txt(n)]
+    if xi_lado.get("fuente") != FUENTE_FICHA or not once:
+        return None
+    ids = xi_lado.get("ids") or {}
+    hoja = once + [_txt(n) for n in xi_lado.get("banca") or [] if _txt(n)] + [n for n in ids if n not in once]
+
+    def esta(j: dict, nombres: list[str]) -> bool:
+        return any(_identidad.misma_persona(_txt(j.get("nombre")), j.get("jugadorId"), n, ids.get(n)) for n in nombres)
+    jugadores = disp.get("jugadores") or []
+    if sum(1 for j in jugadores if esta(j, hoja)) < MINIMO_CASADOS:
+        return None
+    return {**disp, "resuelto": True, "onceAlternativo": True,
+            "jugadores": [{**j, "hoja": "titular" if esta(j, once) else ""} for j in jugadores]}
+
+
+def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict | None = None,
+                         xi_lado: dict | None = None) -> dict | None:
     """Pide rehacer el EFE de un lado cuando el once oficial ya resolvió el
     bloque F y (a) 3 o más titulares fijos (🔴 TF) de la tabla no arrancan y el
     parte no los declaró en `fuera`, o el parte declaró en `fuera` a titulares
@@ -4903,6 +4931,7 @@ def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict |
     puntajes A–E se movieron respecto del último depósito anterior al once
     (`antes_once`, 1467): la frase con los mismos puntajes es el incumplimiento
     que la rúbrica describe («no cambió B ni F con ≥ 3 rotados», EFE v1.11)."""
+    disp = _once_alternativo(disp, xi_lado) or disp
     if not disp.get("resuelto"):
         return None
     nota_b = ((equipo.get("bloques") or {}).get("B") or {})
@@ -4950,6 +4979,9 @@ def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict |
         "codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": lado, "tipo": "dato",
         "detalle": (texto[:1].upper() + texto[1:] if texto else "El arquero titular no arranca")
                    + (f". El arquero titular ({arquero}) no arranca" if arquero else "")
+                   + (". El once oficial de la ficha casa con muy pocos de la tabla y la hoja entera sí: es un "
+                      "once alternativo (1564); el bloque F sigue sin cerrarse con él" if disp.get("onceAlternativo")
+                      else "")
                    + ". Con el once oficial, B y F se recomputan con el once que salió (EFE v1.10): "
                      "rehacer el EFE de este lado en el orden F1 → bajas de la hoja → B6 → EJE → B y F → D1 "
                      "y H (con las filas `delOnceOficial`, sin borrarlas), y escribir «recomputado con el "
@@ -4959,6 +4991,7 @@ def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict |
                       "(1467). Sin sub-scores estructurados, B se re-juzga a nivel de bloque (score y "
                       "nota) con la hoja." if frase_sin_cambio else ""),
         **({"fraseSinRecomputo": True} if frase_sin_cambio else {}),
+        **({"onceAlternativo": True} if disp.get("onceAlternativo") else {}),
         "titulares": salieron, "volvieron": volvieron, **({"arquero": arquero} if arquero else {}),
     }
 
@@ -5822,7 +5855,16 @@ def dto(fixture_id: int) -> dict | None:
         # Lucas Freitas y Gabriel Pereira). No pesan en el IP ni como factor X:
         # el bloque F se cerró sobre otro equipo y nadie lo decía.
         sin_fila = disp.get("noReconocidosOnce") or []
-        if disp.get("resuelto") and sin_fila:
+        # …y con el once alternativo de la ficha (1564), los titulares que no casan con la tabla
+        xi_lado = xi.get(lado) if isinstance(xi, dict) else None
+        alternativo = _once_alternativo(disp, xi_lado)
+        if alternativo:
+            sin_fila = [
+                n for n in (xi_lado.get("once") or [])
+                if not any(_identidad.misma_persona(_txt(n), (xi_lado.get("ids") or {}).get(n),
+                                                    _txt(j.get("nombre")), j.get("jugadorId"))
+                           for j in alternativo["jugadores"])]
+        if (disp.get("resuelto") or alternativo) and sin_fila:
             alertas.append({
                 "codigo": "ONCE-SIN-FILA-F1", "equipo": lado, "tipo": "dato",
                 "detalle": f"{len(sin_fila)} titular(es) del once oficial sin fila en la tabla F1: "
@@ -5833,7 +5875,7 @@ def dto(fixture_id: int) -> dict | None:
                            "y F lo pide EFE-RECOMPUTO-PENDIENTE.",
                 "titulares": sin_fila,
             })
-        recomputo = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado))
+        recomputo = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado)
         if recomputo:
             alertas.append(recomputo)
         equipos[lado] = {**eq, **tot, "disponibilidad": disp}
