@@ -131,6 +131,7 @@ def existe(p: str) -> bool:
 
 
 inventadas = []
+_rutas_citadas: list[tuple[str, str]] = []
 # El skill de la corrida va partido en un archivo por modo (1377): se revisan TODOS.
 _corrida = os.path.join(".claude", "skills", "corrida-sad")
 _corrida_md = sorted(os.path.relpath(os.path.join(d, f), RAIZ)
@@ -156,7 +157,36 @@ for rel in (*_corrida_md, os.path.join("docs", "COWORK.md"), *_nucleos):
                          r"niveles|health|ligas|analisis-prepartido|antecedentes)(?:/[A-Za-z0-9_{}\-]+)*)", t):
         if not existe(m.group(1)):
             inventadas.append(f"{rel}: {m.group(1)}")
+        _rutas_citadas.append((rel, m.group(1)))
 check("skills y prompt: cada ruta que citan existe en backend/app.py", not inventadas, sorted(set(inventadas)))
+
+# 5-vicies · LO QUE LA RUTINA PIDE, SU TOKEN LO PUEDE PEDIR (FALLAS.md clase 14:
+# «la automatización que no hace lo que creemos»; prevención del mantenimiento,
+# 04/12/2026). La corrida corre con SAD_TOKEN_COWORK, que es una lista de
+# permitidos (`app._COWORK_PERMITIDO`, CLAUDE.md: «un endpoint nuevo nace
+# denegado»). Una ruta que el skill de la corrida, docs/COWORK.md o el núcleo
+# de un skill manda pedir y que el token no puede pedir es una rutina que
+# dispara, se lleva un 403 y sigue sin el dato (1177: «GET antecedentes/{id}»
+# daba 403). Se lee la lista del árbol de app.py, sin importarlo. Abrir un
+# endpoint es decisión del usuario: acá no se abre nada, se avisa.
+_NO_ES_DEL_TOKEN = {
+    # el motor por API de Claude: docs/COWORK.md lo cita para decir que la
+    # corrida NO lo llama (🚫 403, gasta créditos)
+    "/analisis/efe",
+}
+_permitidas = []
+for _n in _ast.parse(leer(os.path.join("backend", "app.py"))).body:
+    if isinstance(_n, _ast.Assign) and getattr(_n.targets[0], "id", "") == "_COWORK_PERMITIDO":
+        _permitidas = [re.compile(_e.elts[1].value + "$")
+                       for _e in _n.value.args[0].generators[0].iter.elts]
+check("token de Cowork: la lista de permitidos se lee de app.py", len(_permitidas) >= 5, len(_permitidas))
+_denegadas = sorted({f"{rel}: {r}" for rel, r in _rutas_citadas
+                     if r not in _NO_ES_DEL_TOKEN
+                     and not any(x.match(re.sub(r"\{[^}/]*\}", "1", r)) for x in _permitidas)})
+check("token de Cowork: cada ruta que la rutina manda pedir está en _COWORK_PERMITIDO (sin 403)",
+      not _denegadas, _denegadas)
+check("token de Cowork: cada excepción sigue citada (si no, sale de la lista)",
+      _NO_ES_DEL_TOKEN <= {r for _, r in _rutas_citadas}, sorted(_NO_ES_DEL_TOKEN - {r for _, r in _rutas_citadas}))
 
 # ── 5-ter · LA CORRIDA ES AHORRADORA (incidencia 1377, usuario 11/11/2026) ──
 # Una corrida vacía cargaba el SKILL.md entero (5 modos + «No se reporta»,
