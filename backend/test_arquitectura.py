@@ -590,6 +590,51 @@ for _rel in fuentes():
 check("clase 15: la fiabilidad de μ se pide con la ventana (app.fiabilidad_mu_fixture), no la de la liga sola",
       not _fia_fuera, _fia_fuera)
 
+# 5-novodecies · LAS LISTAS CERRADAS DE IDENTIDAD VIVEN EN identidad.py
+# (FALLAS.md clase 1; prevención del mantenimiento, 05/12/2026, tras la 1567,
+# Real Jaén–Valencia: «Manolo Herrero» del parte y «Manuel Herrero Galaso» de la
+# hoja; DT-VS-BANCO sonó falsa hasta que «manolo» entró a HIPOCORISTICOS). El
+# diminutivo y el apodo del DT son listas cerradas con su caso: el arreglo de un
+# caso nuevo es UNA línea ahí y vale para todo cruce (parte, ingesta, tde,
+# calendario). Una copia en otro módulo (un dict o una lista con dos o más de
+# sus claves) se desincroniza con la primera línea nueva y el error vuelve por
+# el módulo que no se tocó: la clase entera de la identidad (30/10/2026).
+_ID_ARBOL = _ast.parse(leer(os.path.join("backend", "identidad.py")))
+_ID_CLAVES: set[str] = set()
+for _n in _ID_ARBOL.body:
+    if (isinstance(_n, _ast.Assign) and any(isinstance(t, _ast.Name) and t.id in ("HIPOCORISTICOS", "APODOS_DT")
+                                             for t in _n.targets) and isinstance(_n.value, _ast.Dict)):
+        _ID_CLAVES |= {k.value for k in _n.value.keys if isinstance(k, _ast.Constant) and isinstance(k.value, str)}
+
+
+def _copias_de_identidad(rel: str) -> list[str]:
+    out = []
+    try:
+        arbol = _ast.parse(leer(rel))
+    except SyntaxError:
+        return out
+    for nodo in _ast.walk(arbol):
+        if isinstance(nodo, _ast.Dict):
+            elems = nodo.keys
+        elif isinstance(nodo, (_ast.Set, _ast.List, _ast.Tuple)):
+            elems = nodo.elts
+        else:
+            continue
+        lits = {e.value.lower() for e in elems if isinstance(e, _ast.Constant) and isinstance(e.value, str)}
+        if len(lits & _ID_CLAVES) >= 2:
+            out.append(f"{rel}:{nodo.lineno} {sorted(lits & _ID_CLAVES)[:4]}")
+    return out
+
+
+_id_copias = [c for rel in fuentes() if rel != os.path.join("backend", "identidad.py")
+              for c in _copias_de_identidad(rel)]
+check("identidad: los diminutivos y los apodos del DT se definen solo en identidad.py (HIPOCORISTICOS, APODOS_DT)",
+      len(_ID_CLAVES) >= 40 and not _id_copias, (len(_ID_CLAVES), _id_copias))
+# la guardia muerde: una copia plantada se ve
+check("identidad: la guardia de las listas cerradas detecta una copia plantada",
+      bool([n for n in _ast.walk(_ast.parse('X = {"pepe": "jose", "manolo": "manuel"}'))
+            if isinstance(n, _ast.Dict) and len({k.value for k in n.keys} & _ID_CLAVES) >= 2]))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)
