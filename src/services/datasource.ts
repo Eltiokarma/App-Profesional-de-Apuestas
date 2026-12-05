@@ -759,6 +759,12 @@ class MockDataSource implements SadDataSource {
     // demo: una entrada de muestra, para ver cómo se lee la historia en la pantalla
     return {
       equipoId, especialista: true, nombre: 'Equipo de muestra',
+      ficha: {
+        texto: 'Juega con un cuatro tres tres de bandas abiertas y su entrenador llegó en agosto. La pieza que lo ordena es el '
+          + 'mediocentro: sin él pierde la salida por el centro.\n\n'
+          + 'Lo que su historia ya mostró dos veces: cuando el rival le cierra las bandas en el segundo tiempo, se queda sin plan alternativo.',
+        escritoEn: '2026-11-30 03:10:00', actualizadoEn: null,
+      },
       entradas: [{
         fixtureId: 900001, fecha: '2026-11-29 20:00:00', partido: 'Equipo de muestra vs Rival de muestra', marcador: '1-1',
         texto: 'El equipo llegaba como favorito claro y con cuatro victorias seguidas, pero empató en su estadio. '

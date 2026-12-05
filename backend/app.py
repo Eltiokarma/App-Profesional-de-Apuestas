@@ -102,6 +102,11 @@ _COWORK_PERMITIDO = tuple(
         # LA HISTORIA DEL ESPECIALISTA (02/12/2026): la entrada escrita de un equipo con
         # especialista sobre un partido ya jugado. Escribe SOLO su tabla: 0 cuota
         ("POST", r"/analisis/cowork/\d+/historia"),
+        # LO QUE LO HACE ESPECIALISTA (05/12/2026, pedido del usuario): la ficha del
+        # equipo y su párrafo antes del partido para el Ensayo. Escriben SOLO sus
+        # tablas: 0 tokens, 0 cuota, nada del parte
+        ("POST", r"/analisis/cowork/especialistas/\d+/ficha"),
+        ("POST", r"/analisis/cowork/\d+/especialista"),
         # el estudio de un reventón hacia atrás: escribe SOLO su tabla, 0 cuota
         ("POST", r"/analisis/cowork/reventones/\d+/\d+/estudio"),
         # APERTURA DELIBERADA (18/10/2026): las corridas depositan lo que vieron
@@ -3072,6 +3077,10 @@ class HistoriaBody(BaseModel):
     texto: str = ""
 
 
+class FichaBody(BaseModel):
+    texto: str = ""
+
+
 @app.post(API + "/analisis/cowork/{fixture_id}/historia")
 def cowork_historia(fixture_id: int, body: HistoriaBody):
     """Deposita la entrada de la historia de un equipo con especialista sobre un
@@ -3080,6 +3089,30 @@ def cowork_historia(fixture_id: int, body: HistoriaBody):
     from backend.analisis import especialista
     try:
         return especialista.guardar(fixture_id, body.equipoId, body.texto)
+    except especialista.HistoriaInvalida as e:
+        raise HTTPException(422, str(e))
+    except KeyError:
+        raise HTTPException(404, f"el fixture {fixture_id} no está en nuestra base")
+
+
+@app.post(API + "/analisis/cowork/especialistas/{equipo_id}/ficha")
+def cowork_ficha_equipo(equipo_id: int, body: FichaBody):
+    """Deposita la ficha del equipo con especialista: quién es y lo que su historia
+    ya mostró que se repite. Una por equipo; volver a depositarla la reemplaza."""
+    from backend.analisis import especialista
+    try:
+        return especialista.guardar_ficha(equipo_id, body.texto)
+    except especialista.HistoriaInvalida as e:
+        raise HTTPException(422, str(e))
+
+
+@app.post(API + "/analisis/cowork/{fixture_id}/especialista")
+def cowork_previa_especialista(fixture_id: int, body: HistoriaBody):
+    """Deposita la voz del especialista antes del partido: un párrafo por equipo
+    con especialista que se lee en el Ensayo del parte. Solo antes del pitazo."""
+    from backend.analisis import especialista
+    try:
+        return especialista.guardar_previa(fixture_id, body.equipoId, body.texto)
     except especialista.HistoriaInvalida as e:
         raise HTTPException(422, str(e))
     except KeyError:
@@ -3473,6 +3506,11 @@ def _burbujas_resumen(b: dict) -> dict:
     return b
 
 
+def _especialista_memoria(equipo_id: int):
+    from backend.analisis import especialista
+    return especialista.memoria(equipo_id)
+
+
 @app.get(API + "/analisis/cowork/expediente/{fixture_id}")
 def cowork_expediente(fixture_id: int, request: Request):
     """EL EXPEDIENTE DEL PARTIDO (02/12/2026, ahorro de tokens): todo lo que el
@@ -3510,6 +3548,12 @@ def cowork_expediente(fixture_id: int, request: Request):
             "visita": parte(lambda: _burbujas_resumen(equipo_burbujas(f["away_team_id"], None, fixture_id))),
         },
         "prediccion": parte(lambda: prediccion(fixture_id)),
+        # LA MEMORIA DEL ESPECIALISTA (05/12/2026): ficha y últimas entradas de cada
+        # lado que tiene especialista; null el que no (no lleva párrafo en el Ensayo)
+        "especialistas": {
+            "local": parte(lambda: _especialista_memoria(f["home_team_id"])),
+            "visita": parte(lambda: _especialista_memoria(f["away_team_id"])),
+        },
         "nota": ("reemplaza a antecedentes, fixtures/{id}, tde, dtp, f1, las dos /burbujas?proximo= y predicciones: "
                  "no las pidas aparte salvo la parte que traiga `error`. Las burbujas vienen sin `reventones`, "
                  "`historialPorPeriodo` ni `otrasFamilias.familias`; `bancoProbable` va una sola vez, arriba."),

@@ -28,6 +28,28 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   sin relleno. El usuario va a leer ese parte de corrido. No cambia ningún
   número, puntaje ni alerta: solo cómo está escrito. Con «no», no lo cargues
   (cuesta tokens).
+- **La voz del especialista** (05/12/2026, pedido del usuario; solo con
+  «equipo con especialista: sí»). En el expediente, `especialistas.local` y
+  `especialistas.visita` traen la memoria del especialista de ese lado —su
+  `ficha` y sus últimas 3 `entradas` de la historia— o `null` si ese equipo no
+  tiene. Leela ANTES del ciego, junto con el resto del expediente: es lo que el
+  equipo ya mostró. Después de depositar el parte (y antes de la hora tope),
+  por CADA lado que no sea `null`, escribí UN párrafo de 200 a 1500
+  caracteres, desde ese equipo y con la voz de quien lo sigue partido a
+  partido: qué agrega o qué discute su memoria de la lectura de los skills
+  para ESTE partido. Un patrón de la ficha o de la historia que aplica hoy,
+  con cuántas veces pasó («es la tercera vez que…»), o una lectura de hoy que
+  contradice lo que la memoria vio. Si la memoria dice que este es de los
+  partidos en que el equipo suele tropezar, decilo claro: lo que se busca es
+  cuándo NO apostar. Si la memoria todavía no tiene nada sobre este partido
+  (sin ficha, sin entradas, o nada que aplique), decilo en una oración y no lo
+  rellenes. Realista, no hincha; sin porcentajes, sin recomendar apuestas y
+  sin repetir el ensayo; todo dato sale de la memoria, del expediente o del
+  parte. Pasalo por el Escribano. `POST $B/analisis/cowork/{id}/especialista`
+  con `{"equipoId": <id del equipo>, "texto": "…"}`. NO va dentro del parte:
+  la pantalla lo muestra en el Ensayo, debajo de tu texto, y un parte
+  re-depositado no lo borra. Después del pitazo el depósito da 422: no lo
+  intentes.
 - Orden: **UNA llamada para todo lo de la base: `GET analisis/cowork/expediente/{id}`**.
   Trae `antecedentes`, `fixture`, `tde`, `dtp`, `f1`,
   `bancoProbable`, `burbujas.local` y `burbujas.visita` (ya con el próximo
@@ -131,4 +153,5 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   sellado (y si el publicado se apartó de él, por qué); recibo
   (rechazos, faltan, aviso/perdido); EFE % de cada lado según `efe` del recibo (no releas el parte para eso); 1X2 y
   marcador; alertas (tuyas y del backend); DT de cada lado y si hubo
-  DT-DISCREPANCIA; qué quedó pendiente o roto.
+  DT-DISCREPANCIA; la voz del especialista depositada (por lado, si había);
+  qué quedó pendiente o roto.

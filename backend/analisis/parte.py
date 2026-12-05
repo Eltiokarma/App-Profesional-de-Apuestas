@@ -404,7 +404,9 @@ _ECO_PARTE = {"partido", "estado", "creadoEn", "actualizadoEn", "xi", "veredicto
               "timeline", "rechazos", "perdido", "aviso", "entrada", "cohorte", "cuarentena", "bancoDesmentido",
               "xiConservados", "coherencia", "vsMercado", "desconfianza", "desconfianzaSellada",
               # el 1X2 ciego se sella en su endpoint antes del parte; en el eco se ignora
-              "ciego"}
+              "ciego",
+              # la voz del especialista (05/12/2026) va en su endpoint, aparte del parte
+              "especialistas"}
 _ECO_EQUIPO = {"total", "maximoAlcanzable", "porcentaje", "clasificacion", "disponibilidad",
                "sinBloques", "bloquesSinDeclarar", "notaTotales"}
 # LAS FILAS QUE LA APP SUMA AL LEER (14/11/2026, incidencia 1404, rehacer de
@@ -6045,6 +6047,10 @@ def dto(fixture_id: int) -> dict | None:
         # EL 1X2 CIEGO (22/11/2026): la lectura sellada antes de ver la cuota; no
         # viene del depósito ni se reescribe (backend/analisis/ciego.py)
         "ciego": _ciego.de(fila["fixture_id"]),
+        # LA VOZ DEL ESPECIALISTA (05/12/2026): su párrafo antes del partido, para el
+        # Ensayo. Se guarda aparte (backend/analisis/especialista.py): un parte
+        # re-depositado no lo borra; acá solo se lee
+        "especialistas": _previas_especialista(fila["fixture_id"]),
         # la ventaja sobre el mercado (26/10/2026): calculada al leer, nunca declarada
         "vsMercado": _ventaja_o_nada(fila["fixture_id"], parte["pronostico"], fila["parte_json"]),
         "desconfianza": desconfianza,
@@ -6079,6 +6085,14 @@ def dto(fixture_id: int) -> dict | None:
         "creadoEn": fila["creado_en"],
         "actualizadoEn": fila["actualizado_en"],
     }
+
+
+def _previas_especialista(fixture_id: int) -> list[dict]:
+    from backend.analisis import especialista
+    try:
+        return especialista.previas(fixture_id)
+    except sqlite3.Error:
+        return []
 
 
 def revisor(horas: int = 24, dia: str | None = None) -> dict:

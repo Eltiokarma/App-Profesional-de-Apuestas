@@ -480,6 +480,19 @@ export function Equipo({ store, teamKey, isMobile }: Props) {
           <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 12, lineHeight: 1.45 }}>
             Después de cada partido, qué se esperaba, qué pasó y por qué. Lo más nuevo va primero.
           </div>
+          {hist.data.ficha && (
+            <div style={{ padding: '12px 14px', marginBottom: 12, borderRadius: 12, background: 'var(--bg1)', border: '1px solid var(--line)' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'baseline', marginBottom: 6 }}>
+                <span style={{ font: '700 11.5px var(--sans)' }}>Ficha del equipo</span>
+                <span style={{ font: '500 10.5px var(--mono)', color: 'var(--t3)', fontVariantNumeric: 'tabular-nums' }}>
+                  {(hist.data.ficha.actualizadoEn ?? hist.data.ficha.escritoEn).slice(0, 10)}
+                </span>
+              </div>
+              {hist.data.ficha.texto.split(/\n\s*\n/).map((p, i) => (
+                <p key={i} style={{ margin: '0 0 6px', font: '400 13px/1.55 var(--sans)', color: 'var(--t2)', overflowWrap: 'anywhere' }}>{p}</p>
+              ))}
+            </div>
+          )}
           {hist.data.entradas.length === 0 && (
             <div style={{ font: '500 12px var(--sans)', color: 'var(--t3)' }}>Todavía no hay entradas: se escriben al cerrar cada partido.</div>
           )}

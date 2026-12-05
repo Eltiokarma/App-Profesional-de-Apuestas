@@ -1932,7 +1932,7 @@ paths:
   /analisis/cowork/expediente/{fixtureId}:
     get:
       summary: El expediente del partido, todo lo de la base para el análisis en una llamada (02/12/2026)
-      description: 'Junta las respuestas de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/equipos/{id}/burbujas?proximo=` de los dos equipos y `predicciones`, armadas con esas mismas rutas. `bancoProbable` va una sola vez; las burbujas vienen sin `reventones`, `historialPorPeriodo` ni `otrasFamilias.familias`. Una parte que no se pudo armar trae `error`. No trae cuotas y respeta el 1X2 ciego.'
+      description: 'Junta las respuestas de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/equipos/{id}/burbujas?proximo=` de los dos equipos y `predicciones`, armadas con esas mismas rutas. `especialistas.local` / `especialistas.visita` traen la memoria del especialista de ese lado (ficha y últimas 3 entradas de la historia) o null si el equipo no tiene especialista (05/12/2026). `bancoProbable` va una sola vez; las burbujas vienen sin `reventones`, `historialPorPeriodo` ni `otrasFamilias.familias`. Una parte que no se pudo armar trae `error`. No trae cuotas y respeta el 1X2 ciego.'
       parameters:
         - { name: fixtureId, in: path, required: true, schema: { type: integer } }
       responses:
@@ -2037,6 +2037,63 @@ paths:
                   caracteres: { type: integer }
         '404': { description: El partido no está en la base }
         '422': { description: El equipo no tiene especialista, no juega ese partido, el partido no se jugó o el texto no cumple el largo }
+  /analisis/cowork/{fixtureId}/especialista:
+    post:
+      summary: Deposita la voz del especialista antes del partido, un párrafo para el Ensayo (05/12/2026)
+      description: 'Un párrafo por equipo con especialista y partido: lo que su memoria (ficha e historia) agrega o discute de la lectura de los skills. Se guarda aparte del parte (un parte re-depositado no lo borra) y el parte lo trae al leer en `especialistas`. Solo antes del pitazo; antes del pitazo, volver a depositarlo lo reemplaza. El texto va entre 200 y 1500 caracteres. Abierto al token de Cowork.'
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [equipoId, texto]
+              properties:
+                equipoId: { type: integer }
+                texto: { type: string }
+      responses:
+        '200':
+          description: Guardado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  equipoId: { type: integer }
+                  fixtureId: { type: integer }
+                  reemplazo: { type: boolean }
+                  caracteres: { type: integer }
+        '404': { description: El partido no está en la base }
+        '422': { description: 'El equipo no tiene especialista, no juega ese partido, el partido ya empezó o el texto no cumple el largo' }
+  /analisis/cowork/especialistas/{equipoId}/ficha:
+    post:
+      summary: Deposita la ficha del equipo con especialista (05/12/2026)
+      description: 'La memoria larga del especialista: quién es el equipo (DT, sistema, piezas clave) y lo que su historia ya mostró que se repite, con cuántas veces. Una por equipo; volver a depositarla la reemplaza y conserva `escritoEn`. El texto va entre 300 y 4000 caracteres. Se lee en `GET /equipos/{equipoId}/historia` (`ficha`). Abierto al token de Cowork.'
+      parameters:
+        - { name: equipoId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [texto]
+              properties:
+                texto: { type: string }
+      responses:
+        '200':
+          description: Guardada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  equipoId: { type: integer }
+                  reemplazo: { type: boolean }
+                  caracteres: { type: integer }
+        '422': { description: El equipo no tiene especialista o el texto no cumple el largo }
   /analisis/cowork/{fixtureId}/banco-desmentido:
     post:
       summary: El DT del banco que trae la API está mal en un lado — lo hace el usuario, no el agente
@@ -2391,6 +2448,14 @@ components:
         equipoId: { type: integer }
         especialista: { type: boolean }
         nombre: { type: string, nullable: true }
+        ficha:
+          type: object
+          nullable: true
+          description: 'la ficha del equipo (05/12/2026): la memoria larga del especialista; null si todavía no se escribió'
+          properties:
+            texto: { type: string }
+            escritoEn: { type: string }
+            actualizadoEn: { type: string, nullable: true }
         entradas:
           type: array
           items:
@@ -5363,6 +5428,18 @@ components:
           allOf: [{ $ref: '#/components/schemas/Ciego1x2' }]
           nullable: true
           description: 'el 1X2 CIEGO sellado antes de ver la cuota (22/11/2026); no viene del depósito ni se reescribe'
+        especialistas:
+          type: array
+          description: 'la VOZ DEL ESPECIALISTA (05/12/2026): un párrafo por equipo con especialista, escrito antes del pitazo y guardado aparte del parte (`POST /analisis/cowork/{fixtureId}/especialista`); el local primero. Se lee en el Ensayo. En un re-depósito es eco y se ignora'
+          items:
+            type: object
+            properties:
+              lado: { type: string, enum: [a, b] }
+              equipoId: { type: integer }
+              nombre: { type: string, nullable: true }
+              texto: { type: string }
+              escritoEn: { type: string }
+              actualizadoEn: { type: string, nullable: true }
         desconfianzaSellada:
           type: object
           nullable: true

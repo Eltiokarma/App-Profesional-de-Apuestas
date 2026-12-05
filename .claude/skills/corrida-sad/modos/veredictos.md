@@ -37,6 +37,9 @@
    Con este encargo, que NO se copia: «Leé ENTERO
    `.claude/skills/corrida-sad/modos/encargo-historia.md` y seguilo», más el
    equipo, su id, el fixture y, si `rivalConEspecialista`, el id del rival.
+   Ese mismo subagente mantiene la FICHA del equipo (05/12/2026): los
+   pendientes de un mismo equipo van de a uno y del más viejo al más nuevo,
+   porque cada uno puede reescribir la ficha que lee el siguiente.
 
 3. Depositá lo roto como incidencias (`.claude/skills/corrida-sad/incidencias.md`). Respuesta final,
    tres líneas: veredictos cerrados, lecciones por skill, y

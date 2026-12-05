@@ -45,7 +45,9 @@
 2-bis. **Equipos con especialista** (02/12/2026): pedí UNA vez
    `GET $B/analisis/cowork/especialistas` y, en el encargo de cada partido,
    agregá «equipo con especialista: sí» si el local o el visitante está en
-   `equipos`, y «equipo con especialista: no» en el resto.
+   `equipos`, y «equipo con especialista: no» en el resto. Con «sí», el
+   subagente escribe además la voz del especialista de cada lado que lo tenga
+   (un párrafo para el Ensayo; su encargo dice cómo).
 3. **Un subagente por partido, en paralelo** (herramienta Agent, tipo
    `general-purpose`), **en tandas de a 8 como mucho** (decisión del usuario,
    10/11/2026, incidencia 1353: con ~20 subagentes leyendo a la vez el servidor

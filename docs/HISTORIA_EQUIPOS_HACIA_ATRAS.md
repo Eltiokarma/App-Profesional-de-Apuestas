@@ -42,13 +42,19 @@ escribe en un archivo, en un commit ni en la respuesta.
    - leé el parte y su cierre: `GET $SAD_API_BASE/analisis/cowork/{fixtureId}`;
    - leé la ficha del partido: `GET $SAD_API_BASE/fixtures/{fixtureId}/ficha`;
    - leé las entradas anteriores del equipo:
-     `GET $SAD_API_BASE/equipos/{equipoId}/historia?limite=5`;
+     `GET $SAD_API_BASE/equipos/{equipoId}/historia?limite=10`;
    - si el parte todavía no tiene veredicto cerrado, saltealo y anotalo;
    - escribí la entrada y pasala por la segunda lectura del skill;
    - depositala: `POST $SAD_API_BASE/analisis/cowork/{fixtureId}/historia`
      con el cuerpo `{"equipoId": <id>, "texto": "<la entrada>"}`.
 4. Comprobá cada depósito con `GET $SAD_API_BASE/equipos/{equipoId}/historia?limite=1`.
 5. Repetí desde el paso 1 hasta que `pendientes` salga vacío.
+6. La ficha de cada equipo (05/12/2026): con las entradas de un equipo ya
+   escritas, escribí su ficha siguiendo «La ficha del equipo» de
+   `.claude/skills/corrida-sad/modos/encargo-historia.md` y depositala con
+   `POST $SAD_API_BASE/analisis/cowork/especialistas/{equipoId}/ficha` y el
+   cuerpo `{"texto": "<la ficha>"}`. Una sola al final por equipo, no una por
+   entrada: hacia atrás ya se ve la historia entera.
 
 ## Si el servidor todavía no tiene las rutas nuevas
 
