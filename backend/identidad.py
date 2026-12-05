@@ -82,6 +82,9 @@ HIPOCORISTICOS = {
     "nando": ("fernando",), "fer": ("fernando",), "migue": ("miguel",), "tincho": ("martin",),
     "joaco": ("joaquin",), "isma": ("ismael",), "moi": ("moises",), "pato": ("patricio",),
     "chucho": ("jesus",), "lalo": ("eduardo",), "alex": ("alejandro", "alexander", "alexis"),
+    # 1567 (05/12/2026, Real Jaén–Valencia: la hoja trae «Manuel Herrero Galaso»
+    # y el parte «Manolo Herrero»; DT-VS-BANCO sonó falsa)
+    "manolo": ("manuel",),
 }
 
 

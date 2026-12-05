@@ -103,6 +103,12 @@ check("1397: DT «Koldo» = «Jesús Luis Álvarez de Eulate Güergue» (Andorra
       and idn.mismo_nombre_dt("Koldo", "Jesús Luis Álvarez de Eulate Güergue"))
 check("1397: DT «Aykhan Abbasov» = «Ayxan Abbasov» (Azerbaiyán: x ↔ kh)",
       idn.mismo_dt("Aykhan Abbasov", "Ayxan Abbasov") and idn.mismo_nombre_dt("Aykhan Abbasov", "Ayxan Abbasov"))
+# 1567 (05/12/2026, Real Jaén–Valencia): la hoja «Manuel Herrero Galaso» y el
+# parte «Manolo Herrero» son el mismo DT; DT-VS-BANCO sonaba falsa. Y «manolo»
+# no es cualquier pila: con otro nombre sigue siendo otra persona.
+check("1567: «Manolo Herrero» = «Manuel Herrero Galaso» (hipocorístico)",
+      idn.mismo_dt("Manuel Herrero Galaso", "Manolo Herrero") and idn.mismo_nombre_dt("Manolo Herrero", "Manuel Herrero Galaso"))
+check("1567: «Manolo» no es «Miguel»", not idn.misma_pila("manolo", "miguel"))
 check("1397: la x ↔ kh es solo de la pila y no junta a dos personas («Aykhan» no es «Ayman»)",
       not idn.misma_pila("aykhan", "ayman") and not idn.mismo_nombre_dt("Aykhan Abbasov", "Ayman Abbasov"))
 check("1510: DT «Guila Bossle» (banco de la hoja) = «Guilherme Bossle» (Coritiba: apodo); «Guila» solo no",
