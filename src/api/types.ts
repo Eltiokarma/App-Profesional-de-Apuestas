@@ -2319,6 +2319,8 @@ export interface ParteCoworkDTO {
   desconfianza?: DesconfianzaParte | null
   /** el 1X2 CIEGO sellado antes de ver la cuota (22/11/2026); null si no hay */
   ciego?: Ciego1x2 | null
+  /** la voz del especialista antes del partido (05/12/2026): se lee en el Ensayo */
+  especialistas?: PreviaEspecialistaDTO[]
   /** DESCONFIAR del primer depósito, sellada (sad-analysis v4.6): la que mide la Simulación */
   desconfianzaSellada?: { alerta?: unknown; elegido?: string; descarte?: unknown; selladaEn?: string } | null
   fuentes: string[]
@@ -3089,7 +3091,11 @@ export interface TablaCierre { enCierre: GrupoAcierto; fueraDelCierre: GrupoAcie
 export interface ResumenCierre { desde: string; fechas: number; todo: TablaCierre; nuevo: TablaCierre }
 /** la historia escrita de un equipo por su especialista (02/12/2026): una entrada por partido jugado */
 export interface EntradaHistoriaDTO { fixtureId: number; fecha: string; partido: string; marcador: string | null; texto: string; escritoEn: string; actualizadoEn: string | null }
-export interface HistoriaEquipoDTO { equipoId: number; especialista: boolean; nombre: string | null; entradas: EntradaHistoriaDTO[] }
+/** la ficha del equipo (05/12/2026): la memoria larga del especialista */
+export interface FichaEspecialistaDTO { texto: string; escritoEn: string; actualizadoEn: string | null }
+export interface HistoriaEquipoDTO { equipoId: number; especialista: boolean; nombre: string | null; ficha: FichaEspecialistaDTO | null; entradas: EntradaHistoriaDTO[] }
+/** la voz del especialista antes del partido (05/12/2026): un párrafo por equipo para el Ensayo */
+export interface PreviaEspecialistaDTO { lado: 'a' | 'b'; equipoId: number; nombre: string | null; texto: string; escritoEn: string; actualizadoEn: string | null }
 export interface TablaCostumbre {
   sinNumero: number
   bandas: { banda: string; n: number; aciertos: number; tasa: number | null; intervalo: number[] | null; casa: number | null }[]

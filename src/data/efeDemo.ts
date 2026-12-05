@@ -370,6 +370,14 @@ export function parteCoworkDemo(fixtureId: number, equipoA: string, equipoB: str
       { id: 'ensayo', titulo: 'Cómo puede darse el partido', formato: 'md', cuerpo: '## La lectura\n\nEl local llega con el bloque intacto y el rival con un interino de dos meses. La pregunta no es quién es mejor, sino **cuánto aguanta** el planteo defensivo del visitante.\n\n- Primer tramo: el local acumula por fuera y el visitante se ordena.\n- Entre el 55′ y el 70′ aparece la grieta, cuando el bloque baja diez metros.\n\n> Modo demo: texto de muestra, sin fuentes reales.' },
       { id: 'tde', titulo: 'Teorema del Echado', formato: 'md', cuerpo: '**IE 58** · tipología: repliegue por agotamiento.\n\nVentana de riesgo: **75-90′**. Falsador: si el visitante mantiene la línea por encima de su propio área tras el 75′, el índice está mal calculado.' },
     ],
+    // la voz del especialista (05/12/2026): de muestra, solo del local
+    especialistas: [{
+      lado: 'a', equipoId: 0, nombre: equipoA,
+      texto: 'Los skills lo ven favorito y la memoria no lo discute: de local resolvió cuando marcó primero. '
+        + 'Pero es la tercera vez en dos meses que enfrenta un bloque bajo con línea de cinco, y las dos anteriores '
+        + 'se quedó sin respuesta en el segundo tiempo. Si no marca antes del descanso, este es de los partidos en que tropieza.',
+      escritoEn: '2026-07-19T04:12:00Z', actualizadoEn: null,
+    }],
     pendientes: ['XI de los dos equipos', 'confirmar si el central 2 llega'],
     fuentes: ['demo'],
     notas: 'Parte de muestra del modo demo.',

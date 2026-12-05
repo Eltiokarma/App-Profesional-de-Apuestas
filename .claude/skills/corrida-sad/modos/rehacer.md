@@ -83,6 +83,9 @@ casi siempre no hay nada que hacer.
 >    notas del EFE, y también `documentos[]` (el del TDE repite C1 y SOB2: 1219)
 >    y las listas de banco del DTP (`viasGol`, `veredictoRamas`: un titular de
 >    la hoja no va ahí, 1225)— y reescribí esas frases con el once oficial.
+>    La voz del especialista (`especialistas` del parte, 05/12/2026) va aparte
+>    del parte: si su párrafo nombra a quien salió del once, re-depositalo
+>    corregido con `POST …/{id}/especialista` (antes del pitazo lo reemplaza).
 >    Y al revés: un jugador de `fuera` que está en la hoja (titular o banco)
 >    sale de `fuera` (1213, Pollero entró y marcó). **El `cierre` de cada
 >    bloque del DTP NO entra en el reemplazo de nombres** (1258): es la

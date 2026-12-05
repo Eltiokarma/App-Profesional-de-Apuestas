@@ -17,7 +17,7 @@ import { getDataSource } from '../services/datasource'
 import { useEffect, useMemo, useState } from 'react'
 import type { MatrizParte,
   BloqueTde, DisponibilidadParte, DocumentoParte, EquipoParte, JugadorParte, ParteCoworkDTO, RamaF, Semaforo, SemaforoElegido, TdeParte,
-  VentajaMercado, VeredictoParte, ZonaF, DesconfianzaParte,
+  VentajaMercado, VeredictoParte, ZonaF, DesconfianzaParte, PreviaEspecialistaDTO,
 } from '../api/types'
 import { COLOR_TRAMO, tramoConfianza } from '../lib/confianza'
 import { parsearMd, type MdBloque, type MdInline } from '../lib/md'
@@ -98,6 +98,28 @@ function tituloDoc(d: DocumentoParte): string {
   if (d.titulo && d.titulo !== d.id) return d.titulo
   const h = d.cuerpo.match(/^#{1,4}\s+(.+)$/m)
   return h ? h[1].trim() : d.titulo || d.id
+}
+
+/** LA VOZ DEL ESPECIALISTA (05/12/2026, pedido del usuario): el párrafo de cada
+ *  equipo con especialista, escrito antes del pitazo con su ficha y su historia.
+ *  Va dentro del Ensayo, debajo del texto del analista. */
+function VozEspecialista({ previas }: { previas: PreviaEspecialistaDTO[] }) {
+  return (
+    <section style={{ padding: '12px 14px', borderRadius: 12, background: 'var(--bg2)', border: '1px solid var(--line)', marginBottom: 10, minWidth: 0 }}>
+      <div style={{ font: '700 12px var(--sans)', marginBottom: 2 }}>La voz del especialista</div>
+      <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 6, lineHeight: 1.45 }}>
+        Lo que la memoria de cada equipo agrega a la lectura de los skills. Escrito antes del partido.
+      </div>
+      {previas.map((x) => (
+        <article key={x.equipoId} style={{ padding: '10px 0 2px', borderTop: '1px solid var(--line)' }}>
+          <div style={{ font: '700 12px var(--sans)', marginBottom: 4 }}>Especialista de {x.nombre ?? `equipo ${x.equipoId}`}</div>
+          {x.texto.split(/\n\s*\n/).map((p, i) => (
+            <p key={i} style={{ margin: '0 0 8px', font: '400 13px/1.55 var(--sans)', color: 'var(--t2)', overflowWrap: 'anywhere' }}>{p}</p>
+          ))}
+        </article>
+      ))}
+    </section>
+  )
 }
 
 function Documento({ d }: { d: DocumentoParte }) {
@@ -1128,7 +1150,9 @@ export function ParteCowork({ parte, matchId, equipoAKey, equipoBKey, onParte, i
   // si llegaran varios con id `ensayo`, se muestra el último depositado
   const ultimoDoc = (id: string) => [...parte.documentos].reverse().find((d) => d.id === id)
   const ensayo = ultimoDoc('ensayo')
-  const [tab, setTab] = useState<Tab>(ensayo ? 'ensayo' : 'bloques')
+  const previas = parte.especialistas ?? []
+  const conEnsayo = Boolean(ensayo) || previas.length > 0
+  const [tab, setTab] = useState<Tab>(conEnsayo ? 'ensayo' : 'bloques')
 
   // el calendario (bloque G) se pide SOLO al abrir su pestaña: ya está
   // calculado y es gratis, pero son dos requests que nadie pidió si el
@@ -1174,7 +1198,7 @@ export function ParteCowork({ parte, matchId, equipoAKey, equipoBKey, onParte, i
   const ubicados = new Set([ensayo, docTde, docDtp, docMatriz].filter(Boolean))
   const otrosDocs = parte.documentos.filter((d) => !ubicados.has(d))
   const tabs: { k: Tab; label: string }[] = [
-    ...(ensayo ? [{ k: 'ensayo' as Tab, label: 'Ensayo' }] : []),
+    ...(conEnsayo ? [{ k: 'ensayo' as Tab, label: 'Ensayo' }] : []),
     { k: 'bloques', label: 'Bloques EFE' },
     { k: 'f', label: pendienteXi ? 'Bloque F · congelado' : 'Bloque F' },
     { k: 'matchup', label: 'Matchup' },
@@ -1573,11 +1597,12 @@ export function ParteCowork({ parte, matchId, equipoAKey, equipoBKey, onParte, i
         </>
       )}
 
-      {tab === 'ensayo' && ensayo && (
+      {tab === 'ensayo' && conEnsayo && (
         <div>
           <PronosticoDelEnsayo parte={parte} nombreDe={nombreDe} />
           {parte.vsMercado && <MarcaMercado v={parte.vsMercado} />}
-          <Documento d={ensayo} />
+          {ensayo && <Documento d={ensayo} />}
+          {previas.length > 0 && <VozEspecialista previas={previas} />}
         </div>
       )}
       {tab === 'documentos' && otrosDocs.length > 0 && (

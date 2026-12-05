@@ -1607,10 +1607,25 @@ conversación se pierde en la siguiente.
      pasa por ese skill; se lee en la pantalla Equipo. La historia hacia atrás
      la puede escribir un agente de fuera con `docs/HISTORIA_EQUIPOS_HACIA_ATRAS.md`
      (el skill está copiado en `docs/skills/escribidor-escribano/`).
-     **Pendiente**: leer las primeras entradas y ajustar el encargo; con 15
-     partidos por equipo, ver si los fallos se repiten y recién ahí armar la
-     opinión del especialista antes del partido y el cruce de las dos, en un
-     espacio aparte del parte.
+     **Hecho el 05/12** (usuario: «vamos por eso, además tiene que aportar un
+     párrafo al Ensayo del parte para cada equipo»; antes de los 15 partidos
+     por equipo que se pensaban esperar): lo que lo hace especialista es su
+     memoria. (1) La FICHA del equipo (`ficha_equipo`, `POST
+     /analisis/cowork/especialistas/{id}/ficha`): quién es y lo que su historia
+     ya mostró que se repite, con cuántas veces; la escribe y la reescribe,
+     solo cuando cambia algo, el mismo subagente que escribe la entrada de la
+     historia. (2) Más memoria: ese subagente lee la ficha y 10 entradas (antes
+     5); el analista del parte, la ficha y 3 entradas, en el expediente. (3) LA
+     VOZ DEL ESPECIALISTA antes del partido (`previa_especialista`, `POST
+     /analisis/cowork/{id}/especialista`): un párrafo por equipo, antes del
+     pitazo, que el parte trae al leer en `especialistas` y la pantalla muestra
+     en el Ensayo. Va aparte del parte para que un re-depósito no lo borre. Lo
+     escribe el analista del partido y no un subagente aparte (releer el parte
+     costaba tokens); la entrada de después dice si su aviso se cumplió.
+     Sigue todo APAGADO sin `SAD_ESPECIALISTAS=1`.
+     **Pendiente**: leer las primeras fichas y voces y ajustar los encargos;
+     con 15 partidos por equipo, ver si los avisos del especialista separan
+     (cuánto más tropieza el elegido cuando avisa) antes de darle peso.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

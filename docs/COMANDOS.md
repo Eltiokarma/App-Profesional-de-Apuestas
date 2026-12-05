@@ -39,7 +39,7 @@ python -m backend.test_coherencia # guardrail semántico del parte (Jev): etique
 python -m backend.test_simulacion # simulación de apuesta: plana (control), Kelly entero/½/¼ y martingala desde el 28/10/2026, con la versión de cada skill
 python -m backend.test_costumbre  # la costumbre de ser favorito (01/12/2026): parte de sus 40 partidos de liga anteriores como favorito por nivel
 python -m backend.test_cierre     # cierre de torneo en Sudamérica y México (02/12/2026): lo que le queda al equipo; señal de NO apostar de la Simulación
-python -m backend.test_especialista # la historia escrita por equipo con especialista (02/12/2026): solo esos equipos, partidos jugados; la corrida la escribe con escribidor-escribano
+python -m backend.test_especialista # el especialista por equipo: la historia (02/12/2026, partidos jugados), la ficha y la voz antes del pitazo (05/12/2026)
 python -m backend.test_expediente  # el expediente del partido (02/12/2026): una llamada con lo que traían ocho, burbujas recortadas, banco una vez y el ciego respetado; el expediente del cierre se prueba en test_ciego
 python -m backend.test_semaforo   # el semáforo del elegido por las ESPINAS (13/11/2026; antes 11/11): dónde no meter plata, no la cuota; la regla vive en docs/METODO_APUESTA.md y no entra al parte
 python -m backend.backtest_semaforo_razones --desde-json partes.json # el semáforo CALIBRADO POR RAZONES hacia atrás: peso de cada razón previa del parte en los verdes perdidos, verde→amarillo y amarillo→verde, comprobado por corte temporal; --tabla da los PESOS de semaforo.py (25/11/2026) · test_backtest_semaforo_razones
