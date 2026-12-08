@@ -1756,6 +1756,37 @@ conversación se pierde en la siguiente.
      Lecce, las T.54). A mirar en una semana: lecciones del EFE con
      «contraejemplo» o «no se cumplió» contra la rúbrica.
 
+49. **El ensayo se escribe con una ficha, no con el Escribano entero**
+   (08/12/2026, usuario: «el ensayo que se redacte se redacte mejor… el
+   escribidor escribano gasta muchos tokens»). El skill pesa 104 KB y está
+   hecho para alumnos de Mesa de Estudios; solo lo cargaban los partes con
+   especialista. Se sacó lo que aplica a
+   `.claude/skills/corrida-sad/modos/estilo-ensayo.md` (4,6 KB): la verdad,
+   un asunto por párrafo, el enlace entre oraciones, mostrar antes de
+   calificar, un glosario de la jerga de la casa (K, espina, corte,
+   tarjeta, siglas de los skills) que el Escribano no tiene, dos ejemplos
+   de antes y después y una relectura de cinco preguntas. Conserva las
+   frases que busca el recibo («burbuja», «empate técnico de formación»,
+   «contra el riesgo»). La leen todos los partes y `rehacer`; el Escribano
+   entero ya no se carga en los partes (sigue en `encargo-historia.md`).
+   - **Prueba A/B a ciegas** (Monterrey–Chivas, Boca–Gimnasia, Real Jaén–
+     Valencia; reescribir el ensayo desde el parte, sin POST; un evaluador
+     con el Escribano entero y el material para verificar cifras): con la
+     ficha 8, 7 y 6 (media 7,0; primera en dos partidos), con el skill
+     entero 5, 6 y 8 (6,3), sin guía 6, 4 y 6 (5,3), el original de
+     producción 3, 5 y 5 (4,3; en Monterrey se escribió antes del once
+     oficial, así que el original quedó en desventaja). Tokens por
+     redactor: ~104 mil sin guía, ~114 mil con la ficha, ~155 mil con el
+     skill. La ficha fue la única versión sin K, espina, tarjeta ni corte
+     sin explicar; el skill entero no las traduce porque no conoce la casa.
+   - **Lo que la prueba corrigió**: la ficha decía que el empate técnico
+     de formación es «que los dos llegan igual de armados», y un ensayo lo
+     escribió así. Es al revés: hay una brecha en los números, pero no se le
+     puede creer. Corregido antes de aplicar.
+   - **Límites**: N = 3, una corrida por brazo, el evaluador es el mismo
+     modelo; «contra el riesgo» no se dio en ningún partido. Si el
+     Escribano cambia, se refresca la ficha (dice de qué versión salió).
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
