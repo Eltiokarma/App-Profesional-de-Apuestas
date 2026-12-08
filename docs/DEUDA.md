@@ -1718,6 +1718,17 @@ conversación se pierde en la siguiente.
      84 de 114 KB; en el DTP, «MÓDULOS» 80 de 88; en la rúbrica del EFE, el
      bloque F 34 y las alertas 21 de 88. Mucho es caso y fecha de cada regla
      (54, 97 y 86 marcas de versión), no la regla.
+   - **Un veredicto medido paso a paso** (08/12, 1505581 con prensa, sin el
+     POST): 24 llamadas, 2,16 USD en frío (1,9 dentro de la rutina, donde las
+     ~52 mil fichas de sistema y herramientas ya se comparten entre
+     subagentes; las otras ~23 mil se escriben en cada uno). Escribir caché
+     1,23 (los skills ~0,45, el expediente ~0,30), releer 0,64, salida 0,29.
+     El expediente ya se lee por partes con python (diez llamadas). Los
+     skills se cargan AL FINAL (pasos 18-20), así que casi no se releen:
+     ponerlos en el prompt de base de un subagente fijo costaría lo mismo
+     (se ahorra la escritura, se paga la relectura en cada paso). No leyó
+     `rubrica-efe` ni `CALIBRACION` del TDE (a mirar: el encargo nombra «Cómo
+     se cierra un caso»).
    - Opciones a decidir (usuario): extracto de cierre de cada skill para el
      veredicto; expediente-veredicto sin `jugadores` ni `reventonCalculado`;
      historias en Sonnet 5.5 (prueba A/B de 5 antes); paso 0 barato del
