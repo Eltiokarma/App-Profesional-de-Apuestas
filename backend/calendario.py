@@ -506,7 +506,10 @@ def posiciones_y_tabla(liga_id: int, temporada: int, bucket: int, ronda: str | N
         pos = _posiciones(liga_id, temporada, bucket, nacional)
         if pos:
             return pos, nacional
-    return _posiciones(liga_id, temporada, bucket), "año"
+    # sin fase, la tabla de un torneo internacional ya es la de su fase liga o de
+    # grupos (app.fase_tabla_defecto, 1571): en los cruces se dice de cuál sale
+    from backend.app import fase_tabla_defecto
+    return _posiciones(liga_id, temporada, bucket), fase_tabla_defecto(liga_id, temporada) or "año"
 
 
 def _gap(team_id: int, fecha: str | None) -> dict | None:

@@ -899,6 +899,51 @@ def main():
     with _sqlf.connect(os.path.join(tmp, "sad.db")) as _sf:
         _sf.execute("DELETE FROM fixtures WHERE id=970003")
         _sf.commit()
+    # 1571 (08/12/2026, Napoli–Brujas de la Champions): sin `fase`, la tabla de un
+    # torneo internacional de clubes es la de su fase liga, no la mezcla con las
+    # clasificatorias (81 equipos, el Brujas 20.º; con la fase liga, 13.º). Las ligas
+    # nacionales siguen con la del año (7777 arriba). Libertadores (13) y Sudamericana
+    # (11) sintéticas: la demo no las trae.
+    with _sqlf.connect(os.path.join(tmp, "sad.db")) as _sf:
+        _sf.execute("INSERT INTO leagues (id, name, country, season) VALUES (13, 'CONMEBOL Libertadores', 'World', 2025)")
+        _sf.execute("INSERT INTO leagues (id, name, country, season) VALUES (11, 'CONMEBOL Sudamericana', 'World', 2025)")
+        _sf.executemany("INSERT INTO teams (id, name, country) VALUES (?,?, 'World')",
+                        [(7003, "Previa FC"), (7004, "Repesca FC"), (7005, "Liga FC"), (7006, "Grupo FC")])
+        _sf.executemany(
+            """INSERT INTO fixtures (id, date, status_long, status_short, league_id, league_season,
+               league_round, home_team_id, away_team_id, goals_home, goals_away, fulltime_home, fulltime_away)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            [(970010, "2025-02-10", "Match Finished", "FT", 13, 2025, "2nd Qualifying Round", 7003, 7004, 3, 0, 3, 0),
+             (970011, "2025-04-10", "Match Finished", "FT", 13, 2025, "League Stage - 1", 7003, 7005, 0, 1, 0, 1),
+             (970012, "2025-04-10", "Match Finished", "FT", 13, 2025, "League Stage - 1", 7004, 7006, 1, 1, 1, 1),
+             (970013, "2025-02-10", "Match Finished", "FT", 11, 2025, "1st Round", 7003, 7004, 2, 0, 2, 0),
+             (970014, "2025-04-10", "Match Finished", "FT", 11, 2025, "Group A - 1", 7003, 7005, 1, 0, 1, 0),
+             (970015, "2025-04-10", "Match Finished", "FT", 11, 2025, "Group B - 1", 7004, 7006, 0, 0, 0, 0)],
+        )
+        _sf.commit()
+    lgi = c.get(A + "/ligas/13?temporada=2025").json()
+    check("1571: /ligas/13 dice de qué fase sale su tabla (League Stage)", lgi.get("faseTabla") == "League Stage", lgi)
+    check("1571: una liga nacional partida no tiene faseTabla (la del año)", lgp.get("faseTabla") is None, lgp)
+    ti = {t["nombre"]: (t["partidosJugados"], t["puntos"]) for t in c.get(A + "/ligas/13/standings?temporada=2025").json()}
+    check("1571: sin fase, la Libertadores cuenta solo la fase liga (sin el 3-0 de la previa)",
+          ti == {"Liga FC": (1, 3), "Repesca FC": (1, 1), "Grupo FC": (1, 1), "Previa FC": (1, 0)}, ti)
+    tq = {t["nombre"]: (t["partidosJugados"], t["puntos"]) for t in
+          c.get(A + "/ligas/13/standings?temporada=2025&fase=2nd Qualifying Round").json()}
+    check("1571: la previa se sigue pidiendo por su fase", tq == {"Previa FC": (1, 3), "Repesca FC": (1, 0)}, tq)
+    from backend.app import fase_tabla_defecto as _ftd, fases_tabla_defecto as _fstd
+    check("1571: con varios grupos la tabla sin fase son TODOS los grupos («Fase de grupos»)",
+          _fstd(11, 2025) == ["Group A", "Group B"] and _ftd(11, 2025) == "Fase de grupos", (_fstd(11, 2025), _ftd(11, 2025)))
+    tg = c.get(A + "/ligas/11/standings?temporada=2025").json()
+    check("1571: la Sudamericana sin fase suma los dos grupos, sin la previa (Previa FC 1 PJ y 3 pts del 1-0)",
+          {t["nombre"]: (t["partidosJugados"], t["puntos"]) for t in tg}
+          == {"Previa FC": (1, 3), "Liga FC": (1, 0), "Repesca FC": (1, 1), "Grupo FC": (1, 1)}, tg)
+    from backend import calendario as _cal
+    _, _de = _cal.posiciones_y_tabla(13, 2025, 0, "Round of 16")
+    check("1571: en los cruces el calendario dice que la posición sale de la fase liga", _de == "League Stage", _de)
+    with _sqlf.connect(os.path.join(tmp, "sad.db")) as _sf:
+        _sf.execute("DELETE FROM fixtures WHERE id BETWEEN 970010 AND 970015")
+        _sf.execute("DELETE FROM leagues WHERE id IN (11, 13)")
+        _sf.commit()
 
     # /constantes-cuota (k_cuota §3.8) — la tabla no la escribe el seed sino el
     # pipeline: se construye aquí para probar la cadena odds → motor → contrato

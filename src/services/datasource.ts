@@ -1350,7 +1350,9 @@ class MockDataSource implements SadDataSource {
   async liga(ligaId: number, _temporada?: number): Promise<LigaDTO> {
     const meta = LIGA_META[ligaId]
     if (!meta) throw new Error(`liga ${ligaId} no existe`)
-    return meta // las ligas demo son europeas: sin Apertura/Clausura (fases: [])
+    // las ligas demo son europeas: sin Apertura/Clausura (fases: []) ni fase liga
+    // de un torneo internacional (faseTabla: null, la tabla del año)
+    return { ...meta, faseTabla: null }
   }
 
   async standings(ligaId: number, temporada?: number, _fase?: string): Promise<StandingRowDTO[]> {

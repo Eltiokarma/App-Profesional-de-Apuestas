@@ -612,6 +612,8 @@ export interface EstadisticasData {
   tabla: StandingRowDTO[]
   /** Fases de la liga (Apertura/Clausura/…) para los botones de la tabla. */
   ligaFases: string[]
+  /** `Liga.faseTabla`: de qué fase sale la tabla sin fase (torneo internacional). */
+  ligaFaseTabla: string | null
 }
 
 export async function loadEstadisticas(m: Match): Promise<EstadisticasData> {
@@ -624,7 +626,7 @@ export async function loadEstadisticas(m: Match): Promise<EstadisticasData> {
     m.ligaId != null ? ds.standings(m.ligaId) : Promise.resolve([]),
     m.ligaId != null ? ds.liga(m.ligaId).catch(() => null) : Promise.resolve(null),
   ])
-  return { home, away, tabla, ligaFases: meta?.fases ?? [] }
+  return { home, away, tabla, ligaFases: meta?.fases ?? [], ligaFaseTabla: meta?.faseTabla ?? null }
 }
 
 // ── página de liga: metadatos + clasificación + partidos ────────────────────

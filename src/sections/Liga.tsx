@@ -117,6 +117,7 @@ export function Liga({ store, ligaId, isMobile }: Props) {
             ligaId={ligaId}
             temporada={temporada ?? undefined}
             fases={fases}
+            faseTabla={meta?.faseTabla}
             acciones={(tabla) =>
               tabla.length > 0 && (
                 <div style={{ display: 'flex', gap: 6, flexShrink: 0, flexWrap: 'wrap' }}>
