@@ -10,6 +10,10 @@ interface Props {
   /** Fases del torneo (Apertura/Clausura/…) de `Liga.fases`; [] = liga que no
    *  parte el año, y entonces no se pintan botones. */
   fases: string[]
+  /** `Liga.faseTabla`: en un torneo internacional la tabla sin fase es la de
+   *  su fase liga o de grupos (1571), y el botón sin fase lleva ese nombre en
+   *  vez de «Año» (y esa fase no se repite como botón aparte). */
+  faseTabla?: string | null
   /** equipoIds a resaltar (los del partido que se analiza). */
   destacar?: number[]
   /** Nombres de respaldo: el motor demo no numera todos los equipos de la
@@ -30,9 +34,10 @@ const CABECERAS = ['#', 'Equipo', 'PJ', 'GF', 'GC', 'Pts'] as const
  * carga la tabla ella misma: cada torneo corto arranca de cero, así que la
  * fase es parte de la consulta, no un filtro local.
  */
-export function TablaPosiciones({ ligaId, temporada, fases, destacar = [], destacarNombres = [], acciones }: Props) {
+export function TablaPosiciones({ ligaId, temporada, fases: todas, faseTabla, destacar = [], destacarNombres = [], acciones }: Props) {
   // la fase va atada a liga+temporada: al cambiar cualquiera de las dos se
   // vuelve a la tabla del año (la fase anterior puede no existir en la nueva)
+  const fases = faseTabla ? todas.filter((f) => f !== faseTabla) : todas
   const [sel, setSel] = useState<{ clave: string; fase: string | null } | null>(null)
   const clave = `${ligaId}:${temporada ?? ''}`
   const fase = sel && sel.clave === clave ? sel.fase : null
@@ -66,17 +71,17 @@ export function TablaPosiciones({ ligaId, temporada, fases, destacar = [], desta
               <button
                 key={f ?? '__año__'}
                 onClick={() => setSel({ clave, fase: f })}
-                title={f ? `Tabla de la fase ${f}` : 'Tabla acumulada de todo el año'}
+                title={f ? `Tabla de la fase ${f}` : faseTabla ? `Tabla de la fase ${faseTabla}, sin las clasificatorias` : 'Tabla acumulada de todo el año'}
                 style={{ padding: '5px 12px', borderRadius: 999, border: activa ? '1px solid var(--accent)' : '1px solid var(--line)', background: activa ? 'var(--accent-soft)' : 'var(--bg3)', color: activa ? 'var(--accent)' : 'var(--t2)', font: '700 10.5px var(--sans)', cursor: 'pointer', letterSpacing: '.2px' }}
               >
-                {f ?? 'Año'}
+                {f ?? faseTabla ?? 'Año'}
               </button>
             )
           })}
         </div>
       )}
       <div style={{ font: '500 10px var(--mono)', color: 'var(--t3)', marginBottom: 12 }}>
-        {fase ? `Fase ${fase} · ` : fases.length > 0 ? 'Tabla del año · ' : ''}Calculada con los fixtures finalizados capturados
+        {fase ? `Fase ${fase} · ` : faseTabla ? `Fase ${faseTabla} · ` : fases.length > 0 ? 'Tabla del año · ' : ''}Calculada con los fixtures finalizados capturados
       </div>
 
       {req.loading && <div className="sad-sk" style={{ height: 220 }}></div>}

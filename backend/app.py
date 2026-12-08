@@ -663,6 +663,29 @@ def _fases_liga(liga_id: int, temporada: int | None) -> list[str]:
     return sorted(primero, key=lambda f: (primero[f] is None, primero[f] or ""))
 
 
+# LA TABLA POR DEFECTO DE UN TORNEO INTERNACIONAL ES LA DE SU FASE CON TABLA
+# (08/12/2026, incidencia 1571: la «tabla del año» de la Champions sumaba las
+# clasificatorias con la fase liga —81 equipos, el Brujas 20.º— y el parte del
+# Napoli–Brujas tuvo que sacar el 13.º de la prensa). Es la clase de la 293, que
+# se arregló solo en el calendario: la tabla mezclada no le sirve a nadie, así
+# que sin `fase` la de un torneo internacional de clubes es la de su fase liga
+# o de grupos. Las ligas nacionales siguen con la tabla del año.
+def fases_tabla_defecto(liga_id: int, temporada: int | None) -> list[str]:
+    """Las fases que forman la tabla por defecto de un torneo internacional de
+    clubes (la fase liga, o todos los grupos); [] = la tabla del año."""
+    from backend.calendario import fase_con_tabla
+    from backend.partido_ajeno import _internacionales
+    if temporada is None or liga_id not in _internacionales():
+        return []
+    return [f for f in _fases_liga(liga_id, temporada) if fase_con_tabla(f)]
+
+
+def fase_tabla_defecto(liga_id: int, temporada: int | None) -> str | None:
+    """El nombre de esa tabla: la fase si es una, «Fase de grupos» si son varios grupos."""
+    fases = fases_tabla_defecto(liga_id, temporada)
+    return (fases[0] if len(fases) == 1 else "Fase de grupos") if fases else None
+
+
 def estado_sql(estado: str) -> tuple[str, list]:
     live, fin = sorted(LIVE_SHORT), sorted(FIN_SHORT)
     if estado == "en_vivo":
@@ -1958,7 +1981,8 @@ def liga(liga_id: int, temporada: int | None = None):
     )
     temporadas = [r["s"] for r in rows]
     temp = temporada if temporada is not None else (temporadas[0] if temporadas else None)
-    return {"id": liga_id, **meta, "temporadas": temporadas, "fases": _fases_liga(liga_id, temp)}
+    return {"id": liga_id, **meta, "temporadas": temporadas, "fases": _fases_liga(liga_id, temp),
+            "faseTabla": fase_tabla_defecto(liga_id, temp)}
 
 
 @app.get(API + "/ligas/{liga_id}/standings")
@@ -1977,6 +2001,13 @@ def tabla_posiciones(liga_id: int, temporada: int | None = None, fase: str | Non
     if temporada is None:
         row = db.query_one("sad", "SELECT MAX(league_season) AS s FROM fixtures WHERE league_id=?", (liga_id,))
         temporada = row["s"] if row and row["s"] is not None else 0
+    # sin fase, un torneo internacional cuenta su fase liga o de grupos, no la mezcla (1571)
+    defecto = set(fases_tabla_defecto(liga_id, temporada)) if fase is None else set()
+
+    def en_fase(ronda) -> bool:
+        if fase is not None:
+            return _fase_de_round(ronda) == fase
+        return not defecto or _fase_de_round(ronda) in defecto
     rows = db.query(
         "sad",
         f"""SELECT f.home_team_id, f.away_team_id, {_G90_H} AS goals_home, {_G90_A} AS goals_away,
@@ -2000,7 +2031,7 @@ def tabla_posiciones(liga_id: int, temporada: int | None = None, fase: str | Non
         e["_ganados"] = e.get("_ganados", 0) + (1 if gf > ga else 0)
 
     for r in rows:
-        if fase is not None and _fase_de_round(r["ronda"]) != fase:
+        if not en_fase(r["ronda"]):
             continue
         upsert(r["home_team_id"], r["home_name"], r["goals_home"], r["goals_away"])
         upsert(r["away_team_id"], r["away_name"], r["goals_away"], r["goals_home"])
@@ -2016,7 +2047,7 @@ def tabla_posiciones(liga_id: int, temporada: int | None = None, fase: str | Non
         (liga_id, temporada),
     )
     for r in todos:
-        if fase is not None and _fase_de_round(r["ronda"]) != fase:
+        if not en_fase(r["ronda"]):
             continue
         if r["tid"] not in acc:
             acc[r["tid"]] = {"equipoId": r["tid"], "nombre": r["nombre"], "puntos": 0,
@@ -2037,7 +2068,7 @@ def tabla_posiciones(liga_id: int, temporada: int | None = None, fase: str | Non
     # temporada (o la fase). Con UNA sola componente —una liga, o una fase de liga con
     # cruces como la Champions nueva— la tabla queda como siempre, sin `grupo`.
     grupos = grupos_de_pares([(r["home_team_id"], r["away_team_id"]) for r in pares_liga(liga_id, temporada)
-                              if fase is None or _fase_de_round(r["ronda"]) == fase])
+                              if en_fase(r["ronda"])])
     if len(set(grupos.values())) > 1:
         orden: dict[int, int] = {}
         for e in tabla:   # el grupo del mejor equipo de la tabla general va primero

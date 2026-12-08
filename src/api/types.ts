@@ -125,6 +125,10 @@ export interface LigaDTO {
   /** Fases del torneo de la temporada (Apertura, Clausura, …), ordenadas por
    *  fecha. `[]` si la liga no parte el año (la tabla general ya la cubre). */
   fases: string[]
+  /** Torneo internacional de clubes: la fase de la que sale la tabla sin
+   *  `fase` (la fase liga o «Fase de grupos»), no la mezcla con las
+   *  clasificatorias (incidencia 1571). null/ausente = la tabla del año. */
+  faseTabla?: string | null
 }
 
 /** Fila de team_levels + discretización (§2 y §4.1 del motor). */

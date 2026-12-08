@@ -367,6 +367,7 @@ export function Estadisticas({ store, m, isMobile }: Props) {
             <TablaPosiciones
               ligaId={m.ligaId}
               fases={d?.ligaFases ?? []}
+              faseTabla={d?.ligaFaseTabla}
               destacar={destacados}
               destacarNombres={[H.name, A.name]}
             />

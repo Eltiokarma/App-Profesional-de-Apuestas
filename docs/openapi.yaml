@@ -341,7 +341,9 @@ paths:
     get:
       summary: Tabla de posiciones calculada de los fixtures terminados
       description: >
-        Sin `fase`, la tabla del año (todos los partidos de la temporada). Con
+        Sin `fase`, la tabla del año (todos los partidos de la temporada), salvo
+        en un torneo internacional de clubes: ahí, la de su fase liga o de grupos
+        (`Liga.faseTabla`), sin las clasificatorias (incidencia 1571). Con
         `fase` (Apertura/Clausura/… según lo nombre la región, tal cual viene en
         `league_round`), solo los partidos de esa fase: cada torneo corto arranca
         de cero. Las fases disponibles vienen en `Liga.fases`.
@@ -3153,6 +3155,7 @@ components:
         temporada: { type: integer, nullable: true, description: 'última temporada conocida' }
         temporadas: { type: array, items: { type: integer }, description: 'temporadas con fixtures capturados, descendente' }
         fases: { type: array, items: { type: string }, description: 'fases del torneo de la temporada (Apertura, Clausura, …), ordenadas por fecha; [] si la liga no parte la temporada' }
+        faseTabla: { type: string, nullable: true, description: 'torneo internacional de clubes: de qué fase sale la tabla sin `fase` (la fase liga, o «Fase de grupos» si son varios grupos), porque la del año mezclaba las clasificatorias (incidencia 1571); null = la tabla del año' }
     Nivel:
       type: object
       required: [equipoId, fixtureId, fecha, nivel, bin, binEtiqueta]
