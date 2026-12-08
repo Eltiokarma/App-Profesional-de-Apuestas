@@ -20,6 +20,16 @@ ni `entrada`: si de verdad necesitás uno, está en `GET $B/analisis/cowork/{id}
 Donde el prompt o este encargo dicen «leé el parte», «la ficha» u
 `objetivo`, leelos del expediente.
 
+**Leelo en DOS pasos, no en diez** (08/12/2026, ahorro de tokens: cada
+llamada relee todo lo que ya cargaste, y el veredicto medido usó diez para
+recorrer el expediente). Paso 1: un solo comando que baje el expediente a
+`<scratchpad>/{id}/exp.json` e imprima, en este orden, `nota`, `objetivo`
+entero, el `parte` entero salvo `documentos` (con `tde` y `dtp` completos,
+bloques incluidos) y la `ficha` sin `local.jugadores`, `visitante.jugadores`
+ni `tactica.alineaciones`. Paso 2, solo si la autopsia lo pide: lo que
+quedó afuera (un jugador, una alineación, un documento), con un `python3`
+sobre el mismo archivo. No se lee menos: se lee lo mismo en menos vueltas.
+
 La autopsia es POR SKILL, no por el 1X2: cargá
 `anthropic-skills:teorema-del-echado`, `anthropic-skills:efe-clasificador`
 y `anthropic-skills:diagnostico-tactico` y seguí su procedimiento de
