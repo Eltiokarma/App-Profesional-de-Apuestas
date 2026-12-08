@@ -1691,6 +1691,38 @@ conversación se pierde en la siguiente.
    EFE y del TDE calculados, extractos de los skills para el veredicto,
    saltar la búsqueda del DT.
 
+48. **Qué gastan las rutinas, medido** (08/12/2026, usuario: «ahorrar tokens es
+   el objetivo»; el 7 % de la semana se fue en una noche). Desde el reinicio
+   del límite (08/12, 01:00 UTC), a precio de lista: veredictos 139 USD (45
+   veredictos y 22 historias, 67 subagentes), rehacer ~20 (sesión fija de
+   740 mil tokens: el 06 y 07/12 el límite frenó también la rotación; ya
+   rotada, el disparo vacío bajó de 0,47 a 0,08 USD) y mantenimiento ~4-7.
+   - **Las rutinas corren en Opus 5.5, nunca en Fable 5.2** (usuario,
+     08/12): Fable cuesta el doble (8/40 contra 4/20 por millón; la caché
+     igual). La rotación crea las sesiones con `claude-opus-5-5` y las cuatro
+     vigentes lo tienen (comprobado el 08/12). Cambiar el modelo de ESTA
+     conversación no toca las rutinas.
+   - **Dónde se van los 139 USD**: escribir caché 44 % (cada subagente carga
+     lo suyo por primera vez: 67 × ~177 mil tokens), releerla 38 %, texto
+     generado 17 %. El orquestador pesa poco: lo caro es lo que carga cada
+     subagente.
+   - **Qué carga un subagente de veredicto** (medido sobre 1557500,
+     Chelsea–Liverpool, tokens ≈ caracteres / 3,3): los tres skills ~105 mil
+     (TDE 114 KB + CALIBRACION 37, rúbrica EFE 88 + 10, DTP 88), el
+     expediente-veredicto ~60 mil (196 KB: `ficha.*.jugadores` 35 KB,
+     `lecturaSad.reventonCalculado` 23 KB, `dtp.bloques` 26, `tde.bloques`
+     20) y el sistema ~20 mil. Uno de historia ~120 mil (escribidor 104 KB,
+     el parte ENTERO 161 KB, ficha 42, historia 20). Uno de partes ~200 mil
+     (punto 47) y ~230 mil con especialista (más el escribidor).
+   - **Dónde está el peso dentro de los skills**: en el TDE, «Disciplina» son
+     84 de 114 KB; en el DTP, «MÓDULOS» 80 de 88; en la rúbrica del EFE, el
+     bloque F 34 y las alertas 21 de 88. Mucho es caso y fecha de cada regla
+     (54, 97 y 86 marcas de versión), no la regla.
+   - Opciones a decidir (usuario): extracto de cierre de cada skill para el
+     veredicto; expediente-veredicto sin `jugadores` ni `reventonCalculado`;
+     historias en Sonnet 5.5 (prueba A/B de 5 antes); paso 0 barato del
+     mantenimiento; rehacer cada 15 min en vez de 10.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
