@@ -30,8 +30,10 @@ y no lo cambies después:
 
 Tres frases las busca el recibo y se quedan, pero explicadas la primera
 vez: «burbuja» (el párrafo de las burbujas la nombra: «la burbuja, la racha
-de X partidos…»), «empate técnico de formación» cuando el EFE lo es (y en la
-misma oración, que los dos llegan igual de armados) y «contra el riesgo alto
+de X partidos…»), «empate técnico de formación» cuando el EFE lo es (con las dos
+cifras y su porqué: uno sale más armado en los números, pero esa diferencia
+no se puede creer, por ejemplo porque los números vienen de ligas distintas;
+NO quiere decir que lleguen igual de armados) y «contra el riesgo alto
 (o bajo)» cuando tu espina va contra el riesgo calculado.
 
 **Un asunto por párrafo.** La primera oración dice de qué trata; las demás lo
