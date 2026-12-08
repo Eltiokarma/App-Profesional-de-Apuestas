@@ -1733,6 +1733,26 @@ conversación se pierde en la siguiente.
      veredicto; expediente-veredicto sin `jugadores` ni `reventonCalculado`;
      historias en Sonnet 5.5 (prueba A/B de 5 antes); paso 0 barato del
      mantenimiento; rehacer cada 15 min en vez de 10.
+   - **Aplicado el 08/12 (usuario): B, D y dos arreglos del veredicto.**
+     B: el expediente en dos pasos. D: la prevención del mediodía y de la
+     tarde se salta si nada cambió. Además, medido en la corrida del
+     07-08/12 (los 45 subagentes, evento por evento): 6 de 45 no cargaron
+     los tres skills (uno ninguno) y sus lecciones del EFE redescubrieron
+     reglas (F3 por zona, GK-FALLA-ACTIVA declarativa) → sin los tres
+     skills no hay POST y la corrida relanza una vez. Ninguno leyó la
+     rúbrica del EFE (3 con un `grep`); 22 abrieron «Cómo se cierra un
+     caso» del TDE, que llena columnas del `registro.csv` que el veredicto
+     no tiene → el encargo ya no la pide. Prueba A/B a ciegas (Barcelona–
+     Celta, Napoli–Lecce, Monaco–Angers, sin POST, un evaluador sin saber
+     el origen): sin la rúbrica, 5 de 12 lecciones del EFE correctas, 4 con
+     la alerta mal leída (COLAPSO con el D3 ❌ que abrió, EJE-DEBUTANTE
+     leída como vía, F3 cubierta juzgada por volumen, D3 🔶 por ❌) y 1
+     redescubrimiento; leyendo «ALERTAS AUTOMÁTICAS» y «F3», 9 de 10
+     correctas y ninguna mal leída; mejor en los 3 partidos; 2,30 contra
+     2,17 USD por veredicto. N = 3 y una corrida por brazo: es tendencia,
+     no certeza; lo omitieron las dos versiones (COLAPSO sin probar de
+     Lecce, las T.54). A mirar en una semana: lecciones del EFE con
+     «contraejemplo» o «no se cumplió» contra la rúbrica.
 
 ## Siguientes pasos (en orden)
 

@@ -33,12 +33,25 @@ sobre el mismo archivo. No se lee menos: se lee lo mismo en menos vueltas.
 La autopsia es POR SKILL, no por el 1X2: cargá
 `anthropic-skills:teorema-del-echado`, `anthropic-skills:efe-clasificador`
 y `anthropic-skills:diagnostico-tactico` y seguí su procedimiento de
-cierre de caso (en el TDE, «Cómo se cierra un caso» de CALIBRACION; en el
-DTP, la autopsia de goles con responsables y MECANISMO-ABIERTO). Cada
+cierre de caso (en el DTP, la autopsia de goles con responsables y
+MECANISMO-ABIERTO; «Cómo se cierra un caso» de CALIBRACION del TDE llena
+columnas del `registro.csv` que el veredicto no tiene: no hace falta). Cada
 hallazgo que toca una regla es UNA lección con `skill` y `reglaTocada`: la
 primera en `leccion`, las demás en `otrasLecciones` (hasta 6). Una
 confirmación de una regla también es lección («disciplina 44 declarada y
 cumplida»): es lo que cuenta casos a favor.
+
+**Antes de la primera lección del EFE, leé dos secciones de su rúbrica**
+(08/12/2026, prueba A/B a ciegas sobre tres partidos: sin ellas, 4 de 12
+lecciones leían mal la alerta y 1 redescubría una regla; con ellas, 0 de
+10, por 0,13 USD más por veredicto). En la rúbrica vigente que nombra el
+SKILL.md del EFE (`references/rubrica-efe-v*.md`, en la carpeta del
+skill): «## ALERTAS AUTOMÁTICAS» hasta «## DIAGNÓSTICO NARRATIVO» y
+«### F3» hasta «### F4», enteras. Juzgá cada alerta del EFE del parte por
+lo que esas secciones dicen que anuncia: una regla que el caso cumple es
+confirmación, no hallazgo nuevo ni contraejemplo (el COLAPSO con el D3 ❌
+que abrió el marcador queda sin probar; EJE-DEBUTANTE anuncia volumen
+concedido, no la jugada del gol; una F3 cubierta es solo confianza en la K).
 
 **Sin los tres skills cargados no hay POST** (08/12/2026: anoche 6 de 45
 veredictos se escribieron sin cargar alguno, uno sin ninguno, y sus
