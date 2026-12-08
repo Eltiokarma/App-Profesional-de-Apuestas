@@ -2101,7 +2101,7 @@ cortó). Por cada una: `{"familia": "noPierde", "ambito": "local",
 frase con el hecho: la ficha, el once, el DT, la pelota parada"}`. Los
 mecanismos son los de `GET /analisis/cowork/reventones/…`, la lista cerrada
 `reventones.MECANISMOS` (el POST rechaza cualquier otro; 1534: `echada` a secas
-no existe): echada_del_que_ganaba, sobreexposicion_del_que_ganaba, rival_se_echo, rival_se_sobreexpuso, roja, error_arquero, error_individual, balon_parado, penal, rotacion_o_fatiga, cambio_dt, superioridad_rival, altura, racha_de_otra_competicion, bloque_bajo_del_rival, arquero_rival, arquero_propio, doble_golpe, cambio_masivo, bajas_forzadas, sistema_propio_nuevo, rival_esteril, regresion_al_nivel, varianza, otro. Si de verdad no hay un hecho, `varianza`: también es dato.
+no existe): echada_del_que_ganaba, sobreexposicion_del_que_ganaba, rival_se_echo, rival_se_sobreexpuso, roja, error_arquero, error_individual, balon_parado, penal, rotacion_o_fatiga, cambio_dt, superioridad_rival, altura, racha_de_otra_competicion, bloque_bajo_del_rival, arquero_rival, arquero_propio, doble_golpe, doble_golpe_propio, cambio_masivo, bajas_forzadas, sistema_propio_nuevo, rival_esteril, regresion_al_nivel, varianza, otro. Si de verdad no hay un hecho, `varianza`: también es dato.
 
 SOBRE `seleccion` — es el campo que decide si el caso sirve para calibrar:
   ciega            el partido salió de la agenda, se eligió sin saber nada.
