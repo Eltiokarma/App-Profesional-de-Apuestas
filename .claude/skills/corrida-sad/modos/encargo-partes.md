@@ -21,13 +21,16 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   `anthropic-skills:diagnostico-tactico`, `anthropic-skills:sad-analysis`.
   Prensa con WebSearch/WebFetch (cargalos con ToolSearch
   `select:WebSearch,WebFetch`).
-- **Si el encargo dice «equipo con especialista: sí»**: cargá
-  además `anthropic-skills:escribidor-escribano` y pasá por él TODA la prosa
-  del parte antes de depositarlo (notas, lecturas, porqués, el texto de cada
-  bloque): oraciones completas, cada sigla dicha en palabras la primera vez,
-  sin relleno. El usuario va a leer ese parte de corrido. No cambia ningún
-  número, puntaje ni alerta: solo cómo está escrito. Con «no», no lo cargues
-  (cuesta tokens).
+- **Cómo se escribe** (08/12/2026, DEUDA 49): antes de escribir el ensayo,
+  leé entera `modos/estilo-ensayo.md` (en la carpeta de este skill) y escribí
+  según ella, con su relectura final. Vale para el ensayo y para la voz del
+  especialista; con «equipo con especialista: sí», también para TODA la otra
+  prosa del parte (notas, lecturas, porqués, el texto de cada bloque), porque
+  el usuario lo va a leer de corrido. No cambia ningún número, puntaje ni
+  alerta: solo cómo está escrito. NO cargues el skill
+  `escribidor-escribano`: la ficha sale de él y pesa unas 20 veces menos
+  (prueba A/B a ciegas sobre tres partidos: la ficha sacó 7 de 10 de media,
+  el skill entero 6,3 y sin guía 5,3).
 - **La voz del especialista** (05/12/2026, pedido del usuario; solo con
   «equipo con especialista: sí»). En el expediente, `especialistas.local` y
   `especialistas.visita` traen la memoria del especialista de ese lado —su
@@ -45,7 +48,7 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   (sin ficha, sin entradas, o nada que aplique), decilo en una oración y no lo
   rellenes. Realista, no hincha; sin porcentajes, sin recomendar apuestas y
   sin repetir el ensayo; todo dato sale de la memoria, del expediente o del
-  parte. Pasalo por el Escribano. `POST $B/analisis/cowork/{id}/especialista`
+  parte. Escribilo según la ficha de estilo. `POST $B/analisis/cowork/{id}/especialista`
   con `{"equipoId": <id del equipo>, "texto": "…"}`. NO va dentro del parte:
   la pantalla lo muestra en el Ensayo, debajo de tu texto, y un parte
   re-depositado no lo borra. Después del pitazo el depósito da 422: no lo

@@ -82,7 +82,8 @@ casi siempre no hay nada que hacer.
 >    EJE-DEBUTANTE y las alertas declaradas, la prosa del DTP, el ensayo y las
 >    notas del EFE, y también `documentos[]` (el del TDE repite C1 y SOB2: 1219)
 >    y las listas de banco del DTP (`viasGol`, `veredictoRamas`: un titular de
->    la hoja no va ahí, 1225)— y reescribí esas frases con el once oficial.
+>    la hoja no va ahí, 1225)— y reescribí esas frases con el once oficial (las del ensayo, según
+>    `modos/estilo-ensayo.md`).
 >    La voz del especialista (`especialistas` del parte, 05/12/2026) va aparte
 >    del parte: si su párrafo nombra a quien salió del once, re-depositalo
 >    corregido con `POST …/{id}/especialista` (antes del pitazo lo reemplaza).
