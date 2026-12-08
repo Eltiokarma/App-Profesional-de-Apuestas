@@ -369,3 +369,15 @@
   aplica en `veredicto._otra_via` (1271). Si el veredicto cree que ese gol
   debería leerse como la vía, va como lección del TDE (la decide el usuario
   en Aprendizaje), no como incidencia.
+  Y desde la pasada del 08/12 (mediodía): **el sistema declarado distinto
+  del oficial que contraElOnce no cuenta como cambio**, en cualquiera de sus
+  formas (familia 606: 606, 1214, 1240, 1311, 1570, cinco cerradas
+  `por_diseno`; la última, 4-3-3 declarado contra 4-2-3-1 oficial). La regla
+  es `dtp_cowork._forma`: con cuatro atrás solo cuenta si juega con dos
+  puntas o con una/tres (4-3-3, 4-2-3-1, 4-1-4-1 y 4-5-1 son una forma;
+  4-4-2 y 4-2-2-2, otra), y con tres o cinco atrás las puntas no cuentan
+  (3-4-3, 3-4-2-1, 3-4-1-2 y 5-4-1 son la misma, 734). El cambio de roles
+  dentro de la misma forma lo leen los roles contra el grid (`rolesVsGrid`,
+  decisión pendiente en la #1232). Se reporta solo si cambia la línea de
+  atrás (cuatro contra tres/cinco) o, con cuatro atrás, el número de puntas
+  entre dos y una/tres, y contraElOnce no lo marca.
