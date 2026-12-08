@@ -7737,6 +7737,11 @@ def main():
           and "sistema_propio_nuevo" in rv.MECANISMOS and "rival_esteril" in rv.MECANISMOS)
     check("1447: el error de un jugador de campo tiene su mecanismo (no va a «otro»)",
           "error_individual" in rv.MECANISMOS and "error_arquero" in rv.MECANISMOS)
+    # 1569 (08/12/2026, Man United 3-1 Coventry): el doble golpe del propio
+    # equipo que corta la burbuja tiene su mecanismo, espejo del del rival
+    check("1569: el doble golpe propio tiene su mecanismo (no va a «otro»), y el del rival sigue",
+          "doble_golpe_propio" in rv.MECANISMOS and "doble_golpe" in rv.MECANISMOS
+          and "rival" in rv.MECANISMOS["doble_golpe"] and "espejo" in rv.MECANISMOS["doble_golpe_propio"])
     # EL ARQUERO ANTES DEL PITAZO (14/10/2026): dato calculado, no regla
     from backend.analisis import arquero as _arq
     # caso propio: el arquero 1 atajó los dos primeros, el 2 el tercero (suplente)

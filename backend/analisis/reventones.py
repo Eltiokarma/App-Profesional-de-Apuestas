@@ -66,6 +66,12 @@ MECANISMOS = {
                       "se corta porque el propio arquero aguanta — Progreso–Danubio)",
     "doble_golpe": "el rival marcó dos goles en pocos minutos (el segundo en la jugada siguiente al primero): "
                    "un shock que ni la echada ni la sobreexposición describen — IDV 2-2 Católica, 61' y 62'",
+    # 08/12/2026, incidencia 1569: las dos burbujas de Man United (noGana y
+    # gana2+ en récord) las cortó un doble golpe del PROPIO United (8' y 10')
+    # y tuvieron que ir como «otro»: doble_golpe describe el del rival
+    "doble_golpe_propio": "el equipo de la racha marcó dos goles en pocos minutos (el segundo en la jugada "
+                          "siguiente al primero) y eso cortó la racha: el espejo de doble_golpe — Man United "
+                          "3-1 Coventry, 8' y 10'",
     "cambio_masivo": "una ola de cambios (5+ a la vez, típica de pretemporada) decidió el partido: los goles "
                      "salieron de los que entraron o de la descoordinación — Mallorca–Elversberg",
     "bajas_forzadas": "las bajas obligaron a un once remendado (jugadores fuera de puesto, línea nueva) y eso "
