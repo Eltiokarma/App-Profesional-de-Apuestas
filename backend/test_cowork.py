@@ -3179,6 +3179,24 @@ def main():
           "los suplentes de la hoja no; sin banca publicada, nada",
           len(_a1423) == 1 and [x["nombre"] for x in _a1423[0]["jugadores"]] == ["K. Moore"]
           and not [a for a in _feh(_p1423, _h1423sb, {}) if a.get("caso") == "noConvocado"], _a1423)
+    # 1572 (08/12/2026, Bayern–Slavia 1635633): la nota de una rama del TDE de Bayern
+    # (1162 caracteres) nombraba el banco de Slavia al final; la `frase` adjuntaba sus
+    # primeros 140 («favorito por μ… ante Paderborn») y parecía de otro bloque. La
+    # frase es el pedazo que nombra al jugador, en los dos casos (dtpBanco y noConvocado).
+    _larga = ("favorito por μ con margen 0,46 (≥ 0,30): no administra, sigue atacando "
+              "(ante Paderborn, 1-0 al 11', 23 remates y 2,65 de xG hasta el final). " * 3)
+    _h1572 = {"b": _hj([(10 + k, f"T{k}") for k in range(10)] + [(60, "O. Kubiak")],
+                       [(40, "D. Brooks"), (41, "L. Harris"), (42, "W. Hennessey"), (43, "J. Cabango"), (44, "R. Colwill")])}
+    _p1572 = {"equipos": {"b": {"plantel": [{"nombre": "K. Moore", "jugadorId": 50}]}},
+              "tde": {"bloques": [{"equipo": "a", "ie": 5, "reasignacion": {"siMarcaPrimero": {
+                  "nota": _larga + "Slavia persigue con su banco: Kubiak y Moore"}}}]}}
+    _f1572 = {a["caso"]: (a.get("titulares") or a.get("jugadores"))[0]["frase"] for a in _feh(_p1572, _h1572, {})}
+    check("1572: la frase de FUERA-EN-LA-HOJA es el pedazo que nombra al jugador (dtpBanco y noConvocado), "
+          "no el principio de una nota larga",
+          set(_f1572) == {"dtpBanco", "noConvocado"}
+          and all("Kubiak" in f and "Moore" in f and f.startswith("…") and len(f) <= 142 for f in _f1572.values())
+          and _feh({"tde": {"bloques": [{"equipo": "a", "ie": 5, "reasignacion": {"siMarcaPrimero": {
+              "nota": "banco: Kubiak"}}}]}}, _h1572, {})[0]["titulares"][0]["frase"] == "banco: Kubiak", _f1572)
     # 1427 (15/11/2026, Belarus–Albania 1528980): la API publicó primero la banca
     # de Albania con A. Ajeti solo; con esa banca parcial nadie del plantel «falta»
     _h1427 = {"b": {**_h1423["b"], "banca": [{"id": 40, "nombre": "D. Brooks", "titular": False}]}}

@@ -2190,6 +2190,25 @@ def _donde_fuera_en_la_hoja(a: dict) -> tuple[str, str]:
             + (" y " if len(arreglos) > 1 else "") + arreglos[-1] + " con su banco real")
 
 
+FRASE_MAX = 140
+
+
+def _frase_del_trozo(texto: str, trozo: str) -> str:
+    """El pedazo del texto que nombra al jugador, no el principio del texto
+    (08/12/2026, incidencia 1572, Bayern–Slavia 1635633: la nota de la rama
+    «siMarcaPrimero» de Bayern tenía 1162 caracteres y nombraba el banco de
+    Slavia al final; la alerta adjuntaba los primeros 140 —«favorito por μ…
+    ante Paderborn»— y parecía la frase de otro bloque). Una ventana de
+    `FRASE_MAX` alrededor del trozo, con «…» donde se corta; sin hallarlo,
+    el principio como antes."""
+    i = texto.find(trozo) if trozo else -1
+    if i < 0 or len(texto) <= FRASE_MAX:
+        return texto[:FRASE_MAX]
+    ini = max(0, min(i - (FRASE_MAX - len(trozo)) // 2, len(texto) - FRASE_MAX))
+    fin = ini + FRASE_MAX
+    return ("…" if ini > 0 else "") + texto[ini:fin].strip() + ("…" if fin < len(texto) else "")
+
+
 def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dict]:
     """FUERA-EN-LA-HOJA (10/11/2026, incidencias 1213 y 1225, decisión del
     usuario). Dos caras de la misma falla —el parte da por fuera de la cancha a
@@ -2294,7 +2313,8 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
                             or _identidad.mencion_compartida(n, otros, trozo, nombre_suelto=True):
                         continue
                     vistos.add(n)
-                    hallados.append({"nombre": n, "dtp": foco, "donde": donde, "frase": _txt(texto)[:140]})
+                    hallados.append({"nombre": n, "dtp": foco, "donde": donde,
+                                     "frase": _frase_del_trozo(_txt(texto), trozo)})
         if hallados:
             out.append({
                 "codigo": "FUERA-EN-LA-HOJA", "equipo": lado, "tipo": "dato", "caso": "dtpBanco",
@@ -2347,7 +2367,8 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
                             or _identidad.mencion_compartida(n, otros, trozo, nombre_suelto=True):
                         continue
                     vistos.add(n)
-                    hallados.append({"nombre": n, "dtp": foco, "donde": donde, "frase": _txt(texto)[:140]})
+                    hallados.append({"nombre": n, "dtp": foco, "donde": donde,
+                                     "frase": _frase_del_trozo(_txt(texto), trozo)})
         if hallados:
             out.append({
                 "codigo": "FUERA-EN-LA-HOJA", "equipo": lado, "tipo": "dato", "caso": "noConvocado",
