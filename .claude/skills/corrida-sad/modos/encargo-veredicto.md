@@ -40,6 +40,14 @@ primera en `leccion`, las demás en `otrasLecciones` (hasta 6). Una
 confirmación de una regla también es lección («disciplina 44 declarada y
 cumplida»): es lo que cuenta casos a favor.
 
+**Sin los tres skills cargados no hay POST** (08/12/2026: anoche 6 de 45
+veredictos se escribieron sin cargar alguno, uno sin ninguno, y sus
+lecciones del EFE redescubrieron reglas que la rúbrica ya tiene, como la F3
+que se lee por la zona o GK-FALLA-ACTIVA declarativa). Cargalos con la
+herramienta `Skill`, no con `cat` ni `grep` sobre su SKILL.md, cuando
+quieras antes de escribir la autopsia. Si alguno no carga, no hagas el
+POST: terminá con «skills: falta <cuál>» y la corrida te relanza.
+
 **Salvo EFE-EMPATE-TECNICO «declarado y cumplido»** (17/11/2026, decisión del
 usuario del 10/11 atada a la medición A6, `backend/medir_brecha_efe.py`): NO
 escribas una lección por un empate técnico de formación que el partido
@@ -125,4 +133,6 @@ Con «prensa: no», NO busques en internet.
 `seleccion`: `ciega` si el partido salió de la agenda; `modoEvaluacion`:
 `PRE` si terminó. Con duda entre ciega y post_resultado, es post_resultado.
 `POST $B/analisis/cowork/{id}/veredicto` y leé `rechazos`. Respuesta final:
-marcador, veredicto por lado y la lista de lecciones (skill · regla).
+marcador, veredicto por lado, la lista de lecciones (skill · regla) y, en
+su propia línea, `skills: TDE, EFE, DTP` con los que de verdad cargaste
+con `Skill`.
