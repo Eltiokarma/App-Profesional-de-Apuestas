@@ -185,6 +185,14 @@ compara.
      causa y dónde está decidida, para que la corrida no lo vuelva a abrir.
    - Las clases de `docs/FALLAS.md` sin guardia en código: una por pasada.
    Cada prevención va en su PR, con la misma batería y el mismo merge.
+   **Cuándo se salta** (08/12/2026, usuario, ahorro de tokens): la del
+   mediodía y la de la tarde se saltan el 7-bis si la pasada empezó con la
+   cola en cero, no entró ninguna incidencia desde la pasada anterior y
+   `git log origin/main --since=<hora de la pasada anterior>` sale vacío: la
+   prevención mira las causas y el código, y si nada de eso cambió daría lo
+   mismo que la anterior. Decilo en una línea («prevención: nada cambió desde
+   las HH:MM»). La de la noche la corre siempre, así que hay prevención
+   todos los días.
 8. Respuesta final, cuatro líneas: **la cola** (abiertas al empezar → al
    terminar, y cuántas entraron desde la pasada anterior); grupos e
    incidencias resueltas (con PR y si ya están en producción); derivadas

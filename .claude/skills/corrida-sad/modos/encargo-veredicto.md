@@ -20,15 +20,46 @@ ni `entrada`: si de verdad necesitás uno, está en `GET $B/analisis/cowork/{id}
 Donde el prompt o este encargo dicen «leé el parte», «la ficha» u
 `objetivo`, leelos del expediente.
 
+**Leelo en DOS pasos, no en diez** (08/12/2026, ahorro de tokens: cada
+llamada relee todo lo que ya cargaste, y el veredicto medido usó diez para
+recorrer el expediente). Paso 1: un solo comando que baje el expediente a
+`<scratchpad>/{id}/exp.json` e imprima, en este orden, `nota`, `objetivo`
+entero, el `parte` entero salvo `documentos` (con `tde` y `dtp` completos,
+bloques incluidos) y la `ficha` sin `local.jugadores`, `visitante.jugadores`
+ni `tactica.alineaciones`. Paso 2, solo si la autopsia lo pide: lo que
+quedó afuera (un jugador, una alineación, un documento), con un `python3`
+sobre el mismo archivo. No se lee menos: se lee lo mismo en menos vueltas.
+
 La autopsia es POR SKILL, no por el 1X2: cargá
 `anthropic-skills:teorema-del-echado`, `anthropic-skills:efe-clasificador`
 y `anthropic-skills:diagnostico-tactico` y seguí su procedimiento de
-cierre de caso (en el TDE, «Cómo se cierra un caso» de CALIBRACION; en el
-DTP, la autopsia de goles con responsables y MECANISMO-ABIERTO). Cada
+cierre de caso (en el DTP, la autopsia de goles con responsables y
+MECANISMO-ABIERTO; «Cómo se cierra un caso» de CALIBRACION del TDE llena
+columnas del `registro.csv` que el veredicto no tiene: no hace falta). Cada
 hallazgo que toca una regla es UNA lección con `skill` y `reglaTocada`: la
 primera en `leccion`, las demás en `otrasLecciones` (hasta 6). Una
 confirmación de una regla también es lección («disciplina 44 declarada y
 cumplida»): es lo que cuenta casos a favor.
+
+**Antes de la primera lección del EFE, leé dos secciones de su rúbrica**
+(08/12/2026, prueba A/B a ciegas sobre tres partidos: sin ellas, 4 de 12
+lecciones leían mal la alerta y 1 redescubría una regla; con ellas, 0 de
+10, por 0,13 USD más por veredicto). En la rúbrica vigente que nombra el
+SKILL.md del EFE (`references/rubrica-efe-v*.md`, en la carpeta del
+skill): «## ALERTAS AUTOMÁTICAS» hasta «## DIAGNÓSTICO NARRATIVO» y
+«### F3» hasta «### F4», enteras. Juzgá cada alerta del EFE del parte por
+lo que esas secciones dicen que anuncia: una regla que el caso cumple es
+confirmación, no hallazgo nuevo ni contraejemplo (el COLAPSO con el D3 ❌
+que abrió el marcador queda sin probar; EJE-DEBUTANTE anuncia volumen
+concedido, no la jugada del gol; una F3 cubierta es solo confianza en la K).
+
+**Sin los tres skills cargados no hay POST** (08/12/2026: anoche 6 de 45
+veredictos se escribieron sin cargar alguno, uno sin ninguno, y sus
+lecciones del EFE redescubrieron reglas que la rúbrica ya tiene, como la F3
+que se lee por la zona o GK-FALLA-ACTIVA declarativa). Cargalos con la
+herramienta `Skill`, no con `cat` ni `grep` sobre su SKILL.md, cuando
+quieras antes de escribir la autopsia. Si alguno no carga, no hagas el
+POST: terminá con «skills: falta <cuál>» y la corrida te relanza.
 
 **Salvo EFE-EMPATE-TECNICO «declarado y cumplido»** (17/11/2026, decisión del
 usuario del 10/11 atada a la medición A6, `backend/medir_brecha_efe.py`): NO
@@ -115,4 +146,6 @@ Con «prensa: no», NO busques en internet.
 `seleccion`: `ciega` si el partido salió de la agenda; `modoEvaluacion`:
 `PRE` si terminó. Con duda entre ciega y post_resultado, es post_resultado.
 `POST $B/analisis/cowork/{id}/veredicto` y leé `rechazos`. Respuesta final:
-marcador, veredicto por lado y la lista de lecciones (skill · regla).
+marcador, veredicto por lado, la lista de lecciones (skill · regla) y, en
+su propia línea, `skills: TDE, EFE, DTP` con los que de verdad cargaste
+con `Skill`.

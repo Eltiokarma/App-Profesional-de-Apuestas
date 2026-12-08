@@ -1693,6 +1693,69 @@ conversación se pierde en la siguiente.
    EFE y del TDE calculados, extractos de los skills para el veredicto,
    saltar la búsqueda del DT.
 
+48. **Qué gastan las rutinas, medido** (08/12/2026, usuario: «ahorrar tokens es
+   el objetivo»; el 7 % de la semana se fue en una noche). Desde el reinicio
+   del límite (08/12, 01:00 UTC), a precio de lista: veredictos 139 USD (45
+   veredictos y 22 historias, 67 subagentes), rehacer ~20 (sesión fija de
+   740 mil tokens: el 06 y 07/12 el límite frenó también la rotación; ya
+   rotada, el disparo vacío bajó de 0,47 a 0,08 USD) y mantenimiento ~4-7.
+   - **Las rutinas corren en Opus 5.5, nunca en Fable 5.2** (usuario,
+     08/12): Fable cuesta el doble (8/40 contra 4/20 por millón; la caché
+     igual). La rotación crea las sesiones con `claude-opus-5-5` y las cuatro
+     vigentes lo tienen (comprobado el 08/12). Cambiar el modelo de ESTA
+     conversación no toca las rutinas.
+   - **Dónde se van los 139 USD**: escribir caché 44 % (cada subagente carga
+     lo suyo por primera vez: 67 × ~177 mil tokens), releerla 38 %, texto
+     generado 17 %. El orquestador pesa poco: lo caro es lo que carga cada
+     subagente.
+   - **Qué carga un subagente de veredicto** (medido sobre 1557500,
+     Chelsea–Liverpool, tokens ≈ caracteres / 3,3): los tres skills ~105 mil
+     (TDE 114 KB + CALIBRACION 37, rúbrica EFE 88 + 10, DTP 88), el
+     expediente-veredicto ~60 mil (196 KB: `ficha.*.jugadores` 35 KB,
+     `lecturaSad.reventonCalculado` 23 KB, `dtp.bloques` 26, `tde.bloques`
+     20) y el sistema ~20 mil. Uno de historia ~120 mil (escribidor 104 KB,
+     el parte ENTERO 161 KB, ficha 42, historia 20). Uno de partes ~200 mil
+     (punto 47) y ~230 mil con especialista (más el escribidor).
+   - **Dónde está el peso dentro de los skills**: en el TDE, «Disciplina» son
+     84 de 114 KB; en el DTP, «MÓDULOS» 80 de 88; en la rúbrica del EFE, el
+     bloque F 34 y las alertas 21 de 88. Mucho es caso y fecha de cada regla
+     (54, 97 y 86 marcas de versión), no la regla.
+   - **Un veredicto medido paso a paso** (08/12, 1505581 con prensa, sin el
+     POST): 24 llamadas, 2,16 USD en frío (1,9 dentro de la rutina, donde las
+     ~52 mil fichas de sistema y herramientas ya se comparten entre
+     subagentes; las otras ~23 mil se escriben en cada uno). Escribir caché
+     1,23 (los skills ~0,45, el expediente ~0,30), releer 0,64, salida 0,29.
+     El expediente ya se lee por partes con python (diez llamadas). Los
+     skills se cargan AL FINAL (pasos 18-20), así que casi no se releen:
+     ponerlos en el prompt de base de un subagente fijo costaría lo mismo
+     (se ahorra la escritura, se paga la relectura en cada paso). No leyó
+     `rubrica-efe` ni `CALIBRACION` del TDE (a mirar: el encargo nombra «Cómo
+     se cierra un caso»).
+   - Opciones a decidir (usuario): extracto de cierre de cada skill para el
+     veredicto; expediente-veredicto sin `jugadores` ni `reventonCalculado`;
+     historias en Sonnet 5.5 (prueba A/B de 5 antes); paso 0 barato del
+     mantenimiento; rehacer cada 15 min en vez de 10.
+   - **Aplicado el 08/12 (usuario): B, D y dos arreglos del veredicto.**
+     B: el expediente en dos pasos. D: la prevención del mediodía y de la
+     tarde se salta si nada cambió. Además, medido en la corrida del
+     07-08/12 (los 45 subagentes, evento por evento): 6 de 45 no cargaron
+     los tres skills (uno ninguno) y sus lecciones del EFE redescubrieron
+     reglas (F3 por zona, GK-FALLA-ACTIVA declarativa) → sin los tres
+     skills no hay POST y la corrida relanza una vez. Ninguno leyó la
+     rúbrica del EFE (3 con un `grep`); 22 abrieron «Cómo se cierra un
+     caso» del TDE, que llena columnas del `registro.csv` que el veredicto
+     no tiene → el encargo ya no la pide. Prueba A/B a ciegas (Barcelona–
+     Celta, Napoli–Lecce, Monaco–Angers, sin POST, un evaluador sin saber
+     el origen): sin la rúbrica, 5 de 12 lecciones del EFE correctas, 4 con
+     la alerta mal leída (COLAPSO con el D3 ❌ que abrió, EJE-DEBUTANTE
+     leída como vía, F3 cubierta juzgada por volumen, D3 🔶 por ❌) y 1
+     redescubrimiento; leyendo «ALERTAS AUTOMÁTICAS» y «F3», 9 de 10
+     correctas y ninguna mal leída; mejor en los 3 partidos; 2,30 contra
+     2,17 USD por veredicto. N = 3 y una corrida por brazo: es tendencia,
+     no certeza; lo omitieron las dos versiones (COLAPSO sin probar de
+     Lecce, las T.54). A mirar en una semana: lecciones del EFE con
+     «contraejemplo» o «no se cumplió» contra la rúbrica.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
