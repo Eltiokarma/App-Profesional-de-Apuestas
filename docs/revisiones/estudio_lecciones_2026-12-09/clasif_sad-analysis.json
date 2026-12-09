@@ -1,0 +1,2252 @@
+[
+{
+"clave": "1584466:a:6",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "La diferencia de nivel con reserva (amistosos, fiabilidadMu baja) no sostuvo «sigue» en el extremo; medir el hecho «nivel» solo."
+},
+{
+"clave": "1584469:b:4",
+"regla": "marcador: gol del débil (volumen cruzado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El marcador a cero del débil que persigue y remata no se sostiene; el falsador lo cazó."
+},
+{
+"clave": "1584469:b:5",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584472:a:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Riesgo respetado; el corte fue a cero, no al otro signo."
+},
+{
+"clave": "1584472:b:5",
+"regla": "DIV-MOTOR-MERCADO",
+"clase": "regla_fallo",
+"propuesta_corta": "Caso suelto: siguió al mercado y el partido quedó del lado del motor; se cuenta en la serie."
+},
+{
+"clave": "1593360:a:4",
+"regla": "DIV-MOTOR-MERCADO",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593360:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639838:a:3",
+"regla": "espina contra la tarjeta con un hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639838:a:4",
+"regla": "marcador: rama del rival que persigue (SOB del TDE)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama que el TDE escribe (rival que persigue) va nombrada en el marcador, como la goleada."
+},
+{
+"clave": "1645542:a:6",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos perfiles DC alineados como hecho para cero contra la tarjeta: la visita ganó."
+},
+{
+"clave": "1645542:b:5",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_fallo",
+"propuesta_corta": "Mismo partido: el perfil «la visita no gana» falló; el cero no se dio."
+},
+{
+"clave": "1645543:a:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1646939:a:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647579:a",
+"regla": "6-E copa nacional",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647579:a:2",
+"regla": "6-E copa nacional",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647580:a:3",
+"regla": "6-E copa nacional",
+"clase": "regla_fallo",
+"propuesta_corta": "La diferencia de categoría no decide la espina sin el once del grande (rotación de copa)."
+},
+{
+"clave": "1647580:a:4",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647580:b:3",
+"regla": "racha propia del favorito como sostén",
+"clase": "mal_aplicada",
+"propuesta_corta": "«5 sin perder fuera» es racha del favorito (prohibición v4.7) y con rotación de copa no viaja."
+},
+{
+"clave": "1647581:a:6",
+"regla": "6-E copa nacional",
+"clase": "regla_fallo",
+"propuesta_corta": "Categoría sola contra tarjeta fuerte en copa falló (pesó la roja del 35')."
+},
+{
+"clave": "1647581:b:3",
+"regla": "6-E copa nacional",
+"clase": "regla_fallo",
+"propuesta_corta": "Categoría + T.54 contra tarjeta fuerte en copa falló."
+},
+{
+"clave": "1647586:a:2",
+"regla": "descarte",
+"clase": "regla_fallo",
+"propuesta_corta": "Un descarte no puede apoyarse en el hecho que el falsador nombra como su refutación; falta en el texto."
+},
+{
+"clave": "1647586:b:5",
+"regla": "ESCALA-LIGAS: riesgo con confianza bajada (1.7 c)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con ESCALA-LIGAS el riesgo que nace del nivel del rival de otra base no se lee como corte."
+},
+{
+"clave": "1647587:a:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647591:a:7",
+"regla": "marcador: rama de goleada atada al minuto",
+"clase": "regla_fallo",
+"propuesta_corta": "La goleada la decidió la vida útil del bloque, no el minuto del primer gol."
+},
+{
+"clave": "1647593:a:2",
+"regla": "espina cero por premio al empate de la llave",
+"clase": "regla_fallo",
+"propuesta_corta": "El formato de partido único solo no fabricó el empate; la burbuja siguió."
+},
+{
+"clave": "1649564:b:7",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Racha de un partido con riesgo alto/muy alto en los dos lados: siguieron las dos."
+},
+{
+"clave": "1649566:a:4",
+"regla": "hecho que depende del once (rehacer)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El argumento condicional al once (arquero en duda) se rehace con la hoja; no habilita a seguir al motor."
+},
+{
+"clave": "1649566:b:3",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo alto de racha de un partido en los dos lados: el corte leído en los dos falló."
+},
+{
+"clave": "1650174:a:2",
+"regla": "falsador",
+"clase": "mal_aplicada",
+"propuesta_corta": "El falsador (1X2) del favorito incluye «no rompe el bloque/no marca» cuando la matriz da el 0-0."
+},
+{
+"clave": "1650174:a:3",
+"regla": "perfiles DC alineados: «la visita no gana»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650174:b:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650174:b:5",
+"regla": "espina: signo del corte (cero vs otro signo)",
+"clase": "regla_fallo",
+"propuesta_corta": "Fue a cero, no al otro signo que leyeron los skills."
+},
+{
+"clave": "1492460:b:6",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492466:a:6",
+"regla": "falsador",
+"clase": "mal_aplicada",
+"propuesta_corta": "El falsador (1X2) por lista cerrada de nombres sonó con el pronóstico acertado; va por vía o rol."
+},
+{
+"clave": "1505566:a:5",
+"regla": "descarte",
+"clase": "mal_aplicada",
+"propuesta_corta": "La conveniencia de tabla no sostiene descartar el empate; el descarte pide un hecho."
+},
+{
+"clave": "1505567:b:4",
+"regla": "falsador",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el once sin capturar, el falsador nombra la vía (gol del 9), no el rol banco/titular."
+},
+{
+"clave": "1549561:a:4",
+"regla": "hecho de la hoja oficial (1.6 i)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La hoja capturada ya confirmaba las bajas; la espina no las leyó."
+},
+{
+"clave": "1549562:a:6",
+"regla": "marcador: rama de goleada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550197:b:6",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "mal_aplicada",
+"propuesta_corta": "Espina contra el 1X2 solo con tarjeta débil, sin skills ni hecho: va con guía pronóstico."
+},
+{
+"clave": "1550199:a:5",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "Diferencia de nivel 1,42 no sostuvo «sigue» cerca del extremo; cortó a cero."
+},
+{
+"clave": "1550199:b:5",
+"regla": "DT nuevo como hecho contra la tarjeta",
+"clase": "no_dice",
+"propuesta_corta": "Caso suelto a anotar; no permite juzgar la regla."
+},
+{
+"clave": "1550201:b:7",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1551044:a:5",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "Nivel con reserva por amistosos y motor parejo no sostuvo «sigue» cerca del extremo."
+},
+{
+"clave": "1551044:b:5",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con F3 en la zona, los skills se leen en su versión degradada, no en el porcentaje base."
+},
+{
+"clave": "1551045:b:4",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552225:b:6",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552227:a",
+"regla": "DESCONFIAR",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552821:a:7",
+"regla": "marcador fuera del acotado por un once sin confirmar",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con ONCE-INCIERTO un titular sin confirmar no saca el marcador del acotado."
+},
+{
+"clave": "1552821:b:6",
+"regla": "descarte",
+"clase": "regla_fallo",
+"propuesta_corta": "Con dos burbujas de un partido en riesgo alto, el empate descartado por número fue la salida; medir."
+},
+{
+"clave": "1552822:b:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552825:a:6",
+"regla": "marcador: rama de goleada atada al minuto",
+"clase": "regla_fallo",
+"propuesta_corta": "La goleada llegó por el régimen del rival que persigue (TDE), no por el minuto."
+},
+{
+"clave": "1552825:a:7",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557472:b:5",
+"regla": "FAMILIA-RECORD",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Aclarar FAMILIA-RECORD del rival frente a la prohibición v4.7 (récords del rival no son motivo)."
+},
+{
+"clave": "1558680:b:5",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558687:b:5",
+"regla": "fiabilidadMu: seguir al mercado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558687:b:6",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570455:b:7",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570456:b:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570456:b:5",
+"regla": "marcador: margen apretado (v4.7)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con una sola condición la regla pide nombrar la celda de un gol como salida, no declararla."
+},
+{
+"clave": "1570458:a:7",
+"regla": "marcador con FAMILIA-RECORD",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con familia de goles en récord y sin causa, el marcador no apuesta al corte."
+},
+{
+"clave": "1570458:b:5",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570459:b",
+"regla": "DESCONFIAR",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570459:b:2",
+"regla": "espina contra la tarjeta con un hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "Un récord de la defensa rival es burbuja del rival (prohibición v4.7), no hecho contra la tarjeta."
+},
+{
+"clave": "1570459:b:3",
+"regla": "falsador",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575224:a:5",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_fallo",
+"propuesta_corta": "En el mercado no es «cargar»; el freno no elige lado (medido 49/53 %). Caso a la tasa."
+},
+{
+"clave": "1584471:b:6",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584473:a:6",
+"regla": "marcador: gol del débil (volumen cruzado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El gol del débil por la vía que el propio falsador nombraba no se niega en el marcador."
+},
+{
+"clave": "1593362:b:6",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593362:b:7",
+"regla": "marcador: rama de goleada atada al minuto",
+"clase": "regla_fallo",
+"propuesta_corta": "La goleada llegó en un partido abierto por los goles del rival, sin gol temprano."
+},
+{
+"clave": "1593363:a:5",
+"regla": "espina contra la tarjeta con un hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593364:a:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593364:b:5",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo muy alto y tarjeta débil: el corte leído contra el propio 1X2 falló."
+},
+{
+"clave": "1632067:a:4",
+"regla": "espina extremo: corte o cero por prudencia, sin hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "Cerca del extremo no se va a cero por prudencia (regla g)."
+},
+{
+"clave": "1639807:b:7",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_fallo",
+"propuesta_corta": "Perfiles DC alineados como hecho para cero contra la tarjeta: la visita ganó."
+},
+{
+"clave": "1639837:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645545:b:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645546:a:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645547:b:4",
+"regla": "falsador",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El acotado dejó fuera el 0-3 del banco del favorito (Bolivia, contra la viñeta Sudamérica)."
+},
+{
+"clave": "1646938:b:4",
+"regla": "hecho de la lista (i) sin confirmar",
+"clase": "mal_aplicada",
+"propuesta_corta": "El descanso corto sin la hoja que confirme rotación no es hecho contra la tarjeta."
+},
+{
+"clave": "1646938:b:5",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El 1X2 apostó a que la racha en riesgo alto seguía."
+},
+{
+"clave": "1647584:a",
+"regla": "marcador con FAMILIA-RECORD",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con FAMILIA-RECORD el marcador y el falsador no se apoyan en que la familia siga."
+},
+{
+"clave": "1647584:a:2",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647584:b",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647584:b:2",
+"regla": "marcador dentro del acotado",
+"clase": "regla_fallo",
+"propuesta_corta": "Con ESCALA-LIGAS y nivel por defecto del rival, el intervalo del grande no acota."
+},
+{
+"clave": "1647585:b:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647588:a:3",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647588:b:3",
+"regla": "6-E copa nacional",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647589:a",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647589:b",
+"regla": "guía pronóstico (riesgo sin base)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647590:a",
+"regla": "6-E copa nacional",
+"clase": "regla_fallo",
+"propuesta_corta": "Contraejemplo de 6-E.1: ganó el local que daba el motor. Un caso, se cuenta."
+},
+{
+"clave": "1647590:a:2",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Con tarjeta «sigue» en el extremo, el corte que manda (g) no llegó."
+},
+{
+"clave": "1647590:b:3",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Cerca del extremo con T.54 y escala, el corte contra la tarjeta no llegó."
+},
+{
+"clave": "1647592:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647594:a",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647594:a:2",
+"regla": "marcador: gol del débil (volumen cruzado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con diferencia de categoría el gol del chico no sale de la vulnerabilidad del grande (6-E.4)."
+},
+{
+"clave": "1647594:b:2",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1649569:a:6",
+"regla": "espina cero por premio al empate de la llave",
+"clase": "regla_fallo",
+"propuesta_corta": "Que el empate le sirva al rival dice qué quiere, no qué puede; River ganó."
+},
+{
+"clave": "1551046:a:5",
+"regla": "espina: signo del corte (cero vs otro signo)",
+"clase": "regla_fallo",
+"propuesta_corta": "En el extremo sin hecho fue a cero; la frecuencia propia del equipo no es hecho (regla a): medir."
+},
+{
+"clave": "1492472:a:6",
+"regla": "hecho del once oficial (rehacer)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El once alternativo ya publicado era el hecho; el 1X2 no se rehízo."
+},
+{
+"clave": "1492472:b:6",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_fallo",
+"propuesta_corta": "El riesgo es tasa; el once alternativo del día no lo ve."
+},
+{
+"clave": "1635611:b:6",
+"regla": "espina: signo del corte (cero vs otro signo)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo muy alto: cortó a cero, no al otro signo."
+},
+{
+"clave": "1635649:a:5",
+"regla": "regla e: K de condición en extremo, guía total",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635649:b:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635663:a:7",
+"regla": "FAMILIA-RECORD",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635667:a:7",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Tarjeta fuerte y riesgo bajo cerca del extremo: (g) no dice qué hacer; aclarar el choque con el paso 1."
+},
+{
+"clave": "1635715:a:7",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635715:b:7",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635731:b:3",
+"regla": "1X2: el número del mercado (6-B)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635625:a:4",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Racha de un partido con riesgo alto: el corte sin hecho no llegó."
+},
+{
+"clave": "1635625:b:5",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Mismo partido, el otro lado: la racha siguió."
+},
+{
+"clave": "1635642:b:6",
+"regla": "ESCALA-LIGAS: riesgo con confianza bajada (1.7 c)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con ESCALA-LIGAS el riesgo cruza bases: no basta para poner la espina contra el elegido."
+},
+{
+"clave": "1635673:a:6",
+"regla": "entrar (6-F)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Una baja del medio con heredero es F3/bajas, que no es motivo (v4.7, 6-F): «dudo» sin base."
+},
+{
+"clave": "1635703:a:7",
+"regla": "entrar (6-F)",
+"clase": "regla_fallo",
+"propuesta_corta": "6-F prohíbe repetir alertas de la app como motivo; la lección pide nombrarlas. Contradicción a resolver."
+},
+{
+"clave": "1635718:a:7",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:b:6",
+"regla": "1X2: el número del mercado (6-B)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:b:7",
+"regla": "marcador dentro del acotado",
+"clase": "regla_fallo",
+"propuesta_corta": "Con ESCALA y ventana poco fiable el acotado no cubre al grande; salir hacia arriba fue correcto."
+},
+{
+"clave": "1635724:a:6",
+"regla": "marcador: gol del débil (volumen cruzado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con F3 ATK en rojo el gol del débil no se da de cortesía."
+},
+{
+"clave": "1635735:b:7",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "Nivel + suspendido no sostuvo «sigue» con la condición cerca del extremo: cortó a cero."
+},
+{
+"clave": "1650231:a",
+"regla": "DESCONFIAR",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650231:a:2",
+"regla": "descarte",
+"clase": "mal_aplicada",
+"propuesta_corta": "En la vuelta con el rival +2, el empate tiene premio: es hecho para el empate, no para descartarlo."
+},
+{
+"clave": "1650231:b:3",
+"regla": "espina cero por premio al empate de la llave",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el empate sirviéndole al de más nivel, el hecho de la llave pedía leer cero, no victoria."
+},
+{
+"clave": "1650515:b:5",
+"regla": "FAMILIA-RECORD",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1649565:a:6",
+"regla": "FAMILIA-RECORD",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650516:b:7",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Cumplida con reserva: el corte lo ordenó una roja."
+},
+{
+"clave": "1651505:b:6",
+"regla": "marcador con FAMILIA-RECORD",
+"clase": "mal_aplicada",
+"propuesta_corta": "El marcador no se apoya en que siga una familia de gol en récord."
+},
+{
+"clave": "1492475:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492475:b:6",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "regla_fallo",
+"propuesta_corta": "Las bajas de la zona no cortaron la racha; el arquero sostuvo."
+},
+{
+"clave": "1550216:a",
+"regla": "descarte",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Ninguno tiene el 0-0 como plan» es intención, no hecho; terminó 0-0."
+},
+{
+"clave": "1550216:b:2",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "Segundo caso Bologna: el nivel (1,36) no sostuvo «sigue» en el extremo; cortó a cero."
+},
+{
+"clave": "1552238:a:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La duda acertó; el motivo escrito no fue el mecanismo."
+},
+{
+"clave": "1552238:a:5",
+"regla": "falsador",
+"clase": "mal_aplicada",
+"propuesta_corta": "Falsador por intérpretes dejó fuera el error propio en la salida; cerrar con una línea por vía."
+},
+{
+"clave": "1552830:a:5",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Cerca del extremo con tarjeta débil, el corte que (g) manda no llegó."
+},
+{
+"clave": "1552830:b",
+"regla": "1X2: el número del mercado (6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Motor y ciego del mismo lado acertaron; el mercado no. Un caso, a la serie."
+},
+{
+"clave": "1552830:b:2",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "rival.aFavor no sostuvo «sigue» con riesgo alto cerca del extremo."
+},
+{
+"clave": "1557485:a:5",
+"regla": "marcador dentro del acotado",
+"clase": "regla_fallo",
+"propuesta_corta": "Con volumen cruzado alto en los dos lados el acotado bajo fue la lectura débil (3-2)."
+},
+{
+"clave": "1557485:b:5",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo muy alto, tarjeta débil al corte contra el elegido: la racha siguió."
+},
+{
+"clave": "1570468:a:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:b",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "El riesgo avisa no apostar a favor; el corte leído no llegó."
+},
+{
+"clave": "1575237:b:5",
+"regla": "DESCONFIAR",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:b:6",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Racha de un partido con riesgo muy alto: siguió; el «genera poco» era de un partido."
+},
+{
+"clave": "1584475:a:6",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Cerca del extremo con riesgo muy alto: el corte no llegó."
+},
+{
+"clave": "1584475:b:5",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_fallo",
+"propuesta_corta": "Perfiles DC alineados como hecho para cero contra la tarjeta: ganó la visita."
+},
+{
+"clave": "1584482:a:6",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo muy alto por rival fuerte: la racha siguió; a la tasa."
+},
+{
+"clave": "1584482:b:6",
+"regla": "1X2: el número del mercado (6-B)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632072:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639839:a:3",
+"regla": "espina contra la tarjeta con un hecho",
+"clase": "regla_fallo",
+"propuesta_corta": "Baja de un carrilero rival + perfiles DC no sostuvieron «sigue» con riesgo alto."
+},
+{
+"clave": "1639839:b:3",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_fallo",
+"propuesta_corta": "Perfil DC de temporada no fue hecho para cero; ganó la visita."
+},
+{
+"clave": "1645550:a:5",
+"regla": "espina contra la tarjeta con un hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:b",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_fallo",
+"propuesta_corta": "Cero por perfiles DC contra riesgo alto: la racha siguió."
+},
+{
+"clave": "1650250:a:4",
+"regla": "espina cero por premio al empate de la llave",
+"clase": "regla_fallo",
+"propuesta_corta": "El premio al empate del local no lo frenó: ganó."
+},
+{
+"clave": "1651151:b:5",
+"regla": "espina cero por dos perfiles DC alineados",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Las dos espinas de un cruce con perfiles alineados se leen a la misma salida."
+},
+{
+"clave": "1651250:b:7",
+"regla": "DESCONFIAR",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651502:a:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651502:a:5",
+"regla": "perfil DC de un lado no es hecho (ciego)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651502:b:6",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651504:a:2",
+"regla": "espina cero por premio al empate de la llave",
+"clase": "regla_fallo",
+"propuesta_corta": "El hecho de la llave mueve al que administra, no al que persigue."
+},
+{
+"clave": "1550211:b:7",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552234:a:5",
+"regla": "descarte",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Goles en los dos arcos» no descarta el empate (1-1 era la segunda celda)."
+},
+{
+"clave": "1552236:a:7",
+"regla": "entrar (6-F)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El «dudo» usó xG de todas las sedes; el volumen es el de la condición."
+},
+{
+"clave": "1552831:a:4",
+"regla": "espinas de los dos lados coherentes",
+"clase": "regla_fallo",
+"propuesta_corta": "Falta en el texto: cruzar las dos espinas antes de sellar (dos «positiva» en un partido)."
+},
+{
+"clave": "1552832:a:4",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "mal_aplicada",
+"propuesta_corta": "E en 0, R-KT.2 y F3 dicen cuánto creerle a la K, no hacia dónde va (regla c)."
+},
+{
+"clave": "1552832:b:6",
+"regla": "DESCONFIAR",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557482:b:6",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El elegido apostó a que la racha en riesgo alto del rival seguía; el empate cortó las dos."
+},
+{
+"clave": "1557484:a:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558690:a:4",
+"regla": "espina contra la tarjeta con un hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558690:b",
+"regla": "espina extremo: corte o cero por prudencia, sin hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "Leyó el corte por la franja, sin hecho, e ignoró la baja propia que empujaba a que siguiera."
+},
+{
+"clave": "1558691:a:7",
+"regla": "falsador",
+"clase": "mal_aplicada",
+"propuesta_corta": "El falsador (1X2) del favorito incluye «si no marca»; el 0-0 no tenía línea."
+},
+{
+"clave": "1558691:b:4",
+"regla": "espina: signo del corte (cero vs otro signo)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo muy alto: cortó a cero, no a la derrota que leía la espina."
+},
+{
+"clave": "1558693:a:6",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Racha de un partido, tarjeta débil al corte: siguió."
+},
+{
+"clave": "1558697:a:5",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Cerca del extremo, los hechos del corte no se pusieron a prueba; la racha siguió."
+},
+{
+"clave": "1558697:b:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570463:a:5",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos tarjetas fuertes concordantes con riesgo bajo fallaron; burbuja de un partido."
+},
+{
+"clave": "1570466:a:4",
+"regla": "marcador: gol del débil (volumen cruzado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Una sequía corta no autoriza el cero del rival (3.5)."
+},
+{
+"clave": "1570469:a:4",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570469:b:4",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570470:a:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570470:a:6",
+"regla": "falsador",
+"clase": "mal_aplicada",
+"propuesta_corta": "El falsador no tomó el error de salida propio, vía escrita en el DTP del rival."
+},
+{
+"clave": "1570470:b:4",
+"regla": "espina: tarjeta débil, deciden los skills",
+"clase": "regla_fallo",
+"propuesta_corta": "Segunda vez (Alavés): los skills viendo al rival superior no cortaron la racha."
+},
+{
+"clave": "1575231:a:5",
+"regla": "descarte",
+"clase": "mal_aplicada",
+"propuesta_corta": "El volumen concedido por los dos predice goles, no descarta el empate."
+},
+{
+"clave": "1575231:a:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575234:a:4",
+"regla": "reventón: riesgo alto/muy alto (no cargar)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575234:b:5",
+"regla": "espina: tarjeta fuerte",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575235:b:6",
+"regla": "espina: signo del corte (cero vs otro signo)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo muy alto: cortó a cero; con el favorito sin rematador el empate no era secundario."
+},
+{
+"clave": "1575236:b:5",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Riesgo alto, sin hecho: el corte de la racha de visita no llegó."
+},
+{
+"clave": "1575545:a:4",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Tarjeta débil, racha de un partido: el corte desde EFE y DTP falló."
+},
+{
+"clave": "1575546:a:4",
+"regla": "marcador con FAMILIA-RECORD",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el elegido en récord de goles, el gol a favor no se da por puesto en el marcador."
+},
+{
+"clave": "1575546:b:5",
+"regla": "espina extremo: «sigue» con diferencia de nivel",
+"clase": "regla_fallo",
+"propuesta_corta": "«Sigue» por diferencia de nivel cerca del extremo: cortó a cero."
+},
+{
+"clave": "1575552:a:4",
+"regla": "espina: corte sin hecho con riesgo alto/extremo (racha siguió)",
+"clase": "regla_fallo",
+"propuesta_corta": "Racha de un partido, tarjeta débil: el corte apoyado en el perfil DC no llegó."
+},
+{
+"clave": "1575552:b:3",
+"regla": "descarte",
+"clase": "mal_aplicada",
+"propuesta_corta": "Una alerta de formación del ganador no sostiene un descarte de margen."
+},
+{
+"clave": "1584480:a:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Diferencia de nivel 1,44 como hecho para «sigue» en el extremo y 1X2 en la casa: la regla (g) funcionó."
+},
+{
+"clave": "1584480:b:4",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584483:a:4",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Contra la tarjeta fuerte con baja confirmada del rival (dos centrales): hecho del partido que funcionó."
+},
+{
+"clave": "1593370:b:5",
+"regla": "espina · dos espinas al otro signo que se excluyen (1.6 g/i, 1.7 a)",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos espinas negativas leídas al otro signo en los dos lados se excluyen; salió el cero. La regla debe impedir dos lecturas incompatibles."
+},
+{
+"clave": "1593372:a:5",
+"regla": "espina · dos espinas al otro signo que se excluyen (1.6 g/i, 1.7 a)",
+"clase": "regla_fallo",
+"propuesta_corta": "Mismo caso: con dos burbujas en riesgo alto, (g)/(i) llevan a dos «cambio» excluyentes; una debe leer cero o declararse."
+},
+{
+"clave": "1593372:b:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632073:b",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "NADA-EN-JUEGO es motivo de entrar, no hecho para descartar: sin rotación confirmada no excluye la victoria (6-D, 1.6 i)."
+},
+{
+"clave": "1639809:b:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Corte por defecto contra riesgo alto falló: la racha siguió."
+},
+{
+"clave": "1639810:a:4",
+"regla": "DIV-MOTOR-MERCADO / delta (6-A)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Antes de escribir «delta sin noticia», cruzar el delta con las dudas que el propio parte cita."
+},
+{
+"clave": "1639810:a:5",
+"regla": "espina · tarjeta fuerte (1.6 paso 1)",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos tarjetas fuertes sobre burbujas de un partido con riesgo bajo fallaron: la racha de un partido es la frágil (1.7 k)."
+},
+{
+"clave": "1639810:b:3",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Seguir a la casa contra motor y ciego acertó; el descarte por volumen («no remata») no excluye un resultado."
+},
+{
+"clave": "1645553:a:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la total en K-CERCA-EXTREMO la espina no sigue por la tarjeta de la condición sin hecho (g, e)."
+},
+{
+"clave": "1645553:b:5",
+"regla": "espina · guía con T.54/ESCALA/extremo de la condición (1.6 e)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Tarjeta débil apoyada en una frecuencia (13 visitas sin ganar) y con DT nuevo: (c) y (e) la excluyen."
+},
+{
+"clave": "1645554:a:6",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:a:7",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Con la espina y el marcador al empate, elegir por un punto sobre el empate es una contradicción a declarar (6-A)."
+},
+{
+"clave": "1651152:b:6",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651632:b:5",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651632:b:6",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con los dos perfiles DC alineados (hecho de la lista a), (g) manda el cero y no el otro signo."
+},
+{
+"clave": "1492470:b:6",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Perfiles DC alineados contra la tarjeta de una racha de un partido en riesgo muy alto: falló. Medir antes de seguir usándolos así."
+},
+{
+"clave": "1492471:b:3",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Mismo patrón: cero por perfiles DC contra la tarjeta (riesgo muy alto, racha de un partido) y ganó la visita."
+},
+{
+"clave": "1492471:b:4",
+"regla": "falsador (6-C)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El falsador por banco sonó tal cual; el banco nombrado frena la carga, no mueve el número (6-C 7)."
+},
+{
+"clave": "1492473:b:6",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492476:b:5",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:a:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:b:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505571:b:5",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Perfiles DC alineados no bastaron para cero; «cerca del extremo» tampoco es hecho para cero (prudencia, g)."
+},
+{
+"clave": "1505575:b:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Espina propia contra el elegido: candidato a «dudo · LECTURA-CONTRA-EL-NUMERO», sin mover el número."
+},
+{
+"clave": "1550207:a:4",
+"regla": "marcador · acotado y rama de goleada (3.5)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550207:b:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550209:a:5",
+"regla": "falsador (6-C)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550209:a:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "imprevisto",
+"propuesta_corta": "Roja al 5': el caso no pone a prueba la espina."
+},
+{
+"clave": "1550213:a",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_fallo",
+"propuesta_corta": "En el récord (EXTREMO + FAMILIA-RECORD) el nivel a favor sostuvo «sigue» y se cortó a cero; a medir con los otros casos de nivel."
+},
+{
+"clave": "1550215:a:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Hecho dependiente del once (bajas a confirmar) desmentido por la hoja: se rehace (g v4.6). No «neutra»: vuelve a la tarjeta o al corte."
+},
+{
+"clave": "1552235:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "insumo",
+"propuesta_corta": "Cambio de DT (interino) que el parte no tenía: cuarentena automática; insumo, no regla."
+},
+{
+"clave": "1552237:a:4",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«No sostienen ventajas» no excluye el empate; el descarte pide un hecho del partido, no una tendencia."
+},
+{
+"clave": "1552237:a:5",
+"regla": "marcador · acotado y rama de goleada (3.5)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Marcador declarado contra el 1X2 publicado sin decir cuál manda (1.6 h v4.5)."
+},
+{
+"clave": "1552239:a:7",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:a:7",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:b:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552829:b:3",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_fallo",
+"propuesta_corta": "DESCONFIAR sonó y el elegido ganó: caso en contra que va a la tasa."
+},
+{
+"clave": "1552833:b:4",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_fallo",
+"propuesta_corta": "Paso 3 falló: bajas del ataque sin contar el recambio. El hecho debe tocar la vía y confirmarlo el once."
+},
+{
+"clave": "1557479:a:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557479:a:7",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Baja del rival que no toca sus vías de gol no alcanza contra la tarjeta: aclarar que el hecho debe tocar la vía."
+},
+{
+"clave": "1557480:a:4",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Nivel hecho con 6 amistosos (fiabilidad media) usado como hecho para «sigue»; salió cero. Nombrar las dos salidas."
+},
+{
+"clave": "1557480:b:4",
+"regla": "espina · tarjeta fuerte (1.6 paso 1)",
+"clase": "regla_fallo",
+"propuesta_corta": "Tarjeta fuerte con riesgo bajo reventó a cero en un clásico; riesgo bajo revienta 1 de 3 (1.7 h)."
+},
+{
+"clave": "1557480:b:5",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Un empate contra el favorito de 54 % no refuta el número del mercado: candidato a medir (ciego vs publicado), no regla."
+},
+{
+"clave": "1558696:a:7",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Los dos reciben» sostiene que marquen los dos, no que no empaten. DESCONFIAR cazó el tropiezo."
+},
+{
+"clave": "1570464:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:b:3",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:b:4",
+"regla": "DIV-MOTOR-MERCADO / delta (6-A)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:b:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La rotación que no sale en la hoja no baja al favorito: rehacer con el once (6-F)."
+},
+{
+"clave": "1570471:a:5",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Un caso contra seguir al mercado con nivel de amistosos; choca con 1570465:b:4. Solo con backtest."
+},
+{
+"clave": "1570472:a",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El récord se sostuvo; una baja (Catena) no alcanzó para cargar el corte."
+},
+{
+"clave": "1575230:b:5",
+"regla": "falsador (6-C)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La cláusula del suplente debe decir «gol o asistencia» para poder comprobarse."
+},
+{
+"clave": "1575232:a:5",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La lectura restringida («Augsburg no gana») falló con la zaga propia rota: la restricción no es segura."
+},
+{
+"clave": "1575232:a:6",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Bajas del rival como hecho contra el riesgo alto no alcanzan si el elegido tiene su zaga rota: pesar las dos listas."
+},
+{
+"clave": "1575232:b:4",
+"regla": "espina · tarjeta fuerte (1.6 paso 1)",
+"clase": "imprevisto",
+"propuesta_corta": "70' con el rival en diez: no refuta la tarjeta."
+},
+{
+"clave": "1575549:a:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_fallo",
+"propuesta_corta": "DESCONFIAR y espina al corte sobre el elegido; ganó: caso en contra, a la tasa."
+},
+{
+"clave": "1584478:a:7",
+"regla": "espina · guía con T.54/ESCALA/extremo de la condición (1.6 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584479:b:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Espina al corte por defecto con el nivel a favor de la racha disponible: siguió. Medir (i) según nivel."
+},
+{
+"clave": "1593366:a:7",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593366:b:7",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593368:b:5",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593371:a:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645555:a:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_fallo",
+"propuesta_corta": "DESCONFIAR sonó y el elegido ganó: caso en contra."
+},
+{
+"clave": "1645555:b:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645556:a:4",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645557:a:5",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645557:b:5",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Cero por perfiles DC contra la tarjeta y el propio 1X2 falló."
+},
+{
+"clave": "1651153:b:4",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651153:b:5",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El hecho (lateral improvisado) dependía del once y la hoja lo desmintió: se rehace (i)."
+},
+{
+"clave": "1651506:a:7",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Descartar el empate que el propio parte nombraba como salida de dos burbujas en riesgo es contradicción (6-B descarte, 1.7 a)."
+},
+{
+"clave": "1651506:b:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651507:a:5",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651628:a:5",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "imprevisto",
+"propuesta_corta": "Récord cortado por dos rojas propias."
+},
+{
+"clave": "1651628:b:3",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Nombrar las dos salidas del corte (i, v4.6) funcionó: salió el cero."
+},
+{
+"clave": "1651630:a:6",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El ciego nombró bajas que el motor no ve y selló con el μ: dos señales contra el número, resueltas en silencio (6-A)."
+},
+{
+"clave": "1651630:b:5",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:a:7",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Subir al favorito a la casa con EXTREMO y DC trampa terminó en empate: a medir, no regla."
+},
+{
+"clave": "1652887:a:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El arquero y una línea de cinco que la API no mostraba cortaron; la alerta (no cargar) se sostuvo."
+},
+{
+"clave": "1570467:a:4",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Nivel 0,87 y una baja como hecho contra riesgo alto en racha de un partido: cero. Medir el nivel como hecho."
+},
+{
+"clave": "1570467:b:3",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575547:a:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575548:a:6",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584476:a:5",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Bajas del rival contra la tarjeta y el riesgo alto: cero, la salida que el propio porqué daba como más frecuente."
+},
+{
+"clave": "1584481:b:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Espina del elegido al corte por defecto (i): siguió."
+},
+{
+"clave": "1639841:a",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Espina contra el elegido cumplida: es motivo LECTURA-CONTRA-EL-NUMERO del entrar, sin mover el 1X2."
+},
+{
+"clave": "1639841:b:4",
+"regla": "espina · dos espinas al otro signo que se excluyen (1.6 g/i, 1.7 a)",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos espinas negativas excluyentes con las dos burbujas en riesgo alto."
+},
+{
+"clave": "1651508:a:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651508:b:4",
+"regla": "riesgo alto · no cargar sobre el mercado (1.7 a)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557491:a:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645558:b:4",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "imprevisto",
+"propuesta_corta": "Roja rival cambió el partido."
+},
+{
+"clave": "1645559:a:5",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Los dos obligados» es contexto (6-D), no hecho que excluya el empate."
+},
+{
+"clave": "1645560:a:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El descarte por perfiles DC falló; el «dudo · ONCE-INCIERTO» acertó."
+},
+{
+"clave": "1645560:b:4",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_fallo",
+"propuesta_corta": "K-CERCA-EXTREMO sin hecho llevado a corte: siguió. La alerta frena la carga; no adelanta el corte."
+},
+{
+"clave": "1648352:a:6",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El «dudo» por volumen de dos partidos no se sostuvo: el volumen no es motivo."
+},
+{
+"clave": "1648352:b:4",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648353:a:5",
+"regla": "riesgo alto · no cargar sobre el mercado (1.7 a)",
+"clase": "mal_aplicada",
+"propuesta_corta": "1X2 del lado de la racha en riesgo alto sobre la casa (62 contra 60,4): prohibido por 1.7 a."
+},
+{
+"clave": "1648356:b:7",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651659:a:4",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Contra otra categoría la K no guía (6-E 3); además el extremo sonó sobre una base de 14 con 10 amistosos."
+},
+{
+"clave": "1651659:b",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Favorito rotado en copa: el «dudo · ONCE-INCIERTO» era la lectura."
+},
+{
+"clave": "1651664:b:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Riesgo y lectura de la tarjeta reescritos (bajo/sigue) cuando la tarjeta daba alto/cambio: se copia, no se reescribe."
+},
+{
+"clave": "1651664:b:7",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651668:b:7",
+"regla": "descarte (6-B)",
+"clase": "otro_skill",
+"propuesta_corta": "TDE: el banco del favorito como vía depende del marcador con que entra (régimen); no es regla de sad."
+},
+{
+"clave": "1651677:b:5",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_fallo",
+"propuesta_corta": "La categoría como hecho para «sigue» con un once de suplentes y la condición cerca del extremo falló."
+},
+{
+"clave": "1557488:a:3",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Baja de dos centrales rivales como hecho para «sigue» en EXTREMO con rival muy fuerte: cero."
+},
+{
+"clave": "1557489:b:5",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Una tendencia del TDE (no cierra ventajas) no es hecho para mover el empate (6-B); un caso, a medir."
+},
+{
+"clave": "1557490:a:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557490:b:6",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557492:b:3",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557494:b:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:a:5",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:a:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_fallo",
+"propuesta_corta": "DESCONFIAR sonó y el elegido ganó: caso en contra."
+},
+{
+"clave": "1648351:a:6",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648354:a:5",
+"regla": "espina · cero por partido único con prórroga (1.6 a, 6-E)",
+"clase": "regla_fallo",
+"propuesta_corta": "El partido único con prórroga no alcanzó para leer cero contra la tarjeta."
+},
+{
+"clave": "1648354:b:7",
+"regla": "espina · cero por partido único con prórroga (1.6 a, 6-E)",
+"clase": "regla_fallo",
+"propuesta_corta": "Mismo partido: el cero por la prórroga falló en el otro lado."
+},
+{
+"clave": "1651156:b",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El descarte negó una vía (segunda línea) que el DTP del parte listaba: el descarte no contradice al DTP."
+},
+{
+"clave": "1651657:a:5",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Riesgo alto en el elegido por la regla de copa marcó el tropiezo: freno de carga, no lado."
+},
+{
+"clave": "1651657:a:6",
+"regla": "espina · cero por partido único con prórroga (1.6 a, 6-E)",
+"clase": "regla_fallo",
+"propuesta_corta": "El formato (partido único) no bastó como hecho para cero ante un visitante de transición."
+},
+{
+"clave": "1651667:a:5",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La restricción no puede descartar el lado que dan las dos espinas: contradicción a declarar."
+},
+{
+"clave": "1651671:a:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651674:b:7",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651678:b",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Descanso corto y rotación como hecho contra riesgo alto, con los dos equipos rotando: falló."
+},
+{
+"clave": "1651680:b:3",
+"regla": "copa · 1X2 del mercado y categoría (6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651682:b:5",
+"regla": "espina · cero por partido único con prórroga (1.6 a, 6-E)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651682:b:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492480:a:6",
+"regla": "espina · dos espinas al otro signo que se excluyen (1.6 g/i, 1.7 a)",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos rachas de un partido enfrentadas leídas al otro signo en los dos lados: salió el cero."
+},
+{
+"clave": "1492484:a:4",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492484:b:4",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492486:b:4",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La necesidad de tabla («persigue desde el 0») es contexto; el plan de bloque del DTP la contradecía."
+},
+{
+"clave": "1492487:b:6",
+"regla": "espina · cero por dos perfiles DC alineados (1.6 a, 6-B)",
+"clase": "regla_fallo",
+"propuesta_corta": "Perfiles DC alineados llevaron el marcador a cero-uno y la visita ganó por tres con 1,19 de nivel más."
+},
+{
+"clave": "1492488:a:5",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La restringida se cumple sola si gana el elegido: medir DESCONFIAR por el resultado del elegido."
+},
+{
+"clave": "1492488:b:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_fallo",
+"propuesta_corta": "La racha cerca del extremo siguió (0-4): la alerta frena la carga, no pronostica el corte."
+},
+{
+"clave": "1492489:b:4",
+"regla": "espina · guía con T.54/ESCALA/extremo de la condición (1.6 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632079:a:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Corte por la tarjeta débil contra una burbuja en su récord: el récord se sostuvo (choca con 1.7 d)."
+},
+{
+"clave": "1632079:b:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645563:b:6",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "imprevisto",
+"propuesta_corta": "Récord cortado por un penal al 90+8."
+},
+{
+"clave": "1645564:b:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Con FAMILIA-RECORD la tarjeta débil sola no debería llevar la espina al corte: (g) choca con (d)."
+},
+{
+"clave": "1651158:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651661:a:7",
+"regla": "riesgo alto · no cargar sobre el mercado (1.7 a)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552250:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552844:a:6",
+"regla": "marcador · acotado y rama de goleada (3.5)",
+"clase": "imprevisto",
+"propuesta_corta": "La rama de goleada se frenó por un expulsado del favorito; la rama podría nombrar la cuenta de jugadores."
+},
+{
+"clave": "1570473:a:5",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Tercera vez con el Alavés: nivel a favor como hecho para «sigue» cerca del extremo con tarjeta débil, y cero."
+},
+{
+"clave": "1584488:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632076:a:7",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653453:b:4",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505580:b:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro descarte débil del empate que fue el resultado."
+},
+{
+"clave": "1505581:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550224:a:6",
+"regla": "espina · tarjeta fuerte (1.6 paso 1)",
+"clase": "regla_fallo",
+"propuesta_corta": "Tarjeta fuerte de una racha de un partido hecha en otra sede: se cortó. Medir tarjeta fuerte en rachas de un partido."
+},
+{
+"clave": "1550225:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552248:a",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«No hay un hecho que lo empuje» no excluye el empate: es razón para no moverlo, no para descartarlo."
+},
+{
+"clave": "1552251:b:4",
+"regla": "DIV-MOTOR-MERCADO / delta (6-A)",
+"clase": "regla_fallo",
+"propuesta_corta": "Favorito de 78 % perdió con DIV: un caso contra el 29 de 30 de la prohibición; sumar a la serie."
+},
+{
+"clave": "1552251:b:5",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552837:a:5",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552837:a:6",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Nivel 0,72 y bajas del rival contra riesgo alto en racha de un partido: se cumplió la tarjeta."
+},
+{
+"clave": "1552837:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552838:a:6",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552841:a:5",
+"regla": "falsador (6-C)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La cláusula (1X2) no cubrió el empate sin gol del rival (0-0 por conversión y arquero), vía que el 6-C 5 pide."
+},
+{
+"clave": "1552841:b:4",
+"regla": "espina · dos espinas al otro signo que se excluyen (1.6 g/i, 1.7 a)",
+"clase": "regla_fallo",
+"propuesta_corta": "Dos burbujas en riesgo muy alto leídas al otro signo en los dos lados; salió el cero."
+},
+{
+"clave": "1552843:a",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557497:a:6",
+"regla": "falsador (6-C)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557499:b:7",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557500:b:7",
+"regla": "espina · tarjeta fuerte (1.6 paso 1)",
+"clase": "regla_fallo",
+"propuesta_corta": "Tarjeta fuerte en racha de un partido se cortó 0-3. Tomar F3 como hecho choca con la prohibición v4.7 (22 de 25): no se toma."
+},
+{
+"clave": "1557503:b:6",
+"regla": "1X2 · número del mercado / ciego (6-A, 6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Apartarse del mercado por un nivel con R-KT.2 y amistosos: la razón que cae (6-A); y R-KT.2 no es motivo de entrar."
+},
+{
+"clave": "1557505:b:4",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570482:a:5",
+"regla": "marcador · acotado y rama de goleada (3.5)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El TDE del rival daba la rama SOB: la rama del gol tardío se nombra (3.5) en vez de un margen fijo."
+},
+{
+"clave": "1570482:b:7",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575240:a:5",
+"regla": "entrar (6-F)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575243:a:6",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Espina del elegido al corte (cansancio sin rotación) falló; DESCONFIAR sonó y el elegido ganó."
+},
+{
+"clave": "1575244:a:6",
+"regla": "falsador (6-C)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La cláusula (1X2) se escribió con autores propios: dos autogoles la gatillaron con el 1X2 acertado (6-C 5)."
+},
+{
+"clave": "1575244:b:5",
+"regla": "espina · contra la tarjeta débil con skills o hecho (1.6 paso 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575245:a:7",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Un debut de DT sin serie no es hecho para ir contra el riesgo alto (1.6 c: cambio de banco)."
+},
+{
+"clave": "1575559:a:7",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584484:a:7",
+"regla": "entrar (6-F)",
+"clase": "no_dice",
+"propuesta_corta": "El once disipó el motivo y el tropiezo vino de un error del arquero: el motivo no se puso a prueba."
+},
+{
+"clave": "1584485:b",
+"regla": "descarte (6-B)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La tabla no es hecho para descartar el empate, con dos burbujas en riesgo alto y el entrar en «dudo»."
+},
+{
+"clave": "1639814:a:6",
+"regla": "DESCONFIAR · BURBUJA-DE-UN-PARTIDO (1.7 g)",
+"clase": "regla_fallo",
+"propuesta_corta": "DESCONFIAR sonó y el elegido ganó; la espina por la tarjeta falló por una dosificación sin confirmar."
+},
+{
+"clave": "1651629:a:6",
+"regla": "marcador · acotado y rama de goleada (3.5)",
+"clase": "imprevisto",
+"propuesta_corta": "Dos penales: varianza (3.5), no materia del acotado."
+},
+{
+"clave": "1652888:a:6",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El once alterno anunciado como hecho para «sigue» funcionó; el 1X2 igual no sube sobre la casa (1.7 a)."
+},
+{
+"clave": "1652888:b:5",
+"regla": "FAMILIA-RECORD (1.7 d, j)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El marcador que dependía de cortar el récord falló: 3.5 dice no elegirlo por el récord."
+},
+{
+"clave": "1652889:a:5",
+"regla": "riesgo alto · no cargar sobre el mercado (1.7 a)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1652889:a:6",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_fallo",
+"propuesta_corta": "Nivel 0,63 y cansancio rival como hecho para «sigue» cerca del extremo: cero."
+},
+{
+"clave": "1652889:b:6",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_fallo",
+"propuesta_corta": "Cerca del extremo la tarjeta «sigue» salió cero; la frecuencia propia de cortes no es hecho (1.6 a)."
+},
+{
+"clave": "1653792:a:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El ciego cargó 54 % contra la alerta; el publicado la respetó."
+},
+{
+"clave": "1653455:b:5",
+"regla": "espina · sin hecho contra riesgo alto/extremo → corte (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653635:a:7",
+"regla": "espina · «sigue» con hecho contra riesgo/tarjeta (1.6 g/i)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:b:5",
+"regla": "K-EXTREMO / K-CERCA-EXTREMO · no cargar (1.7 e)",
+"clase": "regla_fallo",
+"propuesta_corta": "Espina al corte cerca del extremo con riesgo muy alto; la racha siguió y el 1X2 en la casa acertó."
+}
+]

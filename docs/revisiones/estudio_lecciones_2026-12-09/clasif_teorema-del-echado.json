@@ -1,0 +1,6266 @@
+[
+{
+"clave": "1492472:a",
+"regla": "disciplina 20 · banda IE 5-7 sobreestimada",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro IE 5-7 sin echada: repliegue de plan con línea de cinco; suma a la serie de la banda."
+},
+{
+"clave": "1492472:b:3",
+"regla": "disciplina 65 · desenlace abierto (candidato por quién persigue)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Contraejemplo con reserva del candidato C7: el margen de μ medía al titular y jugó el alternativo."
+},
+{
+"clave": "1635611:a",
+"regla": "disciplina 44 (b) · sigue atacando / 66 ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635611:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635611:b:3",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635611:b:4",
+"regla": "disciplina 66 · bancoProbable en cada rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635641:a:3",
+"regla": "disciplina 23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635641:b:4",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "no_dice",
+"propuesta_corta": "Rama abierta en el 90+2 sin tramo para jugarse."
+},
+{
+"clave": "1635649:a:3",
+"regla": "disciplina 44 (b) · sigue atacando con ventaja tardía",
+"clase": "no_dice",
+"propuesta_corta": "«Sigue atacando» no comprobable: la ficha no parte remates por tramo (dato para la app)."
+},
+{
+"clave": "1635649:b",
+"regla": "disciplina 61/65 · salida y desenlace abierto · bancoProbable",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635663:a",
+"regla": "disciplina 61/63 · salida y seguro roto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635663:b",
+"regla": "disciplina 44 (b) · sigue atacando por amenaza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635663:b:2",
+"regla": "disciplina 66 · banco rival al rehacer",
+"clase": "mal_aplicada",
+"propuesta_corta": "El rehacer no reescribió el banco rival en siMarcaPrimero: nombró titulares y omitió a Ferri. Aviso de app."
+},
+{
+"clave": "1635667:a:3",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635667:a:4",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635667:b:3",
+"regla": "disciplina 24 · ventana del reloj y vía del gol",
+"clase": "regla_fallo",
+"propuesta_corta": "Gol en la ventana ECHADA-FIS sin base de fatiga (0-0, piernas frescas) se cobra: la 24 solo excluye otra_via."
+},
+{
+"clave": "1635692:a",
+"regla": "disciplina 65 · el hecho (banco ofensivo condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco de la hoja, condicionado a recibir antes del 75', era hecho para rescata y se dejó abierto."
+},
+{
+"clave": "1635692:a:2",
+"regla": "disciplina 61 · vía del gol (error individual)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635692:a:3",
+"regla": "disciplina 63 · pieza del seguro en la rama que persigue",
+"clase": "mal_aplicada",
+"propuesta_corta": "siIguala no nombró la pieza del seguro (sí lo hacía siLeEmpatan); la vía escrita se pagó."
+},
+{
+"clave": "1635692:b",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635692:b:2",
+"regla": "disciplina 24/43 · otra vía en ventana, configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635713:a",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635713:b",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro caso del candidato «doble golpe» (segundo gol a 3')."
+},
+{
+"clave": "1635715:a",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635715:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635715:a:3",
+"regla": "disciplina 61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635715:b",
+"regla": "disciplina 64 · manda la rama del marcador",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635715:b:2",
+"regla": "disciplina 65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635731:a",
+"regla": "disciplina 18 · SOB1 dice la necesidad, no el régimen",
+"clase": "regla_fallo",
+"propuesta_corta": "Con rival dueño de la pelota y D3 ❌, la rama debe decir que puede conceder antes de exponerse."
+},
+{
+"clave": "1635731:b",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650513:a:3",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650513:a:4",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650513:b",
+"regla": "disciplina 61 · vía del gol en el cierre (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La app aún no acepta la vía por gol; la salida calculada se lee con reserva."
+},
+{
+"clave": "1492461:a",
+"regla": "disciplina 16 · roja propia empatando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492461:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492461:a:3",
+"regla": "disciplina 61/16 · marcó él, roja perdiendo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492461:b:2",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492461:b:3",
+"regla": "disciplina 16 · superioridad no administra",
+"clase": "no_dice",
+"propuesta_corta": "Ganando con uno más metió un lateral por un extremo y concedió en el añadido: suma a C2 (superioridad según marcador)."
+},
+{
+"clave": "1635625:a",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635625:b",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635642:a",
+"regla": "disciplina 61 · se cobra por salida, no por +15",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Concedió a 4 y 7 minutos del doble cambio ofensivo: suma a C4 (ventana desde el cambio)."
+},
+{
+"clave": "1635642:b",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "mal_aplicada",
+"propuesta_corta": "Al rehacer nombró como relevo del rol a un titular; con el once oficial el relevo sale del banco de la hoja."
+},
+{
+"clave": "1635642:b:2",
+"regla": "disciplina 66 · ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635673:a:3",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635673:a:4",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635673:b",
+"regla": "disciplina 61 · se cobra por salida, no por +15",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635682:a:4",
+"regla": "disciplina 61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635682:a:5",
+"regla": "disciplina 65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635682:b:3",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635682:b:4",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635703:a:5",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635703:b:5",
+"regla": "disciplina 66 · vía del empate renglón por renglón / 44 (b) en su plan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635703:b:6",
+"regla": "disciplina 61/65 · otra vía (penal), desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:a",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:a:2",
+"regla": "disciplina 65 · desenlace abierto (candidato por quién persigue)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "A favor del candidato C7: el no favorito que persigue se rompió."
+},
+{
+"clave": "1635718:b",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:b:2",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635724:a",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635724:b",
+"regla": "disciplina 44 (b) · en su plan / 63 relevo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635728:a",
+"regla": "disciplina 56 · inicio del régimen por SOB1",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635728:a:2",
+"regla": "FICHA MÍNIMA · P1a solo desde μ_partido",
+"clase": "mal_aplicada",
+"propuesta_corta": "P1a bajado a mano por «necesita ganar»; la necesidad ya está en SOB1."
+},
+{
+"clave": "1635728:a:3",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635728:b",
+"regla": "disciplina 66 · ventajaPorMinuto, ventaja tardía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635728:b:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Caso no escrito: el relevo del rol ya estaba en cancha cuando salió la pieza; aclarar cómo se lee."
+},
+{
+"clave": "1635735:a",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635735:a:2",
+"regla": "disciplina 61 · candidato doble golpe",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Segundo gol a 2' del empate, en siLeEmpatan: suma a C9."
+},
+{
+"clave": "1635735:a:3",
+"regla": "disciplina 61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635735:b",
+"regla": "disciplina 61/65 · cumplido por otra vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635735:b:2",
+"regla": "disciplina 66 · ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635735:b:3",
+"regla": "disciplina 16 · S1 sobre toda la línea",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombró solo a los centrales; la roja fue del pivote del seguro con amarilla. Falta la línea del choque en tde/{id}."
+},
+{
+"clave": "1650231:a:3",
+"regla": "disciplina 56 · inicio del régimen por SOB1",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650231:b:2",
+"regla": "ventana modal · ECHADA-VOL 60-75",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650514:a",
+"regla": "disciplina 44 (b) · antecedente: misma condición",
+"clase": "regla_fallo",
+"propuesta_corta": "El hundimiento con ventaja era del equipo y del DT, no de la sede: descartarlo por la condición falló."
+},
+{
+"clave": "1650514:b:2",
+"regla": "disciplina 61 · vía del gol (ataque posicional)",
+"clase": "regla_fallo",
+"propuesta_corta": "Gol de centro en ataque posicional, no de transición, se cobra como exposición: la lista de vías no lo separa."
+},
+{
+"clave": "1650515:a",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650515:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650515:b",
+"regla": "disciplina 61 · vía del gol (otra_via, pelota parada)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492478:a",
+"regla": "disciplina 66 · bancoProbable entero en cada rama",
+"clase": "mal_aplicada",
+"propuesta_corta": "siLeEmpatan nombró 3 de 12 del banco de la hoja y decidió uno no nombrado."
+},
+{
+"clave": "1492478:a:2",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El empate lo hicieron dos titulares que la nota daba de banco por el once tardío."
+},
+{
+"clave": "1492478:b",
+"regla": "disciplina 61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492478:b:2",
+"regla": "disciplina 44 (f) · siIguala, la tabla no es motivo",
+"clase": "mal_aplicada",
+"propuesta_corta": "siIguala eligió «en su plan» por la tabla (descendido); la tabla no es motivo."
+},
+{
+"clave": "1492478:b:3",
+"regla": "disciplina 24/17 · ventana sin su premisa",
+"clase": "no_dice",
+"propuesta_corta": "Base ECHADA-VOL condicionada a ir adelante y nunca fue adelante: acierto no testeado."
+},
+{
+"clave": "1639789:a",
+"regla": "disciplina 16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639789:b:3",
+"regla": "disciplina 16 · roja propia ganando (ECHADA-NUM) / 61 otra vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Roja propia ganando concedió por penal: suma a C3, sin cobro."
+},
+{
+"clave": "1649565:a",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1649565:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1649565:b",
+"regla": "disciplina 61 · se cobra por salida, no por +15",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650516:a",
+"regla": "disciplina 16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650516:a:2",
+"regla": "disciplina 61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650516:b",
+"regla": "disciplina 16 · roja propia empatando antes del descanso",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650516:b:2",
+"regla": "disciplina 16 · S1 sobre toda la línea",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 no nombró al 9 titular, que vio la roja; la regla ya incluye al 9 que pelea."
+},
+{
+"clave": "1650516:b:3",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651503:a:3",
+"regla": "disciplina 16 · roja propia empatando antes del descanso",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Sin concesión en 79' con diez, sostenida por el arquero: no refuta la referencia; contar como tal."
+},
+{
+"clave": "1651503:b",
+"regla": "disciplina 16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651503:b:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651505:a",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Reserva: cambio defensivo al 45' con 1-0 que la rama no nombraba."
+},
+{
+"clave": "1651505:b:2",
+"regla": "disciplina 61 · otra vía (penal)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651505:b:3",
+"regla": "disciplina 18 · SOB1 con la llave",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651505:b:4",
+"regla": "disciplina 55 · C2 a nivel A con el once oficial",
+"clase": "mal_aplicada",
+"propuesta_corta": "Al rehacer no se repuntuó C2 con la línea oficial; el C del IE quedó sobre una línea que no jugó."
+},
+{
+"clave": "1492475:a",
+"regla": "disciplina 61/63/14 · sin más goles, seguro roto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492475:a:2",
+"regla": "disciplina 16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492475:b",
+"regla": "disciplina 44 (b) · en su plan / 63 relevo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492475:b:2",
+"regla": "disciplina 16 · roja propia ganando (ECHADA-NUM)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550216:a:3",
+"regla": "disciplina 17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1550216:b:4",
+"regla": "disciplina 17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552238:a:3",
+"regla": "disciplina 61/14 · sin más goles, rival administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552238:b",
+"regla": "disciplina 44 (b)/66 · en su plan, vía del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552830:a",
+"regla": "disciplina 44 (b) · en su plan (margen < 0,30)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552830:b:3",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557485:a",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557485:a:2",
+"regla": "disciplina 63 · pieza del seguro con el once oficial",
+"clase": "mal_aplicada",
+"propuesta_corta": "El rehacer corrigió la pieza en siExpulsionRival y no en siMarcaPrimero: se corrige en todas las ramas."
+},
+{
+"clave": "1557485:a:3",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557485:b",
+"regla": "disciplina 61 · salidas de siRecibePrimero (app)",
+"clase": "insumo",
+"propuesta_corta": "La app cerró la rama como otra_via por el penal y siguió abierta: concedió después en juego. La salida no debe cortarse ahí."
+},
+{
+"clave": "1558692:a:2",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558692:a:3",
+"regla": "disciplina 65 · el hecho (banco ofensivo condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco condicionado se cumplió (recibió al 70' con tres cambios) y el desenlace quedó abierto."
+},
+{
+"clave": "1558692:b:3",
+"regla": "disciplina 66 · ventajaPorFuerza, vía del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:a",
+"regla": "disciplina 44 (a) · siLeEmpatan con su ventana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:b:3",
+"regla": "disciplina 61/63 · marcó él, relevo del rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:b:4",
+"regla": "disciplina 44 (b) · en su plan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575237:a:3",
+"regla": "disciplina 44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575237:a:4",
+"regla": "disciplina 65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575237:b:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:a",
+"regla": "disciplina 61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:a:2",
+"regla": "disciplina 16 · roja propia perdiendo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:a:3",
+"regla": "disciplina 50 · RELEVANCIA BAJA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:b",
+"regla": "disciplina 44 (b) · motivo nombrable",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:b:2",
+"regla": "disciplina 23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584475:a",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584475:a:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584475:a:3",
+"regla": "disciplina 23/61 · añadido, penal otra vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584475:b:3",
+"regla": "disciplina 61/65 · marcó él, abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584482:a:3",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584482:a:4",
+"regla": "disciplina 65 · el hecho (banco ofensivo condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco condicionado se cumplía (recibió al 47' con cambios) y quedó abierto; rescató al 81'."
+},
+{
+"clave": "1584482:b:3",
+"regla": "disciplina 66 · el desenlace lo pone la fuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Favorito por μ (0,35) pero < 35 % por fuerza: las dos referencias se contradicen; manda la fuerza."
+},
+{
+"clave": "1584482:b:4",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584482:b:5",
+"regla": "disciplina 66 · banco rival en la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632070:a",
+"regla": "disciplina 66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632070:a:2",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632070:b:4",
+"regla": "disciplina 65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632072:a",
+"regla": "disciplina 61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632072:a:2",
+"regla": "disciplina 16 · S1 sobre toda la línea",
+"clase": "mal_aplicada",
+"propuesta_corta": "Roja directa al pivote del seguro, no nombrado; S1 nombró solo a los de amarillas. La regla pide toda la línea."
+},
+{
+"clave": "1632072:b:3",
+"regla": "disciplina 44 · ventana desde el gol +15, vía renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639839:a",
+"regla": "disciplina 65 · el hecho del DTP del mismo equipo",
+"clase": "mal_aplicada",
+"propuesta_corta": "El DTP propio daba DESFAVORABLE persiguiendo con seguro «sin»: era hecho para se_rompe y quedó abierto."
+},
+{
+"clave": "1639839:b:4",
+"regla": "disciplina 44 (b)/66 · en su plan, ventaja tardía",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El rehacer leyó 4-4-2 y la ficha trae 5-4-1."
+},
+{
+"clave": "1639840:a",
+"regla": "disciplina 16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639840:a:5",
+"regla": "disciplina 44 (b) · sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639840:b:2",
+"regla": "disciplina 16 · S1 sobre la línea",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639840:b:3",
+"regla": "disciplina 16 · roja propia perdiendo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645550:a",
+"regla": "disciplina 44 (b) · obligado sigue atacando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645550:a:2",
+"regla": "falsador base SOB / 63 pieza del seguro",
+"clase": "no_dice",
+"propuesta_corta": "Exposición pagada en volumen y sostenida por el arquero: ni refuta ni confirma."
+},
+{
+"clave": "1645550:b",
+"regla": "disciplina 61/65 · sin más goles, abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645550:b:2",
+"regla": "disciplina 63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:a:3",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:b:2",
+"regla": "16 · roja propia perdiendo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:b:3",
+"regla": "66 · banco del rival en siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645551:b:4",
+"regla": "65 · desenlace por otra vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650250:a",
+"regla": "20 · escala del IE (vía 1)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "otro IE medio-alto sin echada: la escala sigue sobreestimando (disciplina 20); nada que cambiar"
+},
+{
+"clave": "1650250:b",
+"regla": "falsador del ISE (seguro fijo)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650250:b:2",
+"regla": "ventana · +15 de la rama SOB",
+"clase": "regla_sostuvo",
+"propuesta_corta": "candidato a medir: ventana de la rama anclada al cambio que saca el seguro, no al gol"
+},
+{
+"clave": "1651151:a:4",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651151:a:5",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651151:a:6",
+"regla": "44 (a) · siLeEmpatan abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651151:b",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_fallo",
+"propuesta_corta": "obligado con vuelta a cuatro días retrocedió tras igualar; sumar al seguimiento del defecto de siIguala"
+},
+{
+"clave": "1651250:a",
+"regla": "66 · vía del empate por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "la nota resumió la vía en dos nombres (uno ya fuera) y el empate fue del titular del renglón 1"
+},
+{
+"clave": "1651250:a:7",
+"regla": "16 · roja propia empatando (prórroga)",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1651250:b",
+"regla": "65 · el hecho (banco condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "el banco con cambios por hacer era hecho para rescata y se dejó abierto"
+},
+{
+"clave": "1651250:b:3",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651250:b:6",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651502:a",
+"regla": "65 · abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": "el local que recibe temprano se rompió; suma al candidato del defecto por quien persigue"
+},
+{
+"clave": "1651502:b:3",
+"regla": "44 (b) · antecedente y marcador (ventaja de dos)",
+"clase": "regla_fallo",
+"propuesta_corta": "la rama de ventaja dice si su tipología vale con uno o con dos goles de ventaja"
+},
+{
+"clave": "1651504:a:3",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651504:b:2",
+"regla": "23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": "gol en el 90+2 tras relevar al pivote; sigue el candidato ventana 90+"
+},
+{
+"clave": "1505572:a:3",
+"regla": "63 · pieza del seguro (lateral)",
+"clase": "regla_fallo",
+"propuesta_corta": "si el plan cambia la línea (pasa a tres), la pieza del seguro incluye al lateral del lado de la contra"
+},
+{
+"clave": "1505572:a:4",
+"regla": "66 · ventajaPorFuerza y vía del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505572:a:5",
+"regla": "24 · ventana del reloj sin mecanismo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505572:b",
+"regla": "44 (b) · antecedente sostenido por el arquero",
+"clase": "mal_aplicada",
+"propuesta_corta": "ECHADA-VOL con un antecedente que la propia nota decía sostenido por el arquero"
+},
+{
+"clave": "1505572:b:4",
+"regla": "65 · el hecho (banco condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "rama abierta al 57' con tres cambios y banco nombrado: el hecho para rescata estaba"
+},
+{
+"clave": "1505573:a:2",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505573:a:3",
+"regla": "44 (a) · siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505573:b",
+"regla": "44 (f) · siIguala en su campo",
+"clase": "mal_aplicada",
+"propuesta_corta": "siIguala vacío; recibió a los 12' del empate"
+},
+{
+"clave": "1505573:b:2",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550210:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550210:b",
+"regla": "65 · el hecho (seguro «sin» y volumen)",
+"clase": "mal_aplicada",
+"propuesta_corta": "volumen del motor y seguro «sin» del DTP eran hechos para se_rompe"
+},
+{
+"clave": "1550211:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550211:a:7",
+"regla": "S1 · candidato a la roja",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1550211:b",
+"regla": "61 · salida sin exposición (roto, disciplina 3)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550211:b:2",
+"regla": "65 · el hecho (zaga rearmada)",
+"clase": "mal_aplicada",
+"propuesta_corta": "la zaga rearmada que nombraba el DTP era hecho para se_rompe"
+},
+{
+"clave": "1550214:a",
+"regla": "61 · candidato doble golpe",
+"clase": "regla_sostuvo",
+"propuesta_corta": "un caso más del doble golpe (42'→44')"
+},
+{
+"clave": "1550214:b:3",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550214:b:4",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552234:a",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552234:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552234:b:2",
+"regla": "65 · el hecho (banco condicionado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552234:b:3",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_fallo",
+"propuesta_corta": "con 2-2 metió defensor y lateral: sostuvo el punto; sumar al seguimiento del defecto"
+},
+{
+"clave": "1552236:a:6",
+"regla": "66 · ventaja tardía y ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552236:b:3",
+"regla": "37 · ventana modal base SOB",
+"clase": "regla_fallo",
+"propuesta_corta": "error de ventana temprano de 4 minutos; va a la serie, sin tocar nada"
+},
+{
+"clave": "1552236:b:4",
+"regla": "65 · abierto con gol tardío",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552240:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552240:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552240:b",
+"regla": "61 · salida concedió",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552828:a",
+"regla": "66 · ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552828:a:2",
+"regla": "66 · vía del empate por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "copió el renglón con dos intérpretes y dejó fuera al tercero (Abdulhamid), que asistió el 2-2"
+},
+{
+"clave": "1552828:b",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552828:b:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552828:b:3",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552831:a",
+"regla": "16 · roja propia perdiendo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552831:b",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552832:a",
+"regla": "65 · el hecho (banco condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "empate al 61' con cinco cambios: el banco era hecho para rescata en siLeEmpatan"
+},
+{
+"clave": "1552832:b:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552832:b:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552832:b:4",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552834:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552834:a:2",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552834:b",
+"regla": "61 · salidas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552834:b:2",
+"regla": "61 · se cobra por la salida, no por +15",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552835:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552835:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552835:b:2",
+"regla": "61 · salida concedió; 65 abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557482:a:4",
+"regla": "61 · vía del gol en el cierre (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557482:b",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557482:b:2",
+"regla": "66 · el desenlace lo pone la fuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557482:b:3",
+"regla": "66 · ventaja temprana, siLeEmpatan primero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557483:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557483:b",
+"regla": "63 · relevo de la pieza",
+"clase": "no_dice",
+"propuesta_corta": "relevo de rol hecho y concedió igual por segunda línea con tres atacantes frescos: seguir"
+},
+{
+"clave": "1557484:a",
+"regla": "61 · salida concedió y otra_via",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557484:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558690:a",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558690:a:2",
+"regla": "66 · ventaja tardía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558690:b:5",
+"regla": "61 · se cobra por la salida, no por +15",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558691:a:4",
+"regla": "17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1558691:a:5",
+"regla": "50 · RELEVANCIA BAJA, 0-0 tardío",
+"clase": "regla_fallo",
+"propuesta_corta": "el 0-0 tardío del obligado no tiene rama: empuja y rompe el seguro sin ventaja; candidato"
+},
+{
+"clave": "1558691:a:6",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558691:b",
+"regla": "18 · SOB1 condicionado (gatillo)",
+"clase": "mal_aplicada",
+"propuesta_corta": "el gatillo se escribe con el hecho (segundo 9, laterales arriba), no con el nombre de quien entra"
+},
+{
+"clave": "1558693:a",
+"regla": "63 · pieza del seguro (centrales)",
+"clase": "regla_fallo",
+"propuesta_corta": "persiguiendo, la nota dice quién queda de central tras los cambios, no solo el pivote"
+},
+{
+"clave": "1558693:b",
+"regla": "66 · vía del empate (banco)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558693:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558697:a",
+"regla": "61 · salida concedió",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558697:b:2",
+"regla": "44 (b) · motivo: plan del DT",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570463:a",
+"regla": "vía 2 · ventana SOB base",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570463:b",
+"regla": "44 (b) · en su plan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570466:a",
+"regla": "65 · abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": "0-1 al 5' y 0-2 al 7': un caso más del doble golpe"
+},
+{
+"clave": "1570466:a:2",
+"regla": "candidato · ventana anclada al cambio ofensivo",
+"clase": "no_dice",
+"propuesta_corta": "contraejemplo del candidato: contra un favorito que administra el cambio ofensivo no se paga (disciplina 14)"
+},
+{
+"clave": "1570466:b",
+"regla": "63 · sob2 de la rama de ventaja (pivote rotado)",
+"clase": "regla_fallo",
+"propuesta_corta": "el sob2 de la rama que sigue atacando lee la pareja del seguro rotada; no vale 0 por herencia"
+},
+{
+"clave": "1570466:b:2",
+"regla": "ventana 75-90 · ECHADA-VOL",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570469:a",
+"regla": "61 · salida concedió",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570469:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570470:a",
+"regla": "65 · el hecho (banco condicionado)",
+"clase": "regla_fallo",
+"propuesta_corta": "rescata con banco se rompió ante bloque de cinco y arquero en forma; medir si el banco como hecho separa"
+},
+{
+"clave": "1570470:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570470:b",
+"regla": "44 (b) · motivo: plan del DT",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575231:a",
+"regla": "66 · ventaja tardía y ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575231:a:2",
+"regla": "66 · vía del empate por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575231:b",
+"regla": "61 · vía del gol en el cierre (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la app lo lee se_rompe por Normal Goal: falta el campo de vía por gol"
+},
+{
+"clave": "1575231:b:2",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575234:a",
+"regla": "65 · abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575234:b",
+"regla": "ventana · +15 de la rama de ventaja",
+"clase": "regla_fallo",
+"propuesta_corta": "candidato a medir: ventana de la echada anclada a la entrada del banco rival"
+},
+{
+"clave": "1575235:a",
+"regla": "16 · superioridad no administra",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1575235:b",
+"regla": "16 · roja propia empatando antes del descanso",
+"clase": "regla_fallo",
+"propuesta_corta": "contraejemplo de la referencia 11 de 12: el que queda con diez y es dueño de la pelota; medir"
+},
+{
+"clave": "1575235:b:2",
+"regla": "S1 · nombra a toda la línea del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombró dos centrales y la roja fue del pivote del seguro; la regla ya incluye pivote"
+},
+{
+"clave": "1575236:a:2",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575236:b",
+"regla": "61 · salida concedió",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575236:b:2",
+"regla": "65 · el hecho (seguro «sin»)",
+"clase": "mal_aplicada",
+"propuesta_corta": "seguro «sin» persiguiendo del DTP propio era hecho para se_rompe"
+},
+{
+"clave": "1575238:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575238:b:3",
+"regla": "46 · si concede, no cuánto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575545:a",
+"regla": "61 · se cobra por la salida, no por +15",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575545:b",
+"regla": "66 · ventaja de dos y relevo de rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575546:a:3",
+"regla": "63 · pieza del seguro",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575546:b:2",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575552:a:3",
+"regla": "61 · vía escrita de la rama SOB",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la vía escrita del que persigue incluye la pérdida en salida presionada, no solo la transición"
+},
+{
+"clave": "1575552:b:2",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575553:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575553:b:3",
+"regla": "61 · otra vía (penal)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575553:b:5",
+"regla": "S1 · el suplente es hueco declarado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584480:a",
+"regla": "61 · salida concedió",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584480:a:2",
+"regla": "65 · abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584480:b:3",
+"regla": "66 · ventajaPorFuerza y añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584483:a",
+"regla": "44 (b) · defecto del obligado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584483:b:3",
+"regla": "65 · el hecho (bloque improvisado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "el bloque improvisado con vida útil del DTP era hecho para se_rompe"
+},
+{
+"clave": "1593369:a",
+"regla": "44 (b) · defecto y antecedente descartado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593369:a:2",
+"regla": "44 (b) · falsador por cambios vs amenaza",
+"clase": "mal_aplicada",
+"propuesta_corta": "el falsador de la echada se escribe por la amenaza concedida, no por cambios rol por rol"
+},
+{
+"clave": "1593369:b",
+"regla": "65 · el hecho (seguro «sin», zaga rearmada)",
+"clase": "mal_aplicada",
+"propuesta_corta": "DTP DESFAVORABLE persiguiendo, seguro «sin» y zaga rearmada: hecho para se_rompe"
+},
+{
+"clave": "1593369:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593370:a:2",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593370:b:3",
+"regla": "66 · el desenlace lo pone la fuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593370:b:4",
+"regla": "ventana 75-90 · ECHADA-VOL banda baja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593372:a",
+"regla": "14 · interacción entre vías",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593372:b:2",
+"regla": "66 · banco del rival (bancoProbable)",
+"clase": "no_dice",
+"propuesta_corta": "lista de la hoja exacta, pero ninguna rama se abrió"
+},
+{
+"clave": "1632073:a",
+"regla": "vía 2 · ventana SOB base",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632073:a:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632073:b:2",
+"regla": "44 (a) · siLeEmpatan «vuelve al bloque»",
+"clase": "regla_fallo",
+"propuesta_corta": "la lista de «no son motivo» de la 44 (f) (el punto le sirve, la tabla) vale también para siLeEmpatan"
+},
+{
+"clave": "1632073:b:3",
+"regla": "C3 · ventajas perdidas tarde",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639809:a",
+"regla": "37 · ventana modal de la vía que manda",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639809:a:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": "concedió a los 3' del empate: un caso más del doble golpe"
+},
+{
+"clave": "1639809:b",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639809:b:2",
+"regla": "44 (f) · no son motivo para sostener el punto",
+"clase": "mal_aplicada",
+"propuesta_corta": "«el empate le sirve» es motivo excluido por la regla; marcó a los 3'"
+},
+{
+"clave": "1639810:a",
+"regla": "61 · otra vía (autogol)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639810:b",
+"regla": "44 (b) · defecto del obligado",
+"clase": "regla_fallo",
+"propuesta_corta": "el obligado no favorito con ventaja temprana administró; medir el defecto del obligado no favorito por μ"
+},
+{
+"clave": "1639810:b:2",
+"regla": "17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1639811:a:2",
+"regla": "66 · vía del empate por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "faltó el renglón «pelota sucia» del DTP rival y el empate fue un rebote en el área"
+},
+{
+"clave": "1639811:a:3",
+"regla": "66 · ventaja temprana, siLeEmpatan primero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639811:a:4",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639811:b",
+"regla": "61 · salida marcó él",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645552:a",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645552:a:2",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco rival de la hoja se copia también en siLeEmpatan y siIguala; el 2-3 fue del banco no nombrado ahí."
+},
+{
+"clave": "1645552:b",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645552:b:2",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645553:a",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "La racha («no sostiene de visita») no es hecho; sin hecho del partido el desenlace es abierto."
+},
+{
+"clave": "1645553:a:4",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645553:b",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Anotar este partido como antecedente sostenido por el arquero (6 atajadas, xG 1,61), no por el bloque."
+},
+{
+"clave": "1645554:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645554:b",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El DTP propio («persiguiendo: sin vía nombrable») y la reserva juvenil eran hecho para se_rompe."
+},
+{
+"clave": "1647178:a:2",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_fallo",
+"propuesta_corta": "Final de partido único: la ventaja es el objetivo cumplido; ¿motivo nombrable para «en su plan»? Un caso."
+},
+{
+"clave": "1647178:a:3",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647178:b",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1647178:b:2",
+"regla": "18 · SOB1 condicionado al régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:a",
+"regla": "S1 · la línea entera del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombra toda la línea del choque, el 9 que pelea arriba incluido (Contreras, 3 amarillas en F1)."
+},
+{
+"clave": "1651152:a:2",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:a:3",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:b",
+"regla": "S1 · la línea entera del choque",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:b:2",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:b:3",
+"regla": "50 · RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651632:a:5",
+"regla": "65 · desenlace y el hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651632:b:4",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492470:a",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492470:a:2",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492470:a:3",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492470:b:4",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492471:a:3",
+"regla": "44 (f) · siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492471:a:4",
+"regla": "65 · desenlace y el hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492471:b",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco con cambios por hacer ya estaba escrito en siLeEmpatan como hecho y el desenlace quedó abierto."
+},
+{
+"clave": "1492473:a",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492473:a:2",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492473:b",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "La línea de tres nueva confirmada por el grid (EJE-DEBUTANTE, DTP) era hecho para se_rompe."
+},
+{
+"clave": "1492473:b:5",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492474:a:3",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492474:a:4",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492474:a:5",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492474:b:2",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492474:b:3",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492476:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492476:a:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492476:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama siRecibePrimero no nombró la pieza del seguro (Fabinho, del doble pivote del DTP)."
+},
+{
+"clave": "1492477:a:2",
+"regla": "50 · RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492477:a:3",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492477:b:4",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:a",
+"regla": "44 (f) · siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:b:2",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:b:3",
+"regla": "24 · ventana del reloj, vía y rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505571:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "no_dice",
+"propuesta_corta": "Sin remates por tramo no se comprueba «sigue atacando»; además la roja propia del 45+1 cambió la rama."
+},
+{
+"clave": "1505571:a:4",
+"regla": "S1 · la línea entera del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombró a tres y la vio el punta titular que pelea con los centrales: toda la línea, el 9 incluido."
+},
+{
+"clave": "1505571:b",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505571:b:4",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505574:a",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505574:a:2",
+"regla": "50 · RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505574:b:4",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505575:a",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "Cinco suplentes ofensivos y gol en contra al 39: el banco con cambios por hacer era hecho para rescata."
+},
+{
+"clave": "1505575:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505575:b",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505576:a",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La plantilla pide la vía de gol propia en las tres cuentas de siExpulsion.propia; la línea «ganando» no la nombró."
+},
+{
+"clave": "1505576:b",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505577:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505577:a:2",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "mal_aplicada",
+"propuesta_corta": "Banco rival copiado como selección: faltó K. Altez, que asistió el 2-1. La lista va entera; la vía se relee tras los cambios."
+},
+{
+"clave": "1505577:b",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505577:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "No nombró la pieza del seguro; reserva de insumo: la API corrigió tarde la posición de Torrejon."
+},
+{
+"clave": "1505578:a:4",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505578:a:5",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "otro_skill",
+"propuesta_corta": "DTP: el renglón del lado débil no incluía al lateral que llega (A. Díaz); la copia no puede traer lo que el DTP no lista."
+},
+{
+"clave": "1505578:b:3",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "mal_aplicada",
+"propuesta_corta": "siIguala nombró solo el banco propio; el 2-1 fue de Oyarzo, del banco rival."
+},
+{
+"clave": "1505578:b:4",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550207:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550207:b",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Dato para el candidato C7 (no favorito por μ que persigue se rompe)."
+},
+{
+"clave": "1550209:a",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550209:a:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550209:b",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Suma a la roja propia empatando antes del descanso (11 de 12): concedió fuera del +15, dentro del régimen."
+},
+{
+"clave": "1550209:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550209:b:3",
+"regla": "S1 · la línea entera del choque",
+"clase": "imprevisto",
+"propuesta_corta": "Roja directa al 5' de un delantero con 1 amarilla y sin rojas: varianza, no hueco de S1."
+},
+{
+"clave": "1550213:a:3",
+"regla": "18 · SOB1 condicionado al régimen",
+"clase": "mal_aplicada",
+"propuesta_corta": "La base SOB debía condicionar el régimen a quién tiene la pelota (rival con 61 %); no produjo exposición."
+},
+{
+"clave": "1550213:b:4",
+"regla": "50 · RELEVANCIA BAJA (v0.1.28)",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1550215:a:2",
+"regla": "20 · falsador del IE (sobreestimación vía 1)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro IE alto sin echada: suma a la sobreestimación de la vía 1 ya declarada."
+},
+{
+"clave": "1550215:a:3",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550215:b:3",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552235:a:4",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552235:a:5",
+"regla": "3 · roto, no echado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552235:b",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama nombró solo la pelota parada; los tres goles salieron de renglones del DTP rival que no se copiaron."
+},
+{
+"clave": "1552237:a",
+"regla": "44 (f) · siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552237:b:2",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552239:a",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552239:a:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552239:b:2",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "no_dice",
+"propuesta_corta": "Rama cumplida en el marcador; sin datos por tramo la amenaza no se comprueba."
+},
+{
+"clave": "1552241:a",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:a:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:b:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:b:3",
+"regla": "44 (f) · siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552242:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "mal_aplicada",
+"propuesta_corta": "No favorito: la rama de ventaja va «en su plan» (su base ECHADA); operó el repliegue tras el rearme del 71."
+},
+{
+"clave": "1552242:b",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552829:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552829:a:3",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552829:b:4",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "no_dice",
+"propuesta_corta": "«No administra» con uno más queda sin comprobar sin remates por tramo."
+},
+{
+"clave": "1552833:a",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Copió nueve renglones y salteó el 4 (error en la salida de la línea de tres nueva), por donde llegó el empate."
+},
+{
+"clave": "1552833:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552833:b:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552836:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552836:a:2",
+"regla": "23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552836:b",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557477:a",
+"regla": "65 · desenlace y el hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El banco condicionado vale para el tramo largo; el empate rápido lo dan los titulares."
+},
+{
+"clave": "1557477:b",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557478:a",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557478:b",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La ventaja la sostuvo el arquero (8 atajadas): no sirve como antecedente de bloque."
+},
+{
+"clave": "1557479:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La app cobra «concedió» un gol de error individual con fuente: falta el campo de vía por gol."
+},
+{
+"clave": "1557479:a:3",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_fallo",
+"propuesta_corta": "Seguro mantenido por rol y concedió por dentro con el equipo volcado: el seguro mide la transición, no todo."
+},
+{
+"clave": "1557479:b:2",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_fallo",
+"propuesta_corta": "«En su plan» con base ECHADA-VOL y Hull siguió llegando: la base no describió la conducta con ventaja."
+},
+{
+"clave": "1557479:b:3",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557480:a:2",
+"regla": "44 (f) · siIguala",
+"clase": "mal_aplicada",
+"propuesta_corta": "El defecto «sigue empujando» es del obligado o del local que necesita ganar; el local de bloque ante el favorito iba «en su plan»."
+},
+{
+"clave": "1557480:b:3",
+"regla": "44 (a) · siLeEmpatan del favorito",
+"clase": "regla_fallo",
+"propuesta_corta": "Favorito empatado con Champions a 3 días cambió pieza por pieza y no se expuso; un caso, a seguir."
+},
+{
+"clave": "1557481:a",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "mal_aplicada",
+"propuesta_corta": "siIguala nombró solo el banco propio; el 1-2 fue del banco rival."
+},
+{
+"clave": "1557481:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557481:b",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco propio con cambios por hacer y empate antes del 75 era hecho para rescata; la nota no lo escribió."
+},
+{
+"clave": "1557481:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557481:b:3",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557486:a",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557486:a:2",
+"regla": "S1 · la línea entera del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombró candidatos y la vio el lateral titular del duelo: toda la línea del choque."
+},
+{
+"clave": "1557486:b",
+"regla": "16 · expulsión (superioridad, roja propia, paridad)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557486:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558689:a",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558689:a:2",
+"regla": "65 · desenlace y el hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558689:b",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:a:2",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:b:3",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:b:4",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558695:a",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558695:a:2",
+"regla": "50 · RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558695:b",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558695:b:2",
+"regla": "65 · candidato defecto por quien persigue",
+"clase": "no_dice",
+"propuesta_corta": "Por μ (margen 0,23) Brujas no era favorito con margen: con el criterio del candidato es caso a favor, no contraejemplo."
+},
+{
+"clave": "1558696:a",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558696:a:2",
+"regla": "61 · candidato doble golpe",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Dato para el doble golpe (segundo gol a 2')."
+},
+{
+"clave": "1558696:a:3",
+"regla": "65 · desenlace y el hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558696:b",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558696:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558696:b:3",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558696:b:4",
+"regla": "23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570464:a",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570464:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570464:b",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570464:b:2",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:a",
+"regla": "44 (f) · siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Dato para C7: el inferior que iguala temprano ante favorito con margen 0,98 se rompió en el +15."
+},
+{
+"clave": "1570465:a:2",
+"regla": "61 · salidas y régimen de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:b",
+"regla": "66 · referencias de minuto y fuerza / ventaja temprana",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:b:2",
+"regla": "24 · ventana del reloj, vía y rama",
+"clase": "no_dice",
+"propuesta_corta": "Ganando 3-1 manda siMarcaPrimero, no la ventana base SOB: no pone a prueba el ISE."
+},
+{
+"clave": "1570471:a:3",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570471:b:3",
+"regla": "44 (b) · tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570471:b:4",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570472:a:2",
+"regla": "65 · desenlace y el hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco propio condicionado estaba en la nota y se cumplió la condición; el desenlace quedó abierto."
+},
+{
+"clave": "1570472:a:3",
+"regla": "63 · pieza del seguro y su relevo (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570472:b",
+"regla": "66 · vía del empate copiada del DTP rival (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570472:b:2",
+"regla": "24 · ventana del reloj, vía y rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575230:a:4",
+"regla": "24 ventana del reloj separa la vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575230:a:5",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El seguro intacto no cierra el área: el gol de centro no se lee como seguro roto."
+},
+{
+"clave": "1575230:a:6",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575230:b:2",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575232:a:3",
+"regla": "16 siExpulsion.propia",
+"clase": "regla_sostuvo",
+"propuesta_corta": "siExpulsion.propia perdiendo podría nombrar la pelota parada del rival que el DTP ya da como vía principal."
+},
+{
+"clave": "1575232:b:2",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575233:a",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575233:a:2",
+"regla": "66 referencias de ventaja (fuerza/minuto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Con dos de ventaja siLeEmpatan sigue obligatoria: la referencia es tasa."
+},
+{
+"clave": "1575233:a:3",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "insumo",
+"propuesta_corta": "Relevo nombrado fuera de la hoja por once tardío; el seguro en cancha no cierra la vía del banco rival."
+},
+{
+"clave": "1575233:b",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575549:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575549:a:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575549:b",
+"regla": "61 vía del gol en el cierre",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Segundo gol a 4 minutos: cerca del candidato doble golpe (corte ≤ 3 sin medir)."
+},
+{
+"clave": "1575549:b:2",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575549:b:3",
+"regla": "65 desenlace y su hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Caso más para el candidato del defecto por quien persigue (no favorito se rompe)."
+},
+{
+"clave": "1575550:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575550:a:2",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575550:b",
+"regla": "65 desenlace y su hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El seguro «sin» del DTP era hecho del partido para escribir se_rompe y no se usó."
+},
+{
+"clave": "1584478:a",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Sin gatillo disparado la concesión no prueba exposición: falta una salida «concedió sin régimen» en la 61."
+},
+{
+"clave": "1584478:a:2",
+"regla": "43 configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584478:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584479:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584479:a:4",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Seguro roto sin rival que contragolpee no se paga."
+},
+{
+"clave": "1584479:b",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Gatillo no llegó y concedió igual por superioridad rival: la salida «concedió» se lee con reserva."
+},
+{
+"clave": "1593366:a",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El empate llegó por titulares del renglón 1 y 3, no por el banco."
+},
+{
+"clave": "1593366:a:2",
+"regla": "24 ventana del reloj separa la vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593366:a:3",
+"regla": "65 banco ofensivo como hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593366:b",
+"regla": "66 bancoProbable en la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593366:b:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Si el relevo del rol ya se gastó antes, la rama nombra un segundo relevo o «sin relevo»."
+},
+{
+"clave": "1593366:b:3",
+"regla": "65 desenlace y su hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593367:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593367:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593368:a",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593368:a:2",
+"regla": "3/17/29 rama abandonada o no testeada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593368:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593371:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Comprobado por cambios; la amenaza por tramo no tiene dato."
+},
+{
+"clave": "1593371:a:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593371:a:3",
+"regla": "20 banda sobreestimada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593371:b",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645555:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Grid corregido tras el pitazo: apertura caída por once tardío (insumo, no skill)."
+},
+{
+"clave": "1645555:b",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645555:b:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "siLeEmpatan no nombró la pieza del seguro ni su relevo de rol (regla v0.1.27/v0.1.28)."
+},
+{
+"clave": "1645555:b:3",
+"regla": "SOB1 0,5 en la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Visitante sin obligación igual empujó con el banco: la rama se lee por régimen desde el cambio."
+},
+{
+"clave": "1645556:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Con ventaja corta y vía de suplentes nombrada, el seguro entra con el gol, no tras el empate."
+},
+{
+"clave": "1645556:b",
+"regla": "SOB1 0,5 en la rama que persigue",
+"clase": "regla_fallo",
+"propuesta_corta": "«Persigue a medias» (sob1 0,5) subestimó al visitante que sale a buscar con el banco ofensivo."
+},
+{
+"clave": "1645557:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645557:b",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645557:b:2",
+"regla": "vida útil del bloque improvisado",
+"clase": "otro_skill",
+"propuesta_corta": "DTP: la vida útil declarada 55-65 duró hasta el 74 porque el DT refrescó el bloque con cambios."
+},
+{
+"clave": "1651153:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651153:a:2",
+"regla": "65 banco ofensivo como hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651153:b",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651154:a:4",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_fallo",
+"propuesta_corta": "Favorito con ventaja desde el 80 cerró con línea de cinco: contraejemplo al defecto, un caso."
+},
+{
+"clave": "1651154:a:5",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651154:b",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651154:b:2",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651506:a",
+"regla": "44 cada rama en su campo / reasignación",
+"clase": "regla_fallo",
+"propuesta_corta": "En llave con desempate, el marcador que iguala el global cambia el objetivo: la rama necesita su línea propia."
+},
+{
+"clave": "1651506:a:2",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651506:a:3",
+"regla": "24 ventana del reloj separa la vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651506:b",
+"regla": "44 cada rama en su campo / reasignación",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama del 2-0 que da vuelta la llave iba dentro de otra nota: va en su campo con ventana."
+},
+{
+"clave": "1651507:a",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El relevo del rol se nombra con sus amarillas y su riesgo de falta en el área, como la pieza."
+},
+{
+"clave": "1651507:b",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "mal_aplicada",
+"propuesta_corta": "SOB1 = 1 por la llave escrito como régimen sin condicionarlo a quién tendría la pelota."
+},
+{
+"clave": "1651538:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651538:b",
+"regla": "SOB1 0,5 en la rama que persigue",
+"clase": "regla_fallo",
+"propuesta_corta": "sob1 0,5 «sin urgencia» no quitó la exposición cuando metió el banco ofensivo; se rompió."
+},
+{
+"clave": "1651628:a",
+"regla": "16 siExpulsion.propia",
+"clase": "regla_fallo",
+"propuesta_corta": "Roja propia empatando antes del descanso sin concesión (sostuvo arquero): contraejemplo de la referencia 11 de 12."
+},
+{
+"clave": "1651628:a:2",
+"regla": "16 S1 línea del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 «sin dato» con las amarillas de la base a la vista."
+},
+{
+"clave": "1651628:b",
+"regla": "16 superioridad no administra",
+"clase": "regla_fallo",
+"propuesta_corta": "Con uno más en una ida donde el empate le servía, administró: contraejemplo con la llave como contexto."
+},
+{
+"clave": "1651630:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651630:b:4",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:a",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:a:2",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:b",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:b:2",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El antecedente de las cinco coincidencias no blinda la línea del empate: la fuerza pone el desenlace."
+},
+{
+"clave": "1652887:a:3",
+"regla": "ventana +15 de rama/base",
+"clase": "no_dice",
+"propuesta_corta": "Mecanismo cumplido, amenaza en 80-85 fuera de la ventana; sin gol no se puntúa."
+},
+{
+"clave": "1652887:b:3",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1652887:b:4",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550208:a",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550208:a:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Si el relevo del rol se gasta antes en otra línea, la rama nombra un segundo relevo."
+},
+{
+"clave": "1550208:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550208:b:4",
+"regla": "3/17/29 rama abandonada o no testeada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550212:a",
+"regla": "61 doble golpe (candidato)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro caso del candidato doble golpe (segundo gol al minuto)."
+},
+{
+"clave": "1550212:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Ventaja sostenida por el arquero no sirve de antecedente de «administra»."
+},
+{
+"clave": "1570467:a:3",
+"regla": "3/17/29 rama abandonada o no testeada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570467:b:2",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "mal_aplicada",
+"propuesta_corta": "La base SOB con línea de cinco y 0-0 que servía no condicionó el régimen: el SOB solo existía en la rama."
+},
+{
+"clave": "1575547:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575547:b",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575548:a",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575548:a:2",
+"regla": "16 S1 línea del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "siExpulsion nombró un candidato y no toda la zaga del choque."
+},
+{
+"clave": "1575548:a:3",
+"regla": "16 paridad restablecida",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575548:a:4",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575548:b:4",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584476:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584476:a:2",
+"regla": "50 RELEVANCIA BAJA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584476:b",
+"regla": "44 (f) siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584476:b:2",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584481:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584481:a:4",
+"regla": "3/17/29 rama abandonada o no testeada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584481:b:2",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Ventaja sostenida por el arquero no sirve de antecedente."
+},
+{
+"clave": "1584481:b:3",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Empate no llegó por ningún renglón: lo describe la referencia por fuerza."
+},
+{
+"clave": "1639841:a:2",
+"regla": "61 vía del gol en el cierre",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Seguro nombrado arrancó en el banco con once tardío (insumo)."
+},
+{
+"clave": "1639841:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "mal_aplicada",
+"propuesta_corta": "ECHADA-VOL con antecedente de otra sede para un obligado: el defecto era «sigue atacando»."
+},
+{
+"clave": "1651508:a",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651508:a:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651508:b",
+"regla": "16 siExpulsion.propia",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651509:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651509:a:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651509:b",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557491:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557491:a:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557491:b:3",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_fallo",
+"propuesta_corta": "El cierre del seguro lee la línea entera del cambio: salió un lateral por un 9 en el mismo minuto."
+},
+{
+"clave": "1557491:b:4",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645558:a",
+"regla": "16 siExpulsion.propia",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645558:a:3",
+"regla": "16 S1 línea del choque",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645558:b",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645559:a:2",
+"regla": "43 configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645559:a:3",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645559:b:3",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645560:a",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645560:a:2",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645560:b",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648352:a:5",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648352:b:2",
+"regla": "65 desenlace y su hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El hecho para se_rompe estaba en el parte (volumen rival, DTP DESFAVORABLE persiguiendo) y no se usó."
+},
+{
+"clave": "1648353:a",
+"regla": "44 (f) siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648353:b:2",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648353:b:3",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El bloque improvisado no se puso a prueba: no se expuso, como decía la rama."
+},
+{
+"clave": "1648356:a",
+"regla": "44 cada rama en su campo / reasignación",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648356:a:2",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648356:b",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648356:b:2",
+"regla": "61 doble golpe (candidato)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro caso del candidato doble golpe (2 minutos)."
+},
+{
+"clave": "1648356:b:3",
+"regla": "44 (f) siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648358:a",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648358:a:2",
+"regla": "66 referencias de ventaja (fuerza/minuto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648358:b:2",
+"regla": "65 desenlace y su hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648358:b:3",
+"regla": "44 (f) siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651155:a:2",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651155:a:3",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Relevo nombrado fuera del rol (atacante por pivote) habiendo pivote en la hoja."
+},
+{
+"clave": "1651155:b",
+"regla": "61 salidas de la rama que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651155:b:2",
+"regla": "63 relevo de la pieza del seguro (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651656:a",
+"regla": "16 siExpulsion.propia",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651656:b",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651659:a:2",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651659:b:2",
+"regla": "18 SOB1 necesidad, no régimen",
+"clase": "regla_sostuvo",
+"propuesta_corta": "SOB1 = 1 por formato no produjo régimen (DT priorizaba la liga); concedió igual por la vía escrita."
+},
+{
+"clave": "1651663:a",
+"regla": "63 SOB2 seguro al perseguir",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651663:a:2",
+"regla": "ventana +15 de rama/base",
+"clase": "regla_fallo",
+"propuesta_corta": "Si la rama nombra el disparador (cambio), la ventana podría ir desde ese cambio +15: candidato a medir."
+},
+{
+"clave": "1651663:b:2",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651663:b:3",
+"regla": "65 banco ofensivo como hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651664:a",
+"regla": "44 (f) siIguala",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Sostiene el punto» con el partido único como motivo: la cuenta de la llave no es motivo."
+},
+{
+"clave": "1651664:a:2",
+"regla": "61 vía del gol en el cierre",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651664:a:3",
+"regla": "65 banco ofensivo como hecho",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco entrando antes del 75 con cambios era hecho para salir de «abierto» y no se escribió."
+},
+{
+"clave": "1651664:b",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Se salteó el renglón 1 del DTP rival (centros al área), que fue la vía del empate."
+},
+{
+"clave": "1651668:a",
+"regla": "61 vía del gol en el cierre",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651668:a:2",
+"regla": "66 bancoProbable en la rama",
+"clase": "mal_aplicada",
+"propuesta_corta": "El rehacer no reescribió el banco: nombraba titulares y omitía a los que entraron y decidieron."
+},
+{
+"clave": "1651668:a:3",
+"regla": "44 (f) siIguala",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Sostiene el punto» por la prórroga, que el propio texto admitía que no es motivo."
+},
+{
+"clave": "1651668:b",
+"regla": "44 (b) tipología de la rama de ventaja",
+"clase": "regla_fallo",
+"propuesta_corta": "La ventaja de dos necesita su línea en la rama con lo que hace el DT al cuidarla."
+},
+{
+"clave": "1651668:b:2",
+"regla": "66 vía del empate por renglón (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651668:b:3",
+"regla": "16 S1 línea del choque",
+"clase": "no_dice",
+"propuesta_corta": "Roja desde el banquillo sin cambiar la cuenta: hueco declarado de S1, segundo caso."
+},
+{
+"clave": "1651669:a",
+"regla": "65 · desenlace siIguala (hecho)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La zaga propia rearmada por cambios es un hecho de cierre que la 63 no cubre; anotarlo en el cierre."
+},
+{
+"clave": "1651669:b",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651669:b:2",
+"regla": "66 · ventaja tardía y línea del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651669:b:3",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651672:a",
+"regla": "65 · el hecho (volumen DTP persiguiendo)",
+"clase": "mal_aplicada",
+"propuesta_corta": "DTP DESFAVORABLE persiguiendo y seguro «sin» son hecho de hoy: se_rompe, no abierto."
+},
+{
+"clave": "1651672:b",
+"regla": "44 (b) · «en su plan»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651672:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_fallo",
+"propuesta_corta": "Aclarar: si el relevo de rol ya se gastó en otro puesto, la rama queda sin relevo."
+},
+{
+"clave": "1651673:a",
+"regla": "S1 · antecedente de roja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651673:a:2",
+"regla": "16 · roja propia empatando (régimen hasta el 120)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651673:b:2",
+"regla": "16 · siExpulsion.rival (superioridad no administra)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651677:a:2",
+"regla": "44 (b) · motivo nombrable de la rama de ventaja",
+"clase": "mal_aplicada",
+"propuesta_corta": "El plan que vale como motivo es el del DT propio, no la descripción del DT rival; antecedente sin coincidencias."
+},
+{
+"clave": "1651677:b",
+"regla": "61 · vía del gol (penal y pelota parada → otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La app aún no tiene el campo de vía por gol: el córner queda «concedió»."
+},
+{
+"clave": "1651681:a",
+"regla": "61 · salida de siRecibePrimero (régimen, no +15)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651681:a:4",
+"regla": "24 · rama_abandonada de la ventana del reloj",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651681:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557487:a",
+"regla": "C3 · pierde ventajas",
+"clase": "no_dice",
+"propuesta_corta": "C3 no anuncia la pérdida de una ventaja tardía; la 66 ya lo lee por minuto."
+},
+{
+"clave": "1557487:a:2",
+"regla": "63 · relevo de la pieza (rol equivalente)",
+"clase": "regla_fallo",
+"propuesta_corta": "Un central que entra para compensar la salida del seguro no está previsto como relevo; precisar qué es «del rol»."
+},
+{
+"clave": "1557487:b:2",
+"regla": "44 (a) · ventana de siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557488:a:4",
+"regla": "17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1557488:b:4",
+"regla": "17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1557489:a",
+"regla": "65 · el hecho (banco propio condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Banco de la hoja con cambios por hacer antes del 75 era hecho para «rescata»; quedó abierto."
+},
+{
+"clave": "1557489:b",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557489:b:2",
+"regla": "44 (b) · F2 = 1 nombrable no elige tipología",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557490:a",
+"regla": "65 · el hecho (banco propio condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Recibió al 49' con cinco cambios: el banco condicionado sostenía «rescata»."
+},
+{
+"clave": "1557490:a:2",
+"regla": "63 · relevo de la pieza / 14",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557490:b",
+"regla": "66 · vía del empate y ventajaPorFuerza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557490:b:2",
+"regla": "43 · configuración dual",
+"clase": "no_dice",
+"propuesta_corta": "Posible contraejemplo (Palace replegó con 26 % y concedió en el añadido): verificar con crónica si fue echada."
+},
+{
+"clave": "1557492:a:2",
+"regla": "57 · candidato GK-FALLA-ACTIVA",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Segundo caso del candidato: hueco declarado que decidió el primer gol. Sigue sin peso."
+},
+{
+"clave": "1557492:a:3",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557492:a:4",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557492:b:4",
+"regla": "66 · ventaja tardía y vía del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557493:a:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "Copió parcialmente el renglón 1: faltó el juego abierto (Hume→Isidor), que fue el empate."
+},
+{
+"clave": "1557493:a:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557493:a:4",
+"regla": "65 · el hecho (banco propio condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "siLeEmpatan con empate al 33' y cinco cambios: el banco condicionado sostenía «rescata»."
+},
+{
+"clave": "1557493:b:2",
+"regla": "44 (f) · siIguala «en su plan» / 23 añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557493:b:3",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557494:a",
+"regla": "44 (b) · «sigue atacando» con motivo",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557494:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557494:b:2",
+"regla": "61 · salida «concedió» / 65 abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557494:b:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:a:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:b",
+"regla": "63 · rearme de la zaga (pieza del seguro)",
+"clase": "regla_fallo",
+"propuesta_corta": "La pieza del seguro no cubre el rearme de la línea de fondo por cambios; leerlo aparte en el cierre."
+},
+{
+"clave": "1570555:a:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570555:a:4",
+"regla": "63 · relevo de la pieza (rol equivalente)",
+"clase": "regla_fallo",
+"propuesta_corta": "El DT relevó al pivote con un central (cierre por cambios): el relevo de rol no lo describe."
+},
+{
+"clave": "1570555:b",
+"regla": "61 · salida de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570555:b:4",
+"regla": "66 · bancoProbable en todas las ramas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570561:a:2",
+"regla": "61 · salida de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570561:a:3",
+"regla": "65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570561:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632078:a:2",
+"regla": "16 · roja propia perdiendo (ISE agravado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632078:a:5",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632078:b:2",
+"regla": "66 · vía del empate tras el rehacer",
+"clase": "insumo",
+"propuesta_corta": "El rehacer no recopió las viasGol rehechas del rival en siMarcaPrimero: que la app lo haga."
+},
+{
+"clave": "1632078:b:3",
+"regla": "16 · siExpulsion.rival (superioridad no administra)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645561:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645561:b",
+"regla": "65 · se_rompe con hecho del partido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645561:b:2",
+"regla": "61 · vía del gol sin crónica",
+"clase": "no_dice",
+"propuesta_corta": "Sin crónica ni régimen visible no se sabe si la salida «concedió» es de la exposición o del bloque roto."
+},
+{
+"clave": "1645562:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645562:a:4",
+"regla": "61 · otra vía (penal) en la rama de ventaja",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645562:b",
+"regla": "66 · bancoProbable en las ramas del que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645562:b:2",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648351:a:2",
+"regla": "61 · candidato «doble golpe»",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro caso para C9: 1-2 a los 2' del empate en siLeEmpatan."
+},
+{
+"clave": "1648351:a:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648351:b",
+"regla": "66 · bancoProbable / 16 y 23 prórroga",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648351:b:2",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648354:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648354:a:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648354:b:4",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648354:b:5",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648355:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648355:b",
+"regla": "44 (f) · «sostiene el punto» sin motivo",
+"clase": "mal_aplicada",
+"propuesta_corta": "La cuenta de la llave no es motivo para «en su plan»/sostener: era «sigue empujando»."
+},
+{
+"clave": "1648355:b:4",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648355:b:5",
+"regla": "23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648357:a",
+"regla": "66 · banco del rival en siIguala",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco del rival va también en siIguala; solo se nombró el propio y decidió Matanović."
+},
+{
+"clave": "1648357:a:6",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648357:b",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648357:b:5",
+"regla": "66 · ventaja tardía y seguro",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651156:a",
+"regla": "24 · la ventana del reloj separa la vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651156:a:2",
+"regla": "61 · salida «sin más goles» / 65 abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651156:b:3",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651156:b:4",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:a",
+"regla": "65 · el hecho (banco propio condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Si le empatan antes del 75 con cambios» vale también en siLeEmpatan; quedó abierto y rescató con el banco."
+},
+{
+"clave": "1651157:a:2",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:a:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:a:4",
+"regla": "56 · inicio del régimen por el indicador",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:b",
+"regla": "44 (f) · siIguala sigue empujando (banco ya dentro)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:b:2",
+"regla": "61 · salida «marcó él»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:b:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651657:a:2",
+"regla": "65 · desenlace (once rotado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Candidato: once rotado que concede a los 5' del primero; sumar a la medición del doble golpe (C9)."
+},
+{
+"clave": "1651657:b",
+"regla": "44 (b) · «en su plan» del visitante de contra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651660:a:3",
+"regla": "16 · siExpulsion.rival (inferior de categoría)",
+"clase": "regla_fallo",
+"propuesta_corta": "El inferior de categoría con uno más siguió en su plan de bloque y contra: su línea sería «en su plan», no «empuja»."
+},
+{
+"clave": "1651660:b",
+"regla": "16 · roja propia empatando (obligado de copa)",
+"clase": "regla_fallo",
+"propuesta_corta": "Obligado de copa a partido único con diez y 0-0 no se echó: siguió cargando y concedió; caso para el desdoble."
+},
+{
+"clave": "1651660:b:4",
+"regla": "63 · seguro y cuenta de jugadores",
+"clase": "regla_fallo",
+"propuesta_corta": "Con roja propia el seguro se relee por la cuenta, aunque la pieza siga en cancha."
+},
+{
+"clave": "1651665:a:2",
+"regla": "63 · nombrar la pieza en la rama de ventaja",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama de ventaja con sob2 0,5 no nombró la pieza (Okoro) ni su relevo."
+},
+{
+"clave": "1651665:a:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651665:a:4",
+"regla": "16 · roja propia empatando (régimen hasta el 120)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651665:b",
+"regla": "65 · el hecho (banco propio condicionado)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Gol en contra al 20' con titulares de liga en el banco: hecho para «rescata»; quedó abierto."
+},
+{
+"clave": "1651666:a",
+"regla": "65 · el hecho (zaga nueva y DTP desfavorable)",
+"clase": "mal_aplicada",
+"propuesta_corta": "EJE-DEBUTANTE y DTP persiguiendo DESFAVORABLE eran hecho para se_rompe; quedó abierto."
+},
+{
+"clave": "1651666:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651667:a",
+"regla": "63 · relevo de la pieza / 14",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651667:a:2",
+"regla": "16 · roja propia perdiendo (ISE agravado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651667:b",
+"regla": "44 (b) · «administra» con motivo nombrado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651671:a:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651671:a:3",
+"regla": "65 · desenlace abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651671:b",
+"regla": "44 (b) · antecedente en otra sede",
+"clase": "mal_aplicada",
+"propuesta_corta": "Antecedente de otra sede «con reserva»: la regla manda volver a «en su plan»."
+},
+{
+"clave": "1651671:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651674:a:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "Copió solo el centro de Angeliño y no su llegada al segundo palo: el intérprete va en todos sus renglones."
+},
+{
+"clave": "1651674:a:4",
+"regla": "66 · ventaja temprana y línea del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651674:b:6",
+"regla": "66 · ventaja temprana y tardía / 63",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651675:a:2",
+"regla": "50 · RELEVANCIA BAJA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651675:a:3",
+"regla": "61 · salida «marcó él» / 63",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651675:b:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "Omitió a Óscar Mesa del renglón de media distancia y el empate fue suyo: copiar el renglón entero."
+},
+{
+"clave": "1651678:a",
+"regla": "65 · el hecho (banco rival vs zaga rotada)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Banco fresco del rival contra zaga y arquero rotados era hecho para se_rompe; quedó abierto."
+},
+{
+"clave": "1651678:b:4",
+"regla": "44 (b) · «en su plan»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651679:a:3",
+"regla": "44 (b) · antecedente sostenido por el arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651679:b",
+"regla": "63 · rearme de la zaga (central por delantero)",
+"clase": "regla_fallo",
+"propuesta_corta": "La rama nombra el doble pivote pero no quién queda atrás si el central sale por un 9; ampliar el seguro a la zaga."
+},
+{
+"clave": "1651679:b:5",
+"regla": "51 · delta apertura-cierre",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651680:a",
+"regla": "61 · salida «concedió» (régimen, no +15)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651680:b",
+"regla": "44 (b) · «administra» con motivo nombrado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651682:a:2",
+"regla": "44 (b) · «en su plan» en la prórroga",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651682:a:3",
+"regla": "ventana del reloj · ECHADA-FIS sin bloque F",
+"clase": "no_dice",
+"propuesta_corta": "IE sin bloque F (tres sin dato): la ECHADA-FIS no tuvo con qué medirse."
+},
+{
+"clave": "1651682:b:3",
+"regla": "23 · prórroga fuera de las ventanas",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Pide ventana 90-105; el skill decidió no abrir séptima ventana: la prórroga se cuenta aparte."
+},
+{
+"clave": "1492480:a:3",
+"regla": "61 · vía del gol (autogol)",
+"clase": "regla_fallo",
+"propuesta_corta": "Un autogol que nace del renglón escrito, con fuente, debería leerse como la vía, igual que la pelota parada que ES la vía."
+},
+{
+"clave": "1492480:a:4",
+"regla": "63 · relevo de la pieza / 14",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492480:b:3",
+"regla": "44 (f) · siIguala «en su plan»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492481:a:5",
+"regla": "44 (a) · siLeEmpatan con banco",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492481:b",
+"regla": "61 · vía del gol (córner) con seguro roto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492482:a:2",
+"regla": "44 (b) · defecto «sigue atacando» del obligado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492482:a:3",
+"regla": "66 · vía del empate (banco) / 23",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492482:b:3",
+"regla": "61 · salida «concedió» / 65 abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492483:a:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492483:b",
+"regla": "44 (b) · defecto «sigue atacando» del obligado",
+"clase": "regla_fallo",
+"propuesta_corta": "El obligado al que la ventaja ya le servía en la tabla retrocedió: contraejemplo del defecto; medir."
+},
+{
+"clave": "1492483:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492484:a:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492484:b:3",
+"regla": "qué mide · bloque bajo de plan",
+"clase": "insumo",
+"propuesta_corta": "La hoja decía 4-2-3-1 y el DT jugó línea de cinco: el once de la API no mostraba el plan."
+},
+{
+"clave": "1492485:a:3",
+"regla": "18 · SOB1 dice la necesidad, no el régimen",
+"clase": "mal_aplicada",
+"propuesta_corta": "La base SOB del obligado no se condicionó a quién tendría la pelota."
+},
+{
+"clave": "1492485:a:4",
+"regla": "63 · la pieza del seguro",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492485:b:4",
+"regla": "tipología de la base · motivo (el empate le sirve)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«El empate le sirve» dice la necesidad, no el régimen: la base debía nombrar el hecho que lo haría replegar."
+},
+{
+"clave": "1492485:b:5",
+"regla": "61 · ausencia de régimen cuenta contra la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492486:a",
+"regla": "66 · bancoProbable en las ramas del que persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492486:a:2",
+"regla": "14 · interacción entre vías",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492486:b",
+"regla": "18 · SOB1 dice la necesidad, no el régimen",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Régimen desde el minuto 0» sin condicionar al sistema ni a la pelota; el rival fue dueño del balón."
+},
+{
+"clave": "1492486:b:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492487:a",
+"regla": "61 · salida «concedió»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492487:a:5",
+"regla": "50 · RELEVANCIA BAJA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492487:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492488:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492488:b",
+"regla": "65 · el hecho (bloque improvisado y central nuevo)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Bloque improvisado del DTP y pareja central sin partidos juntos eran hecho para se_rompe; quedó abierto."
+},
+{
+"clave": "1492488:b:2",
+"regla": "63 · la pieza del seguro",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492489:a",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492489:b",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557496:a:3",
+"regla": "65 hecho: banco condicionado",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el banco condicionado escrito, el desenlace es «rescata» condicionado, no «abierto» con la condición en la nota."
+},
+{
+"clave": "1557496:b:3",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557496:b:4",
+"regla": "24 ventana del reloj",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632079:a:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Once tardío dejó la pieza nombrada en el banco: insumo del rehacer, no de la rama."
+},
+{
+"clave": "1632079:a:4",
+"regla": "50 RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632079:b:3",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632079:b:4",
+"regla": "66 banco propio en todas las ramas",
+"clase": "mal_aplicada",
+"propuesta_corta": "siLeEmpatan que vuelve a empujar nombra el banco propio de bancoProbable, como siRecibePrimero y siIguala."
+},
+{
+"clave": "1645563:a",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645563:b",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La copia por renglón lleva todos los intérpretes del renglón del DTP, no un resumen (faltó Lovera)."
+},
+{
+"clave": "1645564:a",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645564:a:2",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645564:b:2",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651158:a:3",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651158:a:4",
+"regla": "16 siExpulsion propia y rival",
+"clase": "mal_aplicada",
+"propuesta_corta": "siExpulsion declara propia y rival; faltó la línea rival."
+},
+{
+"clave": "1651158:b",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651158:b:4",
+"regla": "16 siExpulsion propia (ECHADA-NUM)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Caso límite: arquero expulsado sin cambios; la plantilla no tiene línea para él."
+},
+{
+"clave": "1651658:a",
+"regla": "61 salida de la rama",
+"clase": "regla_fallo",
+"propuesta_corta": "Copa con dos categorías de diferencia: el gol tras el primero sale de la superioridad, no de la sobreexposición."
+},
+{
+"clave": "1651658:a:2",
+"regla": "65 desenlace abierto por defecto",
+"clase": "regla_fallo",
+"propuesta_corta": "Copa con dos categorías de diferencia como hecho para se_rompe: candidato (contradice Coria, misma situación)."
+},
+{
+"clave": "1651658:b:5",
+"regla": "44b rama de ventaja (no testeada)",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1651661:a",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651661:a:2",
+"regla": "65 hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "DTP DESFAVORABLE y seguro «sin» del mismo parte eran hechos de hoy para se_rompe."
+},
+{
+"clave": "1651661:b",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651662:a",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651662:a:2",
+"regla": "65 desenlace abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651662:b:3",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651662:b:4",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651670:a:2",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "no_dice",
+"propuesta_corta": "Pieza fuera antes de abrirse la rama y gol por autogol: sin cobro."
+},
+{
+"clave": "1651670:b:2",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_fallo",
+"propuesta_corta": "El favorito con ventaja administró con la pelota (6 remates); el cero lo sostuvo el arquero."
+},
+{
+"clave": "1651676:a:3",
+"regla": "44b motivo nombrable (plan del DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651676:b:2",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651676:b:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651683:a",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651683:b",
+"regla": "65 hecho: banco condicionado",
+"clase": "regla_fallo",
+"propuesta_corta": "En copa con liga cercana, el banco de titulares como hecho se condiciona también al marcador (diferencia de uno)."
+},
+{
+"clave": "1651683:b:2",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651683:b:3",
+"regla": "46 concesión múltiple",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653400:a:2",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Intérpretes acertados, categoría del renglón no: el pase interior entre líneas sería renglón propio del DTP."
+},
+{
+"clave": "1653400:a:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "no_dice",
+"propuesta_corta": "Seguro roto sin gol: no prueba nada."
+},
+{
+"clave": "1653400:b",
+"regla": "65/61 banco del que persigue",
+"clase": "regla_fallo",
+"propuesta_corta": "Gol en contra sobre el descanso: la rama escribe qué corrige el DT al descanso, no solo el banco ofensivo."
+},
+{
+"clave": "1653400:b:2",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653454:a:5",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653454:a:6",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653454:b:2",
+"regla": "44b motivo nombrable (plan del DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653454:b:3",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550218:a",
+"regla": "44b motivo nombrable (plan del DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550218:b:4",
+"regla": "65 desenlace abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550218:b:5",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552250:a:2",
+"regla": "65 hecho: banco condicionado",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco condicionado era el hecho para «rescata» condicionado; quedó «abierto» y rescató el banco."
+},
+{
+"clave": "1552250:a:3",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552250:b",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552844:a",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552844:a:2",
+"regla": "16 superioridad no administra",
+"clase": "no_dice",
+"propuesta_corta": "Sin datos por tramo no se comprueba la amenaza."
+},
+{
+"clave": "1552844:b",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552844:b:2",
+"regla": "16 siExpulsion propia (ECHADA-NUM)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570473:a",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570473:a:4",
+"regla": "44a siLeEmpatan",
+"clase": "regla_fallo",
+"propuesta_corta": "«Vuelve a empujar con el banco ofensivo» por defecto no describió: el DT metió defensor y pivote. Nombrar el banco según el plan del DTP."
+},
+{
+"clave": "1570473:b:4",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570473:b:5",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570473:b:6",
+"regla": "44b motivo nombrable (plan del DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:a:2",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:a:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:b:2",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:b:3",
+"regla": "65 desenlace abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575562:a",
+"regla": "65 hecho del desenlace",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El rescate lo dio el bloque rival improvisado (vida útil), con titulares antes del banco."
+},
+{
+"clave": "1575562:a:3",
+"regla": "16 siExpulsion propia (ECHADA-NUM)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575562:a:4",
+"regla": "66 ventaja temprana: la línea del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575562:b:2",
+"regla": "16 siExpulsion rival y seguro",
+"clase": "regla_fallo",
+"propuesta_corta": "siExpulsion.rival con bloque improvisado dice cuándo vence la vida útil: el uno más no la cambia."
+},
+{
+"clave": "1584488:a:2",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584488:a:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_fallo",
+"propuesta_corta": "Relevo del rol y concedió igual, por el banco fresco rival: el relevo no cubre esa vía."
+},
+{
+"clave": "1584488:b:2",
+"regla": "65 hecho: banco condicionado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584488:b:3",
+"regla": "62 ISE de rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632076:a",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632076:a:2",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632076:b",
+"regla": "65 antecedente solo no alcanza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632077:a",
+"regla": "65 hecho: banco condicionado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632077:a:2",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632077:b",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632077:b:2",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632077:b:3",
+"regla": "44a siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645565:a",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645565:a:6",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645565:b:4",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_fallo",
+"propuesta_corta": "El obligado con ventaja administró al 85' con un defensor y concedió al minuto (como Chivas–León)."
+},
+{
+"clave": "1653453:a",
+"regla": "18 SOB1 condicionado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653453:a:2",
+"regla": "50 RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653453:b",
+"regla": "63 pieza del seguro con amarillas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505580:a:2",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505580:b",
+"regla": "65 desenlace abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El rescate llegó por pelota parada antes del banco: un rescata por el banco habría salido por otra vía."
+},
+{
+"clave": "1505580:b:2",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505581:a:2",
+"regla": "16 S1 toda la línea del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombra a toda la línea del choque, centrales incluidos (la roja fue del central)."
+},
+{
+"clave": "1505581:a:4",
+"regla": "16 siExpulsion propia (ECHADA-NUM)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505581:b:3",
+"regla": "16 superioridad no administra",
+"clase": "mal_aplicada",
+"propuesta_corta": "P1b (el empate le sirve) es motivo nombrable para apartarse del defecto; la nota debía nombrarlo."
+},
+{
+"clave": "1505582:a",
+"regla": "16 siExpulsion propia (ECHADA-NUM)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505582:b",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505584:a:3",
+"regla": "16 S1 toda la línea del choque",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505584:a:4",
+"regla": "16 siExpulsion propia perdiendo (ISE agravado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505584:a:5",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama no nombró relevo de rol del doble pivote ni las amarillas, como pide la v0.1.28."
+},
+{
+"clave": "1505584:b",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550220:a:2",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550220:a:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550220:a:4",
+"regla": "44b en su plan / tipología",
+"clase": "regla_fallo",
+"propuesta_corta": "Con dos de ventaja tardía el equipo se echó sin decidirlo: la nota lee las dos salidas (plan o echada) por la referencia de fuerza."
+},
+{
+"clave": "1550220:b:3",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550224:a:3",
+"regla": "44b antecedente con las mismas piezas",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la pieza del antecedente fuera, la rama vuelve al defecto; la nota lo reconocía y no lo aplicó."
+},
+{
+"clave": "1550224:a:4",
+"regla": "43 configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550224:b:2",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550224:b:3",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "no_dice",
+"propuesta_corta": "Seguro roto y el rival no llegó: sin cobro."
+},
+{
+"clave": "1550225:a:2",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550225:b:4",
+"regla": "44b motivo nombrable (antecedente)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552244:a:2",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Contraejemplo de la tasa de la 65 (rival «sigue atacando», rescató): suma a la medición."
+},
+{
+"clave": "1552244:a:3",
+"regla": "61 otra vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552244:b:2",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_fallo",
+"propuesta_corta": "«Sigue atacando» por plan del DT: administró con la pelota tras perder a Mijnans al 17'."
+},
+{
+"clave": "1552244:b:3",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552248:a:3",
+"regla": "63 pieza del seguro con amarillas",
+"clase": "no_dice",
+"propuesta_corta": "La amarilla de la pieza adelantó el rearme sin ventaja; ventana no testeada."
+},
+{
+"clave": "1552248:b:2",
+"regla": "17 acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552249:a:4",
+"regla": "50 RELEVANCIA BAJA (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552249:a:5",
+"regla": "18 SOB1 condicionado",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con línea de cinco y rival dueño de la pelota, la necesidad no produjo exposición: condicionar el régimen al sistema."
+},
+{
+"clave": "1552249:b",
+"regla": "44b antecedente con las mismas piezas",
+"clase": "mal_aplicada",
+"propuesta_corta": "Pieza del antecedente (Brás) en el banco: la rama volvía a «en su plan»."
+},
+{
+"clave": "1552251:a:2",
+"regla": "44b en su plan / tipología",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552251:b",
+"regla": "65 hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "Bloque «no probado», tercer arquero y desgaste no son hechos de hoy; con solo el banco, «abierto»."
+},
+{
+"clave": "1552251:b:2",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552837:a:3",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552837:a:4",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552837:b",
+"regla": "44b sigue atacando (defecto)",
+"clase": "regla_fallo",
+"propuesta_corta": "El obligado de tabla de visita, con ventaja temprana, administró: contraejemplo del defecto del obligado."
+},
+{
+"clave": "1552838:a:3",
+"regla": "65 desenlace abierto por defecto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552838:b:2",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552838:b:3",
+"regla": "44f siLeEmpatan sostiene el punto",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Sostenido por el arquero: no vale como antecedente de bloque que administra."
+},
+{
+"clave": "1552840:a:2",
+"regla": "65 hecho del desenlace",
+"clase": "regla_fallo",
+"propuesta_corta": "El hecho escrito (banco, volumen previsto) no fue la vía: el rescate llegó con titulares antes del banco."
+},
+{
+"clave": "1552840:a:4",
+"regla": "44f siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552840:b:3",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552840:b:4",
+"regla": "66 bancoProbable entero",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama copia el banco rival entero de la hoja, sin quitar las dudas."
+},
+{
+"clave": "1552841:a:3",
+"regla": "14 interacción entre vías",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552841:b:2",
+"regla": "17 acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552843:a:2",
+"regla": "61 salida de la rama",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552843:a:3",
+"regla": "65 hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "Zaga rearmada e improvisada según el DTP del parte es hecho de hoy para se_rompe; estaba y no se usó."
+},
+{
+"clave": "1552843:b",
+"regla": "44b motivo nombrable (plan del DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557497:a:4",
+"regla": "65 desenlace abierto por defecto",
+"clase": "no_dice",
+"propuesta_corta": "Se rompió antes y el banco marcó fuera de tramo cobrable."
+},
+{
+"clave": "1557497:b",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557498:a:2",
+"regla": "ventana +15 desde el cambio del seguro",
+"clase": "regla_fallo",
+"propuesta_corta": "Con el doble pivote relevado entero, el +15 contaría desde el cambio (candidato C4, a medir)."
+},
+{
+"clave": "1557498:b:3",
+"regla": "C1 heredado del DTP",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557498:b:4",
+"regla": "ventana del reloj",
+"clase": "no_dice",
+"propuesta_corta": "La vía apareció (dos goles anulados, palo) sin gol válido."
+},
+{
+"clave": "1557499:a",
+"regla": "65 hecho: banco condicionado",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El hecho vale por la clase (banco fresco por rol), no por el nombre."
+},
+{
+"clave": "1557499:b",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557499:b:2",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557500:a",
+"regla": "16 superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557500:b",
+"regla": "65 hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Favorito por nivel» no es hecho (candidato no aplicado de la 65): sin hecho de hoy, «abierto»."
+},
+{
+"clave": "1557500:b:2",
+"regla": "16 siExpulsion propia perdiendo (ISE agravado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557502:a",
+"regla": "44a siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557502:a:2",
+"regla": "65 hecho: banco condicionado",
+"clase": "mal_aplicada",
+"propuesta_corta": "Empate antes del 75 con cambios y banco nombrado: era «rescata» condicionado; quedó «abierto» y rescató ese banco."
+},
+{
+"clave": "1557502:a:3",
+"regla": "66 vía del empate copiada (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557502:b:3",
+"regla": "S2 patrón de cambios del DT",
+"clase": "no_dice",
+"propuesta_corta": "S2 sin clasificar: primer dato (cambio defensivo tardío con el empate que no lo aseguró)."
+},
+{
+"clave": "1557502:b:4",
+"regla": "63 relevo de la pieza (v0.1.28)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557503:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557503:b",
+"regla": "61 · candidato doble golpe",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro caso del doble golpe (2'): medir con los minutos de los tramos."
+},
+{
+"clave": "1557505:a",
+"regla": "20 · banda IE sobreestimada",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Banda 5-7 sin gol en ventana; se_echo sin dato por falta de tracking."
+},
+{
+"clave": "1557505:a:2",
+"regla": "50 · RELEVANCIA BAJA",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La aclaración v0.1.28 funcionó: 0-0 al 90 y se leyó por ramas."
+},
+{
+"clave": "1557505:b:2",
+"regla": "17 · acierto no testeado",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1570476:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570476:b",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570476:b:2",
+"regla": "65 · candidato defecto por quien persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Caso a favor del candidato (no favorito persigue, se rompe)."
+},
+{
+"clave": "1570479:a",
+"regla": "44 (a) · siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570479:a:2",
+"regla": "66 · ventaja temprana y línea del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570479:a:3",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Relevo del rol en el mismo minuto: seguro mantenido (63)."
+},
+{
+"clave": "1570479:b:3",
+"regla": "20 · banda IE sobreestimada",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Premisa «línea de cinco improvisada» cayó con el 4-4-2 de la hoja: revisar al rehacer."
+},
+{
+"clave": "1570479:b:4",
+"regla": "44 (b) · «en su plan»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570479:b:5",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570480:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570480:a:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La copia por renglón nombró al autor del descuento (banco de la hoja)."
+},
+{
+"clave": "1570480:b",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570480:b:2",
+"regla": "65 · candidato defecto por quien persigue",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Caso a favor del candidato."
+},
+{
+"clave": "1570480:b:3",
+"regla": "65 · banco ofensivo como hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570482:a:2",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570482:a:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570482:b",
+"regla": "65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Caso a favor del candidato por quien persigue."
+},
+{
+"clave": "1570482:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575240:a:3",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Relevo del rol al descanso: seguro mantenido (63)."
+},
+{
+"clave": "1575240:b:4",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575240:b:5",
+"regla": "65 · el hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "El banco propio con cambios por hacer estaba escrito: era hecho para «rescata» y se dejó «abierto»."
+},
+{
+"clave": "1575241:a:7",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575241:b",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "mal_aplicada",
+"propuesta_corta": "bancoProbable del rival también en siLeEmpatan: la regla ya lo pide."
+},
+{
+"clave": "1575241:b:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575241:b:3",
+"regla": "44 (b) · antecedente sostenido por el bloque",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Ventaja sostenida por el arquero y rota: no vale como antecedente de «administra»."
+},
+{
+"clave": "1575242:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Intérpretes del renglón invertidos (centrador/rematador): precisión del DTP rival."
+},
+{
+"clave": "1575242:b",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575243:a",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575243:a:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575243:b:3",
+"regla": "65 · desenlace abierto",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575243:b:4",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575244:a:2",
+"regla": "44 (b) · la rama y el DTP dicen lo mismo",
+"clase": "mal_aplicada",
+"propuesta_corta": "La nota no nombró si mandaba la rama o el M3: aviso en el recibo cuando difieren."
+},
+{
+"clave": "1575244:b",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Autogol = otra_via; el lateral por un delantero rompió el seguro."
+},
+{
+"clave": "1575245:a",
+"regla": "63 · relevo de la pieza",
+"clase": "mal_aplicada",
+"propuesta_corta": "Relevo escrito sin nombre: nombrar el relevo concreto del rol o «sin relevo de rol»."
+},
+{
+"clave": "1575245:a:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575245:b",
+"regla": "44 (b) · antecedente que no coincide",
+"clase": "mal_aplicada",
+"propuesta_corta": "Antecedente de otra sede y otro medio sostuvo ECHADA-VOL: no cumple las coincidencias."
+},
+{
+"clave": "1575245:b:2",
+"regla": "65/66 · banco propio en siLeEmpatan",
+"clase": "regla_fallo",
+"propuesta_corta": "Cuando siLeEmpatan busca el gol, nombrar también el banco propio, no solo el del rival."
+},
+{
+"clave": "1575555:a",
+"regla": "66 · ventaja temprana y línea del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575555:a:2",
+"regla": "16 · roja propia ganando",
+"clase": "regla_sostuvo",
+"propuesta_corta": "ECHADA-NUM sin concesión en +15 y vía propia viva."
+},
+{
+"clave": "1575555:a:3",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575555:b",
+"regla": "44 (f) · siIguala «en su plan»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575555:b:2",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575559:a",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575559:a:2",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575559:a:3",
+"regla": "65 · banco ofensivo como hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575559:b",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575559:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575561:a",
+"regla": "65/66 · banco ofensivo en todas las ramas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575561:b",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575561:b:2",
+"regla": "16 · inferioridad por lesión sin cambios",
+"clase": "regla_fallo",
+"propuesta_corta": "La cuenta de jugadores manda también con un lesionado sin cambios: siExpulsion o nota debería cubrirlo."
+},
+{
+"clave": "1575561:b:3",
+"regla": "44 (b) · tipología con ventaja de dos",
+"clase": "regla_fallo",
+"propuesta_corta": "Con dos de ventaja pasó de «en su plan» a repliegue: la tipología no prevé el cambio por margen."
+},
+{
+"clave": "1584484:a:2",
+"regla": "65 · el hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "El volumen previsto por el motor es hecho de la 65 para «rescata»; se dejó «abierto»."
+},
+{
+"clave": "1584484:a:3",
+"regla": "63 · relevo de la pieza",
+"clase": "mal_aplicada",
+"propuesta_corta": "Pieza sin amarillas ni relevo del rol: incumple v0.1.28."
+},
+{
+"clave": "1584484:b:4",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584484:b:5",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584484:b:6",
+"regla": "44 (b) · «en su plan»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584485:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584485:a:2",
+"regla": "61 · vía del gol (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Error del arquero = otra_via, con fuente."
+},
+{
+"clave": "1584485:b:2",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584485:b:3",
+"regla": "64/24 · manda la rama del marcador",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584485:b:4",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632074:a",
+"regla": "65 · el hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "Banco condicionado escrito y condición cumplida (gol al 56'): podía declarar «rescata»."
+},
+{
+"clave": "1632074:a:2",
+"regla": "44 (f) · siIguala sigue empujando",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632074:b",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632074:b:2",
+"regla": "44 (a) · siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632075:a",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632075:b:3",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639812:a:2",
+"regla": "16 · roja propia empatando",
+"clase": "regla_sostuvo",
+"propuesta_corta": "No prometer punto ni rotura: esta vez sostuvo."
+},
+{
+"clave": "1639812:a:4",
+"regla": "50 · RELEVANCIA BAJA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639812:b:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Sin stats por tramo la amenaza de la superioridad no se comprueba."
+},
+{
+"clave": "1639814:a",
+"regla": "65 · el hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "Banco ofensivo nombrado con gol antes del 75 y cambios por hacer: era «rescata» condicionado."
+},
+{
+"clave": "1639814:a:2",
+"regla": "14 · interacción entre vías",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639814:b",
+"regla": "44 (b) · motivo nombrable (P1b, F2) y 66",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639843:a",
+"regla": "16 · roja propia ganando",
+"clase": "mal_aplicada",
+"propuesta_corta": "La línea quedó en «ISE anulado»: falta régimen hasta el final y vía del banco fresco rival (plantilla v0.1.27)."
+},
+{
+"clave": "1639843:a:2",
+"regla": "S1 · línea del choque",
+"clase": "mal_aplicada",
+"propuesta_corta": "S1 nombró candidatos que no arrancaron: con once rotado, recalcular sobre el once oficial con el 9."
+},
+{
+"clave": "1639843:a:3",
+"regla": "61 · vía del gol (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Rebote no despejado con fuente → otra_via; la app lo cobra «concedió». Caso de doble golpe (4')."
+},
+{
+"clave": "1639843:a:4",
+"regla": "65 · el hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "Banco con tiempo y cambios por hacer escrito y no usado para «rescata»."
+},
+{
+"clave": "1639843:b:4",
+"regla": "44 (b) · antecedente que no coincide",
+"clase": "mal_aplicada",
+"propuesta_corta": "Antecedente con otra línea y otro marcador: debía ir «en su plan»."
+},
+{
+"clave": "1639843:b:5",
+"regla": "66 · banco del rival en todas las ramas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639843:b:6",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651629:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651629:a:2",
+"regla": "44 (a) · siLeEmpatan",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651629:b",
+"regla": "44 (f) · vías del rival en siIguala",
+"clase": "regla_fallo",
+"propuesta_corta": "El 2-1 llegó por titulares rivales no copiados: extender la copia renglón por renglón a siIguala."
+},
+{
+"clave": "1651629:b:2",
+"regla": "61 · vía del gol (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1652888:a:2",
+"regla": "S1 · línea del choque",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Aclarar que la línea incluye volantes de banda que van al choque."
+},
+{
+"clave": "1652888:a:3",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1652888:b:2",
+"regla": "44 (b) · la rama y el DTP dicen lo mismo",
+"clase": "mal_aplicada",
+"propuesta_corta": "Rama «sigue atacando» y M3 «un defensor más» sin decir cuál manda; ganó el M3."
+},
+{
+"clave": "1652889:a:4",
+"regla": "bloque F · F2 = 1 y ECHADA-FIS",
+"clase": "no_dice",
+"propuesta_corta": "F2 = 1 sin ventaja no produjo echada: escenario no testeado."
+},
+{
+"clave": "1652889:b:5",
+"regla": "43 · configuración dual",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1653792:a:2",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653792:b:2",
+"regla": "44 (b) · antecedente que no coincide",
+"clase": "mal_aplicada",
+"propuesta_corta": "Antecedente de 0-0 para cuidar 1-0 y sostenido por el arquero: no vale."
+},
+{
+"clave": "1653455:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653455:b:3",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653635:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Siguió amenazando y migró a administrar desde el 80'; el cierre lo dijo."
+},
+{
+"clave": "1653635:a:2",
+"regla": "18 · SOB1 dice la necesidad, no el régimen",
+"clase": "mal_aplicada",
+"propuesta_corta": "La base SOB no se condicionó a quién tiene la pelota."
+},
+{
+"clave": "1653635:a:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Entró un tercero del mismo rol: nombrar el relevo por rol desde la lista entera."
+},
+{
+"clave": "1653635:b",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653635:b:2",
+"regla": "43 · configuración dual",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653635:b:3",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653636:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653636:a:2",
+"regla": "16 · superioridad no administra",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La pieza del seguro nombrada arrancó en el banco (63 v0.1.27)."
+},
+{
+"clave": "1653636:b",
+"regla": "16 · roja propia perdiendo",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La vía propia con diez incluyó el balón largo al 9 fresco, no solo el centro."
+},
+{
+"clave": "1653636:b:2",
+"regla": "61 · vía del gol (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653636:b:3",
+"regla": "S1 · línea del choque",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La pieza del seguro con más amarillas fue la expulsada."
+},
+{
+"clave": "1635608:a",
+"regla": "62 · ISE de rama (63 relevo)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Con cuatro atacantes, el relevo de rol del pivote no sostuvo: seguir el matiz."
+},
+{
+"clave": "1635608:a:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "mal_aplicada",
+"propuesta_corta": "Copió los renglones sin Torreira, que el DTP nombraba: llevar todos los intérpretes."
+},
+{
+"clave": "1635608:b",
+"regla": "66 · ventajaPorFuerza y vía del empate",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635608:b:2",
+"regla": "23 · casilla añadido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635608:b:3",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635626:a",
+"regla": "44 (b) · la rama y el DTP dicen lo mismo",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Sigue atacando» contra el M3 que cerraba con ventaja; la nota no dijo cuál mandaba."
+},
+{
+"clave": "1635626:a:2",
+"regla": "64/24 · manda la rama del marcador",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635626:b",
+"regla": "65 · banco ofensivo como hecho",
+"clase": "regla_sostuvo",
+"propuesta_corta": "«Rescata» condicionado al banco se escribió y se cumplió."
+},
+{
+"clave": "1635626:b:2",
+"regla": "63 · relevo de la pieza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:a",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:a:2",
+"regla": "65 · porOtraVia",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:b",
+"regla": "61 · salidas de siRecibePrimero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:b:2",
+"regla": "61 · vía del gol (otra_via)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635744:a",
+"regla": "44 (b) · «sigue atacando» es amenaza",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635744:a:2",
+"regla": "66 · vía del empate renglón por renglón",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635744:b",
+"regla": "56 · inicio del régimen por SOB1",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635749:a",
+"regla": "44 (b) · defecto «sigue atacando»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635749:a:2",
+"regla": "65 · el hecho del desenlace",
+"clase": "mal_aplicada",
+"propuesta_corta": "siLeEmpatan «vuelve a empujar con el banco» ya en cancha: hecho para «rescata», quedó «abierto»."
+},
+{
+"clave": "1635749:a:3",
+"regla": "16 · roja propia, vía de gol con diez",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635749:a:4",
+"regla": "24 · ventana del reloj ECHADA-FIS",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Gol en ventana sin echada: no valida la tipología; F2 = 1 no produjo repliegue."
+},
+{
+"clave": "1635749:b",
+"regla": "66 · banco del rival en siIguala",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635749:b:2",
+"regla": "61 · candidato doble golpe",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Otro caso del doble golpe (2')."
+}
+]

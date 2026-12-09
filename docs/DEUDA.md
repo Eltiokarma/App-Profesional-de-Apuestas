@@ -1833,6 +1833,20 @@ conversación se pierde en la siguiente.
      modelo; «contra el riesgo» no se dio en ningún partido. Si el
      Escribano cambia, se refresca la ficha (dice de qué versión salió).
 
+50. **Revisión de los skills desde las lecciones del 24/11 al 08/12**
+   (09/12/2026, usuario: «tenemos como 3000 asuntos por aprender; primero hay
+   que clasificarlos, entenderlos y luego recién aplicarlos»). **Paso 1
+   hecho**: `docs/revisiones/estudio_lecciones_2026-12-09/` (las 3.208
+   lecciones pendientes de los cuatro skills leídas una por una en 20 tramos;
+   sad-analysis entra con v4.7/v4.8). Sostuvo: TDE 78 %, DTP 56 %, EFE 61 %,
+   sad 49 %. Lo de la v0.1.28 del TDE funcionó; el texto de la DTP v1.10 es
+   correcto pero no se cumple; el M5 sigue siendo la única regla del DTP que
+   falla en volumen (131 de 357); en sad falla el HECHO de la espina, no la
+   regla (va a medir). **El freno del recibo decidido el 24/11 no se hizo** y
+   el rehacer con el once empeoró en el EFE. **Pendiente del usuario**: las
+   decisiones del §7 del README (recibo que frena, datos para la corrida, paso
+   2 con TDE v0.1.29, DTP v1.11, EFE v1.13 y sad-analysis v4.9).
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel

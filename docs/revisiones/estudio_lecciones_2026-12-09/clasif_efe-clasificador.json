@@ -1,0 +1,3188 @@
+[
+{
+"clave": "1492472:a:5",
+"regla": "T.54 ≤2 partidos (D1/H en dos variantes)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "el grid de la API antes del pitazo (nivel B) erró; la variante de la caja era la buena"
+},
+{
+"clave": "1492472:b",
+"regla": "Rehacer con el once (B/F sin recomputar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "seis fijos y el arquero fuera: recómputo obligatorio; el freno del recibo lo habría parado"
+},
+{
+"clave": "1492472:b:2",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635611:a:5",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635611:b:5",
+"regla": "D3 por condición",
+"clase": "no_dice",
+"propuesta_corta": "D3 sin dato en la competición: este partido es el primer caso para puntuarlo"
+},
+{
+"clave": "1635641:a:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635649:a:4",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "arco alternado con caja de dos arqueros, sin GK-FALLA-ACTIVA"
+},
+{
+"clave": "1635663:a:5",
+"regla": "D3 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635663:a:6",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "B6 recomputado sobre el arquero de la hoja, como manda el orden"
+},
+{
+"clave": "1635663:b:5",
+"regla": "C4 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635667:a:2",
+"regla": "F3 ATK cubierta (v1.12)",
+"clase": "regla_fallo",
+"propuesta_corta": "«cubierta por la segunda línea» escrita y el volumen cayó (0,45 xG); el 9 de recambio tiene que tener su B5"
+},
+{
+"clave": "1635667:b:2",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "confirmada y la línea concedió 0,45 xG: no anunció volumen; contraejemplo"
+},
+{
+"clave": "1635692:a:4",
+"regla": "Rehacer con el once (EJE sobre el grid)",
+"clase": "mal_aplicada",
+"propuesta_corta": "once a la vista y EJE ni declarada ni descartada; el gol fue por la línea nueva"
+},
+{
+"clave": "1635692:b:3",
+"regla": "D3 por condición",
+"clase": "no_dice",
+"propuesta_corta": "COLAPSO: abrió él, la condición «recibe primero» no se dio"
+},
+{
+"clave": "1635692:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635713:a:4",
+"regla": "Rehacer con el once (B5 con titulares)",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 nombraba como banco a tres titulares de la hoja"
+},
+{
+"clave": "1635715:b:3",
+"regla": "EJE-DEBUTANTE condicional sobre la línea (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635715:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635731:a:2",
+"regla": "D3 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": "D3 medido en la competición"
+},
+{
+"clave": "1650513:a:5",
+"regla": "F3 reducción por zona (relevo con rodaje)",
+"clase": "regla_fallo",
+"propuesta_corta": "reconversión con llegada: la reducción por rol sobrestima; el ciego la leyó como dirección (sad)"
+},
+{
+"clave": "1650513:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650513:b:3",
+"regla": "D3 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492461:a:4",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 ❌ sobre dos casos: recuperó con el banco y con diez"
+},
+{
+"clave": "1492461:a:5",
+"regla": "FACTOR-X",
+"clase": "regla_sostuvo",
+"propuesta_corta": "fuente nacional única (no agregador) y titular; decidió por la roja"
+},
+{
+"clave": "1492461:b:4",
+"regla": "C4 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": "segundo caso de ventaja perdida con el DT: con dos, C4 pasa a patrón (v1.7)"
+},
+{
+"clave": "1635625:b:4",
+"regla": "Rehacer con el once (B/F sin recomputar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "bajó B pero dejó F, D1 y H «por el tope»"
+},
+{
+"clave": "1635642:b:7",
+"regla": "Rehacer con el once (nota «recomputado»)",
+"clase": "mal_aplicada",
+"propuesta_corta": "tres fijos rotados y B sin «recomputado con el once»; prosa de bajas vieja"
+},
+{
+"clave": "1635682:b:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635682:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635703:a:6",
+"regla": "C4 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635703:b:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635718:a:6",
+"regla": "Rehacer con el once (EJE sobre el grid)",
+"clase": "mal_aplicada",
+"propuesta_corta": "el supuesto de la caja se cumplió con la hoja y no se recomputó: 4,06 xG en contra"
+},
+{
+"clave": "1635718:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "F3 baja la confianza, no anuncia tropiezo; rotación del gigante ante base más débil"
+},
+{
+"clave": "1635718:b:5",
+"regla": "Rehacer con el once (B5 con titulares)",
+"clase": "mal_aplicada",
+"propuesta_corta": "con el gigante rotado, B5 se relee sobre la hoja"
+},
+{
+"clave": "1635724:a:2",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635728:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "línea nueva y valla en cero con 1,24 xG: volumen moderado, no anuncia el gol"
+},
+{
+"clave": "1635735:b:6",
+"regla": "T.54 ≤2 partidos (D1/H en dos variantes)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "grid de la API errado antes del pitazo; la variante de la caja salió"
+},
+{
+"clave": "1650231:a:6",
+"regla": "F1 / once probable nivel C",
+"clase": "insumo",
+"propuesta_corta": "la API nunca publicó la alineación y la previa omitió a un titular que tenía fila"
+},
+{
+"clave": "1650514:a:4",
+"regla": "EJE-DEBUTANTE condicional sobre la línea (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650514:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "ATK se pagó en conversión, no en llegadas (v1.10)"
+},
+{
+"clave": "1650514:b:5",
+"regla": "B3 / B4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650515:a:6",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650515:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492478:a:3",
+"regla": "Rehacer con el once (F1 sin filas)",
+"clase": "mal_aplicada",
+"propuesta_corta": "seis suplentes de la hoja sin fila: «sin dato» solo con la hoja mirada entera"
+},
+{
+"clave": "1492478:b:6",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_sostuvo",
+"propuesta_corta": "no hubo ruptura con el primer golpe; las concesiones llegaron tras el 1-1"
+},
+{
+"clave": "1639789:b:4",
+"regla": "Rehacer con el once (H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "B recomputado y H arrastrado FAVORABLE con el once rotado"
+},
+{
+"clave": "1649565:b:2",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "GK-FALLA-ACTIVA condicional por arquero"
+},
+{
+"clave": "1650516:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1650516:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "el pivote duró 14': no puesta a prueba"
+},
+{
+"clave": "1651503:a:4",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651505:a:6",
+"regla": "Bloque A (A3)",
+"clase": "mal_aplicada",
+"propuesta_corta": "la salida anunciada del DT tenía fuente antes del parte"
+},
+{
+"clave": "1651505:b:5",
+"regla": "Rehacer con el once (H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "EJE descartada con el grid, pero H, espina y descarte siguieron con la línea vieja"
+},
+{
+"clave": "1492475:b:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "DEF degradada: volumen concedido, no goles"
+},
+{
+"clave": "1550216:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "descarte con el grid correcto"
+},
+{
+"clave": "1552238:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552830:a:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la reducción DEF describe volumen; el descarte la leyó como goles (sad)"
+},
+{
+"clave": "1557485:b:3",
+"regla": "FACTOR-X",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557485:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558692:a:4",
+"regla": "Jerarquía de fuentes / contradicciones",
+"clase": "regla_sostuvo",
+"propuesta_corta": "DT-DISCREPANCIA: la prensa fechada manda sobre la base"
+},
+{
+"clave": "1558692:b:4",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570468:b:2",
+"regla": "B5 por rol",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 🔶 nombró solo al goleador conocido; deciden los del triple cambio"
+},
+{
+"clave": "1575237:a:5",
+"regla": "D3 por condición",
+"clase": "mal_aplicada",
+"propuesta_corta": "tres remontadas de dos goles en base y prensa no contadas"
+},
+{
+"clave": "1575237:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:a:6",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575551:a:7",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584475:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "confirmada y 1,0 xG con penal: sin volumen; contraejemplo"
+},
+{
+"clave": "1584475:b:4",
+"regla": "Rehacer con el once (B/F sin recomputar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "arquero titular fuera y recómputo saltado «por la hora tope»"
+},
+{
+"clave": "1584482:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": "sin dato en B5 pero el banco por rol nombrado: confirma la v1.10"
+},
+{
+"clave": "1632070:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632070:b:3",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632072:a:4",
+"regla": "D3 por condición",
+"clase": "no_dice",
+"propuesta_corta": "T.54: suma una recuperación parcial a la serie del DT"
+},
+{
+"clave": "1632072:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "F3 bajó la confianza, no dio vuelta al favorito"
+},
+{
+"clave": "1639839:b",
+"regla": "Rehacer con el once (B/F sin recomputar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "tres fijos al banco, recómputo saltado «por tiempo»; Burgoa asistió desde el banco"
+},
+{
+"clave": "1639840:a:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645550:a:4",
+"regla": "C4 por condición",
+"clase": "no_dice",
+"propuesta_corta": "sostuvo la ventaja por el arquero: ni confirma ni refuta el ❌"
+},
+{
+"clave": "1645550:b:5",
+"regla": "F1 lleva al equipo que puede jugar",
+"clase": "mal_aplicada",
+"propuesta_corta": "dos titulares sin fila; el XI de referencia no alcanza como tabla"
+},
+{
+"clave": "1645550:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "insumo",
+"propuesta_corta": "el once no llegó a la ficha: sin verificar"
+},
+{
+"clave": "1650250:a:2",
+"regla": "F3 ATK cubierta (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "goles de la segunda línea: la cláusula v1.12 «cubierta por la segunda línea» no se escribió"
+},
+{
+"clave": "1651151:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651250:a:6",
+"regla": "Hoja incompleta (< 11 titulares)",
+"clase": "mal_aplicada",
+"propuesta_corta": "la regla v1.7 ya lo dice (mismo club y jugador): hoja de 10 no prueba la baja"
+},
+{
+"clave": "1651250:b:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651502:b:4",
+"regla": "Brecha FORMADO / EN FORMACION",
+"clase": "regla_sostuvo",
+"propuesta_corta": "caso a favor de la brecha en la misma base (A6)"
+},
+{
+"clave": "1651502:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "condición cumplida y la línea no concedió: contraejemplo"
+},
+{
+"clave": "1651504:b",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": "otro sistema con el mismo once como rama: funcionó"
+},
+{
+"clave": "1505572:a:6",
+"regla": "EJE-DEBUTANTE condicional sobre la línea (v1.12)",
+"clase": "regla_fallo",
+"propuesta_corta": "línea repite 3 de 4 pero la pareja central es nueva: la condicional también mira la pareja central"
+},
+{
+"clave": "1505573:a:4",
+"regla": "F3 ATK cubierta (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "núcleo creativo en el once = segunda línea: ATK no bajó; DEF roja sí concedió"
+},
+{
+"clave": "1550210:b:4",
+"regla": "G-BLOQUE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550210:b:5",
+"regla": "Rehacer con el once (bajas de la hoja)",
+"clase": "mal_aplicada",
+"propuesta_corta": "un jugador en el banco de la hoja sigue escrito como baja en B"
+},
+{
+"clave": "1550211:a:4",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550211:a:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "F3 sobre FORMADO amplía el rango, no es señal de tropiezo"
+},
+{
+"clave": "1550211:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "descartada y la línea concedió cuatro; sin crónica no se verifica"
+},
+{
+"clave": "1550214:a:4",
+"regla": "D1 🔶 condicionado al once",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552234:a:4",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la rama nombró la dosificación en vivo"
+},
+{
+"clave": "1552234:b:5",
+"regla": "Rehacer con el once (EJE sobre el grid)",
+"clase": "mal_aplicada",
+"propuesta_corta": "once 26' antes y la pareja quedó «a verificar»"
+},
+{
+"clave": "1552236:a:5",
+"regla": "Jerarquía de fuentes / contradicciones",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552236:b:5",
+"regla": "Rehacer con el once (F1 primero)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552240:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552828:a:3",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_sostuvo",
+"propuesta_corta": "dato para D3-DEGRADADO: cayó en cascada ante un rival con D3 sin dato"
+},
+{
+"clave": "1552828:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "volumen; mecanismo no verificado"
+},
+{
+"clave": "1552828:b:7",
+"regla": "B5 por rol",
+"clase": "no_dice",
+"propuesta_corta": "B5 sin dato y entró un suplente que asistió: primer caso para la próxima B5"
+},
+{
+"clave": "1552831:b:4",
+"regla": "F3",
+"clase": "no_dice",
+"propuesta_corta": "roja del rival al 49': no puesta a prueba"
+},
+{
+"clave": "1552832:a:2",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552832:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552834:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "descarte dice rodaje juntos, no solidez"
+},
+{
+"clave": "1552835:a:6",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "recambios y segunda línea sostuvieron el volumen"
+},
+{
+"clave": "1552835:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557482:a:5",
+"regla": "Jerarquía de fuentes / contradicciones",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557483:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557484:b:4",
+"regla": "F3 ATK cubierta (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "«cubierta de oficio» nombrada y cumplida"
+},
+{
+"clave": "1558690:b:2",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558691:b:3",
+"regla": "T.54 heredado",
+"clase": "otro_skill",
+"propuesta_corta": "sad: el descarte usó la racha de visita del DT despedido"
+},
+{
+"clave": "1558693:b:3",
+"regla": "T.54 ≤2 partidos (D1/H en dos variantes)",
+"clase": "mal_aplicada",
+"propuesta_corta": "zona de bajas, H y B6 tenían que ir condicionados al once"
+},
+{
+"clave": "1558697:a:4",
+"regla": "D3 por condición",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 🔶 sin reacción dos veces: separar la cara «remontar» de la cara «sostener»"
+},
+{
+"clave": "1558697:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "condición cumplida y la línea no concedió (0,44 xG): contraejemplo"
+},
+{
+"clave": "1570463:a:4",
+"regla": "B5 por rol",
+"clase": "regla_fallo",
+"propuesta_corta": "B5 ✅ con banco cargado por la copa no remontó; un caso"
+},
+{
+"clave": "1570466:b:6",
+"regla": "Rehacer con el once (B/F sin recomputar)",
+"clase": "mal_aplicada",
+"propuesta_corta": "rama de rotación confirmada y B sin recomputar"
+},
+{
+"clave": "1570469:a:3",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570469:b:3",
+"regla": "F3 reducción por zona (relevo con rodaje)",
+"clase": "regla_fallo",
+"propuesta_corta": "titular de otra línea reubicado de 9: la reducción por zona sobrestima"
+},
+{
+"clave": "1575234:a:2",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 ❌ de serie remontó ante zaga rival nueva"
+},
+{
+"clave": "1575234:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "cobra cuando el rival tiene el remate de área en cancha"
+},
+{
+"clave": "1575235:a:4",
+"regla": "F3",
+"clase": "no_dice",
+"propuesta_corta": "roja de Kimmich al 44': no puesta a prueba"
+},
+{
+"clave": "1575235:b:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575236:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575236:a:4",
+"regla": "B6 / arquero",
+"clase": "regla_sostuvo",
+"propuesta_corta": "el arquero en duda sin historial de error no es vía"
+},
+{
+"clave": "1575236:b:3",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575238:a:4",
+"regla": "Brecha / EFE-EMPATE-TECNICO",
+"clase": "regla_fallo",
+"propuesta_corta": "dos ascendidos de la misma categoría no son bases distintas; la brecha venía del B"
+},
+{
+"clave": "1575545:a:5",
+"regla": "D3 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575545:b:2",
+"regla": "F3",
+"clase": "regla_fallo",
+"propuesta_corta": "MID sin recambio con el doble pivote entero: la F3 pesa cuando hay que rotar"
+},
+{
+"clave": "1575546:b",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "valla invicta con 1,28 xG; la lección la lee como «vía», al revés de la v1.12"
+},
+{
+"clave": "1575552:b",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "bloque bajo: 16 remates sin gol; no convertirla en vía"
+},
+{
+"clave": "1575553:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "sin volumen en juego abierto; gol de penal"
+},
+{
+"clave": "1575553:b:2",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la rama del once de copa nombrada por pieza decidió"
+},
+{
+"clave": "1584480:a:4",
+"regla": "EJE-DEBUTANTE condicional sobre la línea (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la condicional sobre la línea aguantó la corrección tardía del grid"
+},
+{
+"clave": "1584480:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584483:b",
+"regla": "Rehacer con el once (EJE sobre el grid)",
+"clase": "mal_aplicada",
+"propuesta_corta": "once a la vista y alerta condicional sobre una pareja"
+},
+{
+"clave": "1584483:b:2",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593369:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "el rival no atacó la salida"
+},
+{
+"clave": "1593369:b:6",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593370:a:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593370:a:5",
+"regla": "Identidad / apodo",
+"clase": "insumo",
+"propuesta_corta": "apodo griego sin casar con el banco: identidad.py"
+},
+{
+"clave": "1593372:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "0,90 xG: no concedió; contraejemplo"
+},
+{
+"clave": "1593372:b:3",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632073:a:5",
+"regla": "Brecha FORMADO / EN FORMACION",
+"clase": "regla_fallo",
+"propuesta_corta": "brecha hecha por E y C2 (forma) con el once entero del rival: partido parejo"
+},
+{
+"clave": "1639809:a:6",
+"regla": "Rehacer con el once (B recomputado)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639810:a:2",
+"regla": "Rehacer con el once (H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "la pieza de la vía fuera de la hoja y H sin reescribir"
+},
+{
+"clave": "1639811:a",
+"regla": "C4 por condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639811:b:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645552:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "insumo",
+"propuesta_corta": "grid corregido después del pitazo: once tardío, sin verificar"
+},
+{
+"clave": "1645553:a:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "ATK se vio en la definición, no en el volumen (v1.10)"
+},
+{
+"clave": "1645553:b:2",
+"regla": "T.54 heredado",
+"clase": "otro_skill",
+"propuesta_corta": "sad: «no gana» sostenido con la racha del DT anterior"
+},
+{
+"clave": "1645554:a:5",
+"regla": "Brecha / EFE-EMPATE-TECNICO",
+"clase": "regla_fallo",
+"propuesta_corta": "T.54 de un DT de reserva con otro plantel: brecha del B, no empate técnico"
+},
+{
+"clave": "1645554:b:3",
+"regla": "B6 / GK-DOWNGRADE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "el ×1,5 midió la ausencia, no fue vía"
+},
+{
+"clave": "1647178:a:4",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": "el efecto del relevo se escribe por su rol de hoy en el carril, no por el perfil"
+},
+{
+"clave": "1651152:a:6",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651152:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651632:b:3",
+"regla": "F3 reducción por zona (relevo con rodaje)",
+"clase": "regla_fallo",
+"propuesta_corta": "reemplazos con partidos juntos: la ausencia pesó menos; el descarte la cargó entera"
+},
+{
+"clave": "1492470:b:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "DEF roja: volumen concedido, el arquero sostuvo"
+},
+{
+"clave": "1492471:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "0,88 xG: no puesta a prueba en volumen"
+},
+{
+"clave": "1492473:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "3-0 al 17': rival sin volumen"
+},
+{
+"clave": "1492473:b:2",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492474:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "dos goles con 0,91 xG: sin volumen"
+},
+{
+"clave": "1492474:b:5",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "zona GK ×1,5: amplió el rango, sin vía"
+},
+{
+"clave": "1492476:b:3",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492477:b",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492479:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505571:a:5",
+"regla": "Jerarquía de fuentes / contradicciones",
+"clase": "regla_sostuvo",
+"propuesta_corta": "la roja de la base, nivel 1, se cumplió"
+},
+{
+"clave": "1505574:a:3",
+"regla": "Rehacer con el once (EJE sobre el grid)",
+"clase": "mal_aplicada",
+"propuesta_corta": "parejasNuevas la marcaba con el once 26' antes y no se declaró"
+},
+{
+"clave": "1505574:b",
+"regla": "F3 ATK cubierta (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "vía por la segunda línea y la F3 se leyó como degradación: cláusula v1.12 sin aplicar"
+},
+{
+"clave": "1505575:a:3",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505576:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "bloque replegado con diez y rival sin área"
+},
+{
+"clave": "1505576:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "sin dato de volumen ni crónica del gol"
+},
+{
+"clave": "1505577:a:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": "F3 DEF: desconfiar de la serie, no del resultado"
+},
+{
+"clave": "1505578:a:6",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505578:b:5",
+"regla": "D3 ❌ / COLAPSO",
+"clase": "regla_fallo",
+"propuesta_corta": "igualó a los 20' y perdió: recuperación parcial, conducta de 🔶"
+},
+{
+"clave": "1550207:b:4",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Goleada con D3 ❌ (0-4): la alerta no predice ni niega la ruptura; caso para la tasa base A7."
+},
+{
+"clave": "1550209:a:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la hoja, B6 y el «condicionado al once» se levantan y la nota B dice «recomputado con el once»."
+},
+{
+"clave": "1550213:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550215:a:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el once, el titular que vuelve (Zaniolo, baja en la base) sale de la reducción de zona antes de sostener F3."
+},
+{
+"clave": "1550215:b",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552235:b:4",
+"regla": "T.54 / bloque A (DT)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con DT-VS-BANCO sonando, el bloque A se rehace sobre el interino que dirige o el DT se confirma en prensa de la semana."
+},
+{
+"clave": "1552237:a:3",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552237:b:4",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552239:a:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_fallo",
+"propuesta_corta": "F3 DEF en rojo sin volumen concedido ni colapso (1,23 xG): un caso más del DEF que no concede."
+},
+{
+"clave": "1552239:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:a:6",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552241:b",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552242:a:5",
+"regla": "T.54 / bloque A (DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552242:b:4",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552242:b:5",
+"regla": "Rama «once alternativo»",
+"clase": "regla_fallo",
+"propuesta_corta": "Antes de dar al once rotado por descansado, mirar cómo rindió el equipo en liga tras cada jornada europea."
+},
+{
+"clave": "1552829:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552833:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "mal_aplicada",
+"propuesta_corta": "Once a 27 min: la alerta se declara o descarta sobre la línea entera del grid, no queda condicional."
+},
+{
+"clave": "1552833:b:3",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con B5 ✅ en la casilla (9 de selección), la zona ATK va «cubierta por el banco» (v1.12), no anuncia menos gol."
+},
+{
+"clave": "1552836:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557477:a:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557477:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el grid a la vista, EJE-DEBUTANTE se cierra en un sentido, no queda condicional."
+},
+{
+"clave": "1557478:a:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557478:b:4",
+"regla": "B6 / arquero / zona GK",
+"clase": "mal_aplicada",
+"propuesta_corta": "Las titularidades de la base cuentan como fuente: el arquero de decisión que viene de jugar no es «sin dato»."
+},
+{
+"clave": "1557479:a:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557479:b:4",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Dos errores con gol de Tzolakis: el próximo parte de Hull mira GK-FALLA-ACTIVA con la crónica."
+},
+{
+"clave": "1557480:a:3",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557481:b:6",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la hoja, B5 se reescribe con el banco de la hoja (Kluivert), sin titulares."
+},
+{
+"clave": "1557486:a:7",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1557486:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1558689:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:a:5",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:a:6",
+"regla": "Brecha / misma base / EMPATE-TECNICO",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558694:b:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558695:a:6",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558695:b:5",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1558696:a:6",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570464:a:3",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570464:b:3",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570465:b:6",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el eje ofensivo entero en la hoja, F3 se escribe «eje entero / cubierta», no como degradación."
+},
+{
+"clave": "1570471:a:6",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570471:b:5",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570472:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575230:b:3",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Sin impacto documentado» es sin dato, no 🔶 (v1.7); el banco por rol nombrado (Diaby) decidió."
+},
+{
+"clave": "1575232:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575233:b:2",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575233:b:3",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 bajado una franja de visita y remontó un 0-2: contraejemplo de la lectura por condición (1 caso)."
+},
+{
+"clave": "1575549:b:6",
+"regla": "T.54 / bloque A (DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575550:a:5",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575550:b:4",
+"regla": "D1 condicionado",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Con DT que debuta, la caja del sistema se escribe abierta («otro sistema»), no binaria entre dos previas."
+},
+{
+"clave": "1584478:a:5",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "regla_sostuvo",
+"propuesta_corta": "1-5 con D3 ❌ de local, T.54 y E en 0: otro caso de goleada para la tasa base A7."
+},
+{
+"clave": "1584478:a:6",
+"regla": "T.54 / bloque A (DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584478:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1584479:b:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La baja de prensa nacional que sale titular se borra de B y H al rehacer; H queda «mecanismo no verificado»."
+},
+{
+"clave": "1584479:b:5",
+"regla": "G-BLOQUE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593366:b:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593366:b:6",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593367:a:3",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593367:b:5",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1593368:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "mal_aplicada",
+"propuesta_corta": "La condición escrita se cumplió con el once oficial y la alerta quedó condicional: se declara."
+},
+{
+"clave": "1593368:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Recambios con rodaje en las casillas (L. García, Taborda): F3 «cubierta», solo confianza en la K."
+},
+{
+"clave": "1593371:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1645555:a:4",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645555:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645556:b:4",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "regla_fallo",
+"propuesta_corta": "Con serie corta del DT, un solo caso no baja la franja de visita: rescató dos desventajas."
+},
+{
+"clave": "1645557:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645557:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La línea nueva se pagó tras rehacerse dos veces: el tramo de la alerta cambia con los cambios del DT."
+},
+{
+"clave": "1651153:a:5",
+"regla": "T.54 / bloque A (DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Segundo caso del candidato v1.10: DT suspendido con su cuerpo técnico no es banco nuevo."
+},
+{
+"clave": "1651153:a:6",
+"regla": "Brecha / misma base / EMPATE-TECNICO",
+"clase": "otro_skill",
+"propuesta_corta": "sad-analysis: la espina y el ciego ordenaron por la brecha 71-68 con T.54 de un lado."
+},
+{
+"clave": "1651154:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651506:a:6",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651506:b:5",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el once, B5 se reescribe con la hoja (Viñas era titular)."
+},
+{
+"clave": "1651507:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "F3 ATK leída como «baja ofensiva sube el empate»; con recambio de rol es confianza en la K, no dirección."
+},
+{
+"clave": "1651538:a:5",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651628:b:2",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651630:a:4",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651630:a:5",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:a:5",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651631:a:6",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1652887:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1652887:b",
+"regla": "G-BLOQUE",
+"clase": "insumo",
+"propuesta_corta": "Grid de la API corregido tras el pitazo (4-3-1-2 a 5-3-2): con prensa de línea de cinco, G-BLOQUE queda condicional."
+},
+{
+"clave": "1550208:a:6",
+"regla": "Bloque E (condición)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550208:b:3",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550212:b:2",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570467:a:5",
+"regla": "T.54 / bloque A (DT)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575547:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575548:b:5",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 por rol nombra el banco entero de bancoProbable (faltó F. Costa, que asistió)."
+},
+{
+"clave": "1584476:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584481:b:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "MID en rojo armada con rotables y el núcleo de liga en la hoja: «MID reducido, eje entero» (v1.8, rol de hoy)."
+},
+{
+"clave": "1639841:a:3",
+"regla": "Rama «once alternativo»",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con el hecho escrito (le alcanza un punto), la rama se abre con los rotables de todas las líneas."
+},
+{
+"clave": "1639841:a:4",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639841:b:3",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651508:a:5",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651509:a:5",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651509:b:3",
+"regla": "D1 condicionado",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557491:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Línea confirmada nueva ante 13 remates y valla en cero: contraejemplo del volumen concedido."
+},
+{
+"clave": "1557491:a:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El 9 de recambio es titular de rol: F3 ATK «cubierta de oficio», no menos gol propio."
+},
+{
+"clave": "1557491:b:5",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645558:a:4",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645558:b:3",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1645559:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "mal_aplicada",
+"propuesta_corta": "Once a 29 min: declarar o descartar sobre el grid y recomputar."
+},
+{
+"clave": "1645559:b:4",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_fallo",
+"propuesta_corta": "B5 ✅ por banco de impacto y el banco no movió el volumen (0,57 xG): un caso."
+},
+{
+"clave": "1645560:a:5",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648352:a:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Goles del medio y de Olise: con la vía en la segunda línea, F3 ATK «cubierta por la segunda línea» (v1.12)."
+},
+{
+"clave": "1648352:b:3",
+"regla": "Brecha / misma base / EMPATE-TECNICO",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648353:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648356:b:4",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648358:a:5",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648358:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651155:a:4",
+"regla": "C4",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1651155:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1651656:a:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_fallo",
+"propuesta_corta": "Zona DEF/MID degradada que no concedió en paridad (54 min): contraejemplo, sin moverla."
+},
+{
+"clave": "1651656:b:2",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651659:a:3",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651659:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651663:b:4",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651664:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "mal_aplicada",
+"propuesta_corta": "Al rehacer con la hoja, la condicional sobre la línea se cierra (2 de 4: se declara)."
+},
+{
+"clave": "1651668:a:6",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651669:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651669:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651672:b:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con recambio de rol y rival de otra escala, F3 ATK es confianza en la K (v1.9/v1.10), no degradación."
+},
+{
+"clave": "1651673:b",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651677:b:4",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651681:a:3",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651681:b:4",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557487:a:4",
+"regla": "Bloque E (condición)",
+"clase": "mal_aplicada",
+"propuesta_corta": "E mezcló sedes con 6 sin perder de local: la lectura del E escribe las dos caras (v1.9)."
+},
+{
+"clave": "1557487:a:5",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Sin goles del banco» no es 🔶 (v1.7): sin dato; el banco por rol (Buendía) decidió."
+},
+{
+"clave": "1557487:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557488:b",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557489:a:2",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557489:a:3",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557490:a:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557490:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557493:a:6",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557493:a:7",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con 4-5 titulares rotados, B y F se recomputan y la nota B se reescribe con la hoja (FUERA-EN-LA-HOJA)."
+},
+{
+"clave": "1557493:b:4",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557494:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557495:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570555:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570555:b:3",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "La prosa de B se reescribe entera con la hoja (Koke titular seguía como banco)."
+},
+{
+"clave": "1570561:a",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570561:b:3",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 se reescribe con los suplentes de la hoja (Camavinga titular y marcó)."
+},
+{
+"clave": "1632078:a",
+"regla": "Rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632078:b:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Once a 22 min con otro arquero: B6, B y F se recomputan."
+},
+{
+"clave": "1645561:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1645561:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645561:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645562:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con B5 ✅ por rol en la zona, F3 MID/ATK «cubierta por el banco» (v1.12)."
+},
+{
+"clave": "1648351:b:3",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El tope horario dejó F, D1 y H sin rehacer: declarar «once tardío: EFE sin recomputar»."
+},
+{
+"clave": "1648354:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648355:a:4",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1648357:b:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Once a 30 min con rotados: EFE-RECOMPUTO-PENDIENTE sonando y B quedó en 100 %."
+},
+{
+"clave": "1651156:a:3",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651157:a:7",
+"regla": "Jerarquía de fuentes de bajas",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651657:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651657:a:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651657:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1651660:b:3",
+"regla": "B6 / arquero / zona GK",
+"clase": "imprevisto",
+"propuesta_corta": "El arquero sin rodaje también es vía de expulsión: roja directa al 63 por salir a mitad de cancha."
+},
+{
+"clave": "1651665:a:5",
+"regla": "D3 / COLAPSO EN CASCADA",
+"clase": "mal_aplicada",
+"propuesta_corta": "D3 medido en liga, leído en copa con once rotado: va sin dato (v1.7)."
+},
+{
+"clave": "1651665:b:4",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651665:b:5",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Once a 19 min: escribir «once tardío: F1 sin verificar»; no quedó ni recómputo ni marca."
+},
+{
+"clave": "1651666:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651667:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651667:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1651671:a:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Rotación de siete: EJE sobre el grid y B sin recomputar; el 50 % era de otro once."
+},
+{
+"clave": "1651671:b:5",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Rotó diez: B no recomputado y EJE no declarado sobre la línea nueva."
+},
+{
+"clave": "1651674:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651675:a:4",
+"regla": "Rehacer con el once (B/F/B5/bajas/H)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Once a 27 min con otro arquero: B6 y F se recomputan (orden F1 → B6)."
+},
+{
+"clave": "1651675:b:4",
+"regla": "B6 / arquero / zona GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651678:a:2",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 ✅ apoyado en un partido ante Segunda Federación: un solo partido o de otra escala no fija B5 alto."
+},
+{
+"clave": "1651678:b:3",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651679:a:4",
+"regla": "Rama «once alternativo»",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama en copa se abre por hecho y, sin anuncio, va en dos variantes: no se descarta por relato."
+},
+{
+"clave": "1651679:b:3",
+"regla": "B5 (banco por rol / impacto)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la rama abierta, B5 va condicionado y se lee sobre el banco de esa variante (v1.11)."
+},
+{
+"clave": "1651680:a:5",
+"regla": "Rama «once alternativo»",
+"clase": "mal_aplicada",
+"propuesta_corta": "En copa con liga cerca, la rama va también al de categoría inferior, con todos sus rotables."
+},
+{
+"clave": "1651682:b:4",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492480:a:5",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492481:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492481:a:4",
+"regla": "Caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La caja prevé la salida al descanso del pivote amonestado como desenlace."
+},
+{
+"clave": "1492481:b:3",
+"regla": "F3 (zona, rol de hoy, cubierta)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492482:b",
+"regla": "rama «once alternativo» · levantar con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la hoja que levanta la rama, porcentaje, B, F y H se leen del once que salió, no de la nota."
+},
+{
+"clave": "1492482:b:2",
+"regla": "OBJETIVO-COBRADO (candidato)",
+"clase": "regla_fallo",
+"propuesta_corta": "Contraejemplo del candidato: «nada en juego» con hoja casi titular no predijo desconexión."
+},
+{
+"clave": "1492483:a:3",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492483:a:4",
+"regla": "FACTOR-X / F2c ×1,5 no es vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492484:b",
+"regla": "B6 · arco sin dueño",
+"clase": "mal_aplicada",
+"propuesta_corta": "Arco sin dueño sin GK-FALLA-ACTIVA no es vía; la caja abre también «el arquero sostiene»."
+},
+{
+"clave": "1492485:a:5",
+"regla": "rama «once alternativo» · dosificación en vivo",
+"clase": "mal_aplicada",
+"propuesta_corta": "La rama nombra la dosificación en vivo (regla v1.10), no solo la rotación del once."
+},
+{
+"clave": "1492486:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1492487:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "La línea entera no concedió; concedió tras el rearme del 60' (candidato «pesa hasta el primer cambio»)."
+},
+{
+"clave": "1492487:b:5",
+"regla": "F3 ATK (confianza en la K)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492488:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1492488:b:4",
+"regla": "COLAPSO EN CASCADA",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 ❌ de visita se rompió: caso para COLAPSO + AGRAVANTE (A7); la línea 585 aún dice «no romperse»."
+},
+{
+"clave": "1492488:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1492489:a:3",
+"regla": "EJE-DEBUTANTE · condicional sobre la línea (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557496:a:4",
+"regla": "rehacer con el once · recómputo B/F",
+"clase": "mal_aplicada",
+"propuesta_corta": "Recómputo con 3+ fijos rotados obligatorio; el depósito entró sin freno."
+},
+{
+"clave": "1557496:a:5",
+"regla": "Bloque H · rehacer con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "H que nombra piezas ausentes se rehace con la hoja."
+},
+{
+"clave": "1632079:a:2",
+"regla": "D3 ❌ · COLAPSO EN CASCADA",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 ❌ sobre tres derrotas no se cumplió: recuperó dos veces. Para A7."
+},
+{
+"clave": "1632079:b:5",
+"regla": "F3 (confianza en la K)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645563:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645563:a:5",
+"regla": "F3 DEF",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645563:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Con centrales de oficio la alerta pesó menos; matiz por perfil de la línea, a medir."
+},
+{
+"clave": "1645564:a:6",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645564:b:5",
+"regla": "rehacer con el once · B5 desde la hoja",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 nombró a uno fuera de la hoja; el freno solo mira titulares en B5, no ausentes."
+},
+{
+"clave": "1651658:b",
+"regla": "FACTOR-X",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651658:b:2",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "Rival de cuarta categoría no atacó la línea."
+},
+{
+"clave": "1651661:b:2",
+"regla": "rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651661:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "Rival de Segunda Federación: la alerta no se puso a prueba."
+},
+{
+"clave": "1651662:b",
+"regla": "F1 · candidatos al puesto",
+"clase": "insumo",
+"propuesta_corta": "Goleador del filial sin plantel en la base; con rotación de copa, cargar el filial."
+},
+{
+"clave": "1651662:b:2",
+"regla": "F3 GK / ×1,5 no es vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651670:a:5",
+"regla": "rehacer con el once · recómputo B/F",
+"clase": "mal_aplicada",
+"propuesta_corta": "Arquero cambiado y sin recómputo; el depósito entró sin freno."
+},
+{
+"clave": "1651670:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651670:b:4",
+"regla": "B6 · arquero de copa no es vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651676:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651676:b:5",
+"regla": "F3 DEF/GK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651683:a:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1651683:b:4",
+"regla": "rehacer con el once · recómputo B/F",
+"clase": "mal_aplicada",
+"propuesta_corta": "Siete fijos fuera y arquero cambiado, recómputo no hecho (la nota lo declara)."
+},
+{
+"clave": "1651683:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653400:b:5",
+"regla": "caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653454:b:4",
+"regla": "jerarquía de fuentes",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653454:b:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550218:a:5",
+"regla": "T.54 · amplía el rango",
+"clase": "otro_skill",
+"propuesta_corta": "sad-analysis: la espina usó T.54 como motivo de derrota."
+},
+{
+"clave": "1550218:a:6",
+"regla": "EJE-DEBUTANTE · verificación con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "El DTP tenía la línea nueva y el EFE no declaró la alerta: parejasNuevas sobre el once."
+},
+{
+"clave": "1550218:b:6",
+"regla": "rama «once alternativo» · rotación es profundidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552250:a:4",
+"regla": "B5 por rol",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la hoja, B5 se puntúa por rol sobre el banco entero, no sobre un nombre."
+},
+{
+"clave": "1552250:b:2",
+"regla": "C4 con condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552250:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552844:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552844:b:5",
+"regla": "F3 ATK cubierta por banco (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570473:b:2",
+"regla": "T.54 · amplía el rango",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570473:b:3",
+"regla": "EJE-DEBUTANTE · condicional sobre la línea (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:a:4",
+"regla": "B6 🔶 / ×1,5 no es vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575239:b:5",
+"regla": "F3 (confianza en la K)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575562:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575562:b:5",
+"regla": "D3 ❌",
+"clase": "no_dice",
+"propuesta_corta": "Fue arriba por autogol y penal: no prueba la respuesta futbolística."
+},
+{
+"clave": "1584488:a:6",
+"regla": "F3 ATK cubierta por segunda línea (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Gül y B. Yılmaz cubrieron: debió escribirse «cubierta», solo confianza en la K."
+},
+{
+"clave": "1584488:b:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632076:a:3",
+"regla": "C4 con el DT de hoy",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632076:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Rival con 64 % de pelota y la línea concedió poco xG: contraejemplo para la tasa."
+},
+{
+"clave": "1632076:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632077:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1645565:b",
+"regla": "jerarquía de fuentes",
+"clase": "mal_aplicada",
+"propuesta_corta": "Una sola fuente de nivel 3 sin club ni hoja: Duda con rama y «banco probable», no ❌."
+},
+{
+"clave": "1645565:b:5",
+"regla": "B6 · arco sin dueño",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653453:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653453:a:4",
+"regla": "F3 ATK (confianza en la K)",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Matiz: el rojo de ATK se vio en xG por remate, no en el conteo."
+},
+{
+"clave": "1653453:b:3",
+"regla": "Bloque H",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505580:a:4",
+"regla": "EJE-DEBUTANTE · condicional sobre la línea (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "El DTP nombraba la línea nueva y el EFE no escribió la condicional."
+},
+{
+"clave": "1505580:b:5",
+"regla": "F3 · nombrar zona y cobertura",
+"clase": "mal_aplicada",
+"propuesta_corta": "F3 genérica: la nota nombra zona y quién la cubre (MID cubierto)."
+},
+{
+"clave": "1505581:b:2",
+"regla": "F3 ATK cubierta de oficio",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505582:a:4",
+"regla": "B6 · arco repartido",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505582:b:2",
+"regla": "EJE-DEBUTANTE · condicional sobre la línea (v1.12)",
+"clase": "no_dice",
+"propuesta_corta": "Once tardío; poco volumen concedido sin dato de cuánto atacó el rival."
+},
+{
+"clave": "1505584:a:6",
+"regla": "F3 ATK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1505584:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "Rival con diez al 29'; además grid corregido después del pitazo."
+},
+{
+"clave": "1550220:b",
+"regla": "F3 · nombrar zona y cobertura",
+"clase": "mal_aplicada",
+"propuesta_corta": "F3 DEF se cumplió, pero la nota no nombró la zona."
+},
+{
+"clave": "1550220:b:2",
+"regla": "EJE-DEBUTANTE · línea entera",
+"clase": "mal_aplicada",
+"propuesta_corta": "Se descartó por la pareja repetida; la regla mira la línea entera."
+},
+{
+"clave": "1550224:a:5",
+"regla": "E por condición",
+"clase": "mal_aplicada",
+"propuesta_corta": "E en 0 hecho de visita: la lectura por sede debió pesar en la caja, no solo en prosa."
+},
+{
+"clave": "1550224:b:4",
+"regla": "B5 por rol · estado físico",
+"clase": "regla_fallo",
+"propuesta_corta": "Con 3.er partido en 7 días el banco por rol lleva estado físico o va condicionado."
+},
+{
+"clave": "1550225:a:3",
+"regla": "caja de sensibilidad · reemplazo de zona degradada",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1550225:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552244:a:4",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552244:b:4",
+"regla": "B4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552248:a:4",
+"regla": "B6 sin dato / ×1,5 no es vía",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552248:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552249:b:4",
+"regla": "F3 ATK cubierta por segunda línea (v1.12)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552249:b:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552251:a:3",
+"regla": "B6 · suplente no es vía",
+"clase": "mal_aplicada",
+"propuesta_corta": "Tercer arquero usado como argumento del 1X2 y del descarte; B6 mide continuidad."
+},
+{
+"clave": "1552837:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552838:a:4",
+"regla": "G-BLOQUE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552838:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Grid corregido después del pitazo (tres a cuatro)."
+},
+{
+"clave": "1552838:b:5",
+"regla": "COLAPSO EN CASCADA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552840:a:3",
+"regla": "rehacer con el once · bajas de la hoja",
+"clase": "mal_aplicada",
+"propuesta_corta": "Quien está en el banco deja de ser baja; FUERA-EN-LA-HOJA no frenó el depósito."
+},
+{
+"clave": "1552840:b:5",
+"regla": "COLAPSO EN CASCADA",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552841:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1552841:b:3",
+"regla": "F3 por zona",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1552843:a:5",
+"regla": "EFE-EMPATE-TECNICO",
+"clase": "regla_fallo",
+"propuesta_corta": "Contraejemplo: la brecha ordenó por la línea de fondo. Para A6."
+},
+{
+"clave": "1557497:a:5",
+"regla": "B5 🔶 · un partido decisivo no lo sube",
+"clase": "regla_fallo",
+"propuesta_corta": "Segundo partido seguido decidido por el banco: caso para el umbral de B5 (A8)."
+},
+{
+"clave": "1557497:b:3",
+"regla": "C4 sin dato por T.54",
+"clase": "no_dice",
+"propuesta_corta": "Dos casos ya con el DT de hoy: la próxima apertura no lo deja sin dato."
+},
+{
+"clave": "1557498:b",
+"regla": "F3 ATK",
+"clase": "regla_fallo",
+"propuesta_corta": "En bloque bajo, la baja del 9 pesa en la salida larga, no en la definición."
+},
+{
+"clave": "1557498:b:2",
+"regla": "GK-FALLA-ACTIVA",
+"clase": "regla_fallo",
+"propuesta_corta": "La alerta describe la racha; como vía firme no anticipó (8 atajadas). Primer caso."
+},
+{
+"clave": "1557499:a:6",
+"regla": "B5 por rol (vs FACTOR-X)",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557499:b:3",
+"regla": "C4 con condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557499:b:4",
+"regla": "FACTOR-X",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557500:a:2",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Rival fuerte que atacó y la línea nueva concedió 0,67 xG; además la alerta nombró una vía."
+},
+{
+"clave": "1557500:a:3",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557500:b:6",
+"regla": "F3",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557502:a:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557502:b:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557503:a:4",
+"regla": "T.54 · amplía el rango",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557503:b:5",
+"regla": "D3 ❌",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1557505:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Línea nueva con valla invicta y 1 remate al arco de 16: contraejemplo para la tasa."
+},
+{
+"clave": "1557505:b:3",
+"regla": "EJE-DEBUTANTE · descarte con el grid",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570476:a:4",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570476:a:5",
+"regla": "F3 ATK cubierta por banco (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con B5 ✅ de la casilla la F3 ATK es «cubierta», solo confianza en la K."
+},
+{
+"clave": "1570476:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Línea nueva no concedió en 80' (1,05 xG rival)."
+},
+{
+"clave": "1570476:b:6",
+"regla": "B5 por rol",
+"clase": "mal_aplicada",
+"propuesta_corta": "B5 por rol nombra el banco entero (extremos, carrilero), no solo al segundo punta."
+},
+{
+"clave": "1570479:b:6",
+"regla": "D1 · caja de sensibilidad",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570480:a:6",
+"regla": "caja de sensibilidad · baja del goleador",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570480:b:6",
+"regla": "EJE-DEBUTANTE · umbral ≤ 1 titularidad",
+"clase": "mal_aplicada",
+"propuesta_corta": "Repetir el último once con una sola titularidad juntos sigue siendo pareja nueva (≤ 1)."
+},
+{
+"clave": "1570482:a:4",
+"regla": "C4 con condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1570482:b:6",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575240:a:4",
+"regla": "E · once rotado",
+"clase": "regla_fallo",
+"propuesta_corta": "Una serie de E hecha con el once titular no viaja al rotado: decirlo en la lectura del E."
+},
+{
+"clave": "1575240:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Rival rotado remató 18 veces, 10 de afuera; la línea no se rompió."
+},
+{
+"clave": "1575241:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575241:a:6",
+"regla": "G-BLOQUE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575242:a:5",
+"regla": "D3 🔶",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575242:b:2",
+"regla": "D3 ❌ de un caso · COLAPSO",
+"clase": "mal_aplicada",
+"propuesta_corta": "D3 de un solo caso se escribe «(1 caso)» y amplía el rango, no ❌."
+},
+{
+"clave": "1575242:b:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575243:a:5",
+"regla": "F1 · candidatos al puesto",
+"clase": "mal_aplicada",
+"propuesta_corta": "Candidatos al puesto de la duda desde la hoja entera por rol."
+},
+{
+"clave": "1575244:a:5",
+"regla": "C4 con condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575244:b:3",
+"regla": "EJE-DEBUTANTE · línea entera",
+"clase": "mal_aplicada",
+"propuesta_corta": "Descartada por la pareja; la línea de cuatro era nueva."
+},
+{
+"clave": "1575244:b:4",
+"regla": "B6",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575245:a:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575245:b:5",
+"regla": "F3 MID",
+"clase": "regla_fallo",
+"propuesta_corta": "F3 MID anunció esterilidad y hubo 3,15 xG: dice por dónde, no cuánto."
+},
+{
+"clave": "1575245:b:6",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575555:a:6",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575555:a:7",
+"regla": "D3 sin dato por T.54",
+"clase": "no_dice",
+"propuesta_corta": ""
+},
+{
+"clave": "1575559:b:5",
+"regla": "C4 por calendario",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575561:a:5",
+"regla": "D3 🔶",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575561:a:6",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1575561:b:6",
+"regla": "C4 con condición",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Fuera de la condición (ventaja de dos) amplió el rango; la nota suma la cuenta de cambios."
+},
+{
+"clave": "1584484:a:4",
+"regla": "B6 / GK-FALLA-ACTIVA",
+"clase": "imprevisto",
+"propuesta_corta": "Error aislado de un titular fijo: anotarlo para el segundo."
+},
+{
+"clave": "1584484:a:5",
+"regla": "jerarquía de fuentes con fecha",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584485:a:3",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1584485:b:5",
+"regla": "D3 🔶",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632074:a:6",
+"regla": "B5 por rol",
+"clase": "mal_aplicada",
+"propuesta_corta": "El 9 de recambio que vuelve a la hoja va en B5 por rol, no «sin efecto»."
+},
+{
+"clave": "1632074:a:7",
+"regla": "jerarquía de fuentes · sancionados de la base",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1632075:a:2",
+"regla": "D3 ❌ · COLAPSO EN CASCADA",
+"clase": "regla_fallo",
+"propuesta_corta": "D3 ❌ hecho solo con derrotas sin premio por empatar: recuperó. Para A7."
+},
+{
+"clave": "1632075:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "El DT corrigió la línea al descanso."
+},
+{
+"clave": "1639812:a:3",
+"regla": "T.54 · fecha del DT",
+"clase": "regla_fallo",
+"propuesta_corta": "Un DT que vuelve al mismo plantel se investiga con su primer ciclo antes de cargar T.54."
+},
+{
+"clave": "1639814:a:5",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1639814:b:2",
+"regla": "rama «once alternativo» · dosificación en vivo",
+"clase": "mal_aplicada",
+"propuesta_corta": "Final a ≤ 5 días: la rama nombra la dosificación en vivo; además sin recómputo."
+},
+{
+"clave": "1639843:a:7",
+"regla": "rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": "Once tardío declarado «condicionado al once»."
+},
+{
+"clave": "1639843:b:7",
+"regla": "B6 · arco sin dueño, «otro» con nombre (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Atajó un tercero: la caja lleva a todos los arqueros convocables (v1.12)."
+},
+{
+"clave": "1651629:b:3",
+"regla": "F3 ATK",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1652888:a:5",
+"regla": "EJE-DEBUTANTE",
+"clase": "no_dice",
+"propuesta_corta": "Peor ataque de la liga y rival con diez 49'."
+},
+{
+"clave": "1652889:b",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653792:a:4",
+"regla": "rama «once alternativo» · levantar con el once",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653792:b:4",
+"regla": "B6",
+"clase": "regla_sostuvo",
+"propuesta_corta": "La ficha de la base no tiene al arquero titular: insumo a revisar."
+},
+{
+"clave": "1653455:b",
+"regla": "jerarquía de fuentes",
+"clase": "mal_aplicada",
+"propuesta_corta": "Lista de viajeros de una sola fuente, contradicha: Duda, no Baja."
+},
+{
+"clave": "1653455:b:2",
+"regla": "F3 · rotación elegida va a F4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1653635:b:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_fallo",
+"propuesta_corta": "Doble pivote nuevo concedió 0,64 xG; además no se declaró con el once."
+},
+{
+"clave": "1653635:b:5",
+"regla": "F3 ATK",
+"clase": "regla_fallo",
+"propuesta_corta": "El rojo de ATK no apagó la llegada; el MID sí cedió."
+},
+{
+"clave": "1653636:a:6",
+"regla": "rama «once alternativo»",
+"clase": "regla_sostuvo",
+"propuesta_corta": "El parte no se rehízo con el once: B, F, D1 y H sin recomputar."
+},
+{
+"clave": "1653636:b:5",
+"regla": "EJE-DEBUTANTE · condicional sobre la línea (v1.12)",
+"clase": "no_dice",
+"propuesta_corta": "Diez desde el 43'; la línea no se verificó con el grid."
+},
+{
+"clave": "1635608:a:7",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635608:b:4",
+"regla": "F3 ATK cubierta por segunda línea (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Vía en la segunda línea: «cubierta», solo confianza en la K (v1.12)."
+},
+{
+"clave": "1635608:b:7",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635626:a:5",
+"regla": "F3 MID cubierta por segunda línea (v1.12)",
+"clase": "mal_aplicada",
+"propuesta_corta": "Sin zona nombrada; debió ser «cubierta por la segunda línea»."
+},
+{
+"clave": "1635626:a:6",
+"regla": "EJE-DEBUTANTE · alerta del EFE con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "La línea nueva quedó en la prosa del DTP, no como alerta del EFE."
+},
+{
+"clave": "1635626:b:5",
+"regla": "EJE-DEBUTANTE · alerta del EFE con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "Pareja nueva en la prosa del DTP y no como alerta del EFE."
+},
+{
+"clave": "1635699:a:3",
+"regla": "C4",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:a:4",
+"regla": "EJE-DEBUTANTE",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635699:a:5",
+"regla": "F3 · nombrar zona y cobertura",
+"clase": "mal_aplicada",
+"propuesta_corta": "Se cumplió como confianza en la K, pero la nota no nombró zona ni cobertura."
+},
+{
+"clave": "1635744:a:3",
+"regla": "EJE-DEBUTANTE · alerta del EFE con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "Con la hoja, pasar de condicional a declarada; quedó en la prosa."
+},
+{
+"clave": "1635749:a:7",
+"regla": "B5 por rol",
+"clase": "regla_sostuvo",
+"propuesta_corta": ""
+},
+{
+"clave": "1635749:b:5",
+"regla": "EJE-DEBUTANTE · alerta del EFE con el once",
+"clase": "mal_aplicada",
+"propuesta_corta": "«Posible» en la caja con el once a la vista: declarar o descartar sobre el grid."
+}
+]
