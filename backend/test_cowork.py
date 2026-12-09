@@ -7534,6 +7534,23 @@ def main():
     d_dan3 = bf.resolver(t_dan, [], ["Alex Telles"], ["D. Santos"], ids={"Alex Telles": 1, "D. Santos": 553})
     check("855: con el apellido en la hoja casa aunque el id difiera (la regla es solo para la pila)",
           next(j for j in d_dan3["jugadores"] if j["nombre"] == "Danilo Santos")["hoja"] == "banca")
+    # 1573 (09/12/2026, Millonarios–Cali 1653978): la hoja trae «Sebastián Mosquera» 514629
+    # de banco; la tabla, «S. Mosquera» 13359 (el central lesionado, en `fuera`) y «Sebastián
+    # Mosquera» sin id. Con varios candidatos el id descarta al que ya es otro: el central
+    # sigue de baja y no sale «banca (homónimo)»
+    t_mos = [{"nombre": "S. Mosquera", "zona": "DEF", "rol": "TH", "jugadorId": 13359},
+             {"nombre": "Sebastián Mosquera", "zona": "ATK", "rol": "SUP"},
+             {"nombre": "Alex Telles", "zona": "DEF", "rol": "TF", "jugadorId": 1}]
+    f_mos = [{"nombre": "S. Mosquera", "estado": "baja", "motivo": "lesión", "jugadorId": 13359}]
+    d_mos = bf.resolver(t_mos, f_mos, ["Alex Telles"], ["Sebastián Mosquera"],
+                        ids={"Alex Telles": 1, "Sebastián Mosquera": 514629})
+    _em = {j["nombre"]: (j["estado"], j.get("hoja")) for j in d_mos["jugadores"]}
+    check("1573: el id de la hoja (514629) descarta a «S. Mosquera» 13359: el central sigue de baja y el delantero va al banco",
+          _em["S. Mosquera"][0] == "baja" and _em["Sebastián Mosquera"] == ("disponible", "banca"), _em)
+    d_mos2 = bf.resolver(t_mos, f_mos, ["Alex Telles"], ["Sebastián Mosquera"], ids={"Alex Telles": 1})
+    check("1573: sin el id en la hoja, los dos siguen siendo homónimos (como antes)",
+          next(j for j in d_mos2["jugadores"] if j["nombre"] == "S. Mosquera")["hoja"]
+          == "banca (homónimo)", d_mos2["jugadores"])
     d_amb = bf.resolver(t_br, [], ["Saúl"])
     check("si dos jugadores comparten la pila, la hoja con solo la pila va a dudas",
           any("Saúl" in x for x in d_amb["dudas"]), d_amb["dudas"])

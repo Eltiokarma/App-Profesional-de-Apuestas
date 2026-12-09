@@ -326,6 +326,9 @@ check("1455: con los dos ids el id manda («L. Rodríguez» 634053 no es 51343);
       and idn.misma_persona("L. Rodríguez", 634053, "Luis Rodríguez", "634053")
       and idn.misma_persona("L. Rodríguez", None, "L. Rodriguez", 51343)
       and not idn.misma_persona("L. Rodríguez", None, "M. Rodríguez", 51343))
+check("1573: «S. Mosquera» 13359 no es «Sebastián Mosquera» 514629 (el id manda); sin el id de la tabla, el nombre casa",
+      not idn.misma_persona("S. Mosquera", 13359, "Sebastián Mosquera", 514629)
+      and idn.misma_persona("Sebastián Mosquera", None, "Sebastián Mosquera", 514629))
 
 # 1466 (21/11/2026, Coventry–Palace 1557471): «B. Thomas», central titular, no es
 # «B. Thomas-Asante», punta del banco; la mitad de un apellido con guion no lo nombra
