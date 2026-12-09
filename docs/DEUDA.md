@@ -1629,6 +1629,27 @@ conversación se pierde en la siguiente.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
+   - **Las derrotas del 60 %+ desde el 27/11 (09/12/2026)**, usuario: «hay que
+     entender esas 29 derrotas». Con la casa en 60 %+, el elegido no ganó 29 de
+     66 (antes, 35 de 182); 17 fueron empates. Cayeron en jornadas: el sábado
+     05/12, 11 de 19, y el fin de semana del 28-29/11, 9 de 24. Los métodos que
+     aguantaron no leyeron nada que la plana ignorara: los salvó el freno del
+     tramo 60+ (pausó 19 de las 29, y también 18 de las 37 victorias). En los 19
+     partes del 05/12 (estructura completa en todos) lo único que separó fue el
+     rival con el IP del EFE en rojo (más de 7, varios titulares fijos fuera):
+     6 de 8 favoritos no ganaron, contra 5 de 11; en las seis el favorito dominó
+     sin convertir y el rival hizo su gol de pelota parada, de un error o de un
+     rebote. **Pista, no regla**: comprobarla en los 66 y en los anteriores.
+   - **Incidencia: el recómputo del EFE con el once, sin atender al pitazo**
+     (09/12/2026). En los partes del 05/12, Willem II–Feyenoord (1552251) y
+     Barcelona–Celta (1570476) cerraron con EFE-RECOMPUTO-PENDIENTE activa sobre
+     el elegido, y Napoli–Lecce (1550225) dejó escrito en `pendientes` «EFE sin
+     recomputar con el once». El rehacer no atendió una alerta que la rúbrica
+     (EFE v1.11) da como incumplimiento. Para el mantenimiento: contar cuántos
+     partes de la última semana cierran con la alerta activa y ver si el rehacer
+     la lee; la guardia sería que el rehacer no dé por cerrado un parte con
+     EFE-RECOMPUTO-PENDIENTE. No se depositó por la API: la sesión que la
+     encontró solo tenía el token de lectura.
 
 47. **Ahorro de tokens: lo auditado** (02/12/2026, usuario: «hay que ver cómo
    ahorramos tokens primero»; no hacer merge de los especialistas hasta
