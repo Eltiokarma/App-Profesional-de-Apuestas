@@ -1639,7 +1639,19 @@ conversación se pierde en la siguiente.
      rival con el IP del EFE en rojo (más de 7, varios titulares fijos fuera):
      6 de 8 favoritos no ganaron, contra 5 de 11; en las seis el favorito dominó
      sin convertir y el rival hizo su gol de pelota parada, de un error o de un
-     rebote. **Pista, no regla**: comprobarla en los 66 y en los anteriores.
+     rebote. **Comprobada el mismo día en los 248 partidos de 60 %+ con parte:
+     no se sostiene.** Con el rival en rojo, el favorito no ganó 16 % antes del
+     27/11 (contra 21 % sin rojo: ahí sí era ventaja, como leía el parte) y 48 %
+     desde el 27/11 (contra 41 %). La caída es general: de 19 % a 44 % en todos
+     los grupos, en las ligas de Europa (17 → 40 %) y de América (26 → 50 %), y
+     en los dos tramos de la casa (60-70: 27 → 52 %; 70+: 9 → 31 %). Lo único
+     que ya separaba antes y separa más ahora, en las ligas de Europa: el
+     favorito con un partido de Champions, Europa League o Conference en los 1-4
+     días SIGUIENTES no ganó 11 de 44 (25 %) antes y 8 de 14 (57 %) después;
+     sin torneo cerca, 16 % y 29 %. Choca con `backtest_cierre_torneo.py` (5
+     años: con internacional a 4 días el favorito ganó MÁS, −4,7), que mezcla
+     antes y después del partido europeo y usa el favorito por nivel.
+     **Pendiente**: medir en ese backtest solo el internacional DESPUÉS.
    - **Incidencia: el recómputo del EFE con el once, sin atender al pitazo**
      (09/12/2026). En los partes del 05/12, Willem II–Feyenoord (1552251) y
      Barcelona–Celta (1570476) cerraron con EFE-RECOMPUTO-PENDIENTE activa sobre
