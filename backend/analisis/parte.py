@@ -5816,6 +5816,48 @@ def existe_vigente(fixture_id: int) -> bool:
     return dias_movido(r["fecha"], f["date"] if f else None) is None
 
 
+def _equipo_con_once(fixture_id: int, eq: dict, xi_lado: dict | None, fx_lados, lado: str) -> tuple[dict, dict]:
+    """El equipo del parte con las filas del once oficial que la base conoce y el
+    parte no copió (1400) y su disponibilidad del bloque F. UNO solo para `dto`
+    y `alertas_recomputo`: la alerta del escaneo es la misma que la del parte."""
+    if fx_lados and (xi_lado or {}).get("once"):
+        # 1400: los titulares del once que la base conoce y el parte no copió
+        eq = con_filas_del_once(eq, fixture_id, fx_lados["home_team_id" if lado == "a" else "away_team_id"])
+    return eq, _disponibilidad(eq, xi_lado)
+
+
+def alertas_recomputo(fixture_id: int) -> dict | None:
+    """SOLO EFE-RECOMPUTO-PENDIENTE de un parte, sin armar el parte entero
+    (09/12/2026: el chequeo `recomputo-sin-atender` del escaneo llamaba a `dto`
+    por cada parte jugado y el escaneo pasó de 17 s a 64-84 s en producción).
+    Los mismos pasos que `dto` para esta alerta: `{xi, alertas}`."""
+    with _conectar() as con:
+        fila = con.execute("SELECT parte_json, xi_json, efe_antes_once_json FROM parte_cowork WHERE fixture_id=?",
+                           (fixture_id,)).fetchone()
+    if not fila:
+        return None
+    parte = json.loads(fila["parte_json"])
+    xi = json.loads(fila["xi_json"]) if fila["xi_json"] else {}
+    if not any((xi.get(lado) or {}).get("once") for lado in LADOS):
+        return {"xi": xi, "alertas": []}      # sin once oficial la alerta no puede sonar
+    try:
+        efe_antes_once = json.loads(fila["efe_antes_once_json"] or "{}")
+    except (ValueError, TypeError):
+        efe_antes_once = {}
+    fx_lados = _fixture(fixture_id)
+    alertas = []
+    for lado in LADOS:
+        eq = (parte.get("equipos") or {}).get(lado)
+        if not isinstance(eq, dict):
+            continue
+        xi_lado = xi.get(lado) if isinstance(xi, dict) else None
+        eq, disp = _equipo_con_once(fixture_id, eq, xi_lado, fx_lados, lado)
+        a = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado)
+        if a:
+            alertas.append(a)
+    return {"xi": xi, "alertas": alertas}
+
+
 def dto(fixture_id: int) -> dict | None:
     """Todo lo que la pantalla necesita, con lo calculable ya calculado."""
     with _conectar() as con:
@@ -5840,12 +5882,8 @@ def dto(fixture_id: int) -> dict | None:
     base_f1: dict = {}
     fx_lados = _fixture(fixture_id)
     for lado in LADOS:
-        eq = parte["equipos"][lado]
-        if fx_lados and (xi.get(lado) or {}).get("once"):
-            # 1400: los titulares del once que la base conoce y el parte no copió
-            eq = con_filas_del_once(eq, fixture_id, fx_lados["home_team_id" if lado == "a" else "away_team_id"])
+        eq, disp = _equipo_con_once(fixture_id, parte["equipos"][lado], xi.get(lado), fx_lados, lado)
         tot = _totales(eq)
-        disp = _disponibilidad(eq, xi.get(lado))
         if disp.get("resuelto"):
             gk = None
             if _solo_gk(disp.get("zonasCriticas")):

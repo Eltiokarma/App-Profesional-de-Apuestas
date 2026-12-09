@@ -1952,6 +1952,14 @@ def main():
           _r1564.get("onceAlternativo") is True and len(_r1564.get("titulares") or []) == 8
           and _r1564.get("arquero") == "B Jugador1"
           and len((_al1564.get("ONCE-SIN-FILA-F1") or {}).get("titulares") or []) == 11, _al1564)
+    # 09/12/2026: el escaneo (`recomputo-sin-atender`) lee la alerta con
+    # parte.alertas_recomputo, sin armar el parte entero: tiene que ser LA MISMA del GET
+    from backend.analisis import parte as _p1564
+    _todas1564 = [x for x in c.get(f"{A}/analisis/cowork/{sin_ficha}").json()["alertas"]
+                  if x["codigo"] == "EFE-RECOMPUTO-PENDIENTE"]
+    check("09/12: alertas_recomputo da la misma EFE-RECOMPUTO-PENDIENTE que el parte entero",
+          _todas1564 and _p1564.alertas_recomputo(sin_ficha)["alertas"] == _todas1564,
+          (_p1564.alertas_recomputo(sin_ficha), _todas1564))
     # el lado de la ficha no se pisa sin `reemplazar` (vuelve el once de antes para lo que sigue)
     c.post(f"{A}/analisis/cowork/{sin_ficha}/xi", json={"b": {
         "once": [f"B Jugador{n}" for n in (1, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15)], "fuente": "rueda de prensa",
@@ -1963,6 +1971,8 @@ def main():
         return [x for x in c.get(f"{A}/analisis/cowork/{sin_ficha}").json()["alertas"]
                 if x["codigo"] == "EFE-RECOMPUTO-PENDIENTE" and x["equipo"] == lado]
     check("1068: con los titulares fijos en el once, EFE-RECOMPUTO-PENDIENTE no suena", not _recomputo(), _recomputo())
+    check("09/12: sin la alerta en el parte, alertas_recomputo tampoco la da",
+          not [x for x in _p1564.alertas_recomputo(sin_ficha)["alertas"] if x["equipo"] == "b"])
     c.post(f"{A}/analisis/cowork/{sin_ficha}/xi", json={"b": {
         "once": [f"B Jugador{n}" for n in (1, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16)], "fuente": "rueda de prensa"}})
     _rc = _recomputo()

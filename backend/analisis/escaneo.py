@@ -469,7 +469,9 @@ def _invertido(item: dict, out: list) -> None:
 
 
 def _recomputo_sin_atender(item: dict, d: dict, pitazo: datetime) -> list[dict]:
-    """Hallazgos `recomputo-sin-atender` de un parte jugado (`d` = parte.dto):
+    """Hallazgos `recomputo-sin-atender` de un parte jugado (`d` =
+    parte.alertas_recomputo, la alerta sola: con `dto` entero por parte el
+    escaneo pasó de 17 s a 64-84 s en producción el mismo 09/12):
     uno por lado con EFE-RECOMPUTO-PENDIENTE cuyo once se capturó al menos
     RECOMPUTO_MIN_ANTES minutos antes del pitazo. Puro: lo prueba test_sanciones."""
     out = []
@@ -571,7 +573,7 @@ def _post(horas: int, ahora: datetime) -> tuple[list[dict], int]:
                 pass
             try:
                 pit = datetime.strptime(str(f["date"])[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")
-                out.extend(_recomputo_sin_atender(item, _parte.dto(f["id"]) or {}, pit))
+                out.extend(_recomputo_sin_atender(item, _parte.alertas_recomputo(f["id"]) or {}, pit))
             except Exception:  # noqa: BLE001 — un parte ilegible no tumba el escaneo
                 pass
             try:
