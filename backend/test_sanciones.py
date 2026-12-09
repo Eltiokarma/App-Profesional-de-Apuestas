@@ -387,14 +387,15 @@ check("09/12: sin la alerta, o sin hora del once, no hay recomputo-sin-atender",
           {"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a"}]}, _pit1570476) == []
       and escaneo._recomputo_sin_atender({"fixtureId": 1}, {"xi": _d1570476["xi"], "alertas": []},
                                          _pit1570476) == [])
-_dto_real = _parte.dto
-_parte.dto = lambda fid: ({"xi": {"a": {"capturadoEn": "2026-10-25 20:00:00"}},
-                           "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a", "detalle": "x"}]}
-                          if fid == 20 else _dto_real(fid))
+_rec_real = _parte.alertas_recomputo
+_parte.alertas_recomputo = lambda fid: (
+    {"xi": {"a": {"capturadoEn": "2026-10-25 20:00:00"}},
+     "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a", "detalle": "x"}]}
+    if fid == 20 else _rec_real(fid))
 try:
     _post9, _ = escaneo._post(72, datetime(2026, 10, 26, 12, 0, tzinfo=timezone.utc))
 finally:
-    _parte.dto = _dto_real
+    _parte.alertas_recomputo = _rec_real
 check("09/12: el escaneo de los jugados lee la alerta del recómputo del parte (y el parte sin ella, no)",
       ("recomputo-sin-atender", 20) in {(h["chequeo"], h["fixtureId"]) for h in _post9}
       and ("recomputo-sin-atender", 11) not in {(h["chequeo"], h["fixtureId"]) for h in _post9}, _post9)
