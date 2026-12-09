@@ -1677,6 +1677,20 @@ conversación se pierde en la siguiente.
      la lee; la guardia sería que el rehacer no dé por cerrado un parte con
      EFE-RECOMPUTO-PENDIENTE. No se depositó por la API: la sesión que la
      encontró solo tenía el token de lectura.
+     **Tomada por el mantenimiento del 09/12 (mediodía).** Medido: de los 100
+     partes jugados del 02 al 09/12, 17 cierran con la alerta sonando y 14 con
+     el once de ese lado capturado 15+ minutos antes del pitazo (casi todos de
+     la Copa del Rey del 02-03/12, con rotación; el once llega 16-28 min antes
+     y el rehacer rehace el DTP pero no el EFE). El rehacer SÍ la lee
+     (`parte.REHACER_POR` la incluye desde el 17/11 y `modos/rehacer.md` pide
+     recomputar), pero con el tope encima el modo permite dejarla y decirlo en
+     `notas`. Guardia: el chequeo `recomputo-sin-atender` del escaneo (se
+     deposita; FALLAS clase 3) la grita cada vez. Que el recibo FRENE el
+     depósito rehecho con la alerta sonando sigue siendo decisión tuya
+     (estudio de lecciones del 24/11, «El recibo que frena»). Tampoco se pudo
+     depositar desde el mantenimiento: el `SAD_TOKEN_COWORK` del entorno de la
+     sesión responde como el token de lectura de la web (`POST …/incidencias`
+     → «La web no puede POST … con su token de lectura»).
 
 47. **Ahorro de tokens: lo auditado** (02/12/2026, usuario: «hay que ver cómo
    ahorramos tokens primero»; no hacer merge de los especialistas hasta

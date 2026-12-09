@@ -366,6 +366,38 @@ _h8 = [h for h in _post8 if h["chequeo"] == "once-tarde" and h["fixtureId"] == 9
 check("1515: el último pedido antes del pitazo es once-tarde y lo dice; sin ningún pedido, también",
       _h7 and "antes del pitazo" in _h7[0]["detalle"] and _h8 and "no lo pidió nunca" in _h8[0]["detalle"],
       (_h7, _h8))
+# 09/12/2026 (mantenimiento, DEUDA: Willem II–Feyenoord 1552251, Barcelona–Celta
+# 1570476 y Napoli–Lecce 1550225 cerraron el 05/12 con EFE-RECOMPUTO-PENDIENTE
+# sonando): un parte jugado con la alerta del recómputo y el once de ese lado a
+# tiempo es `recomputo-sin-atender`; con el once a minutos del pitazo, no.
+_pit1570476 = datetime(2026, 12, 5, 20, 0)
+_d1570476 = {"xi": {"a": {"capturadoEn": "2026-12-05 19:39:10"}, "b": {"capturadoEn": "2026-12-05 19:52:00"}},
+             "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a",
+                          "detalle": "Titulares fijos que no arrancan y el parte no declaró: Gerard Martín, Pedri"},
+                         {"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "b", "detalle": "once tarde"},
+                         {"codigo": "DTP-REHACER", "equipo": "a", "detalle": "otra"}]}
+_hr = escaneo._recomputo_sin_atender({"fixtureId": 1570476, "partido": "Barcelona vs Celta Vigo"},
+                                     _d1570476, _pit1570476)
+check("09/12: EFE-RECOMPUTO-PENDIENTE con el once 20 min antes → recomputo-sin-atender (el de 8 min, no)",
+      [(h["chequeo"], h["lado"]) for h in _hr] == [("recomputo-sin-atender", "a")]
+      and "20 min antes" in _hr[0]["detalle"] and "Pedri" in _hr[0]["detalle"]
+      and not escaneo.CHEQUEOS["recomputo-sin-atender"].get("informativo"), _hr)
+check("09/12: sin la alerta, o sin hora del once, no hay recomputo-sin-atender",
+      escaneo._recomputo_sin_atender({"fixtureId": 1}, {"xi": {"a": {}}, "alertas": [
+          {"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a"}]}, _pit1570476) == []
+      and escaneo._recomputo_sin_atender({"fixtureId": 1}, {"xi": _d1570476["xi"], "alertas": []},
+                                         _pit1570476) == [])
+_dto_real = _parte.dto
+_parte.dto = lambda fid: ({"xi": {"a": {"capturadoEn": "2026-10-25 20:00:00"}},
+                           "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a", "detalle": "x"}]}
+                          if fid == 20 else _dto_real(fid))
+try:
+    _post9, _ = escaneo._post(72, datetime(2026, 10, 26, 12, 0, tzinfo=timezone.utc))
+finally:
+    _parte.dto = _dto_real
+check("09/12: el escaneo de los jugados lee la alerta del recómputo del parte (y el parte sin ella, no)",
+      ("recomputo-sin-atender", 20) in {(h["chequeo"], h["fixtureId"]) for h in _post9}
+      and ("recomputo-sin-atender", 11) not in {(h["chequeo"], h["fixtureId"]) for h in _post9}, _post9)
 # 28/11/2026 (#1522, Racing–Liverpool de Montevideo): la API dio vuelta el
 # fixture después del parte. El parte guarda los nombres del fixture al
 # depositarse; con los nombres cruzados el escaneo lo grita, y sin cruzar, no.
