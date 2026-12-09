@@ -1847,6 +1847,49 @@ conversación se pierde en la siguiente.
    decisiones del §7 del README (recibo que frena, datos para la corrida, paso
    2 con TDE v0.1.29, DTP v1.11, EFE v1.13 y sad-analysis v4.9).
 
+51. **Los skills se reorganizan y viven en el repo** (09/12/2026, usuario,
+   tras el estudio del punto 50 y dos rondas de debate con Fable 5.2:
+   «no quisiera ir con un prototipo, me gustaría cambiarlos de frente… que
+   vivan en el repo, porque esto de subir los skills a mí no me convence»).
+   **Agendado por el usuario para el lunes 14/12/2026 a las 20:00 de Lima. NO
+   está programado como rutina**: se arranca en una conversación, a mano.
+   - **Antes de empezar**: los créditos de la cuenta listos; durante unas horas
+     la generación de partes queda cedida a este trabajo (el usuario lo
+     supone así; confirmarlo y pausar la rutina si hace falta).
+   - **El diagnóstico**: la regla no tiene sitio en el parte (si vive en prosa,
+     su ausencia no se ve) y el veredicto juzga sin leerla, con el resultado a
+     la vista y con `reglaTocada` libre (64 nombres solo en el DTP): ahí nacen
+     los aprendizajes falsos y duplicados. Una regla vive hasta en seis copias
+     (zip de la cuenta, `docs/skills`, `docs/COWORK.md`, encargos, recibo,
+     `nucleo_reglas.json`) y crece por capas (DTP M3 ~3.000 caracteres).
+   - **La forma nueva** (cada skill en `.claude/skills/<skill>/`, sin zip; el
+     merge aprueba y el parte sella el commit del skill): el **método** en
+     prosa corta que nombra las reglas por id; 8-10 **principios** al frente;
+     las **fichas** (`reglas.yaml`: id fijo, regla en 2-3 oraciones, aplica
+     cuando, se escribe en, lo verifica recibo/dato/criterio, un ejemplo y un
+     contraejemplo, va con / cede ante); el **historial** que el analista no
+     carga. El expediente dice qué fichas disparan; el veredicto lee solo
+     esas y elige el id de una lista cerrada (más «nueva»). Reglas de edición
+     con test: una regla por ficha, ampliar = editar «aplica cuando», sin
+     marcas de versión en el cuerpo, tope de largo, «mal aplicada» no cambia
+     el texto (va a campo, dato o recibo), solo «regla falló» medida sobre
+     todos los partidos donde disparó.
+   - **Sin piloto** (decisión del usuario), con tres resguardos: inventario de
+     cada regla vigente con su destino y test de que ninguna ancla queda sin
+     ficha; línea de base medida antes (tasas de avisos del recibo y este
+     estudio); la versión actual etiquetada en git para volver.
+   - **Etapas y costo estimado** (precio de lista, ~6-9 USD por millón):
+     (1) inventario y propuesta ~2 M tokens, 12-20 USD, punto de freno;
+     (2) los skills nuevos con revisión del Escribano ~3 M, 20-30; (3) la app
+     (contrato del parte, expediente con fichas, recibo por id, lección con
+     lista cerrada, generador, CI) ~4-6 M, 30-55; (4) `COWORK.md` y encargos
+     por id ~1 M, 6-10; (5) verificación ~1,5 M, 10-15. Total ~80-130 USD,
+     hasta ~150 con retrabajo. Se recupera con la carga diaria de las rutinas
+     (punto 48: los skills son ~105 mil de ~177 mil tokens por subagente).
+   - **Queda en pausa**: la sombra del recibo que frena (punto 50, §7.1) se
+     retoma dentro de este trabajo, ya con ids. Fuera de la máquina hasta
+     medirlas: la espina de sad y la TDE 65.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
