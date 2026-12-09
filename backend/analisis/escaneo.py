@@ -104,6 +104,19 @@ CHEQUEOS: dict[str, dict] = {
         "regla": "el once de un partido con parte se pide antes del saque (en_vivo.fixtures_para_xi): sin "
                  "él no hay rehacer ni cierre del bloque F antes del partido",
     },
+    # EL RECÓMPUTO DEL EFE SIN ATENDER (09/12/2026, mantenimiento del mediodía,
+    # anotada en docs/DEUDA.md por una sesión que solo tenía el token de lectura).
+    # Willem II–Feyenoord (1552251), Barcelona–Celta (1570476) y Napoli–Lecce
+    # (1550225), el 05/12: el once llegó 20-45 min antes, el rehacer rehízo el DTP
+    # y el EFE quedó como estaba, con EFE-RECOMPUTO-PENDIENTE sonando al cerrar el
+    # veredicto. Lo veía quien abría el parte; el escaneo no tenía con qué.
+    "recomputo-sin-atender": {
+        "titulo": "Parte jugado con EFE-RECOMPUTO-PENDIENTE sin atender",
+        "area": "once", "severidad": "error",
+        "regla": "con el once oficial antes del pitazo, el rehacer recomputa el EFE del lado que la alerta "
+                 "nombra (EFE v1.10, modos/rehacer.md): una alerta que sigue sonando con el partido jugado "
+                 "es un rehacer que no la cerró (o un once que llegó sin tiempo para hacerlo)",
+    },
     # INFORMATIVO desde el 21/11/2026 (mantenimiento, prevención): la familia
     # #94 se cerró 13 veces `dato_api` por la decisión del usuario en la #1379
     # (la API publica tarde los eventos; lo cubre su alerta o la prensa). El
@@ -182,6 +195,9 @@ CHEQUEOS: dict[str, dict] = {
 # ventana: para entonces el refresco ya pasó al menos una vez.
 VENTANA_REFRESCO = int(os.environ.get("SAD_REFRESCO_VENTANA_HORAS", "6").strip() or "6")
 HORAS_CUOTAS = max(1, VENTANA_REFRESCO - 1)
+# el once de un lado que llegó a menos de esto del pitazo no le dio al rehacer
+# tiempo de recomputar el EFE (corre cada 10-20 min y trabaja ~10): no es hallazgo
+RECOMPUTO_MIN_ANTES = 15
 HORAS_FICHA = 6            # jugado hace más de esto, sin eventos es hallazgo
 SALTO_MERCADO_PTS = 25     # puntos de probabilidad implícita (1332)
 SALTO_MERCADO_HORAS = 24
@@ -452,6 +468,31 @@ def _invertido(item: dict, out: list) -> None:
         pass
 
 
+def _recomputo_sin_atender(item: dict, d: dict, pitazo: datetime) -> list[dict]:
+    """Hallazgos `recomputo-sin-atender` de un parte jugado (`d` = parte.dto):
+    uno por lado con EFE-RECOMPUTO-PENDIENTE cuyo once se capturó al menos
+    RECOMPUTO_MIN_ANTES minutos antes del pitazo. Puro: lo prueba test_sanciones."""
+    out = []
+    xi = d.get("xi") if isinstance(d.get("xi"), dict) else {}
+    for a in d.get("alertas") or []:
+        if a.get("codigo") != "EFE-RECOMPUTO-PENDIENTE":
+            continue
+        lado = a.get("equipo")
+        capturado = str(((xi.get(lado) or {}) if isinstance(xi.get(lado), dict) else {}).get("capturadoEn") or "")
+        try:
+            once = datetime.strptime(capturado[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            continue
+        antes = int((pitazo.replace(tzinfo=None) - once).total_seconds() // 60)
+        if antes < RECOMPUTO_MIN_ANTES:
+            continue
+        out.append(_hallazgo(
+            "recomputo-sin-atender", item,
+            f"once de este lado capturado {antes} min antes del pitazo y el EFE sin recomputar. "
+            "La alerta dice: " + str(a.get("detalle") or "")[:220], lado))
+    return out
+
+
 def _plan_agotado(_parte) -> dict:
     """{día UTC: (agotado_en «YYYY-MM-DD HH:MM:SS», hora de Lima)} de hoy y ayer.
 
@@ -527,6 +568,11 @@ def _post(horas: int, ahora: datetime) -> tuple[list[dict], int]:
                     out.append(_hallazgo("once-tarde", item, f"pitazo {item['hora']} UTC: ninguna versión del "
                                                              "once capturada antes" + causa))
             except Exception:  # noqa: BLE001 — base sin la tabla de versiones
+                pass
+            try:
+                pit = datetime.strptime(str(f["date"])[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")
+                out.extend(_recomputo_sin_atender(item, _parte.dto(f["id"]) or {}, pit))
+            except Exception:  # noqa: BLE001 — un parte ilegible no tumba el escaneo
                 pass
             try:
                 fin = datetime.strptime(str(f["date"])[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
