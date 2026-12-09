@@ -1649,6 +1649,53 @@ cuando terminen). No entra a ningún skill ni a ninguna serie: el arranque se
 vuelve a mirar en febrero de 2027, con el torneo empezando, y ahí se decide si
 va de alerta por fecha.
 
+### La caída del favorito de 60 %+ desde el 27/11 (09/12/2026)
+
+El usuario, con «Plana solo 60 %+» bajando a 92 mientras «Método verde sin
+alertas, casa 60 %+, sin cierre americano» quedaba en 114: «esas derrotas, en
+un método que normalmente ganaba por su seguridad, son muy sospechosas». Se
+buscó cuándo NO apostar, no cuándo se acierta. Corridas sueltas sobre
+`/analisis/simulacion` (875 apuestas) y los partes de los 248 partidos con la
+casa en 60 %+; el backtest con `casos()` y `separa()` de
+`backend/backtest_cierre_torneo.py`.
+
+- **Lo que pasó.** Con la casa en 60 %+, el elegido no ganó 35 de 182 hasta el
+  26/11 y 29 de 66 desde el 27/11; 17 de esas 29 fueron empates (el empate
+  pasó de 13 % a 26 %, la derrota de 7 % a 18 %). Cayeron en jornadas: el
+  sábado 05/12, 11 de 19; el 28-29/11, 9 de 24.
+- **El rebote de las curvas verdes (30/11-03/12) salió del tramo medio**, que
+  acertó 68 % (15 de 22) con verde o sin él; el tramo 60+ estaba en pausa. Del
+  04 al 09/12 el medio bajó a 38 %: una regla que esperara el rebote habría
+  entrado tarde. No se aprovecha.
+- **Lo que salvó a las otras series fue el freno**, no una lectura del parte:
+  pausó 19 de las 29 derrotas (y 18 de las 37 victorias). Del 04 al 09/12
+  dejó fuera 22 favoritos que acertaron 11.
+- **Lo que no separó** en los partes: el semáforo (las 29 en verde), la
+  espina, DESCONFIAR, la burbuja en riesgo alto, el cierre de torneo (8 y 8),
+  el marcador más probable en empate, el T.54 del elegido, el EFE del elegido
+  y la distancia de EFE.
+- **El rival con el IP del EFE en rojo** (más de 7) apareció en 6 de las 8
+  derrotas del 05/12, siempre con el favorito dominando sin convertir; en los
+  248 no se sostiene: antes del 27/11 era ventaja, como lee el parte (16 %
+  contra 21 %), y desde el 27/11, 48 % contra 41 %.
+- **La caída es general**: de 19 % a 44 % en todos los grupos, Europa (17 →
+  40 %) y América (26 → 50 %), casa 60-70 (27 → 52 %) y 70+ (9 → 31 %).
+- **El europeo en los 1-4 días siguientes**, en el backtest desde el formato
+  nuevo de la Champions (01/09/2024, ligas de Europa, 3100 partidos de
+  favoritos por nivel que juegan copa europea): el favorito gana MÁS (no gana
+  34,8 % contra 41,4 %, −5,7, IC −9,4 a −1,6), sobre todo en septiembre y
+  octubre. Desde diciembre esa ventaja desaparece (41 % contra 40 %), pero
+  diciembre de 2025 fue malo (12 de 21) y diciembre de 2024 no (7 de 27).
+- **Diciembre no es peor en Europa** (el favorito por nivel no ganó 44 % en
+  2024 y 45 % en 2025, como en octubre y noviembre); diciembre de 2026 sí
+  (52 % en sus primeros 61 partidos).
+
+**Conclusión del usuario (09/12/2026): fue algo de esta temporada.** Ninguna
+señal del parte ni del calendario explica la caída ni se repite en los años
+anteriores, así que no se convierte en regla. Para el redactor queda como
+contexto: desde diciembre, el partido europeo deja de proteger al favorito.
+Lo que sí funcionó es el freno por tramo.
+
 ## Qué falta
 
 - Volver a medirlo con un mes de datos y sin huecos (se perdieron los datos
