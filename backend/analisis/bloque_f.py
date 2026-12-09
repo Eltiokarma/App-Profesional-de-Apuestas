@@ -274,6 +274,16 @@ def resolver(plantel: list[dict], fuera: list[dict], once: list[str],
                 th = _tokens(nombre)
                 idx = [i for i in idx if plantel[i].get("jugadorId") is None
                        or not _solo_pila(_tokens(plantel[i].get("nombre", "")), th)]
+                # CON VARIOS CANDIDATOS, EL ID DESCARTA AL QUE YA ES OTRO (09/12/2026,
+                # incidencia 1573, Millonarios–Cali 1653978: la hoja trae «Sebastián
+                # Mosquera» 514629 en el banco; la tabla, «S. Mosquera» 13359, el central
+                # lesionado, y «Sebastián Mosquera» sin id. Casaban los dos por el nombre
+                # y el central salía «banca (homónimo)», disponible). Con los dos ids,
+                # manda el id (`identidad.misma_persona`); si no queda nadie, como antes
+                # (el mismo jugador con otro id de la API, 932, se resuelve más abajo).
+                if len(idx) > 1:
+                    idx = [i for i in idx if _id.misma_persona(plantel[i].get("nombre", ""), plantel[i].get("jugadorId"),
+                                                               nombre, jid)] or idx
             if jid in por_id:
                 for k in _buscar(plantel, nombre):
                     if k != por_id[jid] and plantel[k].get("jugadorId") is None:
