@@ -1651,7 +1651,18 @@ conversación se pierde en la siguiente.
      sin torneo cerca, 16 % y 29 %. Choca con `backtest_cierre_torneo.py` (5
      años: con internacional a 4 días el favorito ganó MÁS, −4,7), que mezcla
      antes y después del partido europeo y usa el favorito por nivel.
-     **Pendiente**: medir en ese backtest solo el internacional DESPUÉS.
+     **Medido el 09/12** (usuario: «desde que la Champions cambió de formato;
+     mi hipótesis es diciembre o vacaciones»), con `casos()` y `separa()` del
+     backtest, ligas de Europa desde el 01/09/2024, 3100 partidos de favoritos
+     que juegan copa europea: con el europeo en los 1-4 días SIGUIENTES el
+     favorito gana MÁS (no gana 34,8 % contra 41,4 %, −5,7, IC −9,4 a −1,6),
+     sobre todo en septiembre y octubre; desde diciembre esa ventaja desaparece
+     (diciembre 41 % contra 40 %; enero a mayo, parejo o peor) y diciembre de
+     2025 fue malo (12 de 21) pero diciembre de 2024 no (7 de 27): indicio, no
+     regla. Diciembre en sí no es peor en Europa (favorito por nivel que no
+     gana: 44 % en 2024, 45 % en 2025, contra 40-50 % en octubre y noviembre);
+     lo de 2026 es raro (52 % en los primeros 61 partidos de diciembre). En
+     Sudamérica sí pesan enero y febrero (arranque, ya medido el 01/12).
    - **Incidencia: el recómputo del EFE con el once, sin atender al pitazo**
      (09/12/2026). En los partes del 05/12, Willem II–Feyenoord (1552251) y
      Barcelona–Celta (1570476) cerraron con EFE-RECOMPUTO-PENDIENTE activa sobre
