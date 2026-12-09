@@ -1663,6 +1663,10 @@ conversación se pierde en la siguiente.
      gana: 44 % en 2024, 45 % en 2025, contra 40-50 % en octubre y noviembre);
      lo de 2026 es raro (52 % en los primeros 61 partidos de diciembre). En
      Sudamérica sí pesan enero y febrero (arranque, ya medido el 01/12).
+     **Cerrado el 09/12** (usuario: «la evidencia muestra que solamente fue
+     algo de esta temporada»): no se lleva a la Simulación ni a una regla; el
+     resumen está en `docs/METODO_APUESTA.md`, «La caída del favorito de 60 %+
+     desde el 27/11». Queda abierta solo la incidencia del recómputo del EFE.
    - **Incidencia: el recómputo del EFE con el once, sin atender al pitazo**
      (09/12/2026). En los partes del 05/12, Willem II–Feyenoord (1552251) y
      Barcelona–Celta (1570476) cerraron con EFE-RECOMPUTO-PENDIENTE activa sobre
