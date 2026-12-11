@@ -173,6 +173,10 @@ _NO_ES_DEL_TOKEN = {
     # el motor por API de Claude: docs/COWORK.md lo cita para decir que la
     # corrida NO lo llama (🚫 403, gasta créditos)
     "/analisis/efe",
+    # la prueba de que el token es el acotado: el índice de la corrida la pide
+    # para que dé 403 (09-10/12/2026, el entorno traía otro token y los GET
+    # de lectura daban 200 igual)
+    "/analisis/simulacion",
 }
 _permitidas = []
 for _n in _ast.parse(leer(os.path.join("backend", "app.py"))).body:
