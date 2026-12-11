@@ -66,6 +66,13 @@ Archivos de esta carpeta, y quién los lee:
   anotalo y seguí. El token maestro no se usa jamás desde una sesión.
 - Si falta alguna de las dos variables: no hay corrida. Terminá diciendo cuál
   falta (sin inventar resultados) — se agrega en la configuración del entorno.
+- **Que sea el acotado** (09-10/12/2026: el entorno traía otro token, los GET
+  daban 200 y el mantenimiento lo dio por bueno; partes no depositó en dos
+  días): las rutas que leés las puede pedir cualquier token, así que la prueba
+  es una que el acotado NO puede: `GET $B/analisis/simulacion` tiene que dar
+  **403** (solo el código, `-o /dev/null -w '%{http_code}'`). Con 200 no es el
+  de Cowork: no escribas nada con él (ni partes, ni incidencias, ni estados),
+  terminá diciéndolo y avisalo al celular; se cambia en el entorno.
 
 Hora: `TZ=America/Lima date` (la referencia del proyecto es Lima). Archivos de
 trabajo en el scratchpad de la sesión, nunca en el repo: esta corrida NO
