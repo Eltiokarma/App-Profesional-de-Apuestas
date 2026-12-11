@@ -801,26 +801,26 @@ conversación se pierde en la siguiente.
    la primera noche: una sesión nueva arranca en ~90 mil tokens (sistema,
    herramientas, CLAUDE.md); rehacer suma ~3.500 por disparo vacío (~250 mil
    por día) y cada disparo vacío costó ~0,10 USD con la sesión chica (antes
-   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (10/12 03:17 de Lima: rotadas mantenimiento
-   —315 mil— y rehacer —675 mil—; partes —146 mil— y veredictos —140 mil— siguen
-   bajo el umbral; la de rotar v8 tiene 781 mil, al borde del auto-compactado
-   (784 mil), y NO se rotó a propósito; las reemplazadas quedan desactivadas. Ojo:
-   la de rotar está en el nivel 7 de anidamiento de un límite de 8, así que una
-   sucesora creada desde ella no podría crear sesiones —pendiente del usuario—.
-   Las cuatro fijas avisaron el 09/12 que `SAD_TOKEN_COWORK` del entorno trae el
-   valor del token de la web: 403 en partes y veredictos —pendiente del usuario—):
-   - partes (v34): `session_01WwsfbWaTE2p6aBygmaHhHf` · 04:47
-     `trig_01VAZMmAkm4hrpqwAp6oSJhN`, 09:52 `trig_01JgvWLefM9jiZ3DxjMFUHYB`,
-     14:56 `trig_01MEaUQX3VwxN6a7bzoqcFm7`;
-   - veredictos (v35): `session_01WwsfbTvA4NEzcvsEWbUtJp` · 20:12
-     `trig_01EjC4z3UTQyvXcTFZMcxPZo`;
-   - mantenimiento (v37): `session_01WwsfbVgovam83DU6CZF7rh` · 12:23
-     `trig_01511yYJcCzMiSXqib7NAGaq`, 17:41 `trig_01NdF7diH87BagLJ31RgxxhW`,
-     21:47 `trig_01HXESXuup4PNn1dHGAumuZa`;
-   - rehacer (v37): `session_01WwsfbSe7NS61QcfjZzusBX` · :02
-     `trig_01VMa5PG7QfoG5rughMvynfz`, :12 `trig_012JHaHC8LtrAuyYs9QefGgc`,
-     :22 `trig_013pSMVhjbjkmZKQgbHB47gt`, :42 `trig_01JCc2FtV49t2dVgS9M1MacF`,
-     :52 `trig_0112ef4eGzRYYY8VJefhepDj` (:52 desde el 10/11, incidencia 1304).
+   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (11/12 03:17 de Lima: rotadas las cuatro —partes
+   196 mil, veredictos 161 mil, mantenimiento 198 mil y rehacer 777 mil—; la de
+   rotar v8 se auto-compactó y quedó en 147 mil, bajo el umbral; las reemplazadas
+   quedan desactivadas. Ojo: la de rotar está en el nivel 7 de anidamiento de un
+   límite de 8, así que una sucesora creada desde ella no podría crear sesiones
+   —pendiente del usuario—. Las fijas siguen avisando (09/12 y 10/12) que
+   `SAD_TOKEN_COWORK` del entorno trae el valor del token de la web: 403 en
+   partes y veredictos —pendiente del usuario—):
+   - partes (v35): `session_01WwsfbUVNaNFCJDBv4t2xvp` · 04:47
+     `trig_01P3qb7HNVXujEDfVyuZtVGE`, 09:52 `trig_01Gom3hHtke6Saq3GiAZqswT`,
+     14:56 `trig_01V5bn1iooN2h5fdUZLQyjYZ`;
+   - veredictos (v36): `session_01WwsfbTnGY7JFav2hcpFVRu` · 20:12
+     `trig_01T9n2ko6Kgxvz5sPqrtfU4m`;
+   - mantenimiento (v38): `session_01WwsfbTVLZUXb8Wg5cG2zfs` · 12:23
+     `trig_01C5k7AtuiWFXtQh5JmXby8M`, 17:41 `trig_01QV9gCFw4wpsB6wcGFrwH8v`,
+     21:47 `trig_01CBRque9TdUxaXqMMW2YL9x`;
+   - rehacer (v38): `session_01WwsfbTSpFYhqHAMYFX5Uar` · :02
+     `trig_016fBBaepHM9RkCJF7bdksLa`, :12 `trig_013ZJjV2NN69EcTbz7GMkabH`,
+     :22 `trig_019znpRXUMvdoamwUS54LAdP`, :42 `trig_01SFTs8Kmxzo2aW93ejDx5jA`,
+     :52 `trig_01CkwAqa7vB8yawALqC1vybC` (:52 desde el 10/11, incidencia 1304).
    Medido el 03/11 con las sesiones nuevas: partes 117 USD (8 partes en el tramo
    3), veredictos 50 USD (18 veredictos), mantenimiento 29 USD por pasada,
    rehacer 41 USD en el día (hubo rehaceres reales). Las rutinas viejas quedaron desactivadas, no borradas. **Probado el mismo
