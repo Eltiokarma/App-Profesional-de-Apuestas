@@ -191,6 +191,15 @@ check("token de Cowork: cada ruta que la rutina manda pedir está en _COWORK_PER
       not _denegadas, _denegadas)
 check("token de Cowork: cada excepción sigue citada (si no, sale de la lista)",
       _NO_ES_DEL_TOKEN <= {r for _, r in _rutas_citadas}, sorted(_NO_ES_DEL_TOKEN - {r for _, r in _rutas_citadas}))
+# Y la prueba tiene dos caras (13/12/2026, mantenimiento de la tarde): sin
+# SAD_API_TOKEN en Railway la API queda abierta (`auth_bearer` deja pasar todo,
+# uso local) y /analisis/simulacion da 200 con cualquier token, así que el 200
+# culpaba al token del entorno. El índice pide la misma ruta SIN cabecera y
+# exige 401 antes: el 200 ahí es la API abierta, no el token.
+_idx_corrida = leer(os.path.join(_corrida, "SKILL.md"))
+check("corrida-sad: la prueba del token pide 403 con el acotado y 401 sin cabecera (API abierta)",
+      "/analisis/simulacion" in _idx_corrida and "**403**" in _idx_corrida
+      and "SIN cabecera" in _idx_corrida and "401" in _idx_corrida and "SAD_API_TOKEN" in _idx_corrida)
 
 # ── 5-ter · LA CORRIDA ES AHORRADORA (incidencia 1377, usuario 11/11/2026) ──
 # Una corrida vacía cargaba el SKILL.md entero (5 modos + «No se reporta»,
