@@ -781,8 +781,12 @@ conversación se pierde en la siguiente.
    ~0,30 USD por cada uno de sus 71 disparos diarios vacíos. Se rotaron las
    cuatro el 03/11 y desde entonces una rutina de esta sesión de trabajo
    («SAD · rotar sesiones fijas de las rutinas (v8)», `trig_01Lav5mJp3ym538484gN7KaK`,
-   03:17 de Lima TODOS los días, en su PROPIA sesión fija
-   `session_01WwsfbUxpKJuVp7dUwUK5g6` desde el 16/11 —la v7,
+   03:17 de Lima TODOS los días; desde el 13/12 es la v9,
+   `trig_0184wuxtLoETfUjM9XZ5LS5v` en su PROPIA sesión fija
+   `session_01WwsfbWLYopMpYLhnvunPUt`, creada a mano desde una conversación
+   de trabajo (nivel 1 de anidamiento: la v8 estaba en el 7 de 8) —la v8,
+   `trig_01Lav5mJp3ym538484gN7KaK` en `session_01WwsfbUxpKJuVp7dUwUK5g6`
+   (341 mil), quedó desactivada; la v7,
    `trig_01BSHViEGtGc4PZ4UbGRRwXV` en `session_01WwsfbU6BK8By1FrSsp5yYb`, quedó
    desactivada al rotarse a sí misma con 204 mil; la v6,
    `trig_01G8Ry8o53XqUwJVvqoHmHd5` en `session_01WwsfbSnrVBkWjNjbrRqwgr`, quedó
@@ -801,27 +805,27 @@ conversación se pierde en la siguiente.
    la primera noche: una sesión nueva arranca en ~90 mil tokens (sistema,
    herramientas, CLAUDE.md); rehacer suma ~3.500 por disparo vacío (~250 mil
    por día) y cada disparo vacío costó ~0,10 USD con la sesión chica (antes
-   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (13/12 03:17 de Lima: rotadas partes —164 mil—,
-   mantenimiento —171 mil— y rehacer —484 mil—; veredictos —138 mil— sigue bajo el
-   umbral; la de rotar v8 tiene 283 mil y NO se rotó a propósito; las reemplazadas
-   quedan desactivadas. Ojo: la de rotar está en el nivel 7 de anidamiento de un
-   límite de 8, así que una sucesora creada desde ella no podría crear sesiones
-   —pendiente del usuario—. Las fijas siguen avisando (09/12 a 12/12) que
-   `SAD_TOKEN_COWORK` del entorno trae el valor del token de la web: 403 en
-   partes, veredictos y mantenimiento, ningún parte ni veredicto desde el 09/12
-   —pendiente del usuario—):
-   - partes (v36): `session_01WwsfbTFbKKDwqMiobKMCeM` · 04:47
-     `trig_01CrgwDewt5NGy6dKKkGVheK`, 09:52 `trig_01VAfhWsYRwSAtrj2SEVroor`,
-     14:56 `trig_01U6B1p2jNcLEYud6KPzyXmv`;
-   - veredictos (v36): `session_01WwsfbTnGY7JFav2hcpFVRu` · 20:12
-     `trig_01T9n2ko6Kgxvz5sPqrtfU4m`;
-   - mantenimiento (v39): `session_01WwsfbTRmkRKNFfvtqjqdZu` · 12:23
-     `trig_01RMESzxWmfBBEcjK7zwLCLA`, 17:41 `trig_01RcvzYXPiQGyr7m9LH7JF82`,
-     21:47 `trig_01VLatNLxBTyvJeeJHj5FRWu`;
-   - rehacer (v40): `session_01WwsfbT6QfeP8ryzdBoNjbc` · :02
-     `trig_01WqGskb26kTyJRjju9ca5w2`, :12 `trig_0161RnZaJxyaFN2X9xre9b3k`,
-     :22 `trig_01NCTqaNKEg8YdJ2DtNbPY8a`, :42 `trig_01D5kP1Nq49FcAhPXZaYiJgd`,
-     :52 `trig_0122sbdx8LEM5PpeaxowHfr5` (:52 desde el 10/11, incidencia 1304).
+   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (13/12 16:50 de Lima, rotación a mano
+   pedida por el usuario: «creo que se detuvieron». Las rutinas SÍ disparaban;
+   las sesiones quedaban en «necesita acción» por el token: partes y
+   veredictos con 403 de `SAD_TOKEN_COWORK`, y mantenimiento cortó el
+   mediodía porque la API respondía SIN token —ese día `/analisis/cowork/*`
+   daba 200 hasta sin cabecera: falta `SAD_API_TOKEN` en Railway, pendiente
+   del usuario—. Rotadas las cinco: partes —159 mil—, veredictos —138 mil—,
+   mantenimiento —156 mil—, rehacer —450 mil— y la de rotar —341 mil—; las
+   reemplazadas quedan desactivadas):
+   - partes (v37): `session_01WwsfbSQT6auxQxkxYaPqAv` · 04:47
+     `trig_016U3q5S14jjVPS1B2MtD46i`, 09:52 `trig_01B5BassZzuoHoig9zUwzMRS`,
+     14:56 `trig_01PwT7wtPuua5zwQFPmExodX`;
+   - veredictos (v37): `session_01WwsfbWbsZ7HQvuTiMfnmUt` · 20:12
+     `trig_01D3kgPozTjnE6FwS2LUma1p`;
+   - mantenimiento (v40): `session_01WwsfbSbLCSe4jHepiGDsJR` · 12:23
+     `trig_01YCL1JrB6MnKyERS1Z4pySf`, 17:41 `trig_0199bsWk7mZoTfo8MrangPFW`,
+     21:47 `trig_01Qgg6F5hW2k479a9qCaKgkH`;
+   - rehacer (v41): `session_01WwsfbWQcPWUjsuf4spKLWt` · :02
+     `trig_01NPAhC7ckn2TjHVH7nNHPKk`, :12 `trig_0155GfCuwt7A43MLV8xnBxjN`,
+     :22 `trig_017zNcmHXT3miMgTYrpWpehG`, :42 `trig_01HQbtgLgS9EPwpeQztBjg9u`,
+     :52 `trig_01MiFPDb1E2J2Czz9ezhzRNx` (:52 desde el 10/11, incidencia 1304).
    Medido el 03/11 con las sesiones nuevas: partes 117 USD (8 partes en el tramo
    3), veredictos 50 USD (18 veredictos), mantenimiento 29 USD por pasada,
    rehacer 41 USD en el día (hubo rehaceres reales). Las rutinas viejas quedaron desactivadas, no borradas. **Probado el mismo
