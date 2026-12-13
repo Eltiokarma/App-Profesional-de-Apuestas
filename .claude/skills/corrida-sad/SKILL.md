@@ -73,6 +73,11 @@ Archivos de esta carpeta, y quién los lee:
   **403** (solo el código, `-o /dev/null -w '%{http_code}'`). Con 200 no es el
   de Cowork: no escribas nada con él (ni partes, ni incidencias, ni estados),
   terminá diciéndolo y avisalo al celular; se cambia en el entorno.
+  **Antes, la misma ruta SIN cabecera tiene que dar 401** (13/12/2026: faltaba
+  `SAD_API_TOKEN` en Railway, la API respondía a cualquiera y el 200 se leía
+  como «token equivocado»). Con 200 sin token la API está ABIERTA: no es el
+  token del entorno, es Railway (pendiente del usuario); no escribas nada y
+  avisalo así al celular.
 
 Hora: `TZ=America/Lima date` (la referencia del proyecto es Lima). Archivos de
 trabajo en el scratchpad de la sesión, nunca en el repo: esta corrida NO
