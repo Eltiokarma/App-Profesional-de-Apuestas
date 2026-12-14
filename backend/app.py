@@ -962,7 +962,7 @@ def proximos_de(team_id: int, nivel: float, fixture) -> list[dict]:
             "esInternacional": (r["league_id"] or 0) in INTL_LEAGUE_IDS,
             # por horas, la misma regla del calendario y del TDE (870)
             "diasDescanso": dias_descanso(str(prev), str(d)) or 0,
-            # el mismo equipo dos veces a menos de 24 h: uno de los dos está mal (843, 892)
+            # el mismo equipo dos veces a menos de HORAS_CHOQUE: uno de los dos está mal (843, 892, 1574)
             **({"conflicto": True} if choque(str(prev), str(d)) else {}),
         })
         if prox[-1].get("conflicto") and len(prox) > 1:

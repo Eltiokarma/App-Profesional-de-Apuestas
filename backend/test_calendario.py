@@ -378,8 +378,18 @@ def main():
     check("843/892: dos saques del mismo equipo a menos de 24 h chocan (Santa Fe, 22 h); a 47 h no",
           _choque("2026-11-02 01:15:00", "2026-11-02 23:10:00") and _choque("2026-11-04 22:00", "2026-11-04 22:00")
           and not _choque("2026-11-02 01:15:00", "2026-11-04 00:15:00"))
-    check("1288: 24 h justas también es choque (Cristal el 14/11 21:00 y el 15/11 21:00); 25 h no",
-          _choque("2026-11-14 21:00:00", "2026-11-15 21:00:00") and not _choque("2026-11-14 21:00:00", "2026-11-15 22:00:00"))
+    check("1288: 24 h justas también es choque (Cristal el 14/11 21:00 y el 15/11 21:00)",
+          _choque("2026-11-14 21:00:00", "2026-11-15 21:00:00") and _choque("2026-11-14 21:00:00", "2026-11-15 22:00:00"))
+    # 1574 (14/12/2026, SC Braga): la Taça en Gil Vicente el 16/12 a las 15:00 UTC
+    # (hora provisoria, sin estadio) y la Conference con Egnatia el 17/12 a las
+    # 20:00 son 29 h: con el umbral de 24 h el calendario los daba como «1 día de
+    # descanso» sin conflicto. 36 h justas chocan; 37 h y el Boxing Day (45 h) no.
+    from backend.jugadores import HORAS_CHOQUE as _HC  # noqa: E402
+    check("1574: 29 h entre dos partidos del mismo equipo es choque (Braga, Taça 16/12 15:00 y Conference 17/12 20:00)",
+          _HC == 36 and _choque("2026-12-16 15:00:00", "2026-12-17 20:00:00")
+          and _choque("2026-12-16 08:00:00", "2026-12-17 20:00:00")
+          and not _choque("2026-12-16 07:00:00", "2026-12-17 20:00:00")
+          and not _choque("2026-12-26 15:00:00", "2026-12-28 12:00:00"))
     print("\n" + ("TODO OK" if fallos == 0 else f"{fallos} FALLAS"))
     sys.exit(1 if fallos else 0)
 
