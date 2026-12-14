@@ -314,7 +314,7 @@ export interface ProximoPartidoDTO {
   esInternacional: boolean
   /** Días desde el partido anterior del camino (el analizado para el primero). */
   diasDescanso: number
-  /** Otro partido del equipo a menos de 24 h: uno de los dos está mal (843). */
+  /** Otro partido del equipo a menos de 36 h (jugadores.HORAS_CHOQUE): uno de los dos está mal (843, 1574). */
   conflicto?: boolean
 }
 
@@ -689,7 +689,7 @@ export interface PartidoCalendarioDTO {
   diasDescanso: number | null
   /** Por qué el descanso no es dato: su liga no está en la base (1357). */
   descansoSinDato?: string
-  /** Otro partido del equipo a menos de 24 h (892): sin descanso que contar. */
+  /** Otro partido del equipo a menos de 36 h (892, 1574): sin descanso que contar. */
   conflicto?: string
   etiquetas: EtiquetaRivalDTO[]
 }

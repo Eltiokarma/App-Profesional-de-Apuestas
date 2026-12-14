@@ -648,6 +648,20 @@ check("identidad: la guardia de las listas cerradas detecta una copia plantada",
       bool([n for n in _ast.walk(_ast.parse('X = {"pepe": "jose", "manolo": "manuel"}'))
             if isinstance(n, _ast.Dict) and len({k.value for k in n.keys} & _ID_CLAVES) >= 2]))
 
+
+# ── CHOQUE · el umbral de «dos partidos a pocas horas» vive en UNA constante ──
+# 14/12/2026, incidencia 1574 (SC Braga, 29 h entre Taça y Conference): el
+# umbral pasó de 24 a 36 h y los motivos escritos a mano decían «24 h». El
+# texto del conflicto sale de jugadores.HORAS_CHOQUE; un «menos de NN h»
+# literal en el código del conflicto vuelve a separar el número del texto.
+_choque_literal = [rel for rel in ("backend/calendario.py", "backend/app.py", "backend/analisis/parte.py",
+                                   "backend/analisis/escaneo.py")
+                   if re.search(r"(otro partido|dos veces|figura en)[^\n]{0,60}menos de \d+ h", leer(rel))]
+check("choque: el motivo de `conflicto` sale de jugadores.HORAS_CHOQUE, no de un «menos de NN h» escrito a mano (1574)",
+      not _choque_literal, _choque_literal)
+check("choque: jugadores.choque compara contra HORAS_CHOQUE (una sola regla, 843/892/1288/1574)",
+      "HORAS_CHOQUE * 3600" in leer("backend/jugadores.py"))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)

@@ -63,8 +63,8 @@ CHEQUEOS: dict[str, dict] = {
     "dos-partidos": {
         "titulo": "Equipo con dos partidos a pocas horas",
         "area": "agenda", "severidad": "error",
-        "regla": "un equipo no juega dos veces el mismo día: uno de los dos fixtures es un aplazado sin "
-                 "marcar o un duplicado",
+        "regla": "un equipo no juega dos oficiales a menos de 36 h (jugadores.HORAS_CHOQUE): uno de los "
+                 "dos fixtures es un aplazado sin marcar o un duplicado",
     },
     # EL HOMÓNIMO CON EL ID CRUZADO (10/11/2026, incidencia 1371): la API le dio
     # el id de Atlético Nacional (1137) a un club de la Copa Perú y sus partidos

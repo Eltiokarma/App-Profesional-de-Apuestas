@@ -7400,7 +7400,7 @@ def contrato() -> dict:
         ],
         "laAgenda": {
             "conflicto": "cada candidato lo trae: vacío casi siempre. Si un equipo «también "
-                         "figura en» otro partido a menos de 24 h, uno de los dos fixtures está "
+                         f"figura en» otro partido a menos de {HORAS_CHOQUE} h, uno de los dos fixtures está "
                          "mal (aplazado sin marcar o duplicado). Con los DOS equipos chocando el "
                          "fixture va a `descartados` con ese motivo",
             "porHacer": "los de `analizar` que todavía no tienen parte: la lista de trabajo",

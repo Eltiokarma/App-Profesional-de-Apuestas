@@ -790,7 +790,7 @@ def es_nombre_de_dt(nombre: str | None) -> bool:
     return " ".join(plano(nombre).split()) not in _NO_SON_DT
 
 
-HORAS_CHOQUE = 24   # dos partidos del mismo equipo a menos de esto: uno es un aplazado sin marcar o un duplicado
+HORAS_CHOQUE = 36   # dos partidos del mismo equipo a menos de esto: uno es un aplazado sin marcar o un duplicado
 
 
 def choque(desde: str, hasta: str) -> bool:
@@ -802,7 +802,13 @@ def choque(desde: str, hasta: str) -> bool:
     oficiales en el mismo día. Y 24 h JUSTAS también es choque (07/11/2026,
     incidencia 1288: Sporting Cristal con Cienciano el 14/11 21:00 y Alianza
     Atlético el 15/11 21:00, una fecha provisoria de la API que no saltaba
-    por quedar en el borde)."""
+    por quedar en el borde). Y desde el 14/12/2026, 36 h (incidencia 1574,
+    SC Braga: la Taça en Gil Vicente el 16/12 a las 15:00 UTC —hora
+    provisoria, sin estadio— y la Conference con Egnatia el 17/12 a las
+    20:00, 29 h: el calendario los daba como «1 día de descanso» sin
+    `conflicto`). Ningún profesional juega dos oficiales a menos de ~44 h
+    (el Boxing Day y el 28/12 son el piso real); 36 deja margen a los dos
+    lados."""
     def _dt(t: str) -> datetime | None:
         t = str(t or "").replace("T", " ").rstrip("Z")[:19]
         for f in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
