@@ -2374,13 +2374,13 @@ def avisos_carril(dtp: dict, nombres: dict) -> list[dict]:
             out.append({"bloque": f"dtp.{b['equipo']}.m2.duelosCarril",
                         "costara": f"el M2 de {quien} escribe {len(banda)} carril(es) de banda: los fallos del "
                                    "21-24/10 vinieron del carril que no se escribió (Sporting–LASK, Lille–Galatasaray)",
-                        "comoSeArregla": "los dos carriles de banda de cada lado, también el «parejo» (DTP v1.5)"})
+                        "comoSeArregla": "los dos carriles de banda de cada lado, también el «parejo»; sin grid, por línea o con carril «sin dato» (DTP-M2-carriles, DTP-M2-sin-carriles)"})
         sin_vuelta = [d.get("carril") or "?" for d in duelos if d.get("mismatch") and not d.get("vuelta")]
         if sin_vuelta:
             out.append({"bloque": f"dtp.{b['equipo']}.m2.duelosCarril",
                         "costara": f"{quien}: duelo con mismatch sin `vuelta` en {', '.join(sin_vuelta)} — "
                                    "falta lo que expone ese carril si pierde la pelota",
-                        "comoSeArregla": "llenar `vuelta` en cada duelo con mismatch (DTP v1.4-1.5)"})
+                        "comoSeArregla": "llenar `vuelta` en cada duelo con mismatch: lo que expone ese carril si pierde la pelota, con el rest defense de ese lado (DTP-M2-carriles)"})
     return out
 
 

@@ -64,8 +64,10 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   rutas, leé esa parte del expediente. Del expediente: **`f1`**
   (la tabla F1 sale de acá, con `jugadorId`; los `decisivo` no pueden
   faltar; los `sancionados` —roja o amarillas en el último partido de esta
-  competición, calculados de la base— van en `fuera` con estado baja y
-  motivo «sanción» salvo que la prensa diga que juega, y entonces la nota del
+  competición, calculados de la base— van en `fuera` con motivo «sanción»:
+  la roja con estado baja; el ciclo de amarillas con estado duda y su rama
+  «si juega», porque la base puede estar vieja y manda la hoja
+  (EFE-F1-amarillas). Si la prensa dice que juega, la nota del
   equipo lo dice con la fuente —en una nota de bloque A-E, nunca `notas.F`,
   que se rechaza—: si no, SANCION-SIN-DECLARAR) →
   **el banco: `bancoProbable` del expediente (es UNA lista)** —antes del once es «probable» y se escribe así en las ramas del TDE, las vías
@@ -94,8 +96,9 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
 - `reasignacion` en
   CADA bloque del TDE con las dos ramas (`siMarcaPrimero`,
   `siRecibePrimero`); la ventana de una echada condicionada a ir ganando se
-  ancla al minuto de la ventaja, no al reloj; COLAPSO EN CASCADA solo si el
-  rival con D3 superior va a seguir atacando; la posesión y el rest defense
+  ancla al minuto de la ventaja, no al reloj; COLAPSO EN CASCADA no se
+  escribe: la calcula la app desde `d3` (EFE-AL-COLAPSO, `calculos.md` del
+  EFE); la posesión y el rest defense
   valen contra ESTE rival y con ESTE once.
 - **La espina de la burbuja** (`lecturaSad.espina`): por
   equipo, adónde va su K TOTAL después de este partido —`positiva` (crece:
@@ -138,7 +141,7 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   `ELIMINATORIA-AL-REVES`, se corrige antes de cerrar.
 - **Alertas: solo códigos que existen en los skills** (T.54, T.54-B,
   R-KT.2, GK-DOWNGRADE, GK-FALLA-ACTIVA, FACTOR-X, G-BLOQUE, G-SORPRESA,
-  COLAPSO EN CASCADA del EFE; DIV-MOTOR-MERCADO de `sad-analysis`, con tipo
+  del EFE —COLAPSO EN CASCADA no: la pone la app—; DIV-MOTOR-MERCADO de `sad-analysis`, con tipo
   `fecha` y las dos cifras… los que nombra la rúbrica). Una observación que no tiene código
   (un DT suspendido, un plantel desarmado, una trampa del mercado) va en
   `notas` del bloque o en la lectura, NO como alerta con un código inventado:

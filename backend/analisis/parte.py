@@ -1340,8 +1340,10 @@ def alertas_espina_extremo(reventon: dict | None, espina: dict | None, nombres: 
         "detalle": (f"{nombres.get(x['lado'], x['lado'])}: la espina dice que la racha {x['signo']} SIGUE "
                     f"({x['lectura']}) con la burbuja {x['donde']} en su {x['nivel']}"
                     + (f" (K {x['k']:+.2f})" if isinstance(x.get("k"), (int, float)) else "")
-                    + ": con K-EXTREMO o K-CERCA-EXTREMO la espina no declara que la racha sigue —se dice "
-                      "«cero» o el corte, o se nombra el hecho del partido que la sostiene— y el 1X2 no se "
+                    + ": con K-EXTREMO o K-CERCA-EXTREMO la espina dice que la racha sigue solo con un hecho "
+                      "de ESTE partido nombrado (nivel a favor o baja rival confirmada); sin él no va a cero por "
+                      "prudencia: va con la tarjeta si lee el corte, o al otro signo si la tarjeta también dice "
+                      "«sigue» (SAD-1.6g-extremo-sigue-hecho, SAD-1.6g-extremo-sin-hecho), y el 1X2 no se "
                       "carga a la continuidad (Leones–Libertad y Nacional–Braga, 25/10/2026)"),
     } for x in espina_sigue_en_extremo(reventon, espina) if not x["dicho"]]
 
@@ -4132,8 +4134,10 @@ def guardar(payload: dict) -> dict:
     try:
         for a in _f1_base.alertas_sancion(parte, fx, {"a": fx["home_name"], "b": fx["away_name"]}):
             faltan.append({"bloque": f"equipos.{a['equipo']}.fuera", "codigo": a["codigo"], "costara": a["detalle"],
-                           "comoSeArregla": "declararlo en `fuera` con estado baja y motivo «sanción» (con zona y "
-                                            "rol), o decir en la nota del equipo por qué juega, con la fuente"})
+                           "comoSeArregla": "declararlo en `fuera` con motivo «sanción» (con zona y rol): la roja, "
+                                            "baja; el ciclo de amarillas, duda con su rama «si juega», porque "
+                                            "la base puede estar vieja y manda la hoja (EFE-F1-amarillas); o "
+                                            "decir en la nota del equipo por qué juega, con la fuente"})
     except Exception:  # noqa: BLE001 — un aviso nunca tumba el depósito
         pass
     # la baja que la hoja ya capturada pone en la cancha, o el titular que el DTP
@@ -4235,8 +4239,12 @@ def guardar(payload: dict) -> dict:
             "costara": f"{'; '.join(sin_des)}: el veredicto no va a poder decir si el régimen del que "
                        "persigue terminó como se leyó",
             "comoSeArregla": '"desenlace": "se_rompe" | "rescata" | "abierto" en la rama —el defecto es '
-                             '«abierto»; «se_rompe» y «rescata» piden "porqueDesenlace" con el hecho de ESTE '
-                             'partido (rival que no administra, banco ofensivo documentado, roja rival)— (TDE v0.1.25)',
+                             '«abierto»; «se_rompe» y «rescata» piden "porqueDesenlace" con un hecho de ESTE '
+                             'partido (once o banco confirmado, estado del bloque rival según el DTP, volumen '
+                             'previsto, roja rival; el banco ofensivo, condicionado a recibir antes del 75 con '
+                             'cambios por hacer). «El rival sigue atacando» no es hecho para «rescata»— '
+                             '(TDE-D65-desenlace, TDE-D65-hecho-del-partido, TDE-D65-banco-condicionado, '
+                             'TDE-D65-rival-sigue-atacando)',
         })
     # UN IE QUE NO SE PUEDE CALCULAR SE DICE AL DEPOSITAR. Athletico-PR y
     # Gimnasia de Mendoza (17/10/2026) llegaron sin un solo indicador S: el IE
@@ -4393,9 +4401,12 @@ def guardar(payload: dict) -> dict:
             "bloque": f"lecturaSad.espina.{x['lado']}", "codigo": "ESPINA-SIGUE-EN-EXTREMO",
             "costara": f"la espina dice que la racha {x['signo']} sigue con la burbuja {x['donde']} en su "
                        f"{x['nivel']}: el 25/10 reventaron así Libertad y Nacional",
-            "comoSeArregla": "con K-EXTREMO o K-CERCA-EXTREMO la espina va «cero» o al corte, o el `porque` "
-                             "nombra el extremo (récord, franja alta) y el hecho del partido que la sostiene; el "
-                             "1X2 no se carga a la continuidad",
+            "comoSeArregla": "con K-EXTREMO o K-CERCA-EXTREMO la espina dice «sigue» solo si el `porque` "
+                             "nombra el extremo (récord, franja alta) y un hecho de ESTE partido que la sostiene "
+                             "(nivel a favor o baja rival confirmada); sin ese hecho no va a cero por prudencia: "
+                             "va con la tarjeta si lee el corte, o al otro signo si la tarjeta también dice "
+                             "«sigue» (SAD-1.6g-extremo-sigue-hecho, SAD-1.6g-extremo-sin-hecho); el 1X2 no se "
+                             "carga a la continuidad",
         })
     try:
         _pct = {l: _totales(parte["equipos"][l]).get("porcentaje") for l in LADOS}

@@ -4678,7 +4678,10 @@ components:
           description: >
             La espina de la burbuja, por equipo (14/10/2026): adónde va su K total después de ESTE
             partido según la historia de sus burbujas (tope, forma, cómo se cortan): positiva
-            (crece o arranca: gana), cero (se reinicia: empata), negativa (pierde) o neutra. Las K
+            (crece o arranca: gana), cero (se reinicia: empata) o negativa (pierde)
+            (SAD-1.6-campo). «neutra» ya no entra: un depósito nuevo con neutra se rechaza, y sin
+            lectura propia la espina sigue al 1X2 con `guia: pronostico` (SAD-1.6-p4-pronostico);
+            solo los partes viejos la conservan. Las K
             no mejoran el 1X2 en ninguna fórmula (docs/REVENTON.md §13.3-13.4): esto mide si sirven
             para la LECTURA. Entran también «crece» y «se reinicia»; otra lectura se rechaza.
           properties:
@@ -4726,18 +4729,18 @@ components:
     BloqueTde:
       type: object
       description: >
-        El TDE de UN equipo. EL ÍNDICE ES UN NÚMERO Y EL NIVEL UNA ETIQUETA, en dos campos:
-        `ie`/`ise` llevan el valor (es el «ieValor»: no hay otro campo numérico) y
-        `ieNivel`/`iseNivel` la banda verde/ambar/rojo que pone el skill —el backend no pone
-        umbrales a una escala que vive en otro lado, y sin nivel la pantalla pinta el número
-        en neutro—. Un número en `ieNivel` se RECHAZA con su sitio (y, si `ie` venía vacío, se
+        El TDE de UN equipo. `ie`/`ise` llevan el valor (es el «ieValor»: no hay otro campo
+        numérico). El TDE no lleva color: `ieNivel`/`iseNivel` van vacíos y la banda ordinal la
+        calcula la app (TDE-P5-salida-inline, TDE-D20-sin-probabilidad); el esquema todavía
+        acepta verde/ambar/rojo, y sin nivel la pantalla pinta el número en neutro. Un número en
+        `ieNivel` se RECHAZA con su sitio (y, si `ie` venía vacío, se
         rescata ahí); una etiqueta fuera de las tres se rechaza y queda ''. `disciplina43: true`
         sin vías, indicadores ni índice se rechaza y queda false.
       properties:
         ie: { type: number, description: 'Índice de Echada (el valor numérico)' }
-        ieNivel: { type: string, enum: [verde, ambar, rojo, ''], description: 'la etiqueta, nunca el número' }
+        ieNivel: { type: string, enum: [verde, ambar, rojo, ''], description: 'va vacío: el TDE no lleva color (TDE-P5-salida-inline); nunca el número' }
         ise: { type: number, description: 'Índice de Sobreexposición (el valor numérico)' }
-        iseNivel: { type: string, enum: [verde, ambar, rojo, ''], description: 'la etiqueta, nunca el número' }
+        iseNivel: { type: string, enum: [verde, ambar, rojo, ''], description: 'va vacío: el TDE no lleva color (TDE-P5-salida-inline); nunca el número' }
         equipo: { type: string, enum: [a, b, ''], description: 'de quién se estima' }
         tipologia: { type: string, description: 'la causa modal entre las seis tipologías' }
         ventana: { type: string, description: "la ventana de 15 minutos, ej. \"75-90'\"" }
@@ -4818,7 +4821,7 @@ components:
                 type: object
                 properties:
                   m1: { type: object, additionalProperties: true, description: 'sistema, xiReferencia (DTP v1.5: obligatorio, lista de 11 —texto con comas o array de nombres, que se guarda unido por comas—; vacío o en prosa → rechazo con motivo al depositar), senalXi, rolesReasignados[], vulnerabilidad, formaSinBalon, minutosCompartidos' }
-                  m2: { type: object, additionalProperties: true, description: 'choqueSistemas, duelosCarril[{carril, duelo, mismatch, vuelta (DTP v1.4: lo que expone ese carril si pierde la pelota), condicional (bool: duelo con nombre propio que depende del once)}], checklistBloqueRival{p1..p5: improvisado|estructural|sin dato, p6: si|no|sin dato, casoP6, notas — se guardan y vuelven como izq/der/sin dato, que también se aceptan; otro valor se guarda «sin dato» con rechazo. Este checklist mira el bloque del RIVAL del foco: fija el C1 del TDE del rival, no el del foco}, viasGol{foco[], rival[]}, restDefense{foco, rival, nivelFoco, nivelRival: fijo|depende|sin → SOB2 0|0.5|1 del TDE; v1.5: nivelFocoPersiguiendo, nivelRivalPersiguiendo (no se heredan al TDE hasta que el usuario decida)}, posesion{valor, contraQuien, marcador, sede; v1.5: igualadoOArriba{…} y persiguiendo{…} con la misma forma}, piezas (v1.5)[{nombre, lado: foco|rival, rol}: de quién depende la capa de nombres; una pieza que arranca en el banco → DTP-REHACER], veredicto (FAVORABLE|NEUTRO|DESFAVORABLE), razon; v1.6: veredictoRamas{igualadoOArriba{veredicto, razon}, persiguiendo{veredicto, razon}} — un veredicto por rama del estado de marcador; el de arriba queda como el de la rama más probable y el veredicto del partido lee el de la rama jugada (objetivo.dtp)' }
+                  m2: { type: object, additionalProperties: true, description: 'choqueSistemas, duelosCarril[{carril, duelo, mismatch, vuelta (DTP v1.4: lo que expone ese carril si pierde la pelota), condicional (bool: duelo con nombre propio que depende del once)}], checklistBloqueRival{p1..p5: improvisado|estructural|sin dato, p6: si|no|sin dato, casoP6, notas — se guardan y vuelven como izq/der/sin dato, que también se aceptan; otro valor se guarda «sin dato» con rechazo. Este checklist mira el bloque del RIVAL del foco: fija el C1 del TDE del rival, no el del foco}, viasGol{foco[], rival[]}, restDefense{foco, rival, nivelFoco, nivelRival: fijo|depende|sin → SOB2 0|0.5|1 del TDE; v1.5: nivelFocoPersiguiendo, nivelRivalPersiguiendo → SOB2 de las ramas del TDE en que el equipo persigue, ver `heredadoDtp` de BloqueTde (TDE-D63-sob2-desde-dtp)}, posesion{valor, contraQuien, marcador, sede; v1.5: igualadoOArriba{…} y persiguiendo{…} con la misma forma}, piezas (v1.5)[{nombre, lado: foco|rival, rol}: de quién depende la capa de nombres; una pieza que arranca en el banco → DTP-REHACER], veredicto (FAVORABLE|NEUTRO|DESFAVORABLE), razon; v1.6: veredictoRamas{igualadoOArriba{veredicto, razon}, persiguiendo{veredicto, razon}} — un veredicto por rama del estado de marcador; el de arriba queda como el de la rama más probable y el veredicto del partido lee el de la rama jugada (objetivo.dtp)' }
                   m3Fases: { type: array, items: { type: object, additionalProperties: true }, description: 'tramo 0-25 | 25-65 | 65-80+, plan, palancas[]' }
                   m6: { type: object, additionalProperties: true, description: 'competitivo, rotacion, fatiga, ausencias, otros' }
               cierre:
