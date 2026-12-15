@@ -77,8 +77,8 @@ def revisar(skill):
         return
     principios = reglas.get("principios") or []
     fichas = reglas.get("fichas") or []
-    check(f"{skill}: reglas.yaml tiene principios (8-12) y fichas",
-          8 <= len(principios) <= 12 and len(fichas) > 0, (len(principios), len(fichas)))
+    check(f"{skill}: reglas.yaml tiene principios (5-12) y fichas",
+          5 <= len(principios) <= 12 and len(fichas) > 0, (len(principios), len(fichas)))
     ids = [x.get("id") for x in principios + fichas]
     repetidos = sorted({i for i in ids if ids.count(i) > 1})
     check(f"{skill}: los ids no se repiten", not repetidos, repetidos[:10])

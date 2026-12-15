@@ -1,0 +1,563 @@
+skill: veredicto-sad
+
+principios:
+  - id: VER-P-antes
+    texto: >-
+      Se juzga solo lo que el parte dijo antes del pitazo, y se lee antes de
+      mirar el resultado. Lo que el caso enseña después del partido no se cobra
+      como si el parte hubiera podido saberlo.
+    origen: [VER-leer-antes, VER-antes-del-partido, ENC-V-no-hacia-atras]
+  - id: VER-P-regla-no-lado
+    texto: >-
+      La lección juzga una regla, no el lado: un lado fallado puede traer una
+      regla que se sostuvo, y un lado acertado, una regla mal aplicada.
+    origen: [VER-clase, ENC-V-por-skill]
+  - id: VER-P-lista-cerrada
+    texto: >-
+      Cada lección nombra el id exacto de una ficha que disparó en el parte, o
+      dice «nueva» con su texto propuesto; nunca un nombre libre.
+    origen: [VER-id-exacto, CW-VAL-leccion]
+  - id: VER-P-poblacion
+    texto: >-
+      Solo el caso ciego y PRE acredita; los demás fijan rúbrica pero no entran
+      en ninguna métrica, y la población se declara tal como fue, sin
+      maquillarla.
+    origen: [VER-poblacion, CW-VAL-seleccion, CW-VAL-modo, CW-VAL-mancha]
+  - id: VER-P-revision
+    texto: >-
+      Una lección «mal aplicada» no cambia el texto de la ficha, y solo «regla
+      falló», medida sobre todos los partidos donde la ficha disparó, abre su
+      revisión.
+    origen: [VER-C-mal-aplicada, VER-C-regla-fallo, VER-abre-revision]
+  - id: VER-P-calcula-app
+    texto: >-
+      Lo objetivo (marcador, acierto del 1X2, Brier, ventana del TDE, reventón)
+      lo calcula la app y se lee del expediente; el veredicto escribe el juicio
+      y la población.
+    origen: [VER-leer-antes]
+  - id: VER-P-acierto
+    texto: >-
+      Apostamos por acierto, no por valor: una lección juzga si la regla ayudó a
+      acertar o a saber cuándo no apostar, y nunca se mide contra el margen de
+      la casa.
+    origen: [CW-VAL-leccion]
+
+fichas:
+  - id: VER-leer-antes
+    titulo: El parte y las fichas disparadas se leen antes que el resultado
+    regla: >-
+      El veredicto lee primero el parte entero y la lista de fichas que
+      dispararon en él, y recién después mira el objetivo con el marcador.
+      Solo esas fichas se juzgan; una regla que no disparó no se cobra, y si el
+      caso pide una que no existe, se propone como «nueva».
+    aplica_cuando: >-
+      En todo veredicto, al abrir el expediente del partido. Mientras el
+      expediente no traiga la lista de fichas disparadas, se toman las que el
+      parte cita por id y las que disparan por sus alertas y sus campos.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      Prueba a ciegas del 08/12/2026 sobre tres partidos: sin leer antes las
+      secciones de alertas y de la F3 de la rúbrica, 4 de 12 lecciones del EFE
+      leyeron mal la alerta; leyéndolas, 0 de 10.
+    contraejemplo: >-
+      La noche del 08/12/2026, 6 de 45 veredictos se escribieron sin cargar
+      algún skill, y sus lecciones del EFE redescubrieron reglas que la rúbrica
+      ya tenía, como la F3 leída por la zona.
+    va_con: [VER-id-exacto, VER-antes-del-partido, ENC-V-por-skill]
+    cede_ante: []
+    origen: [VER-leer-antes]
+
+  - id: VER-antes-del-partido
+    titulo: Solo se cobra lo escrito antes del partido
+    regla: >-
+      La lección compara lo que el parte dijo antes del pitazo con lo que pasó,
+      y no premia ni castiga lo que solo se ve con el resultado puesto. Un
+      desenlace que el parte dejó abierto no se cobra como si hubiera elegido
+      el que salió, y un parte sin pronóstico previo no se arregla
+      re-depositándolo con uno nuevo.
+    aplica_cuando: >-
+      En toda lección, y sobre todo cuando el resultado parece obvio después
+      del partido o cuando el POST devuelve sinPronosticoPrevio.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      TDE 65 en el estudio del 09/12/2026: varias lecciones pedían salir de
+      «abierto» porque vieron el desenlace, y el estudio pidió medir antes el
+      condicional contra «abierto» (en el Real Madrid, el banco no rescató).
+    contraejemplo: >-
+      Re-depositar un parte con un pronóstico nuevo cuando el veredicto avisa
+      sinPronosticoPrevio: sería escribirlo con el resultado puesto.
+    va_con: [VER-leer-antes, ENC-V-no-hacia-atras]
+    cede_ante: []
+    origen: [VER-antes-del-partido]
+
+  - id: VER-clase
+    titulo: Cada lección declara su clase
+    regla: >-
+      Cada lección lleva una de siete clases: regla_sostuvo, mal_aplicada,
+      regla_fallo, insumo, imprevisto, otro_skill o no_dice. La clase sale de
+      lo que la regla dijo y de lo que pasó en la jugada, nunca del veredicto
+      del lado ni de la etiqueta de Jev.
+    aplica_cuando: En toda lección, la primera y cada una de otrasLecciones.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    campo_nuevo: la clase de la lección, por lección
+    verifica: criterio
+    ejemplo: >-
+      Estudio del 17/11/2026: 46 lecciones del DTP de lados fallados decían que
+      la regla se había sostenido.
+    contraejemplo: >-
+      La etiqueta lectura_efe de Jev marcó 107 fallos del TDE y solo 7 hablaban
+      del EFE: la etiqueta no reemplaza la clase.
+    va_con: [VER-C-regla-sostuvo, VER-C-mal-aplicada, VER-C-regla-fallo, VER-C-insumo, VER-C-imprevisto, VER-C-otro-skill, VER-C-no-dice]
+    cede_ante: []
+    origen: [VER-clase]
+
+  - id: VER-C-regla-sostuvo
+    titulo: La regla se sostuvo
+    regla: >-
+      Es regla_sostuvo cuando lo que la ficha anunciaba fue lo que pasó, aunque
+      el lado haya fallado el 1X2. Es la clase que cuenta los casos a favor de
+      la regla.
+    aplica_cuando: La ficha disparó, se aplicó como dice y el partido la confirmó.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      TDE, disciplina 61, en el estudio del 09/12/2026: 170 de 175 lecciones la
+      dieron por sostenida y ninguna por mal aplicada.
+    contraejemplo: >-
+      Contar como sostenida una regla que el partido no puso a prueba, como un
+      pivote que duró 14 minutos: eso es no_dice.
+    va_con: [VER-clase, VER-confirmacion]
+    cede_ante: []
+    origen: [VER-C-regla-sostuvo]
+
+  - id: VER-C-mal-aplicada
+    titulo: La regla era correcta y el parte se apartó
+    regla: >-
+      Es mal_aplicada cuando la ficha decía lo correcto y el parte no la
+      cumplió o la leyó al revés. No cambia el texto de la ficha: pide un
+      campo, un dato del expediente o un chequeo del recibo que impidan
+      repetirla.
+    aplica_cuando: >-
+      El parte tenía a la vista el hecho que la ficha pedía y escribió otra
+      cosa, o no escribió lo que la ficha exigía.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      PSV 1552240:a:4 dejó fuera de un renglón de viasGol al mismo Kostić del
+      ejemplo de la regla, que dice que figurar en otro renglón no saca a nadie
+      de este.
+    contraejemplo: >-
+      Reescribir la ficha porque se incumplió: en el DTP hubo casi dos mal
+      aplicadas por cada regla que falló, y lo que las bajó antes fue darle el
+      dato a la corrida, no repetir el texto.
+    va_con: [VER-clase, VER-abre-revision]
+    cede_ante: []
+    origen: [VER-C-mal-aplicada]
+
+  - id: VER-C-regla-fallo
+    titulo: La regla bien aplicada no describió lo que pasó
+    regla: >-
+      Es regla_fallo cuando el parte aplicó la ficha como dice y el partido fue
+      por otro lado sin un imprevisto ni un insumo roto que lo explique. Es la
+      única clase que puede llevar a revisar el texto, y solo con la medición
+      sobre todos los partidos donde la ficha disparó.
+    aplica_cuando: >-
+      La ficha se aplicó bien, el insumo estaba sano y el partido se puso a
+      prueba de verdad.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      La espina de sad en el estudio del 09/12/2026: 76 regla_fallo de 143
+      lecciones, que van a medirse con backtest y no se cambian por lecciones.
+    contraejemplo: >-
+      Un récord cortado por un penal al 90+8 (1645563:b:6) no es regla_fallo:
+      es imprevisto.
+    va_con: [VER-clase, VER-abre-revision]
+    cede_ante: [VER-C-imprevisto, VER-C-insumo]
+    origen: [VER-C-regla-fallo]
+
+  - id: VER-C-insumo
+    titulo: El insumo estaba roto
+    regla: >-
+      Es insumo cuando el parte trabajó con un dato equivocado o incompleto que
+      no dependía del analista: once tardío, grid corregido después del pitazo,
+      DT que el parte no tenía. La lección no juzga la regla y apunta al dato
+      que faltó.
+    aplica_cuando: >-
+      El fallo se explica por un dato que el parte no tenía o que la app le dio
+      mal antes del pitazo.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      1552235:b:5, un cambio de DT interino que el parte no tenía; el caso cayó
+      en cuarentena automática y la lección se clasificó como insumo.
+    contraejemplo: >-
+      Un once que llegó a tiempo y nadie rehízo no es insumo: es una falla de
+      la corrida, y va a «Roto o a mirar».
+    va_con: [VER-clase, VER-poblacion]
+    cede_ante: []
+    origen: [VER-C-insumo]
+
+  - id: VER-C-imprevisto
+    titulo: Un hecho del partido sacó a la regla de su terreno
+    regla: >-
+      Es imprevisto cuando un hecho del partido que nadie podía anunciar, como
+      una roja temprana o una lesión, cambió el juego antes de que la regla se
+      pusiera a prueba. No cuenta ni a favor ni en contra de la ficha.
+    aplica_cuando: >-
+      El hecho que decidió el tramo ocurrió durante el partido y no estaba en
+      ningún insumo previo.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      1550209:a:6, una roja al minuto 5: el caso no puso a prueba la espina.
+    contraejemplo: >-
+      Una roja anunciada por una vía de expulsión que el parte no escribió es
+      mal_aplicada del DTP, no imprevisto.
+    va_con: [VER-clase]
+    cede_ante: []
+    origen: [VER-C-imprevisto]
+
+  - id: VER-C-otro-skill
+    titulo: La lección es de otro skill
+    regla: >-
+      Es otro_skill cuando lo que enseña el caso pertenece a una ficha de otro
+      skill. La lección se escribe con ese skill y su id, como otra lección del
+      lado, y no se carga a la ficha que se estaba juzgando.
+    aplica_cuando: El hallazgo toca una regla que vive en otro skill.
+    disparo: siempre
+    se_escribe_en: porLado.<lado>.otrasLecciones
+    verifica: criterio
+    ejemplo: >-
+      1651668:b:7, cargada al descarte de sad, hablaba del banco del favorito
+      según el marcador con que entra, que es del TDE.
+    contraejemplo: null
+    va_con: [VER-clase, ENC-V-por-skill]
+    cede_ante: []
+    origen: [VER-C-otro-skill]
+
+  - id: VER-C-no-dice
+    titulo: El caso no pone a prueba la regla
+    regla: >-
+      Es no_dice cuando el partido no dio la situación que la ficha describe, o
+      dio una que ni la confirma ni la refuta. Se anota como caso suelto y no
+      suma a ningún lado de la cuenta.
+    aplica_cuando: >-
+      La condición de la ficha no llegó a darse, o se dio tan poco que no
+      permite juzgarla.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      1650516:b:6, EJE-DEBUTANTE con un pivote que duró 14 minutos: la alerta
+      no llegó a ponerse a prueba.
+    contraejemplo: null
+    va_con: [VER-clase]
+    cede_ante: []
+    origen: [VER-C-no-dice]
+
+  - id: VER-id-exacto
+    titulo: La regla se cita por su id, o se propone como nueva
+    regla: >-
+      Cada lección nombra el id exacto de la ficha que juzga, tomado de la
+      lista de fichas que dispararon en el parte. Si lo que enseña el caso no
+      está en ninguna, se escribe «nueva» con el texto propuesto, que entra al
+      candidatos.yaml del skill y no se vuelve regla por un solo caso.
+    aplica_cuando: >-
+      En toda lección con skill. Mientras no exista el campo del id, el id va
+      en reglaTocada tal cual, sin paráfrasis.
+    disparo: siempre
+    se_escribe_en: porLado.<lado>.reglaTocada
+    campo_nuevo: el id de la ficha de una lista cerrada, más «nueva»
+    verifica: recibo_posible
+    chequeo: >-
+      Que reglaTocada sea un id de las fichas disparadas en el parte o
+      «nueva».
+    ejemplo: >-
+      DEUDA 51: con reglaTocada libre, solo el DTP juntó 64 nombres distintos,
+      y ahí nacieron los aprendizajes duplicados.
+    contraejemplo: >-
+      El ejemplo viejo del prompt de validación ponía reglaTocada «escala de
+      P(echada)», una probabilidad que el TDE ya tenía suspendida.
+    va_con: [VER-leer-antes, CW-VAL-leccion, VER-clase]
+    cede_ante: []
+    origen: [VER-id-exacto]
+
+  - id: CW-VAL-leccion
+    titulo: La lección es accionable y habla del mecanismo
+    regla: >-
+      La lección es una frase accionable sobre el mecanismo, no sobre el rival
+      ni sobre un jugador suelto. Lleva su skill siempre: sin él queda en
+      sinSkill y no cuenta para nada.
+    aplica_cuando: En toda lección, la primera y cada una de otrasLecciones.
+    disparo: siempre
+    se_escribe_en: porLado.<lado>.leccion
+    verifica: dato
+    ejemplo: >-
+      «El favorito con ventaja desde el 42 concede entre el 77 y el 90» sirve;
+      «Barcos define solo» no sirve.
+    contraejemplo: >-
+      Guardar una lección en notas: ahí no la lee nadie y no cuenta para la
+      revisión de su skill.
+    va_con: [VER-id-exacto, ENC-V-por-skill]
+    cede_ante: []
+    origen: [CW-VAL-leccion]
+
+  - id: ENC-V-por-skill
+    titulo: La autopsia es por skill
+    regla: >-
+      La autopsia se hace por skill y no por el 1X2: se cargan los skills del
+      parte y se sigue el cierre de caso de cada uno. Cada hallazgo que toca
+      una ficha es una lección propia, con su skill y su id; la primera va en
+      leccion y las demás en otrasLecciones, hasta seis.
+    aplica_cuando: >-
+      En todo veredicto. Si algún skill no carga, no se hace el POST y la
+      corrida relanza el caso.
+    disparo: siempre
+    se_escribe_en: porLado.<lado>.leccion y porLado.<lado>.otrasLecciones
+    verifica: criterio
+    ejemplo: >-
+      Un mismo lado con una lección del TDE en leccion y otra del EFE sobre
+      COLAPSO EN CASCADA en otrasLecciones: cada una cuenta para la revisión
+      de su skill.
+    contraejemplo: >-
+      La noche del 08/12/2026, 6 de 45 veredictos se escribieron sin cargar
+      algún skill.
+    va_con: [VER-confirmacion, VER-leer-antes, CW-VAL-leccion]
+    cede_ante: []
+    origen: [ENC-V-por-skill]
+
+  - id: VER-confirmacion
+    titulo: Una confirmación también es lección
+    regla: >-
+      Cuando una ficha disparó y el caso la cumplió, eso se escribe como
+      lección, con su id y la clase regla_sostuvo. Sin las confirmaciones, la
+      cuenta de una ficha solo vería sus fallos.
+    aplica_cuando: Una ficha disparada que el partido puso a prueba y confirmó.
+    disparo: siempre
+    se_escribe_en: porLado.<lado>.otrasLecciones
+    verifica: criterio
+    ejemplo: «Disciplina 44 declarada y cumplida», escrita como lección del TDE.
+    contraejemplo: >-
+      ENC-V-empate-tecnico: el empate técnico de formación «declarado y
+      cumplido» no lleva lección.
+    va_con: [VER-C-regla-sostuvo, ENC-V-por-skill]
+    cede_ante: [ENC-V-empate-tecnico]
+    origen: [VER-confirmacion, ENC-V-por-skill]
+
+  - id: ENC-V-no-hacia-atras
+    titulo: Una regla no se cobra hacia atrás
+    regla: >-
+      Una regla que el parte no podía conocer no se cobra como incumplida.
+      Una alerta con posteriorAlParte o un desenlace del TDE con noEvaluable
+      entran, a lo sumo, como confirmación o contraejemplo.
+    aplica_cuando: >-
+      El expediente marca una alerta con posteriorAlParte o un desenlace con
+      noEvaluable, o la ficha es posterior a la fecha del parte.
+    disparo: dato
+    dato_disparo: posteriorAlParte en una alerta o noEvaluable en el desenlace del TDE
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: dato
+    ejemplo: >-
+      ESPINA-SIGUE-EN-EXTREMO y EFE-EMPATE-TECNICO en partes anteriores al
+      26/10/2026: no se escribe «la incumplió».
+    contraejemplo: null
+    va_con: [VER-antes-del-partido]
+    cede_ante: []
+    origen: [ENC-V-no-hacia-atras]
+
+  - id: ENC-V-empate-tecnico
+    titulo: Sin lección por un empate técnico cumplido
+    regla: >-
+      No se escribe lección por un EFE-EMPATE-TECNICO declarado que el partido
+      «confirmó», porque así escrita la alerta no se puede refutar. Sí va
+      lección si el caso la contradice con un hecho o si el EFE se apartó de
+      ella.
+    aplica_cuando: >-
+      El parte trae EFE-EMPATE-TECNICO. Va lección si el de mayor EFE ganó por
+      lo que la brecha decía, contra el motivo de la alerta, o si se declaró
+      una ventaja de formación con la alerta sonando.
+    disparo: dato
+    dato_disparo: alerta EFE-EMPATE-TECNICO en el parte
+    se_escribe_en: "prosa: porLado.<lado>.otrasLecciones"
+    verifica: criterio
+    ejemplo: >-
+      Medición A6: la alerta sonó en 514 de 740 partidos y el de mayor EFE
+      ganó lo mismo con ella que sin ella (49 % contra 50 %); esas lecciones
+      fueron 138 de 568 en la tanda del 10/11/2026.
+    contraejemplo: >-
+      Un parte que declaró FORMADO contra EN FORMACIÓN como ventaja con la
+      alerta sonando sí lleva lección.
+    va_con: [VER-confirmacion]
+    cede_ante: []
+    origen: [ENC-V-empate-tecnico]
+
+  - id: VER-abre-revision
+    titulo: Solo la regla que falla, medida entera, abre una revisión
+    regla: >-
+      Una ficha se revisa solo cuando sus lecciones regla_fallo, contadas sobre
+      todos los partidos de la población ciega PRE donde disparó, sostienen el
+      cambio. Las mal aplicadas piden un campo, un dato o un chequeo, y un
+      número calibrado se cambia solo con el backtest a la vista.
+    aplica_cuando: >-
+      Al juntar las lecciones de una ficha para su revisión, o cuando una
+      lección pide cambiar el texto o un número.
+    disparo: siempre
+    se_escribe_en: "prosa: porLado.<lado>.leccion"
+    verifica: criterio
+    ejemplo: >-
+      DTP M5 en el estudio del 09/12/2026: 131 regla_fallo de 357 lecciones; la
+      banda de «parejo» es un número y va a medir antes de tocarse.
+    contraejemplo: >-
+      Reescribir la regla de un partido porque una lección lo pidió: la TDE 65
+      tuvo 43 mal aplicadas, y lo propuesto fue un aviso en el recibo, no otro
+      texto.
+    va_con: [VER-C-regla-fallo, VER-C-mal-aplicada, VER-poblacion]
+    cede_ante: []
+    origen: [VER-abre-revision]
+
+  - id: VER-poblacion
+    titulo: La población del caso
+    regla: >-
+      Solo el caso ciego y PRE acredita y puede sostener un cambio de peso; uno
+      contaminado fija rúbrica sin entrar en ninguna métrica. El caso en
+      cuarentena y el de copa nacional quedan fuera de toda métrica de
+      Aprendizaje, aunque sus lecciones puedan seguir enseñando.
+    aplica_cuando: >-
+      En todo veredicto, al declarar seleccion y modoEvaluacion y al leer
+      puedeMoverNumeros de cada lección.
+    disparo: siempre
+    se_escribe_en: seleccion y modoEvaluacion
+    verifica: dato
+    ejemplo: >-
+      Estudio del 17/11/2026: 59 lecciones del DTP eran de copa (Bolivia, Copa
+      AUF, Copa Colombia, Copa del Rey); fijaron rúbrica y no sostuvieron
+      ningún cambio.
+    contraejemplo: >-
+      Poner un caso en cuarentena porque el veredicto salió fallo: la
+      cuarentena va por criterio, nunca por resultado.
+    va_con: [CW-VAL-seleccion, CW-VAL-modo, CW-VAL-mancha, VER-abre-revision]
+    cede_ante: []
+    origen: [VER-poblacion]
+
+  - id: CW-VAL-seleccion
+    titulo: La selección dice cuánto se sabía del resultado
+    regla: >-
+      La selección es ciega si el partido salió de la agenda sin saber nada,
+      por_resultado si se eligió por algo llamativo y post_resultado si se miró
+      el marcador antes de puntuar. Ante la duda, y si había un resultado que
+      mirar, va post_resultado; un parte tocado con el partido en marcha y 0-0
+      sigue ciego.
+    aplica_cuando: En todo veredicto, al declarar seleccion.
+    disparo: siempre
+    se_escribe_en: seleccion
+    verifica: criterio
+    ejemplo: >-
+      Santos–Juárez 1550964 (14/09/2026): el parte se reescribió entre el
+      minuto 0 y el 4 con 0-0 y sin mirar el marcador; se declaró ciega PRE con
+      la salvedad en mancha.
+    contraejemplo: >-
+      Un caso mal declarado como ciego envenena la calibración entera; uno
+      declarado de más solo se queda sin acreditar.
+    va_con: [CW-VAL-mancha, CW-VAL-modo, VER-poblacion]
+    cede_ante: []
+    origen: [CW-VAL-seleccion]
+
+  - id: CW-VAL-mancha
+    titulo: La mancha cuenta la salvedad del caso ciego
+    regla: >-
+      La mancha es una frase, casi siempre vacía, para el caso ciego que igual
+      tiene algo que contar. No cambia la selección ni salva una mal
+      declarada: si se miró el marcador, el caso es post_resultado.
+    aplica_cuando: >-
+      Un caso ciego con algo que dejar a la vista, como un parte retocado con
+      el partido en marcha o un once que llegó por captura sin sellar.
+    disparo: siempre
+    se_escribe_en: mancha
+    verifica: criterio
+    ejemplo: >-
+      «El parte se reescribió en el minuto 2 con el partido rodando; el
+      pronóstico quedó intacto.»
+    contraejemplo: Usar la mancha para un caso en que se miró el marcador antes de puntuar.
+    va_con: [CW-VAL-seleccion]
+    cede_ante: []
+    origen: [CW-VAL-mancha]
+
+  - id: CW-VAL-modo
+    titulo: El modo dice contra qué se puntuó
+    regla: >-
+      El modo es PRE si el caso se cerró contra el resultado final y COND si se
+      cerró contra un marcador parcial, con el partido rodando; COND no
+      acredita. Escribir después del partido o haberlo visto en vivo no lo
+      vuelve COND: si eso pesa, va en la mancha.
+    aplica_cuando: En todo veredicto, al declarar modoEvaluacion.
+    disparo: siempre
+    se_escribe_en: modoEvaluacion
+    verifica: recibo
+    chequeo: El POST rechaza con 422 un PRE sobre un partido sin terminar.
+    ejemplo: Un caso cerrado a la mañana siguiente contra el marcador final es PRE.
+    contraejemplo: Declarar COND porque se siguió el partido en vivo.
+    va_con: [CW-VAL-seleccion, VER-poblacion]
+    cede_ante: []
+    origen: [CW-VAL-modo]
+
+  - id: ENC-V-prensa
+    titulo: El reporte de la prensa
+    regla: >-
+      Si el encargo dice «prensa: sí», después de leer lo calculado se busca la
+      crónica del partido y se escribe el reporte en notas con sus fuentes. Lo
+      que la prensa prueba entra donde corresponde con la fuente en la frase;
+      lo que solo opina no es lección, y si da otros números, mandan los de la
+      ficha.
+    aplica_cuando: >-
+      El encargo marca prensa con su motivo; con «prensa: no» no se busca en
+      internet, y sin crónica, notas dice «Prensa: sin crónica».
+    disparo: dato
+    dato_disparo: prensa del pendiente (backend/analisis/prensa.py)
+    se_escribe_en: notas
+    verifica: criterio
+    ejemplo: >-
+      «Prensa (medio, fecha): …» con las ocasiones y su minuto, cómo nacieron
+      los goles, el plan de cada DT, los cambios forzados y la expulsión, y la
+      lista de fuentes al final.
+    contraejemplo: >-
+      Táchira–Carabobo cerró el M5 con el xG de la prensa y la ficha sin
+      estadísticas.
+    va_con: [VER-C-insumo]
+    cede_ante: []
+    origen: [ENC-V-prensa]
+
+  - id: CW-5-antecedentes
+    titulo: Los antecedentes se leen antes de investigar
+    regla: >-
+      Antes de investigar se leen los antecedentes del equipo: lo dicho que
+      sigue vigente se cita con su fixtureId, lo fallado se corrige en notas y
+      una lección abierta se aplica nombrándola o se dice por qué no. Un
+      antecedente en cuarentena no se cita, y leerlos no contamina la
+      población del caso.
+    aplica_cuando: >-
+      Al abrir un parte de un equipo con partes anteriores, y al citar en un
+      veredicto la lección abierta que el parte aplicó o descartó.
+    disparo: dato
+    dato_disparo: antecedentes del equipo (GET …/antecedentes/{id})
+    se_escribe_en: "prosa: notas"
+    verifica: criterio
+    ejemplo: >-
+      Un parte que cita el DT, el sistema y el bloque de su parte anterior con
+      el fixtureId, y verifica solo las bajas y la rotación desde esa fecha.
+    contraejemplo: >-
+      Comerciantes Unidos 3-1 Cienciano (27/10/2026), escrito con el DT cesado
+      y puesto en cuarentena: no se cita como precedente.
+    va_con: [VER-poblacion]
+    cede_ante: []
+    origen: [CW-5-antecedentes]
