@@ -1913,6 +1913,36 @@ conversación se pierde en la siguiente.
    - **Queda en pausa**: la sombra del recibo que frena (punto 50, §7.1) se
      retoma dentro de este trabajo, ya con ids. Fuera de la máquina hasta
      medirlas: la espina de sad y la TDE 65.
+   - **Etapa 1, hecha (15/12/2026)**: el inventario y la propuesta están en
+     `docs/revisiones/reorganizacion_skills_2026-12-15/`. El usuario delegó
+     las 36 decisiones del punto de freno en Fable 5.2
+     (`DECISIONES_FABLE.md`).
+   - **Etapa 2, hecha (15/12/2026)**: los cinco skills nuevos están en
+     `.claude/skills/`: teorema-del-echado, diagnostico-tactico,
+     efe-clasificador (absorbe efe-dashboard), sad-analysis y veredicto-sad.
+     Llevan `disable-model-invocation: true` hasta la etapa 4, así que la
+     corrida sigue con los skills de la cuenta. La guardia es
+     `backend/test_reglas_skills.py`, en CI. La versión anterior a la
+     reorganización es el commit 8f32e59; la línea de base está en
+     `LINEA_DE_BASE.md`.
+   - **Pendientes que dejó la etapa 2:**
+     - **Las diferencias entre el texto y la app (decisión 5)**: cada skill
+       las lista con su medición en la sección de diferencias de su
+       `HISTORIAL.md`. Se cierran en la etapa 3, cambiando el código o la
+       ficha.
+     - **El PR de la decisión 36**: los `comoSeArregla` de
+       ESPINA-SIGUE-EN-EXTREMO y de `tde.reasignacion.desenlace`, el «a cero»
+       de `parte.py`, las copias viejas de COWORK.md y de `encargo-partes.md`
+       (las amarillas, COLAPSO con «sigue atacando»). Sale después de medir
+       la línea de base.
+     - **El tamaño de `reglas.yaml`**: TDE 119 K, DTP 85 K, EFE 101 K y sad
+       144 K. Lo que se carga por partido depende de que el expediente filtre
+       las fichas que disparan (etapa 3).
+     - **Los chequeos propuestos**: los `chequeo` marcados «propuesto» los
+       escribieron los agentes y no existen en el recibo.
+     - **La regla provisional de veredicto-sad**: `VER-leer-antes` usa las
+       fichas que el parte cita y las que disparan sus alertas mientras el
+       expediente no traiga la lista.
 
 ## Siguientes pasos (en orden)
 

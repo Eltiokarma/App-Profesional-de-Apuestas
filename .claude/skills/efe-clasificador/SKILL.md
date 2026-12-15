@@ -110,7 +110,7 @@ veredicto.
     `EFE-F1-once-tardio`, `EFE-F1-hoja-incompleta` y `EFE-F1-tf-sin-parte`.
 
 12. **En el veredicto.** Se citan las fichas que dispararon. Además rigen
-    `EFE-AL-COLAPSO-cuando`, `EFE-F4-h-no-verificado`, `ENC-V-empate-tecnico`,
+    `EFE-AL-COLAPSO-cuando`, `EFE-F4-h-no-verificado` (el empate técnico cumplido en el veredicto: `ENC-V-empate-tecnico` de veredicto-sad),
     `ENC-V-banco-dt` y `EFEDASH-candidatos`. Una lección «mal aplicada» no cambia el texto
     de la ficha: va a un campo, a un dato o al recibo.
 

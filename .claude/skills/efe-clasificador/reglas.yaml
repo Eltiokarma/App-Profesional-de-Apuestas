@@ -2131,23 +2131,6 @@ fichas:
   cede_ante: []
   origen:
   - EFE-PUNT-brecha-ordena
-- id: ENC-V-empate-tecnico
-  titulo: El empate técnico cumplido no deja lección
-  regla: El veredicto no escribe una lección por un EFE-EMPATE-TECNICO «declarado y cumplido». Sí la escribe
-    si el caso lo contradice con un hecho o si el EFE se apartó de la alerta.
-  aplica_cuando: Al cerrar un partido con EFE-EMPATE-TECNICO declarado.
-  disparo: dato
-  dato_disparo: alerta EFE-EMPATE-TECNICO en el parte cerrado
-  se_escribe_en: veredicto (lecciones)
-  verifica: criterio
-  chequeo: null
-  ejemplo: null
-  contraejemplo: null
-  va_con:
-  - EFE-PUNT-misma-base
-  cede_ante: []
-  origen:
-  - ENC-V-empate-tecnico
 - id: EFE-DN-parrafo
   titulo: El diagnóstico narrativo
   regla: El EFE cierra con un párrafo que dice los dos o tres factores que explican el score, la paradoja

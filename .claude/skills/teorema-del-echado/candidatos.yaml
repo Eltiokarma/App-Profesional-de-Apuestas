@@ -1,0 +1,59 @@
+# Candidatos abiertos del Teorema del Echado. No son regla: no se aplican en los
+# partes. Se leen en el veredicto, que suma casos a cada uno, y en el mantenimiento.
+skill: teorema-del-echado
+candidatos:
+  - id: TDE-IE-C-gk-falla
+    nombre: GK-FALLA-ACTIVA
+    que: "Bandera para el arquero titular habitual con dos o más errores con gol en el torneo en curso."
+    revision: "Con tres casos o más declarados en PRE y la definición de «error con gol» fijada antes."
+    va_con: [TDE-IE-C-arquero-nuevo, TDE-D57-hueco-que-decide]
+  - id: TDE-D61-doble-golpe
+    nombre: el doble golpe
+    que: "El segundo gol a dos o tres minutos del primero. No es una salida de la rama."
+    revision: "Sin umbral fijado."
+    va_con: [TDE-D61-salidas-rama]
+  - id: TDE-IE-P-candidatos
+    nombre: F1 condicionado a F2 y la ventana 90+ endógena
+    que: "Si se usan como referencia, se dice y se da también el número sin el candidato."
+    revision: "Sin umbral fijado."
+    va_con: [TDE-D23-anadido]
+  - id: TDE-IE-C-hipotesis-c1
+    nombre: C1 reescalado
+    que: "Un 0,5 en C1 para una línea estable sin repliegue ensayado."
+    revision: "A N = 8 (despriorizado)."
+    va_con: [TDE-IE-C-c1]
+  - id: TDE-IE-ISE-saturacion
+    nombre: saturación del ISE
+    que: "Contar la distribución del ISE y qué fracción supera 7 antes de tocar SOB2."
+    revision: "Medición pendiente."
+    va_con: [TDE-IE-ISE-sob2]
+  - id: TDE-IE-VEN-s3-habilitante
+    nombre: S3 como condición habilitante
+    que: "S3 habilita la echada solo si el equipo presiona alto; hoy entra por la regla n/a."
+    revision: "A N = 8."
+    va_con: [TDE-IE-S-s3, TDE-IE-VEN-adelanto-s3]
+  - id: TDE-IE-ADD-hipotesis
+    nombre: el añadido endógeno
+    que: "El añadido producido por el equipo que administra, y la densidad de añadido de Liga MX."
+    revision: "Observación no medida."
+    va_con: [TDE-D23-anadido]
+  - id: TDE-IE-S-hueco-organizador
+    nombre: la pérdida temprana del organizador
+    que: "La salida en los primeros minutos del armador y ejecutor de pelota parada reordena el partido y no tiene casillero."
+    revision: "Sin coeficiente; se declara."
+    va_con: [TDE-D57-hueco-que-decide]
+  - id: TDE-D16-tabla-roja-pendiente
+    nombre: tabla de concesión tras roja propia
+    que: "Hasta que la app la entregue, la nota cita la disciplina; después cita la referencia sin copiar el número."
+    revision: "Pendiente de la app."
+    va_con: [TDE-D16-roja-temprana-larga]
+  - id: TDE-D65-pendientes-y-candidato
+    nombre: desenlace por quién persigue
+    que: "El defecto del desenlace según quién persigue (no aplicado) y el estado «cumplido por otra vía» (porOtraVia), pendiente de la app."
+    revision: "Fuera de la máquina hasta medir la disciplina 65."
+    va_con: [TDE-D65-desenlace]
+  - id: TDE-INT-huecos-declarados
+    nombre: huecos hacia otros skills
+    que: "OBJETIVO-COBRADO para el EFE, MECANISMO-ABIERTO dentro del partido para el DTP y la conducta violenta desde el banco, que S1 no cubre."
+    revision: "Los decide cada skill."
+    va_con: [TDE-IE-S-s1]

@@ -1,0 +1,2625 @@
+# Fichas y principios del Teorema del Echado.
+# Formato: docs/revisiones/reorganizacion_skills_2026-12-15/FORMATO.md
+# El analista consulta por id; la historia de cada regla está en HISTORIAL.md.
+
+skill: teorema-del-echado
+principios:
+- id: TDE-T-echada-no-es-bloque-bajo
+  texto: Echarse es replegar las líneas hacia el área propia sin controlarlo. Un repliegue entrenado y sostenido
+    es un bloque bajo estructural, y el módulo le reporta riesgo bajo aunque la línea esté igual de baja.
+  origen:
+  - TDE-T-echada-no-es-bloque-bajo
+  - TDE-TIP-VOC-bloque-estructural
+- id: TDE-D8-dos-vias-siempre
+  texto: El módulo tiene dos salidas, el IE y el ISE, y las dos se emiten siempre y en la misma pasada, sobre todo
+    con IE bajo. El riesgo del tramo final es el máximo de las dos vías, nunca la suma.
+  origen:
+  - TDE-D8-dos-vias-siempre
+  - TDE-IE-ISE-emision
+- id: TDE-D20-sin-probabilidad
+  texto: 'El módulo publica índices, bandas ordinales, tipo, ventana y compuertas, y no emite probabilidad ni color:
+    la escala está medida como sobreestimada y no ordena el riesgo.'
+  origen:
+  - TDE-D20-sin-probabilidad
+  - TDE-CAL-suspension
+- id: TDE-D1-hipotesis-fechada
+  texto: 'Un IE es una hipótesis fechada: sin tracking no hay altura de línea, así que se trabaja con proxies y
+    se dice que lo son.'
+  origen:
+  - TDE-D1-hipotesis-fechada
+- id: TDE-D5-varianza
+  texto: El módulo describe mecanismos y ventanas; no decreta el minuto del gol.
+  origen:
+  - TDE-D5-varianza
+- id: TDE-D6-no-identidad
+  texto: Un equipo se echa cuando tiene algo que proteger o el rival lo empuja, no por ser chico, estar cansado
+    o ir último. Si el razonamiento se apoya en quién es el equipo y no en lo que le va a pasar en el partido, se
+    rehace.
+  origen:
+  - TDE-D6-no-identidad
+- id: TDE-D10-numero-manda
+  texto: 'El número del motor manda sobre el relato: un equipo «en crisis» puede ser favorito por μ_partido, y entonces
+    su P1a no es 0. Si el número y el relato se contradicen, el parte lo dice en lugar de elegir el que confirma
+    la intuición.'
+  origen:
+  - TDE-D10-numero-manda
+  - TDE-IE-P-p1a-numero
+- id: TDE-D2-anti-hindsight
+  texto: Un caso valida solo si el índice, el tipo, la ventana y cada vía se escribieron antes del partido. Lo reconstruido
+    después es RETRO y fija rúbrica sin acreditar aciertos, y una fila declarada no se reescribe.
+  origen:
+  - TDE-D2-anti-hindsight
+  - TDE-CAL-antihindsight
+  - TDE-TIP-SOB-no-hindsight
+- id: TDE-D14-interaccion-sin-coeficiente
+  texto: La echada voluntaria de un equipo puede cancelar la sobreexposición del otro, o no. La interacción tiene
+    los dos signos, se declara y no lleva coeficiente, y ningún hecho lleva puntos.
+  origen:
+  - TDE-D14-interaccion-sin-coeficiente
+- id: TDE-D29-gol-del-partido
+  texto: 'El gol que decide el partido no es el gol del tramo final: solo este entra a las métricas de ventana y
+    de tipo, porque el módulo no pronostica resultados.'
+  origen:
+  - TDE-D29-gol-del-partido
+- id: TDE-PLA-B-leccion
+  texto: 'La lección de un cierre dice qué entra al ajuste (rúbrica, peso o nada), y la mayoría termina en «nada»:
+    si cada caso cambia algo, el módulo se ajusta al último partido.'
+  origen:
+  - TDE-PLA-B-leccion
+fichas:
+- id: TDE-P0b-ficha-minima
+  titulo: La ficha mínima del motor se revisa antes de investigar
+  regla: Antes de puntuar se lee `GET …/tde/{id}` y se comprueba que traiga μ_partido de los dos equipos, el F2
+    con sus días de descanso y su próximo rival, y la fecha del snapshot. Lo que falte se declara en ese momento
+    como `sinDato`, no al cerrar el bloque, y sin μ_partido el P1a va sin dato y con la caja.
+  aplica_cuando: Siempre que el bloque use la salida del motor, es decir, P1a y F2.
+  disparo: dato
+  dato_disparo: '`p1a.sinDato`, `p1a.muPartido` y `f2` de `GET /analisis/cowork/tde/{id}`'
+  se_escribe_en: tde.bloques[].sinDato (P1a/F2) + tde.bloques[].notas
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-041/042: la captura traía «mu esperado» en lugar de μ_partido y el hueco se vio recién al ir a escribir
+    el número.'
+  contraejemplo: Un snapshot que no se puede verificar se declara y el análisis sigue; no frena el parte.
+  va_con:
+  - TDE-P0b-trampas-motor
+  - TDE-IE-P-motor-sin-datos
+  cede_ante: []
+  origen:
+  - TDE-P0b-ficha-minima
+  - TDE-D41-motor-incompleto
+- id: TDE-P0b-trampas-motor
+  titulo: Las trampas de la salida del motor
+  regla: El «mu esperado» de la regresión, medido contra los rivales de los últimos cinco, no es μ_partido, que
+    se mide contra el rival de hoy y ya trae la localía; solo μ_partido puntúa P1a. En la primera fecha la tira
+    de forma suele ser de amistosos y eso se declara, y un campo cortado en la captura no existe.
+  aplica_cuando: Al leer la salida de Regresión al Nivel para puntuar P1a.
+  disparo: dato
+  dato_disparo: p1a.formaMirada (amistosos) y p1a.muPartido
+  se_escribe_en: tde.bloques[].notas
+  verifica: dato
+  chequeo: '`p1a.avisos` de `GET …/tde/{id}` avisa los amistosos de la forma; el recibo del parte no tiene aviso'
+  ejemplo: 'TDE-041/042: una captura con «mu esperado» se tomó por la salida del motor.'
+  contraejemplo: null
+  va_con:
+  - TDE-D47-mu-sin-localia
+  - TDE-D10-numero-manda
+  cede_ante: []
+  origen:
+  - TDE-P0b-trampas-motor
+  - TDE-IE-FICHAMIN-mu-esperado
+- id: TDE-D47-mu-sin-localia
+  titulo: μ_partido se publica como sale del motor
+  regla: μ_partido se publica tal cual sale del motor y no se corrige por la localía de la liga ni por ningún otro
+    ajuste del partido. Si un coeficiente de liga parece mal calibrado, eso es un cambio del motor que se prueba
+    sobre la base entera, nunca una corrección de un parte, y μ_partido no se publica en dos versiones.
+  aplica_cuando: Siempre que se use μ_partido, en P1a o en cualquier otra lectura del parte.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.P1a (de p1a.muPartido)
+  verifica: dato
+  chequeo: la app calcula P1a desde μ_partido en `p1a_protector` y no aplica ninguna corrección
+  ejemplo: 'TDE-045/046: la corrección manual por la localía peruana puso al local arriba por 0,23 y ganó el visitante
+    1-4.'
+  contraejemplo: Decir en la nota que la localía de esa liga es fuerte es una lectura cualitativa válida mientras
+    no cambie el número.
+  va_con:
+  - TDE-D10-numero-manda
+  - TDE-D33-contradiccion-mueve-numero
+  cede_ante: []
+  origen:
+  - TDE-D47-mu-sin-localia
+- id: TDE-D33-contradiccion-mueve-numero
+  titulo: Una contradicción con el motor mueve el número
+  regla: Cuando el parte registra que el motor y otra lectura se contradicen, el número se mueve hacia el motor
+    o el conflicto se deja abierto con los dos datos nombrados, y nunca se elige uno en silencio. La salida del
+    motor, y μ_partido en particular, no se publica en dos versiones. Vale para toda la cadena del SAD.
+  aplica_cuando: El parte declara un conflicto entre la salida del motor y otra lectura.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].notas
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-033/034: la contradicción quedó escrita y la matriz publicó igual al visitante; ganó el local.'
+  contraejemplo: null
+  va_con:
+  - TDE-D10-numero-manda
+  - TDE-D47-mu-sin-localia
+  cede_ante:
+  - TDE-D47-mu-sin-localia
+  origen:
+  - TDE-D33-contradiccion-mueve-numero
+- id: TDE-P0b-fecha1
+  titulo: 'Protocolo FECHA-1: sin partido oficial del torneo'
+  regla: Si el equipo no jugó ningún partido oficial del torneo que se analiza, F1, F3 y C3 se declaran sin dato,
+    porque esa es la frontera del dominio del módulo y no una excepción. El F2 sale del fixture con nivel de dato
+    B y P1a pide μ_partido; la caja es obligatoria y el parte dice que el bloque de mayor peso está incompleto por
+    dominio, no por falta de investigación.
+  aplica_cuando: El equipo no jugó ningún partido oficial del torneo analizado (fecha 1).
+  disparo: dato
+  dato_disparo: partidos oficiales previos del equipo en ese torneo y esa temporada (0 = fecha 1)
+  se_escribe_en: tde.bloques[].sinDato {F1, F3, C3} + tde.bloques[].notas
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-042, Manchester United en la fecha 1 de la Premier 2026-27: F1, F3, C3 y P1a sin dato.'
+  contraejemplo: Si el equipo ya jugó una fecha del torneo, F1 mira esos onces aunque antes haya amistosos.
+  va_con:
+  - TDE-D32-caja-sensibilidad
+  - TDE-P0b-ficha-minima
+  - TDE-IE-FECHA1-proxy
+  cede_ante: []
+  origen:
+  - TDE-P0b-fecha1
+  - TDE-D40-fecha1-dominio
+  - TDE-IE-FECHA1-sin-dato
+  campo_nuevo: 'FECHA-1 como dato de `GET …/tde/{id}` (hoy el backend no la detecta: F1 sale de los últimos onces
+    oficiales, que en la fecha 1 pueden ser del torneo anterior)'
+- id: TDE-IE-FECHA1-proxy
+  titulo: La temporada anterior como proxy en la fecha 1
+  regla: La temporada anterior solo sirve de proxy para F1, F3 o C3 si el equipo no cambió de categoría, y entonces
+    se declara como proxy con nivel de dato C. Con ascenso o descenso, o con `R-KT.2` activo en el equipo, está
+    prohibido usarla.
+  aplica_cuando: Protocolo FECHA-1 activo y se quiere usar la temporada anterior.
+  disparo: dato
+  dato_disparo: cambio de categoría entre temporadas (ascenso o descenso)
+  se_escribe_en: tde.bloques[].sinDato / notas
+  verifica: dato
+  chequeo: null
+  ejemplo: null
+  contraejemplo: Un equipo recién ascendido no puede tomar su F3 de la temporada en la categoría de abajo.
+  va_con:
+  - TDE-P0b-fecha1
+  cede_ante: []
+  origen:
+  - TDE-IE-FECHA1-proxy
+- id: TDE-D30-cambio-dt
+  titulo: Cambio de entrenador en la semana previa
+  regla: Si en los siete días previos hubo cese, renuncia o presentación de un entrenador, también interino, F1
+    y C2 se declaran sin dato. El parte dice que el bloque F se apoya en un once que nadie confirmó.
+  aplica_cuando: Cambio de DT en los siete días previos al partido.
+  disparo: dato
+  dato_disparo: '`cambio_dt_reciente` de `backend/analisis/tde.py` (`DT_CAMBIO_DIAS = 7`)'
+  se_escribe_en: tde.bloques[].sinDato {F1, C2} + notas
+  verifica: dato
+  chequeo: '`GET …/tde/{id}` trae el cambio de DT calculado y deja F1 sin dato; el recibo del parte no avisa'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D28-evento-plantel
+  cede_ante: []
+  origen:
+  - TDE-D30-cambio-dt
+- id: TDE-D28-evento-plantel
+  titulo: Evento de inscripción de plantel en la semana previa
+  regla: Con un levantamiento de inhibición, una habilitación masiva, el cierre del mercado o una reincorporación
+    en bloque en la semana previa, F1 y C2 se declaran sin dato. El parte dice que F y C se apoyan en un once que
+    todavía no se confirmó.
+  aplica_cuando: Hubo un evento de inscripción de plantel en la semana previa.
+  disparo: dato
+  dato_disparo: eventos de inscripción del plantel; no están en la base y hoy salen de la investigación
+  se_escribe_en: tde.bloques[].sinDato {F1, C2} + notas
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-030: Banfield salió con nueve cambios después de un evento de plantel.'
+  contraejemplo: null
+  va_con:
+  - TDE-D30-cambio-dt
+  - TDE-D55-once-probable-nivel-c
+  cede_ante: []
+  origen:
+  - TDE-D28-evento-plantel
+  campo_nuevo: eventos de inscripción del plantel como dato de la ficha TDE
+- id: TDE-D55-once-probable-nivel-c
+  titulo: El once probable es nivel de dato C
+  regla: Un once probable es nivel de dato C aunque lo repitan muchas fuentes, y F1 y C2 pasan a nivel A solo con
+    el once oficial. Si el parte se deposita antes, declara que la confirmación está pendiente, y al salir el once
+    se recalcula en el modo rehacer.
+  aplica_cuando: El parte se deposita sin el once oficial.
+  disparo: dato
+  dato_disparo: estado pendiente_xi del parte / once capturado
+  se_escribe_en: estado del parte (pendiente_xi) + modo rehacer
+  verifica: dato
+  chequeo: la app marca «XI NO CONFIRMADO» en `pendiente_xi` y DTP-REHACER al salir el once
+  ejemplo: 'TDE-047/048: cuatro medios publicaron la misma alineación y jugó un titular que ninguno nombraba.'
+  contraejemplo: 'Sin once confirmado F1 no queda sin dato: se puntúa con nivel C.'
+  va_con:
+  - TDE-D28-evento-plantel
+  - TDE-D65-hecho-del-once
+  cede_ante: []
+  origen:
+  - TDE-D55-once-probable-nivel-c
+- id: TDE-D13-cond-no-es-pre
+  titulo: Con el marcador dentro, el índice es condicional
+  regla: Si el riesgo de un tramo se pide con el marcador ya definido, el caso es COND y se declara con `modo_evaluacion`
+    y `estado_marcador`. En COND, P1a vale 1 con una ventaja que le sirve, 0,5 con un empate que le alcanza y 0
+    perdiendo o empatando cuando necesita ganar; el caso fija rúbrica y nunca acredita aciertos.
+  aplica_cuando: El análisis se hace con el partido empezado o con el marcador conocido.
+  disparo: dato
+  dato_disparo: estado del fixture al depositar
+  se_escribe_en: veredicto.modoEvaluacion (PRE o COND)
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-015/016: Nacional 1-2 Boston River, ventana 65-90 leída en COND.'
+  contraejemplo: null
+  va_con:
+  - TDE-D2-anti-hindsight
+  - TDE-IE-P-ventaja-inesperada
+  cede_ante: []
+  origen:
+  - TDE-D13-cond-no-es-pre
+  - TDE-IE-P-p1a-modo-cond
+  campo_nuevo: '`modo_evaluacion` y `estado_marcador` en el bloque del TDE (las ramas de reasignación cubren hoy
+    el caso condicional en PRE)'
+- id: TDE-P1-heredar-efe-dtp
+  titulo: Se hereda del EFE y del DTP, no se re-estima
+  regla: Si el parte ya tiene EFE o DTP del partido, B5 y F4 del EFE entran al bloque F y D3 al bloque P, el rest
+    defense del DTP (`nivelFoco`) entra a SOB2 de la base y el C1 sale de la clase del bloque del DTP. Nada de eso
+    se vuelve a estimar ni a buscar.
+  aplica_cuando: Hay EFE o DTP del mismo partido en el parte.
+  disparo: dato
+  dato_disparo: dtp.bloques[] (checklistBloqueRival → c1Tde, restDefense.nivelFoco)
+  se_escribe_en: tde.bloques[].indicadores {C1, SOB2} (heredados)
+  verifica: recibo
+  chequeo: HERENCIA-DTP (tipo dato) compara C1 y SOB2 con el DTP; B5, F4 y D3 no se comprueban
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D63-sob2-desde-dtp
+  cede_ante: []
+  origen:
+  - TDE-P1-heredar-efe-dtp
+  - TDE-INT-herencia-efe-dtp
+- id: ENC-R-herencia
+  titulo: Al rehacer con el once, se mueve el TDE y no el DTP
+  regla: Si el once oficial cambia el nivel del rest defense o la clase del bloque, el SOB2 y el C1 del bloque TDE
+    de ese equipo se reescriben con el valor del DTP rehecho. El DTP nunca se devuelve al nivel de la apertura para
+    que se calle HERENCIA-DTP, porque eso lo deja más viejo que el once.
+  aplica_cuando: Modo rehacer, cuando el once cambia el rest defense o la clase del bloque en el DTP.
+  disparo: dato
+  dato_disparo: once oficial capturado y DTP rehecho (modo rehacer)
+  se_escribe_en: tde.bloques[].indicadores {SOB2, C1}
+  verifica: recibo
+  chequeo: HERENCIA-DTP (tipo dato); al rehacer la app reescribe SOB2 y C1 con el DTP rehecho
+  ejemplo: 'Incidencia 634: la decisión del usuario fijó que al rehacer el que se mueve es el TDE.'
+  contraejemplo: null
+  va_con:
+  - TDE-P1-heredar-efe-dtp
+  - TDE-D63-sob2-desde-dtp
+  - ENC-R-tipologia
+  cede_ante: []
+  origen:
+  - ENC-R-herencia
+- id: ENC-R-tipologia
+  titulo: TIPOLOGIA-VS-INDICES se re-juzga con el skill
+  regla: Si al mover SOB2 o C1 suena TIPOLOGIA-VS-INDICES, la tipología modal de ese bloque se vuelve a juzgar con
+    este skill. Si el skill la sostiene, la nota lo dice con el porqué; la tipología nunca se cambia a mano sin
+    el skill ni se deja callada.
+  aplica_cuando: El recibo trae TIPOLOGIA-VS-INDICES, en particular después de rehacer.
+  disparo: dato
+  dato_disparo: alerta TIPOLOGIA-VS-INDICES del recibo
+  se_escribe_en: tde.bloques[].tipologia o tde.bloques[].notas
+  verifica: recibo
+  chequeo: TIPOLOGIA-VS-INDICES (tipo dato)
+  ejemplo: 'Incidencia 1298: Fortuna–Telstar y PSG–Troyes la cambiaron a mano y Valencia–Real Madrid la dejó callada.'
+  contraejemplo: null
+  va_con:
+  - ENC-R-herencia
+  - TDE-D37-ventana-via-que-manda
+  - TDE-IE-VEN-tipo-primero
+  cede_ante: []
+  origen:
+  - ENC-R-tipologia
+- id: CW-4-tde-nocalculables
+  titulo: Los no calculables se puntúan con la definición que viaja
+  regla: Los indicadores de `noCalculables` se puntúan con la definición que viaja en su `porque`, no con la que
+    se recuerde, y se lee ese campo antes de puntuar. Si un indicador es imposible con lo que hay, como F4 sin PPDA,
+    se excluye con su motivo en lugar de rellenarlo con otra cosa.
+  aplica_cuando: Siempre que se puntúe un indicador que el backend no calcula.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores o tde.bloques[].sinDato con el motivo
+  verifica: criterio
+  chequeo: null
+  ejemplo: C1 es «bloque bajo ensayado y probado bajo presión» y P1c es «riesgo de descenso y de cese», como dice
+    su `porque`.
+  contraejemplo: null
+  va_con:
+  - TDE-IE-F-f4
+  - TDE-IE-C-c1
+  - TDE-IE-P-p1c
+  cede_ante: []
+  origen:
+  - CW-4-tde-nocalculables
+- id: TDE-INT-mu-partido-unica-via
+  titulo: La regresión entra al TDE solo por μ_partido
+  regla: La salida de Regresión al Nivel alimenta P1a solo por μ_partido; el gap y el gap diferencial no deciden
+    quién es favorito porque responden otra pregunta y pueden apuntar al revés. Antes de usarla se comprueba que
+    no esté contaminada por el partido que se analiza.
+  aplica_cuando: Siempre que se puntúe P1a.
+  disparo: dato
+  dato_disparo: GET …/tde/{id} → p1a (μ_partido, margen, umbral 0.30)
+  se_escribe_en: tde.bloques[].indicadores.P1a
+  verifica: dato
+  chequeo: la app calcula P1a con μ_partido y umbral 0.30
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D10-numero-manda
+  - TDE-D12-tendencia-gap
+  - TDE-D47-mu-sin-localia
+  cede_ante: []
+  origen:
+  - TDE-INT-mu-partido-unica-via
+- id: TDE-D12-tendencia-gap
+  titulo: La tendencia del gap no entra al partido
+  regla: La tendencia del gap («tiende a mejorar o a empeorar») no se usa para el tramo final, porque al partido
+    siguiente deja una décima de residual y su horizonte es de unos cinco partidos. Tampoco se sube P ni se escribe
+    que a un equipo que sobre-rinde «le toca caerse», porque el sobre-rendimiento fuerte persiste.
+  aplica_cuando: La lectura invoca la racha, el gap o el sobre-rendimiento de un equipo.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: '«Le toca caerse en el tramo final» está medido como falso: el sobre-rendimiento fuerte se sostiene
+    (+0,11 ± 0,05).'
+  va_con:
+  - TDE-INT-mu-partido-unica-via
+  cede_ante: []
+  origen:
+  - TDE-D12-tendencia-gap
+  - TDE-IE-P-proh-tendencia
+  - TDE-IE-P-proh-sobrerendimiento
+- id: TDE-D18-objetivo-por-tabla
+  titulo: El objetivo se puntúa con la tabla
+  regla: SOB1, P1b y P1c salen de los puntos, la posición y el formato de la fase final, no del adjetivo de una
+    previa. Si el número de la tabla y el relato de la prensa no coinciden, manda la tabla.
+  aplica_cuando: Siempre que se puntúen SOB1, P1b o P1c.
+  disparo: dato
+  dato_disparo: tabla de posiciones y formato (TablaPosiciones / standings)
+  se_escribe_en: tde.bloques[].indicadores {SOB1, P1b, P1c}
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-020: se propuso subir SOB1 de 0 a 1 por dos previas, y la lectura declarada con la tabla era la
+    correcta.'
+  contraejemplo: null
+  va_con:
+  - TDE-D10-numero-manda
+  - TDE-D18-sob1-necesidad
+  cede_ante: []
+  origen:
+  - TDE-D18-objetivo-por-tabla
+- id: TDE-D25-d3-contexto
+  titulo: El D3 vale en el contexto donde se midió
+  regla: Si la competición, la altitud (2000 m o más de diferencia) o el formato del partido difieren de donde se
+    midió el D3 del EFE, P2 baja un nivel o se declara sin dato. La nota nombra la muestra que sostiene el valor.
+  aplica_cuando: La competición, la altitud o el formato difieren de donde se midió el D3 del EFE.
+  disparo: dato
+  dato_disparo: competición del partido vs ligas del D3; altitud de la sede
+  se_escribe_en: tde.bloques[].indicadores.P2 / sinDato.P2 + notas
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: 'TDE-026: un D3 de cuatro partidos al nivel del mar se aplicó en Cusco.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-D25-d3-contexto
+- id: TDE-D48-bloque-no-probado
+  titulo: Un bloque nunca atacado no está probado
+  regla: La clase «no probado» no habilita a suprimir la alerta de degradación del bloque. Un precedente sin presión
+    del rival, aunque sea del mismo equipo en la misma cancha, no sirve de precedente para un partido con presión.
+  aplica_cuando: El bloque del equipo no fue atacado en los antecedentes que se citan.
+  disparo: dato
+  dato_disparo: dtp.bloques[] checklistBloqueRival → c1Tde = 0.5 (no probado)
+  se_escribe_en: tde.bloques[].indicadores.C1 (heredado del DTP)
+  verifica: recibo
+  chequeo: HERENCIA-DTP (si el C1 declarado difiere del c1Tde)
+  ejemplo: 'TDE-045: cinco de cinco estructural y vallas invictas ante rivales sin obligación; concedió tres.'
+  contraejemplo: TDE-001, un 0-0 contra un rival que no buscaba, se usó para estimar la fractura de TDE-045.
+  va_con:
+  - TDE-P1-heredar-efe-dtp
+  - TDE-T-echada-no-es-bloque-bajo
+  - TDE-IE-C-c1
+  cede_ante: []
+  origen:
+  - TDE-D48-bloque-no-probado
+  - TDE-IE-C-precedente
+- id: TDE-INT-gbloque-ise
+  titulo: G-BLOQUE desactivada sube el ISE del que ataca
+  regla: 'Cuando el EFE desactiva G-BLOQUE porque el bloque rival es estructural, el ISE del equipo que ataca sube:
+    el que necesita el gol se expone más y por más tiempo. La regla no fija cuánto ni en qué indicador, así que
+    la nota dice cuál movió y por qué.'
+  aplica_cuando: G-BLOQUE desactivada en el EFE por bloque rival estructural.
+  disparo: dato
+  dato_disparo: alertas del EFE (G-BLOQUE) / c1Tde = 0 del rival
+  se_escribe_en: tde.bloques[].indicadores {SOB1..3} + notas
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-P1-heredar-efe-dtp
+  cede_ante: []
+  origen:
+  - TDE-INT-gbloque-ise
+- id: TDE-D21-f2-motor
+  titulo: F2 es dato del motor o no es dato
+  regla: 'El IE se emite con el F2 de la app; sin F2 el bloque F se declara sin dato y el parte dice que el bloque
+    de mayor peso está incompleto. Un viaje largo, la altitud o el calor extremo no suben F2 a mano: van a la caja
+    como el otro extremo, con su fuente.'
+  aplica_cuando: Siempre (F2), y en particular con un viaje, una altitud o un calor que el motor no ve.
+  disparo: dato
+  dato_disparo: GET /analisis/cowork/tde/{id} → f2
+  se_escribe_en: tde.bloques[].indicadores.F2 + notas (caja)
+  verifica: dato
+  chequeo: el backend devuelve el IE `sinDato` si falta F2 (`faltan:tde.ie`, aviso)
+  ejemplo: 'Pasto–Jaguares: la carga del viaje fue a la nota y a la caja, y F2 quedó como lo dio la app.'
+  contraejemplo: Libertad–Emelec subió F2 a 1 por viaje y altura, escribió ECHADA-FIS y Emelec siguió atacando.
+  va_con:
+  - TDE-D32-caja-sensibilidad
+  - TDE-P2-advertencia-f
+  cede_ante: []
+  origen:
+  - TDE-D21-f2-motor
+- id: TDE-D36-rotacion-coordinacion
+  titulo: La rotación se paga en coordinación
+  regla: Cuando F1 vale 0 por una rotación de tres o más titulares, el parte declara que el descuento físico se
+    paga en coordinación y que el módulo no lo representa.
+  aplica_cuando: F1 = 0 por rotación de tres o más titulares.
+  disparo: dato
+  dato_disparo: GET …/tde/{id} → f1 (rotación de los últimos onces)
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D55-once-probable-nivel-c
+  cede_ante: []
+  origen:
+  - TDE-D36-rotacion-coordinacion
+- id: TDE-IE-F-f3
+  titulo: 'F3: profundidad del banco, por evidencia'
+  regla: F3 vale 0 con dos o más recambios de impacto documentado, 0,5 con uno y 1 con un banco que no cambia el
+    trámite. Se puntúa solo con goles, asistencias o cambios de trámite desde el banco en la temporada en curso,
+    nunca por la tabla, el presupuesto o la reputación; sin ese dato F3 va sin dato y a la caja.
+  aplica_cuando: Siempre que se puntúe F3.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.F3 (o sinDato.F3)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'TDE-006: Cajamarca puntuado F3 = 1 por colista, con Barcos entrando y marcando tres en TDE-003.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-F-f3
+  - TDE-IE-F-f3-procedencia
+- id: TDE-IE-F-f4
+  titulo: 'F4: costo energético del modelo'
+  regla: F4 vale 0 con bloque medio y salida directa, 0,5 con presión selectiva y 1 con presión alta sostenida o
+    construcción obligada desde el arquero. Pide PPDA o tracking, que no hay, así que se puntúa a criterio o se
+    excluye con motivo.
+  aplica_cuando: Siempre que se puntúe F4.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.F4
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-F-f4
+- id: TDE-IE-C-c1
+  titulo: 'C1: bloque bajo ensayado y probado'
+  regla: C1 vale 0 con un repliegue ensayado (ocho partidos o más) y probado bajo presión real, 0,5 con poco rodaje
+    o con un bloque estructural «no probado», y 1 con un repliegue improvisado. «No probado» quiere decir que nunca
+    sostuvo el empate o la desventaja contra un rival obligado a atacar; el valor sale de la clase del bloque en
+    el DTP.
+  aplica_cuando: Siempre que se puntúe C1.
+  disparo: dato
+  dato_disparo: clase del bloque rival en el DTP (herencia)
+  se_escribe_en: tde.bloques[].indicadores.C1 (el backend lo pisa con la herencia del DTP)
+  verifica: recibo
+  chequeo: 'HERENCIA-DTP (tipo dato): el backend pisa C1 con `c1Tde` del DTP y avisa la discrepancia'
+  ejemplo: 'TDE-045: cinco de cinco estructural, C1 = 0, y concedió tres.'
+  contraejemplo: null
+  va_con:
+  - TDE-D48-bloque-no-probado
+  cede_ante: []
+  origen:
+  - TDE-IE-C-c1
+- id: TDE-IE-C-c2
+  titulo: 'C2: coordinación entre la línea y los volantes'
+  regla: C2 vale 0 con un pivote que acompaña el descenso de la línea de forma documentada, 0,5 si depende del intérprete
+    y 1 sin evidencia o con la línea armada en el último mercado.
+  aplica_cuando: Siempre que se puntúe C2.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.C2
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Melgar 2-1 Sporting Cristal: se echó y no se partió porque un pivote acompañó a la línea.'
+  contraejemplo: null
+  va_con:
+  - TDE-IE-C-arquero-nuevo
+  cede_ante: []
+  origen:
+  - TDE-IE-C-c2
+- id: TDE-IE-C-c3
+  titulo: 'C3: ventajas de un gol sostenidas'
+  regla: C3 vale 0 si el equipo sostuvo dos o más ventajas de un gol en la temporada, 0,5 con una sostenida y una
+    perdida, y 1 si no sostuvo ninguna.
+  aplica_cuando: Siempre que se puntúe C3.
+  disparo: dato
+  dato_disparo: ventajas de un gol de la temporada (goles con minuto de fixture_eventos)
+  se_escribe_en: tde.bloques[].indicadores.C3
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-018: C3 bajó de 0,5 a 0 con la ventaja sostenida en TDE-015.'
+  contraejemplo: null
+  va_con:
+  - TDE-P0b-fecha1
+  cede_ante: []
+  origen:
+  - TDE-IE-C-c3
+  campo_nuevo: C3 calculado desde fixture_eventos si la ficha de eventos cubriera la temporada entera
+- id: TDE-IE-P-p1b
+  titulo: 'P1b: lo que cuesta perder este partido'
+  regla: P1b vale 0 si nadie espera que el equipo gane este partido concreto, 0,5 con una expectativa media y 1
+    si perderlo se leería como un fracaso.
+  aplica_cuando: Siempre que se puntúe P1b.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.P1b
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-013: a Wanderers de visitante nadie le exigía ganar, así que P1b quedó bajo con P1c alto.'
+  contraejemplo: null
+  va_con:
+  - TDE-IE-P-p1c
+  cede_ante: []
+  origen:
+  - TDE-IE-P-p1b
+- id: TDE-IE-P-p1c
+  titulo: 'P1c: el costo institucional acumulado'
+  regla: P1c vale 0 sin riesgo de descenso ni de cese del DT, 0,5 con uno de los dos y 1 con los dos o con una crisis
+    de permanencia declarada. Empuja hacia la sobreexposición, en sentido opuesto a P1b, y por eso alimenta también
+    SOB1.
+  aplica_cuando: Siempre que se puntúe P1c.
+  disparo: dato
+  dato_disparo: posición en la tabla y tabla de promedios; cambio de DT
+  se_escribe_en: tde.bloques[].indicadores.P1c
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-013: sexto en la Tabla Anual y en zona de descenso por promedios.'
+  contraejemplo: null
+  va_con:
+  - TDE-IE-ISE-sob1
+  - TDE-IE-P-p1b
+  cede_ante: []
+  origen:
+  - TDE-IE-P-p1c
+- id: TDE-IE-P-p2
+  titulo: P2 hereda el D3 del EFE
+  regla: 'P2 sale del D3 del EFE: D3 ✅ da 0, 🔶 da 0,5 y ❌ da 1. Si el contexto del partido difiere de donde se midió
+    el D3, se aplica antes la degradación de TDE-D25-d3-contexto.'
+  aplica_cuando: Siempre que se puntúe P2.
+  disparo: dato
+  dato_disparo: equipos.{lado}.d3 del parte (EFE)
+  se_escribe_en: tde.bloques[].indicadores.P2
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-IE-P-especial-colapso
+  cede_ante: []
+  origen:
+  - TDE-IE-P-p2
+  campo_nuevo: P2 puesto por el backend desde el D3 depositado, salvo la degradación por contexto
+- id: TDE-IE-P-p3
+  titulo: 'P3: relevancia asimétrica'
+  regla: P3 vale 0 si el partido es uno más, 0,5 si importa y 1 si el equipo está obligado a ganarlo o si después
+    viene un tramo brutal que invita a administrar.
+  aplica_cuando: Siempre que se puntúe P3.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.P3
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-P-p3
+- id: TDE-IE-COMP-3-p4
+  titulo: 'P4: contexto extra-cancha'
+  regla: P4 vale 1 si la crisis toca al plantel (impagos, amenazas, conflicto interno o salida conflictiva del DT
+    en la semana), 0,5 si es institucional y no llega al vestuario (sanción de tribuna, puertas cerradas, quita
+    de puntos, público hostil o presión mediática) y 0 con ambiente sano. La compuerta 3 sobre P4 la aplica el backend.
+  aplica_cuando: Siempre que se puntúe P4.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.P4 (+ notas con el motivo)
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-011: el ruido institucional no llegaba al vestuario y P4 quedó en 0,5.'
+  contraejemplo: 'TDE-031: el arquero titular apartado por un conflicto interno entra por P4 y no se cuenta otra
+    vez en ARQUERO-NUEVO.'
+  va_con:
+  - TDE-IE-C-arquero-nuevo
+  cede_ante: []
+  origen:
+  - TDE-IE-COMP-3-p4
+- id: TDE-IE-P-p1a-no-perdedor
+  titulo: P1a = 1 nunca al que no es favorito
+  regla: No se puntúa P1a = 1 a un equipo que va perdiendo o que no es favorito. Si es probable que reciba el primer
+    gol y nadie le exige ganar, P1a y P1b van a 0, y el riesgo psicológico entra, si entra, por P4.
+  aplica_cuando: Siempre que se puntúen P1a o P1b.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.P1a / P1b
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'TDE-006: Cajamarca puntuado P1a = 1 porque «espera recibir el primer gol»; recibió al 10'' y metió
+    cuatro.'
+  va_con:
+  - TDE-P1a-necesita-ganar
+  cede_ante:
+  - TDE-INT-mu-partido-unica-via
+  origen:
+  - TDE-IE-P-p1a-no-perdedor
+- id: TDE-P1a-necesita-ganar
+  titulo: «Necesita ganar» lleva P1a a 0
+  regla: 'P1a se toma tal como lo calcula el backend desde μ_partido, y solo baja a 0 por «necesita ganar», nombrando
+    el hecho, porque eso no sale de la base. La misma necesidad puntúa SOB1, y no hay doble conteo: P1a pesa en
+    el IE y SOB1 en el ISE.'
+  aplica_cuando: El equipo está obligado a ganar por la tabla o por el torneo y el backend le dio P1a mayor que
+    0.
+  disparo: parte
+  dato_disparo: '`p1a.puedeBajar` de `GET …/tde/{id}` y el SOB1 del bloque'
+  se_escribe_en: tde.bloques[].indicadores.P1a + tde.bloques[].notas con el hecho
+  verifica: criterio
+  chequeo: tde.py p1a_protector() (UMBRAL_PROTECTOR = 0.30)
+  ejemplo: null
+  contraejemplo: 'Duda abierta: la lección de FICHA MÍNIMA sostiene que la necesidad ya está en SOB1 y que bajar
+    P1a la cuenta dos veces; la regla queda hasta la medición de la decisión 11.'
+  va_con:
+  - TDE-IE-ISE-sob1
+  - TDE-D18-objetivo-por-tabla
+  - TDE-INT-mu-partido-unica-via
+  cede_ante: []
+  origen:
+  - TDE-P1a-necesita-ganar
+  - TDE-IE-P-p1a-escala-pre
+- id: TDE-IE-P-motor-sin-datos
+  titulo: Sin μ fiable del motor, P1a va sin dato y a la caja
+  regla: Si el motor no tiene μ_partido fiable (menos de cinco partidos para el gap o de veinte para el nivel),
+    P1a se declara sin dato y el IE se publica en la caja con P1a = 0 y P1a = 1. No se puntúa cualitativo ni se
+    estima un μ para tapar el hueco; si el escenario parece equilibrado, se dice en la nota, pero el número no entra.
+  aplica_cuando: P1a sin μ_partido del motor o con μ de nivel por defecto.
+  disparo: dato
+  dato_disparo: p1a.sinDato / p1a.nivelPorDefecto del GET
+  se_escribe_en: tde.bloques[].sinDato.P1a o notas
+  verifica: dato
+  chequeo: '`ficha()` de `tde.py`: con nivel por defecto P1a pasa a `noCalculables`; la caja calculada falta'
+  ejemplo: 'Copa del Rey, ronda de 128 (incidencia 1366): un μ de nivel por defecto daba «protector claro».'
+  contraejemplo: 'TDE-025/026: se puso 0,5 a los dos equipos y el motor devolvió después 1 y 0.'
+  va_con:
+  - TDE-D32-caja-sensibilidad
+  - TDE-P0b-ficha-minima
+  cede_ante: []
+  origen:
+  - TDE-IE-P-motor-sin-datos
+  - TDE-D26-p1a-punto-medio
+- id: TDE-IE-P-umbral-030
+  titulo: El umbral de 0,30 no está validado
+  regla: El corte de 0,30 en el margen de μ_partido que decide P1a es prestado y no está validado. Si el margen
+    queda cerca del borde, el parte dice que se usó ese corte y cuál sería el IE con el corte del otro lado.
+  aplica_cuando: El margen de μ_partido está cerca de 0,30.
+  disparo: dato
+  dato_disparo: '`p1a.margen` cerca de `p1a.umbral` (falta fijar la tolerancia)'
+  se_escribe_en: tde.bloques[].notas
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-P1a-necesita-ganar
+  cede_ante: []
+  origen:
+  - TDE-IE-P-umbral-030
+  campo_nuevo: tde.bloques[].sensibilidadP1a, o el margen cerca del borde dentro de la caja
+- id: TDE-IE-P-ventaja-inesperada
+  titulo: VENTAJA-INESPERADA agrava la fractura sin número
+  regla: 'Si el equipo que va o puede ir ganando tiene el μ_partido más bajo por más de 0,30, se anota la bandera
+    VENTAJA-INESPERADA. La bandera no mueve P1a ni lleva coeficiente: describe el mecanismo de fractura como agravado
+    y se dice en el parte.'
+  aplica_cuando: El equipo de menor μ_partido (por más de 0,30) va o puede ir ganando.
+  disparo: dato
+  dato_disparo: μ_partido (margen > 0.30) + rama siMarcaPrimero del de menor μ
+  se_escribe_en: tde.bloques[].reasignacion.siMarcaPrimero.nota y tde.bloques[].vias[].detalle
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: 'TDE-015: Boston River, con μ 0,84 contra 1,94, protegió desde el 65 un 2-1 que no esperaba.'
+  contraejemplo: null
+  va_con:
+  - TDE-D13-cond-no-es-pre
+  - TDE-P2-fractura-cualitativa
+  cede_ante: []
+  origen:
+  - TDE-IE-P-ventaja-inesperada
+  - TDE-IE-C-ventaja-inesperada-agrav
+  campo_nuevo: tde.bloques[].banderas[VENTAJA-INESPERADA]
+- id: TDE-IE-C-arquero-nuevo
+  titulo: 'ARQUERO-NUEVO: el arquero del once no es el habitual'
+  regla: Si el arquero que va a jugar no es el titular habitual, por transferencia, lesión, sanción o apartamiento,
+    se declara ARQUERO-NUEVO y el mecanismo de fractura se describe agravado, sin coeficiente. La bandera se activa
+    por el hecho observable y no por su motivo; la ruptura de vestuario que lo produjo entra por P4 y no se cuenta
+    dos veces. Al rehacer con el once se revisa siempre.
+  aplica_cuando: Sale el once oficial (o el probable) y el arquero no es el habitual.
+  disparo: dato
+  dato_disparo: arquero titular del once oficial contra el arquero más usado en los onces previos
+  se_escribe_en: tde.bloques[].notas
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-031: Guaraní jugó con el capitán y arquero apartado cuatro días antes.'
+  contraejemplo: 'El titular habitual que falla no activa ARQUERO-NUEVO: es el candidato GK-FALLA-ACTIVA. Cambuur–Go
+    Ahead: Cillessen, con 0 partidos de liga, no se declaró.'
+  va_con:
+  - TDE-IE-COMP-3-p4
+  - TDE-D57-hueco-que-decide
+  cede_ante: []
+  origen:
+  - TDE-IE-C-arquero-nuevo
+  - TDE-D16-arquero-nuevo
+  campo_nuevo: alerta ARQUERO-NUEVO calculada (arquero del once contra el más usado en los onces previos), en tde.bloques[].banderas
+- id: TDE-IE-P-especial-colapso
+  titulo: COLAPSO EN CASCADA, como la calcula la app
+  regla: La alerta COLAPSO EN CASCADA del EFE la calcula la app con D3 ❌ del equipo contra un D3 superior del rival,
+    y opera por P2, no por P1. El TDE anota el vínculo con su P2 = 1 y no le agrega condiciones.
+  aplica_cuando: La alerta COLAPSO-EN-CASCADA está en el parte o P2 = 1.
+  disparo: dato
+  dato_disparo: D3 del EFE de los dos equipos
+  se_escribe_en: alertas del parte (COLAPSO-EN-CASCADA)
+  verifica: recibo
+  chequeo: 'COLAPSO-EN-CASCADA (tipo dato, calculada desde equipos.{lado}.d3). El texto de la rúbrica la disparaba
+    por «recibir el primer gol con probabilidad alta»: la diferencia queda anotada'
+  ejemplo: null
+  contraejemplo: 'TDE-012: con COLAPSO activo el equipo no se desintegró.'
+  va_con:
+  - TDE-IE-P-p2
+  cede_ante: []
+  origen:
+  - TDE-IE-P-especial-colapso
+- id: TDE-D16-s1-titulares-base
+  titulo: S1 se puntúa sobre los titulares del choque
+  regla: S1 se puntúa sobre los titulares que van al choque (zaga, pivote y el nueve que pelea), cuenta a quien
+    vuelve de una roja y nombra a toda la línea. Se puntúa con `amarillasEnLaCompeticion` y `sancionados` de `f1/{id}`,
+    o se declara sin dato con el motivo de la app, nunca de memoria; la parte de rojas del equipo que falta va sin
+    dato y a la caja.
+  aplica_cuando: Siempre que se puntúe S1.
+  disparo: dato
+  dato_disparo: 'GET /analisis/cowork/f1/{id}: sancionados, amarillasEnLaCompeticion, conteoParcial'
+  se_escribe_en: tde.bloques[].indicadores.S1 o tde.bloques[].sinDato.S1
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: 'Los Chankas–Cusco: el pivote llegaba con siete amarillas y una roja y vio la segunda amarilla en el
+    90+2.'
+  contraejemplo: 'Huachipato–La Serena: las amarillas eran de suplentes y la roja fue del punta titular.'
+  va_con:
+  - TDE-D16-expulsion-desdoble
+  - TDE-D32-caja-sensibilidad
+  cede_ante: []
+  origen:
+  - TDE-D16-s1-titulares-base
+  campo_nuevo: S1 calculado por el backend desde faltas y tarjetas de los titulares del once (están en bruto en
+    la base)
+- id: TDE-IE-S-s1
+  titulo: 'S1: riesgo de inferioridad numérica'
+  regla: 'S1 vale 0 sin antecedente disciplinario y con pocas faltas, 0,5 con faltas en zona media y amarillas sueltas,
+    y 1 con quince faltas o más por partido, jugadores al límite o corte con falta en zona propia. No cubre la conducta
+    violenta: esa se declara aparte y no se parcha en S1.'
+  aplica_cuando: Siempre que se puntúe S1.
+  disparo: dato
+  dato_disparo: faltas, amarillas y rojas de los titulares del once (en bruto en la base)
+  se_escribe_en: tde.bloques[].indicadores.S1 + notas con los nombres
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-034: S1 = 1 por tres rojas de Huracán; la cuarta fue de un delantero por conducta violenta.'
+  contraejemplo: null
+  va_con:
+  - TDE-D16-expulsion-desdoble
+  cede_ante: []
+  origen:
+  - TDE-IE-S-s1
+- id: TDE-IE-S-s2
+  titulo: 'S2: cambios defensivos previsibles del DT'
+  regla: S2 vale 0 si el DT cambia por ofensivos, 0,5 si depende del marcador y 1 con un patrón documentado de meter
+    perfil defensivo y bajar el punto de referencia. S2 solo puede valer 1 con C1 = 1, por la compuerta 2.
+  aplica_cuando: Siempre que se puntúe S2.
+  disparo: dato
+  dato_disparo: cambios con minuto y perfil del que entra (en bruto)
+  se_escribe_en: tde.bloques[].indicadores.S2
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-S-s2
+- id: TDE-IE-S-s3
+  titulo: 'S3: el rival supera la primera presión'
+  regla: S3 vale 0 si el rival no tiene salida limpia, 0,5 si la tiene a veces y 1 si tiene hombres entre líneas
+    y pase interior, que es el mecanismo de ECHADA-SUP. Si el equipo es bloque medio o bajo por diseño, S3 es n/a
+    y lo marca el backend.
+  aplica_cuando: El equipo presiona alto y se puntúa S3.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.S3
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-007: el rival no tenía salida y no hubo echada.'
+  contraejemplo: null
+  va_con:
+  - TDE-IE-VEN-adelanto-s3
+  cede_ante: []
+  origen:
+  - TDE-IE-S-s3
+- id: TDE-IE-ISE-sob1
+  titulo: 'SOB1: la obligación de ir a buscar el resultado'
+  regla: SOB1 vale 0 si le sirve el empate o va ganando, 0,5 si prefiere ganar pero puede administrar, y 1 si necesita
+    ganar sí o sí. La tabla manda sobre la presión de la tribuna y sobre P1c.
+  aplica_cuando: Siempre que se puntúe SOB1, en la base o en una rama.
+  disparo: dato
+  dato_disparo: posición y objetivo en la tabla
+  se_escribe_en: tde.bloques[].indicadores.SOB1 y sob1 de cada rama
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-014: local obligado, con el objetivo de copa a siete puntos, SOB1 = 1.'
+  contraejemplo: 'TDE-032: P1c = 1 y el empate le servía; se puntuó 0,5 declarando la tensión.'
+  va_con:
+  - TDE-IE-P-p1c
+  - TDE-IE-ISE-ventana-sob
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-sob1
+- id: TDE-IE-ISE-sob2
+  titulo: 'SOB2: el seguro tras la pérdida'
+  regla: SOB2 vale 0 con un pivote fijo por delante de los centrales y un lateral abajo, 0,5 si depende del intérprete
+    o del marcador, y 1 sin volante de contención con los dos laterales arriba o con línea alta sin cobertura. Se
+    hereda del rest defense del M2 del DTP.
+  aplica_cuando: Siempre que se puntúe SOB2.
+  disparo: dato
+  dato_disparo: restDefense del DTP del foco
+  se_escribe_en: tde.bloques[].indicadores.SOB2 (el backend lo pisa con la herencia)
+  verifica: recibo
+  chequeo: HERENCIA-DTP (tipo dato)
+  ejemplo: 'TDE-014: rest defense inexistente, SOB2 = 1.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-sob2
+- id: TDE-IE-ISE-sob3
+  titulo: 'SOB3: la transición del rival'
+  regla: SOB3 vale 0 si el rival no tiene velocidad ni banco fresco para contragolpear, 0,5 con una vía de contra
+    y 1 con el contragolpe como plan A, un banco de piernas frescas y una referencia de área.
+  aplica_cuando: Siempre que se puntúe SOB3.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].indicadores.SOB3
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-P2-fractura-cualitativa
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-sob3
+- id: TDE-D32-caja-sensibilidad
+  titulo: La caja de sensibilidad la calcula el backend
+  regla: Con un indicador sin dato, el IE se publica en los dos extremos del rango que abre; con dos o más, en el
+    mínimo y el máximo combinatorios de todos a la vez. Si los extremos caen en bandas distintas, el parte dice
+    que la lectura depende de un dato que no se tiene y no publica un punto medio. Los extremos los calcula el backend,
+    no el analista.
+  aplica_cuando: Algún indicador del bloque está en `sinDato`, incluido el protocolo FECHA-1.
+  disparo: dato
+  dato_disparo: tde.bloques[].sinDato no vacio
+  se_escribe_en: tde.bloques[].notas (prosa de la caja, hasta que exista el campo)
+  verifica: dato
+  chequeo: null
+  ejemplo: 'TDE-031: la caja anticipó 5,54-6,42 y el motor devolvió 6,42.'
+  contraejemplo: 'TDE-032: el bloque F entre 5,59 y 7,35 cruzaba de banda y el parte debía decirlo.'
+  va_con:
+  - TDE-D21-f2-motor
+  - TDE-IE-P-motor-sin-datos
+  - TDE-P0b-fecha1
+  cede_ante: []
+  origen:
+  - TDE-D32-caja-sensibilidad
+  - TDE-IE-FECHA1-caja
+  campo_nuevo: tde.bloques[].caja {min, max, cruzaBanda}, calculada por el backend con `indice()` sobre los extremos
+    de los `sinDato`
+- id: TDE-P2-advertencia-f
+  titulo: Un F alto no anuncia una echada
+  regla: El peso del bloque F es una hipótesis sin validar, así que un F alto no se usa como atajo para anunciar
+    una echada. Un F alto describe la capacidad de sostener el esfuerzo; al equipo lo empuja atrás el rival (S3)
+    o su propio marcador a favor (P1a).
+  aplica_cuando: El F del bloque es alto y la lectura se apoya en él.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D21-f2-motor
+  cede_ante: []
+  origen:
+  - TDE-P2-advertencia-f
+- id: TDE-P2-fractura-cualitativa
+  titulo: La fractura y la vía de gol se describen sin número
+  regla: No se estiman la probabilidad de fractura ni la de gol tras la fractura. El parte describe con palabras
+    el mecanismo de fractura, es decir, qué indicador de C1 a C3 lo sostiene, y la vía de gol más probable del rival
+    según SOB3 y el DTP.
+  aplica_cuando: Siempre que se lea la vía echada.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].vías[].detalle
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D66-via-empate-dtp
+  - TDE-IE-ISE-sob3
+  - TDE-IE-P-ventaja-inesperada
+  - TDE-IE-C-arquero-nuevo
+  cede_ante: []
+  origen:
+  - TDE-P2-fractura-cualitativa
+  - TDE-IE-SAL-mecanismo
+- id: TDE-P2-banda-5-7
+  titulo: La advertencia de escala, y la banda 5-7 en voz alta
+  regla: En cualquier valor del IE el parte dice que la escala está declarada sobreestimada y comunica la banda
+    ordinal con los indicadores que la sostienen, nunca un color. Si el IE cae entre 5 y 7, lo dice de forma explícita,
+    porque esa banda se midió como la más inflada, y no se tocan los pesos.
+  aplica_cuando: Siempre; con más fuerza si el IE calculado está entre 5 y 7.
+  disparo: dato
+  dato_disparo: calculado.ie (banda 5-7)
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: recibo_posible
+  chequeo: el backend adjunta `calibracion` y `notaNivel` a `calculado`; no avisa si la prosa no lo dice
+  ejemplo: 'TDE-006, 011, 012 y 015: con 45 % o más asignado, ninguno se echó.'
+  contraejemplo: 'TDE-035: se publicó un 77 % con la advertencia al lado y el número se usó igual.'
+  va_con:
+  - TDE-D20-sin-probabilidad
+  cede_ante: []
+  origen:
+  - TDE-P2-banda-5-7
+  - TDE-IE-MAP-banda57
+  - TDE-IE-MAP-escala-advertencia
+  campo_nuevo: tde.bloques[].advertenciaBanda (hoy prosa en notas)
+- id: TDE-IE-ISE-advertencia-contaminacion
+  titulo: La calibración del ISE se cita con su advertencia
+  regla: 'Toda cita de la calibración de la vía de sobreexposición lleva pegada su advertencia: con las filas RETRO
+    el ISE parece separar (+0,36) y sin ellas no (−0,60). Es decir, solo parecía predecir en las filas puntuadas
+    después del partido.'
+  aplica_cuando: Se cita la calibración del ISE.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: prosa
+  verifica: criterio
+  chequeo: '`CALIBRACION.firmaDeContaminacion` de `tde.py` viaja en `calculado`'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-advertencia-contaminacion
+- id: TDE-D43-dual-anula
+  titulo: 'Configuración dual: el tramo se lee por la sobreexposición'
+  regla: Si el IE y el ISE valen 5 o más, el parte declara que la vía echada no operó en ninguno de los casos cerrados
+    con esa configuración (0 de 7), publica el IE como valor de referencia y lee el tramo final por la sobreexposición.
+    No toca pesos, y la regla cae con una sola echada dual.
+  aplica_cuando: IE ≥ 5 e ISE ≥ 5.
+  disparo: dato
+  dato_disparo: calculado.ie, calculado.ise
+  se_escribe_en: tde.bloques[].disciplina43 + tde.bloques[].notas; calculado.riesgo.dual
+  verifica: recibo
+  chequeo: TIPOLOGIA-VS-INDICES (tipología ECHADA en dual) y TDE-DUAL-SIN-INDICES (la prosa invoca la dual sin indices
+    ≥ 5); tipo dato
+  ejemplo: 'Inter de Bogotá, 6,81 y 5: el tramo se leyó por la sobreexposición.'
+  contraejemplo: Grecia–Serbia invocó la dual con un ISE de 3,33.
+  va_con:
+  - TDE-D45-regimen-dual
+  - TDE-D37-ventana-via-que-manda
+  cede_ante: []
+  origen:
+  - TDE-D43-dual-anula
+- id: TDE-P5-salida-inline
+  titulo: Lo que lleva cada bloque del TDE
+  regla: 'Cada bloque lleva el IE con su banda ordinal, el ISE con la suya, el tipo modal, la ventana, los dos o
+    tres indicadores que dominan el índice, las compuertas que operaron y la advertencia de escala. No lleva probabilidades
+    ni colores: `ieNivel` e `iseNivel` van vacíos.'
+  aplica_cuando: Siempre, en cada bloque del TDE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[] (ie, ise, tipología, ventana, notas); bandas y compuertas las calcula el backend
+  verifica: recibo_posible
+  chequeo: el número en `ieNivel` vuelve en `rechazos`; el contrato todavía acepta verde, ámbar o rojo, y la diferencia
+    queda anotada
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D20-sin-probabilidad
+  cede_ante: []
+  origen:
+  - TDE-P5-salida-inline
+- id: TDE-D50-relevancia-baja
+  titulo: RELEVANCIA BAJA cuando nadie tiene qué proteger
+  regla: 'Si los dos equipos tienen SOB1 y P1a en 0,5 o menos, que es lo que mide la app, el parte declara RELEVANCIA
+    BAJA: la ventana se sigue escribiendo y puntuando, pero la lectura útil es la reasignación condicional. RELEVANCIA
+    BAJA no anuncia que el partido se resuelva antes del 75; si llega vivo, se lee por la rama que abra el primer
+    gol.'
+  aplica_cuando: P1a y SOB1 en 0,5 o menos en los dos bloques.
+  disparo: dato
+  dato_disparo: indicadores P1a y SOB1 de los dos bloques
+  se_escribe_en: tde.bloques[].notas (o el documento tde)
+  verifica: recibo
+  chequeo: TDE-RELEVANCIA-SIN-DECLARAR (tipo dato, `relevancia_tde` con ≤ 0,5; el texto viejo decía = 0,5)
+  ejemplo: Cercle–Westerlo llegó 0-0 más allá del 60 y se leyó por la rama.
+  contraejemplo: 'TDE-045/046: escribió «no tiene tramo final hasta que alguien marque» y publicó 75-90; se decidió
+    entre el 20 y el 61.'
+  va_con:
+  - TDE-D44-reasignacion-declarada
+  - TDE-D29-gol-del-partido
+  cede_ante: []
+  origen:
+  - TDE-D50-relevancia-baja
+- id: TDE-IE-VEN-tipo-primero
+  titulo: Primero el mecanismo, después la ventana
+  regla: 'Primero se elige el tipo modal por su mecanismo y después la ventana se deriva del tipo, nunca del bloque
+    que más pesa en el IE: SUP 0-45, PSI la posterior al evento que la dispara, FIS 60-75, VOL la posterior al cambio
+    defensivo esperado y NUM instantánea al evento. Antes de escribirla se aplican el adelanto por S3 y el test
+    de coherencia de FIS.'
+  aplica_cuando: Al asignar el tipo modal y la ventana de cada bloque.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipologia y tde.bloques[].ventana
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'TDE-005: declarado VOL 75-90, la echada real fue PSI al 20'' (error de cuatro ventanas).'
+  va_con:
+  - TDE-TIP-FIS
+  - TDE-D37-ventana-via-que-manda
+  cede_ante: []
+  origen:
+  - TDE-IE-VEN-tipo-primero
+  - TDE-P3-mecanismo-antes-ventana
+- id: TDE-IE-VEN-adelanto-s3
+  titulo: El adelanto de la ventana por S3
+  regla: Si S3 = 1, el tipo modal es ECHADA-SUP y la ventana se adelanta dos ventanas respecto de la que sugeriría
+    el bloque dominante. Si además P1a = 1, el tipo es ECHADA-PSI y el adelanto es de una ventana.
+  aplica_cuando: S3 = 1.
+  disparo: parte
+  dato_disparo: indicadores.S3 = 1 (y P1a)
+  se_escribe_en: tde.bloques[].tipología / ventana
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'Duda: la referencia mide el adelanto contra la ventana «del bloque dominante», mientras TDE-IE-VEN-tipo-primero
+    prohíbe derivar la ventana de ese bloque; se conserva el texto hasta resolverlo.'
+  va_con:
+  - TDE-IE-VEN-tipo-primero
+  - TDE-IE-S-s3
+  cede_ante:
+  - TDE-IE-VEN-tipo-primero
+  origen:
+  - TDE-IE-VEN-adelanto-s3
+- id: TDE-D37-ventana-via-que-manda
+  titulo: La ventana es de la vía del índice que manda
+  regla: 'La ventana modal se declara para la vía del índice que manda: si el ISE supera al IE, el tipo es SOB y
+    la ventana es la suya, no la que sugiera la rúbrica de tipos. Si los dos índices están a menos de 0,5, el backend
+    avisa `dosVentanas` y se declaran las dos ventanas.'
+  aplica_cuando: Siempre, al escribir tipo y ventana.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología + ventana
+  verifica: recibo
+  chequeo: TIPOLOGIA-VS-INDICES (tipo dato); `riesgo.dosVentanas` en `calculado` con |IE − ISE| < 0,5
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D43-dual-anula
+  cede_ante: []
+  origen:
+  - TDE-D37-ventana-via-que-manda
+- id: TDE-IE-ISE-ventana-sob
+  titulo: De dónde sale la ventana de SOB
+  regla: 'La ventana de SOB sale del minuto en que el equipo empieza a necesitar el gol: con SOB1 = 1 desde el arranque
+    es 75-90, y si la necesidad nace de un gol en contra es la ventana posterior a ese gol. Si las dos cláusulas
+    se activan, se declaran y se puntúan las dos ventanas por separado; el régimen se declara aparte según TDE-D56-inicio-regimen.'
+  aplica_cuando: Tipo modal SOB.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].ventana y tde.bloques[].vias[].ventana
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-039: se activaron las dos cláusulas y el gol cayó al 46'', fuera de ambas.'
+  contraejemplo: null
+  va_con:
+  - TDE-IE-ISE-sob1
+  - TDE-IE-VEN-tipo-primero
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-ventana-sob
+- id: TDE-D56-inicio-regimen
+  titulo: El régimen empieza donde lo dice el indicador
+  regla: Con SOB1 = 1 el régimen de sobreexposición empieza en el minuto 0; un gol en contra lo confirma y adelanta
+    la ventana, nunca la retrasa. Está prohibido derivar el inicio del 60 o del 75.
+  aplica_cuando: SOB1 = 1.
+  disparo: dato
+  dato_disparo: indicadores.SOB1
+  se_escribe_en: tde.bloques[].regimen.inicio + tde.bloques[].ventana
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: 'TDE-047: se declaró un inicio hacia el 60 con SOB1 = 1; la exposición empezó en el 16 y duró 81 minutos.'
+  contraejemplo: null
+  va_con:
+  - TDE-D18-sob1-necesidad
+  - TDE-D45-regimen-dual
+  - TDE-TIP-FIS
+  cede_ante: []
+  origen:
+  - TDE-D56-inicio-regimen
+- id: TDE-D45-regimen-dual
+  titulo: En dual, la sobreexposición es un régimen
+  regla: Con tipo SOB y configuración dual se declaran el minuto de inicio y la duración del régimen, además de
+    la ventana de 15, sin reemplazarla.
+  aplica_cuando: Tipo SOB con IE ≥ 5 e ISE ≥ 5.
+  disparo: dato
+  dato_disparo: calculado.ie, calculado.ise, tipología
+  se_escribe_en: tde.bloques[].regimen {inicio, duracion, nota}
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: 'TDE-044: el régimen corrió del 14 al 45.'
+  contraejemplo: null
+  va_con:
+  - TDE-D43-dual-anula
+  - TDE-D56-inicio-regimen
+  cede_ante: []
+  origen:
+  - TDE-D45-regimen-dual
+- id: TDE-D18-sob1-necesidad
+  titulo: SOB1 dice la necesidad, no el régimen
+  regla: SOB1 = 1 por la tabla no se toca y el inicio sigue a TDE-D56-inicio-regimen. La nota de la base SOB y la
+    de la rama del obligado escriben el régimen condicionado al sistema del once y a quién tendrá la pelota, con
+    el hecho que lo activaría; si el sistema sale del once oficial, se revisa al rehacer.
+  aplica_cuando: SOB1 = 1, en la base SOB o en la rama del obligado.
+  disparo: dato
+  dato_disparo: indicadores.SOB1 = 1
+  se_escribe_en: tde.bloques[].notas y tde.bloques[].reasignación.<rama>.nota
+  verifica: criterio
+  chequeo: 'posible: SOB1 = 1 y la nota sin condición del sistema ni de la pelota'
+  ejemplo: 'Bien escrito: «se expone si entra el segundo nueve o suben los dos laterales».'
+  contraejemplo: Con línea de cinco y el rival dueño de la pelota, la necesidad no produjo exposición y la nota
+    no lo condicionaba.
+  va_con:
+  - TDE-D56-inicio-regimen
+  - TDE-D52-posesion-interaccion
+  - TDE-D65-hecho-del-once
+  cede_ante: []
+  origen:
+  - TDE-D18-sob1-necesidad
+- id: TDE-IE-ISE-asimetria
+  titulo: La misma vía en los dos equipos se revisa
+  regla: En un cruce lo normal es que las dos vías estén en equipos distintos. Si el módulo asigna la misma vía
+    a los dos, se revisa SOB1 antes de seguir, y si se sostiene se dice por qué.
+  aplica_cuando: Los dos bloques del TDE tienen la misma vía (dos SOB o dos echadas).
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[a|b].tipología
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'TDE-018: en un partido de seis puntos las dos SOB1 valían 1 y la asimetría no se cumplió con razón.'
+  va_con:
+  - TDE-IE-ISE-sob1
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-asimetria
+- id: TDE-IE-ISE-interaccion
+  titulo: Antes de cerrar la sobreexposición se mira al rival
+  regla: 'Antes de cerrar la vía de sobreexposición se mira al rival: si puede ir ganando con P1a = 1 y un perfil
+    administrador (S2 alto), su echada voluntaria cancela parte de la exposición propia. La interacción se declara
+    con sus dos lecturas y sin coeficiente.'
+  aplica_cuando: El rival puede ir ganando con P1a = 1 y S2 alto.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].notas o reasignacion.siRecibePrimero.nota
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-016: ISE 10, expuesto 25 minutos, y no concedió porque Boston River administró.'
+  contraejemplo: null
+  va_con:
+  - TDE-TIP-SOB
+  cede_ante: []
+  origen:
+  - TDE-IE-ISE-interaccion
+- id: TDE-PLA-A-tipo-ventana-perfil
+  titulo: Un tipo, una ventana y el perfil de las seis
+  regla: Cada bloque declara una tipología entre las seis, una ventana de 15 minutos y el perfil de riesgo por las
+    seis ventanas, de 0-15 a 75-90. El perfil hoy va en la nota porque no tiene campo.
+  aplica_cuando: Siempre, en cada bloque del TDE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: 'tde.bloques[].tipología y ventana; perfil: NUEVO'
+  verifica: recibo
+  chequeo: rechazo_tipología (rechazo) · TIPOLOGIA-VS-INDICES (dato)
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-IE-VEN-tipo-primero
+  cede_ante: []
+  origen:
+  - TDE-PLA-A-tipo-ventana-perfil
+  campo_nuevo: tde.bloques[].perfil con las seis ventanas
+- id: TDE-TIP-VOL
+  titulo: 'ECHADA-VOL: el repliegue decidido'
+  regla: El DT decide replegar para administrar, o el visitante débil planea aguantar y salir de contra; la señal
+    es un cambio defensivo explícito y la línea que baja 10 a 12 metros de golpe tras un cambio. Falla cuando el
+    equipo no ensayó el repliegue, no cuando la decisión fue mala, y la contramedida es sostener un punto de referencia
+    arriba.
+  aplica_cuando: Se asigna o se evalúa ECHADA-VOL.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología = ECHADA-VOL
+  verifica: recibo
+  chequeo: '`rechazo_tipologia` (fuera de las seis) y TIPOLOGIA-VS-INDICES (tipo dato)'
+  ejemplo: 'TDE-015: Boston River administró un 2-1 de visitante durante 25 minutos.'
+  contraejemplo: 'TDE-005: se declaró VOL y fue PSI.'
+  va_con:
+  - TDE-IE-VEN-tipo-primero
+  cede_ante: []
+  origen:
+  - TDE-TIP-VOL
+- id: TDE-TIP-FIS
+  titulo: 'ECHADA-FIS: el repliegue físico, entre el 60 y el 75'
+  regla: 'Los volantes dejan de llegar a la segunda pelota y la línea retrocede por calendario, altura, calor o
+    minutos acumulados; se ve entre el 60 y el 65, y la caída de duelos de segunda pelota la anuncia 8 a 10 minutos
+    antes. El 60-65 es solo de FIS: aplicarlo a otros tipos produce el sesgo tardío, y una FIS con ventana antes
+    del 45 está mal asignada y obliga a revisar SUP y PSI. La contramedida son cambios en el mediocampo.'
+  aplica_cuando: Se asigna o se evalúa ECHADA-FIS, o se escribe una ventana 60-75 con otro tipo.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología = ECHADA-FIS
+  verifica: recibo
+  chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES; posible: FIS con ventana antes del 45'
+  ejemplo: null
+  contraejemplo: 'El sesgo documentado es asignar FIS por defecto porque F pesa por tres. TDE-005 y TDE-002: retrocesos
+    al 13'' y al 20'' que no eran físicos.'
+  va_con:
+  - TDE-D56-inicio-regimen
+  - TDE-TIP-SUP
+  cede_ante: []
+  origen:
+  - TDE-TIP-FIS
+  - TDE-P3-regla-60-65
+  - TDE-IE-VEN-coherencia-fis
+- id: TDE-TIP-SUP
+  titulo: 'ECHADA-SUP: la presión superada'
+  regla: 'El rival aprende a saltar la primera línea con un pase y el equipo deja de presionar; la señal es el PPDA
+    que sube sin caída física, o dos o tres pases interiores y la presión que se apaga. Meter piernas frescas no
+    lo corrige: la contramedida es cambiar la referencia de presión al pase interior.'
+  aplica_cuando: Se asigna o se evalúa ECHADA-SUP.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología = ECHADA-SUP
+  verifica: recibo
+  chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-IE-S-s3
+  - TDE-IE-VEN-adelanto-s3
+  cede_ante: []
+  origen:
+  - TDE-TIP-SUP
+- id: TDE-TIP-PSI
+  titulo: 'ECHADA-PSI: el miedo a perder lo que se tiene'
+  regla: El favorito que va 1-0 juega para no perder, o el equipo se encoge tras recibir un gol o ante un público
+    hostil; caen los pases hacia adelante en el tercio rival sin cambio de marcador ni de físico. Si el retroceso
+    coincide con un gol o una jugada polémica es PSI, y si coincide con el reloj es FIS. La contramedida es una
+    consigna concreta, no «aguantar».
+  aplica_cuando: Se asigna o se evalúa ECHADA-PSI.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología = ECHADA-PSI
+  verifica: recibo
+  chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
+  ejemplo: 'TDE-005: retroceso observable al 20'', diez minutos después del 1-0.'
+  contraejemplo: null
+  va_con:
+  - TDE-TIP-FIS
+  cede_ante: []
+  origen:
+  - TDE-TIP-PSI
+- id: TDE-TIP-NUM
+  titulo: 'ECHADA-NUM: el rearme forzado'
+  regla: Una roja, una lesión que obliga a rearmar o cambios defensivos que bajan el punto de referencia producen
+    una echada instantánea que no admite discusión táctica, así que se evalúa el rearmado. La contramedida es sacrificar
+    al hombre de la zona de menor peligro, no al más cansado.
+  aplica_cuando: Roja o rearme forzado; se asigna o se evalúa ECHADA-NUM.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología = ECHADA-NUM / reasignación.siExpulsion
+  verifica: recibo
+  chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D16-expulsion-desdoble
+  cede_ante: []
+  origen:
+  - TDE-TIP-NUM
+- id: TDE-TIP-SOB
+  titulo: 'SOB: no replegar cuando correspondía'
+  regla: El equipo necesita el gol, sube los dos laterales, adelanta la línea y se queda sin volante de contención;
+    domina y remata más mientras el rival empieza a contragolpear, con faltas tácticas propias en el círculo central.
+    La contramedida es un pivote fijo por delante de los centrales.
+  aplica_cuando: Se asigna o se evalúa SOB.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].tipología = SOB
+  verifica: recibo
+  chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
+  ejemplo: 'TDE-014: concedió al 90'' de contragolpe con los dos laterales arriba.'
+  contraejemplo: null
+  va_con:
+  - TDE-TIP-FRACTURA
+  - TDE-D2-anti-hindsight
+  - TDE-IE-ISE-interaccion
+  cede_ante: []
+  origen:
+  - TDE-TIP-SOB
+- id: TDE-TIP-FRACTURA
+  titulo: 'FRACTURA: se partió, no se echó'
+  regla: La línea de cuatro retrocede, los volantes no la siguen y se abre la franja entre líneas, con más de 18
+    a 20 metros sostenidos y el rival recibiendo de frente dos veces seguidas. Es la única variable con poder sobre
+    el gol y se lee aparte; antes de asignar SOB se comprueba que el equipo no retrocedió, porque si retrocedió
+    y quedó partido el tipo es FRACTURA. La contramedida es un pivote que baje con la línea.
+  aplica_cuando: Cierre con gol en el tramo, o lectura del mecanismo de fractura.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].vias[].detalle; en el cierre, la lección del lado
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-002, 003 y 005: las tres fracturas terminaron en gol.'
+  contraejemplo: null
+  va_con:
+  - TDE-P2-fractura-cualitativa
+  cede_ante: []
+  origen:
+  - TDE-TIP-FRACTURA
+  - TDE-TIP-SOB-contraste
+- id: TDE-TIP-VOC-echarse-al-piso
+  titulo: «Echarse al piso» no es del módulo
+  regla: El uso literal de «echarse al piso» para cortar el ritmo es gestión del reloj, no un repliegue. Se aclara
+    y se deriva al M3 del DTP.
+  aplica_cuando: La prensa o el usuario usan «echarse» en ese sentido.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-TIP-VOC-echarse-al-piso
+- id: TDE-D23-anadido
+  titulo: El añadido se dice y se cuenta aparte
+  regla: Todo bloque dice que la ventana modal no incluye el tiempo añadido. El cierre cuenta aparte, en la casilla
+    del añadido, los goles y las rojas del añadido de los dos tiempos con la vía activa en ese momento, que es la
+    rama del marcador, y marca si cambiaron el tramo. No hay ventana 90+ ni séptima ventana, y el 75-90 estricto
+    no se toca.
+  aplica_cuando: Siempre en la salida; en el cierre, con goles o rojas en el añadido.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas; veredicto objetivo.tde.anadido'
+  verifica: dato
+  chequeo: el veredicto calcula `anadido {concedidos, marcados, rojas, cambioElTramo}`
+  ejemplo: Westerlo concedió en el 90+7 y en el 90+12.
+  contraejemplo: 'Monterrey–Tijuana recibió el 2-2 en el 45+4: también cuenta en la casilla.'
+  va_con:
+  - TDE-D23-prorroga
+  - TDE-D64-rama-del-tramo
+  - TDE-PLA-B-cierre
+  cede_ante: []
+  origen:
+  - TDE-D23-anadido
+  - TDE-IE-ADD-no-incluye
+  - TDE-IE-ADD-casilla
+- id: TDE-IE-ADD-sesgo-arbitral
+  titulo: El sesgo arbitral no es una variable del módulo
+  regla: El sesgo arbitral no se codifica como variable, porque un término de parcialidad asumido absorbe todos
+    los fallos y vuelve el índice incalibrable. Solo se admite el test por árbitro, partido a partido, contra la
+    media de su liga.
+  aplica_cuando: Se quiere explicar un gol o un añadido por el árbitro.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: lección del veredicto'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-023/024: el añadido perjudicó al que iba ganando y no se atribuyó al árbitro.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-IE-ADD-sesgo-arbitral
+- id: TDE-D23-prorroga
+  titulo: La prórroga queda fuera de las seis ventanas
+  regla: Si el partido puede ir a la prórroga, el bloque dice que las seis ventanas no la cubren. Su gol se cuenta
+    aparte y no se cobra a ninguna ventana.
+  aplica_cuando: Partido único de copa con prórroga posible.
+  disparo: dato
+  dato_disparo: formato de la llave (backend/eliminatoria.py)
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: Real Ávila–Unionistas (copa).
+  contraejemplo: null
+  va_con:
+  - TDE-D16-prorroga-ramas
+  cede_ante: []
+  origen:
+  - TDE-D23-prorroga
+- id: TDE-D24-rama-abandonada
+  titulo: Si el escenario desaparece, la rama se abandona
+  regla: El IE y el ISE quedan congelados al depositarse. Si el marcador resuelve antes de la ventana declarada
+    y el estado que los justificaba desaparece, el caso es `rama_abandonada`, sale de toda métrica de frecuencia
+    y no se cobra la ventana cuando el mecanismo fue otro; por eso el bloque dice qué escenario asume su ventana.
+  aplica_cuando: Siempre al escribir la ventana; en el cierre, con un giro temprano del marcador.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: veredicto objetivo.tde.clase (rama_abandonada) + prosa del escenario
+  verifica: dato
+  chequeo: el veredicto marca `rama_abandonada` con tres de diferencia antes de la ventana o con el foco persiguiendo
+  ejemplo: 'TDE-025/026: el marcador se resolvió al 30 y las dos asignaciones se invirtieron.'
+  contraejemplo: 'TDE-026: ECHADA-VOL para 75-90 que nunca tuvo escenario; los goles tardíos fueron por la sobreexposición.'
+  va_con:
+  - TDE-D27-abandono-por-via
+  - TDE-D44-reasignacion-declarada
+  - TDE-D3-echada-no-es-derrota
+  cede_ante: []
+  origen:
+  - TDE-D24-rama-abandonada
+  - TDE-TIP-NOECHADA-rama-abandonada
+- id: TDE-D27-abandono-por-via
+  titulo: La condición de abandono nombra la premisa rota
+  regla: La condición de abandono de una rama nombra qué premisa de esa fila quedaría rota, no qué va a pasar en
+    el partido. Una fila a caballo se cierra como normal, y apartarse de lo declarado se admite hacia más exposición,
+    nunca hacia menos.
+  aplica_cuando: Al declarar en PRE y al cerrar un caso con giro.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].falsador / veredicto
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'TDE-029/030: «si el visitante abre antes del 45» movió las dos premisas en direcciones opuestas.'
+  va_con:
+  - TDE-D24-rama-abandonada
+  cede_ante: []
+  origen:
+  - TDE-D27-abandono-por-via
+- id: TDE-D44-reasignacion-declarada
+  titulo: La reasignación por el primer gol se declara antes
+  regla: En PRE se declara para cada equipo qué valor tomaría SOB1 y si cambia el tipo modal si ese equipo marca
+    primero y si recibe primero. La bandera VENTAJA-INESPERADA se declara como condicional previa cuando el de menor
+    μ_partido puede abrir el marcador.
+  aplica_cuando: Siempre en PRE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.{siMarcaPrimero, siRecibePrimero}
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion` cuando faltan las dos ramas obligatorias (aviso, no bloquea)'
+  ejemplo: 'TDE-044: el que iba a perseguir se puso en ventaja al 14 y el bloque P quedó viejo.'
+  contraejemplo: null
+  va_con:
+  - TDE-D44-cinco-ramas
+  - TDE-D64-rama-del-tramo
+  - TDE-D62-ise-de-rama
+  cede_ante: []
+  origen:
+  - TDE-D44-reasignacion-declarada
+- id: TDE-D44-cinco-ramas
+  titulo: Cinco ramas, cada una en su campo
+  regla: Las ramas son `siMarcaPrimero`, `siRecibePrimero`, `siLeEmpatan`, `siIguala` y `siExpulsion` con su lado
+    propio y su lado rival. Una línea escrita dentro de la nota de otra rama no cuenta como declarada.
+  aplica_cuando: Siempre en PRE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion` sin `siLeEmpatan` o `siExpulsion` en su campo (aviso, no bloquea)'
+  ejemplo: 65 notas de `siMarcaPrimero` hablaban del empate y 14 tramos de `siLeEmpatan` quedaron sin rama.
+  contraejemplo: null
+  va_con:
+  - TDE-D44-reasignacion-declarada
+  - TDE-D44f-si-iguala
+  cede_ante: []
+  origen:
+  - TDE-D44-cinco-ramas
+- id: TDE-D44a-empate-posterior
+  titulo: La línea del empate posterior, sin tope de minuto
+  regla: Si el que marcó primero recibe el empate, `siLeEmpatan` dice qué vía reabre y desde qué minuto, en cualquier
+    minuto del partido. La rama de ventaja caduca al perder la ventaja, y si el marcador se da vuelta antes de la
+    ventana se aplica TDE-D24-rama-abandonada.
+  aplica_cuando: Siempre en PRE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.siLeEmpatan
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion` (falta `siLeEmpatan`)'
+  ejemplo: 'Gimnasia–Platense: empate al 79 y derrota en el 90+3.'
+  contraejemplo: El viejo tope «antes del 75» ya no rige, aunque una copia en COWORK todavía lo diga.
+  va_con:
+  - TDE-D66-ventaja-temprana-tardia
+  - TDE-D64-rama-del-tramo
+  cede_ante: []
+  origen:
+  - TDE-D44a-empate-posterior
+- id: TDE-D44b-administra-no-defecto
+  titulo: «Administra» no es el defecto
+  regla: En la rama de ventaja, SOB1 a 0 y ECHADA-VOL solo se escriben nombrando por qué ese equipo administraría.
+    Para el favorito por μ_partido con margen de 0,30 o más, el obligado por la tabla y el que juega con uno más,
+    la rama por defecto es «sigue atacando», y el desenlace lo dan las referencias de TDE-D66-referencia-minuto
+    y TDE-D66-referencia-fuerza.
+  aplica_cuando: Rama `siMarcaPrimero`, siempre en PRE.
+  disparo: dato
+  dato_disparo: margen de μ_partido (p1a.margen), SOB1 por tabla, superioridad numérica
+  se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero {tipología, nota}
+  verifica: recibo_posible
+  chequeo: 'posible: con `p1a.margen` ≥ 0,30, SOB1 = 1 o superioridad numérica, avisar una rama de ventaja que administra
+    sin motivo'
+  ejemplo: null
+  contraejemplo: 'Antwerp–Charleroi: el obligado con SOB1 = 1 escribió «administra» sin motivo.'
+  va_con:
+  - TDE-D44b-en-su-plan
+  - TDE-D44b-antecedente-cinco
+  - TDE-D66-desenlace-por-fuerza
+  cede_ante: []
+  origen:
+  - TDE-D44b-administra-no-defecto
+- id: TDE-D44b-en-su-plan
+  titulo: Para los demás, la rama de ventaja va «en su plan»
+  regla: Fuera del favorito, el obligado y el que juega con uno más, la rama de ventaja se escribe «en su plan»,
+    con la tipología de su base, y su riesgo es la línea del empate. Valen como motivo, con fuente, el objetivo
+    cumplido por la tabla (P1b), el F2 = 1 del motor y el plan del DT declarado en el DTP del mismo equipo; no valen
+    el anuncio de un DT, el clásico, la posición ni la racha.
+  aplica_cuando: Rama `siMarcaPrimero` de un equipo que no es favorito por 0,30 o más, ni obligado, ni juega con
+    uno más.
+  disparo: dato
+  dato_disparo: p1a.margen, SOB1, P1b, F2
+  se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero {tipología, nota}
+  verifica: criterio
+  chequeo: null
+  ejemplo: Freiburg–Union siguió atacando con F2 = 1, y estaba bien escrito.
+  contraejemplo: 'Osasuna–Athletic, margen 0,24: «sigue atacando» por falta de antecedente, y administraron.'
+  va_con:
+  - TDE-D44b-administra-no-defecto
+  cede_ante: []
+  origen:
+  - TDE-D44b-en-su-plan
+- id: TDE-D44b-amenaza-no-pelota
+  titulo: «Sigue atacando» describe la amenaza, no la pelota
+  regla: «Sigue atacando» se comprueba por remates y llegadas al área; la posesión de la temporada y el modelo de
+    juego no son motivo para escribirlo. El que cede la pelota y sigue llegando cumple, y el que la cede y deja
+    de llegar administró, cosa que el cierre dice.
+  aplica_cuando: Una rama dice «sigue atacando», al escribirla y al cerrarla.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota / leccion
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Independiente Medellín–Fortaleza: con el 38 % de la pelota siguió llegando y amplió.'
+  contraejemplo: 'Coquimbo–Audax: «sigue atacando con la pelota», se quedó con el 36 % y cerró con un defensor.'
+  va_con:
+  - TDE-D4-posesion-no-control
+  - TDE-D52-posesion-interaccion
+  cede_ante: []
+  origen:
+  - TDE-D44b-amenaza-no-pelota
+- id: TDE-D44b-rama-y-dtp
+  titulo: La rama y el DTP del mismo equipo dicen lo mismo
+  regla: Si el M3 o el veredicto por rama del DTP del mismo equipo dicen otra cosa que la tipología de la rama,
+    la nota nombra cuál manda y por qué. Sin motivo, manda el plan del DT que declara el DTP.
+  aplica_cuando: Hay DTP del mismo equipo en el parte.
+  disparo: dato
+  dato_disparo: dtp.bloques[].m3 y veredictoRamas del mismo equipo
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'Chivas–León: la rama decía «no administra», el M3 pedía doble pivote, entró un defensor al 84
+    y concedió.'
+  va_con:
+  - TDE-P1-heredar-efe-dtp
+  - TDE-D44b-administra-no-defecto
+  cede_ante: []
+  origen:
+  - TDE-D44b-rama-y-dtp
+- id: TDE-D44b-antecedente-cinco
+  titulo: El antecedente se parece en cinco cosas
+  regla: Un antecedente sostiene «administra», ECHADA-PSI o «sostiene el punto» solo si coincide en la condición
+    de local o visita, el perfil del rival, las piezas disponibles, el marcador que se cuidaba y la cuenta de jugadores.
+    Si falla una, la rama vuelve a su defecto.
+  aplica_cuando: La rama se apoya en un antecedente.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Cuenca, Macará y Casa Pia: con la misma condición y el mismo perfil de rival, el antecedente se cumplió.'
+  contraejemplo: 'Brest–Nice: el antecedente era de visita; de local y con orden de atacar, siguió atacando.'
+  va_con:
+  - TDE-D44b-antecedente-bloque
+  - TDE-D44b-echada-psi
+  - TDE-D44f-si-iguala
+  - TDE-D65-hecho-del-partido
+  cede_ante: []
+  origen:
+  - TDE-D44b-antecedente-cinco
+- id: TDE-D44b-antecedente-bloque
+  titulo: El antecedente lo sostuvo el bloque
+  regla: Si el antecedente lo sostuvo el arquero o el rival falló solo, no vale y la nota dice cuál fue; tampoco
+    vale un antecedente que terminó roto. Si la pieza que sostuvo el antecedente falta hoy, la rama vuelve a su
+    defecto.
+  aplica_cuando: La rama se apoya en un antecedente.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'Bucaramanga–Pasto: el antecedente lo sostuvo Banguera, y hoy concedió dos con 3,14 de xG. Roma–Cagliari
+    escribió «administra» sin Winks.'
+  va_con:
+  - TDE-D44b-antecedente-cinco
+  cede_ante: []
+  origen:
+  - TDE-D44b-antecedente-bloque
+- id: TDE-D44b-echada-psi
+  titulo: ECHADA-PSI en la rama sigue la regla del antecedente
+  regla: «Perdió ventajas» solo sostiene ECHADA-PSI en la rama si esas ventajas coinciden en las cinco cosas del
+    antecedente. C3 = 1 sigue siendo el piso del bloque C, pero no elige la tipología de la rama.
+  aplica_cuando: Una rama declara ECHADA-PSI.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignacion.<rama>.tipologia y nota
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: 'Emelec–Leones: dos ventajas perdidas de local, y esta vez sostuvo y amplió.'
+  va_con:
+  - TDE-D44b-antecedente-cinco
+  cede_ante: []
+  origen:
+  - TDE-D44b-echada-psi
+- id: TDE-D44b-ventaja-inesperada
+  titulo: La ventaja inesperada no es motivo para administrar
+  regla: Que el equipo no esperara ir ganando no dice qué hará con la ventaja, así que no es motivo para administrar.
+    Tampoco lo es, por sí sola, tener el μ_partido más bajo.
+  aplica_cuando: Rama de ventaja del equipo de menor μ_partido.
+  disparo: dato
+  dato_disparo: p1a.favorito
+  se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: Stuttgart–Gladbach siguió atacando con una ventaja inesperada.
+  va_con:
+  - TDE-D44b-administra-no-defecto
+  cede_ante: []
+  origen:
+  - TDE-D44b-ventaja-inesperada
+- id: TDE-D44c-ventana-relativa
+  titulo: Cada rama lleva su ventana relativa al gol
+  regla: Cada rama lleva su ventana en su campo, «desde el minuto del gol hasta +15», o el régimen de TDE-D45-regimen-dual
+    si es SOB; la ventana del reloj se sigue declarando aparte. En una rama SOB del que persigue, la +15 solo dice
+    si la vía se pagó rápido, porque la rama se cobra por su salida.
+  aplica_cuando: Siempre en PRE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.ventana
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion.ventana` (ventana escrita en la nota; aviso, no bloquea)'
+  ejemplo: null
+  contraejemplo: 'Cali–Tolima: la ventana de `siExpulsion` quedó en la nota y el gol del 84 quedó sin medir.'
+  va_con:
+  - TDE-D61-cobro-por-salida
+  - TDE-D45-regimen-dual
+  cede_ante: []
+  origen:
+  - TDE-D44c-ventana-relativa
+- id: TDE-D44f-si-iguala
+  titulo: '`siIguala`: el que empata sigue empujando'
+  regla: El que iguala un partido que iba perdiendo va por defecto en SOB «sigue empujando», con sus tres SOB y
+    la ventana desde el empate +15. «Sostiene el punto» solo vale nombrando por qué, con un antecedente de las cinco
+    coincidencias, sostenido por el bloque, no roto y con la pieza disponible; no son motivo que el empate le sirva,
+    jugar de visita, el calendario, la fatiga, un DT nuevo ni la cuenta de la llave.
+  aplica_cuando: Equipo que puede ir abajo y empatar; en la práctica, siempre en PRE. La lista de lo que no es motivo
+    vale también para `siLeEmpatan`.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.siIguala {sob1, sob2, sob3, tipología, nota, ventana, desenlace}
+  verifica: recibo_posible
+  chequeo: '`faltan:tde.reasignacion` solo la sugiere; posible: exigirla cuando el equipo puede ir abajo'
+  ejemplo: 'LDU–Macará: con 1-1 al 74 y obligado, siguió cargando y concedió al minuto.'
+  contraejemplo: 'Málaga–Racing: «el punto fuera le sirve» no es motivo.'
+  va_con:
+  - TDE-D62-ise-de-rama
+  - TDE-D65-desenlace
+  - TDE-D44b-antecedente-cinco
+  cede_ante: []
+  origen:
+  - TDE-D44f-si-iguala
+- id: TDE-D16-expulsion-desdoble
+  titulo: 'La expulsión: primero la cuenta, después el marcador'
+  regla: Una roja rompe la premisa de la fila. Con roja propia empatando o ganando, el tipo migra a ECHADA-NUM y
+    el ISE se lee anulado; con roja propia perdiendo, sigue persiguiendo y el ISE se agrava, y el que queda con
+    uno más y va ganando no administra. `siExpulsion` declara el lado propio y el rival y, en inferioridad, manda
+    sobre la línea del empate.
+  aplica_cuando: Siempre en PRE (rama `siExpulsion`); en el cierre, si hubo roja.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.siExpulsion / siExpulsionRival
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion` (falta `siExpulsion`); el veredicto calcula la salida `otro_regimen` con roja
+    previa'
+  ejemplo: 'TDE-034: Huracán, con roja al 66 y perdiendo 0-1, concedió al 86.'
+  contraejemplo: 'TDE-019: roja ganando, ECHADA-NUM, y no concedió.'
+  va_con:
+  - TDE-D16-cuenta-jugadores
+  - TDE-D16-plantilla-siexpulsion
+  - TDE-D64-rama-del-tramo
+  cede_ante: []
+  origen:
+  - TDE-D16-expulsion-desdoble
+  - TDE-D44d-expulsion
+  - TDE-IE-ISE-expulsion-candidato
+- id: TDE-D16-cuenta-jugadores
+  titulo: La cuenta de jugadores manda sobre el marcador
+  regla: En inferioridad rige `siExpulsion` con su desdoble y manda sobre la línea del empate. Con la paridad restablecida,
+    ECHADA-NUM caduca y vuelve la rama del marcador; en superioridad, el equipo no administra.
+  aplica_cuando: Segunda roja, o roja que iguala el número.
+  disparo: dato
+  dato_disparo: rojas de la ficha de eventos
+  se_escribe_en: tde.bloques[].reasignación.siExpulsion.nota
+  verifica: dato
+  chequeo: el veredicto calcula la rama jugada por tramo (`rojaPrevia`)
+  ejemplo: 'Augsburg–Union: 10 contra 10, Augsburg siguió atacando y marcó al 71.'
+  contraejemplo: Atlético Grau, con diez, no reabrió la SOB después del empate.
+  va_con:
+  - TDE-D64-rama-del-tramo
+  - TDE-D16-expulsion-desdoble
+  cede_ante: []
+  origen:
+  - TDE-D16-cuenta-jugadores
+- id: TDE-D16-plantilla-siexpulsion
+  titulo: La plantilla de `siExpulsion`
+  regla: '`siExpulsion` declara el lado propio y el rival, porque una sola línea se lee como propia. Cada lado lleva
+    en la nota las tres cuentas del marcador (ganando, empatando y perdiendo) y en su campo la ventana «desde la
+    roja +15», con el régimen hasta el final o el 120; el lado propio dice por dónde puede marcar el que queda con
+    diez, y el rival, quién queda de seguro con el equipo volcado. «No administra» se comprueba por la amenaza,
+    no por los cambios ni por lo que dice el DT.'
+  aplica_cuando: Siempre en PRE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignacion.siExpulsion {nota, ventana} y siExpulsionRival {nota, ventana}
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion` (falta `siExpulsion`) y `faltan:tde.reasignacion.ventana` (avisos, no bloquean);
+    posible: los dos lados presentes con ventana'
+  ejemplo: 'ABB–Bulo Bulo marcó dos en seis minutos con diez: la vía propia estaba escrita.'
+  contraejemplo: Albion, con roja rival al 31 yendo 1-0, quedó con «administra» y sin línea rival.
+  va_con:
+  - TDE-D16-expulsion-desdoble
+  - TDE-D63-pieza-ramas-no-persiguen
+  - TDE-D44b-amenaza-no-pelota
+  cede_ante: []
+  origen:
+  - TDE-D16-plantilla-siexpulsion
+  - TDE-D16-via-propia-con-diez
+- id: TDE-D16-roja-temprana-larga
+  titulo: 'Roja propia temprana con empate: una echada larga'
+  regla: Con roja propia hasta el 45' y el partido empatado, `siExpulsion.propia` lleva su ventana desde la roja
+    +15 y el régimen de inferioridad hasta el final, y dice que el ISE anulado no apaga la vía echada. La ventana
+    del reloj se declara aparte y, con roja previa, no se cobra.
+  aplica_cuando: Rama `siExpulsion.propia`; aplica si la roja propia llega hasta el 45' con empate.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.siExpulsion {nota, ventana}
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Melgar–Comerciantes: roja al 4 con 0-0 y concesión al 86.'
+  contraejemplo: null
+  va_con:
+  - TDE-D16-plantilla-siexpulsion
+  - TDE-D44c-ventana-relativa
+  cede_ante: []
+  origen:
+  - TDE-D16-roja-temprana-larga
+- id: TDE-D16-prorroga-ramas
+  titulo: Con prórroga, las ramas llegan al 120
+  regla: En un partido único con prórroga, las ramas de expulsión y de empate llevan su ventana hasta el 120. La
+    prórroga sigue fuera de las seis ventanas.
+  aplica_cuando: Partido único que puede ir a la prórroga.
+  disparo: dato
+  dato_disparo: formato de la llave / ronda (backend/eliminatoria.py)
+  se_escribe_en: tde.bloques[].reasignacion.{siExpulsion, siLeEmpatan}.ventana
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: SS Reyes–Coria (copa).
+  contraejemplo: null
+  va_con:
+  - TDE-D23-prorroga
+  cede_ante: []
+  origen:
+  - TDE-D16-prorroga-ramas
+- id: TDE-D62-ise-de-rama
+  titulo: Una rama que cambia el régimen lleva su número
+  regla: Toda rama que pasa a sobreexposición (`siRecibePrimero`, `siLeEmpatan` o `siIguala` empujando, y `siMarcaPrimero`
+    del favorito que sigue atacando) declara `sob1`, `sob2` y, si cambia, `sob3`. El backend calcula su ISE de rama
+    y la ventana de la rama se lee con ese número.
+  aplica_cuando: Una rama pasa a sobreexposición.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.{sob1,sob2,sob3} → iseRama (backend)
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion.sob2` (aviso, no bloquea); `iseRama` lo calcula el backend'
+  ejemplo: 'Sporting–LASK: la rama de empate tenía un ISE de rama de 8,3 contra el 1,67 publicado.'
+  contraejemplo: null
+  va_con:
+  - TDE-D63-seguro-por-rama
+  - TDE-D65-desenlace
+  cede_ante: []
+  origen:
+  - TDE-D62-ise-de-rama
+- id: TDE-D63-seguro-por-rama
+  titulo: El seguro de atrás se puntúa por rama
+  regla: El SOB2 de la rama del que persigue se puntúa contra ese régimen, y sin evidencia vale 0,5, nunca el 0
+    copiado del arranque.
+  aplica_cuando: Rama que persigue.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.sob2
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion.sob2`; HERENCIA-DTP con rama'
+  ejemplo: 'Sporting: Altimira delante de los centrales, y con 1-1 dos transiciones en cinco minutos.'
+  contraejemplo: null
+  va_con:
+  - TDE-D63-sob2-desde-dtp
+  - TDE-D62-ise-de-rama
+  cede_ante: []
+  origen:
+  - TDE-D63-seguro-por-rama
+- id: TDE-D63-sob2-desde-dtp
+  titulo: El SOB2 de la rama sale del DTP
+  regla: El SOB2 de la base hereda `nivelFoco` del DTP; el de `siRecibePrimero`, `siIguala` y `siLeEmpatan` empujando
+    hereda `nivelFocoPersiguiendo`, o `nivelRivalPersiguiendo` del rival, en lugar del 0,5. La escala es fijo 0,
+    depende 0,5 y sin seguro 1, y si el declarado difiere suena HERENCIA-DTP.
+  aplica_cuando: Rama que persigue y el DTP trae el nivel persiguiendo.
+  disparo: dato
+  dato_disparo: dtp.bloques[].m2.restDefense.nivelFocoPersiguiendo / nivelRivalPersiguiendo
+  se_escribe_en: tde.bloques[].reasignación.<rama>.sob2 (heredado)
+  verifica: recibo
+  chequeo: HERENCIA-DTP con `rama` (tipo dato); la app aplica la herencia al depositar
+  ejemplo: Westerlo–Charleroi lo hizo bien a mano.
+  contraejemplo: Rayo–Celta escribió el `sob2` contra el nivel persiguiendo.
+  va_con:
+  - TDE-P1-heredar-efe-dtp
+  - TDE-D63-seguro-por-rama
+  cede_ante: []
+  origen:
+  - TDE-D63-sob2-desde-dtp
+- id: TDE-D63-pieza-nombrada
+  titulo: La pieza que sostiene el seguro se nombra
+  regla: La rama que persigue y la base SOB nombran quién sostiene su `sob2`. El cierre anota el minuto en que esa
+    pieza salió y lee el tramo con el seguro roto, salvo un relevo del mismo rol; no recalcula el ISE ni cambia
+    el cobro.
+  aplica_cuando: Rama que persigue o base SOB.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignacion.<rama>.nota; lección del cierre
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: 'ADO–Sparta: Mito salió al 56 y el gol llegó al 57.'
+  contraejemplo: null
+  va_con:
+  - TDE-D63-relevo-pieza
+  cede_ante: []
+  origen:
+  - TDE-D63-pieza-nombrada
+- id: TDE-D63-pieza-ramas-no-persiguen
+  titulo: La pieza también en las ramas que no persiguen
+  regla: La pieza del seguro se nombra también en la rama de ventaja (con `sob2` de 0,5 o más, o «sigue atacando»),
+    en `siLeEmpatan` y en `siExpulsion.rival`. Con el once oficial, si la hoja la pone en el banco, se nombra otra
+    o se declara la rama sin pieza.
+  aplica_cuando: Rama de ventaja con `sob2` ≥ 0,5 o «sigue atacando», `siLeEmpatan` y `siExpulsion.rival`.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  verifica: recibo_posible
+  chequeo: FUERA-EN-LA-HOJA (caso `noConvocado`) cubre nombres del TDE que no están en la hoja
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D63-relevo-pieza
+  - TDE-D16-plantilla-siexpulsion
+  cede_ante: []
+  origen:
+  - TDE-D63-pieza-ramas-no-persiguen
+- id: TDE-D63-relevo-pieza
+  titulo: El relevo de la pieza
+  regla: La rama nombra la pieza del seguro con sus amarillas y, desde `bancoProbable`, quién la releva en el mismo
+    rol, o escribe «sin relevo de rol»; con doble pivote se nombran los dos. El cierre lee «seguro roto» solo si
+    el que entra no es del rol, y si la pieza ya había salido al abrirse la rama, lee el tramo con el seguro que
+    hay en cancha.
+  aplica_cuando: Toda rama que nombra la pieza del seguro.
+  disparo: dato
+  dato_disparo: bancoProbable.{a|b} y amarillasEnLaCompeticion (f1/{id})
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: '«seguro: el doble pivote X e Y (Y con amarilla); relevo del rol: Z, del banco de la hoja».'
+  contraejemplo: Un pivote que entra por el pivote mantiene el seguro.
+  va_con:
+  - TDE-D63-pieza-nombrada
+  - TDE-D66-banco-rival-lista
+  cede_ante: []
+  origen:
+  - TDE-D63-relevo-pieza
+  campo_nuevo: '{pieza, amarillas, relevo} estructurado por rama, comparable con `bancoProbable` y `amarillasEnLaCompeticion`'
+- id: TDE-D65-desenlace
+  titulo: La rama del que persigue declara su desenlace
+  regla: 'Toda rama que pasa a sobreexposición (`siRecibePrimero`, y `siLeEmpatan` o `siIguala` empujando) declara
+    su desenlace: `se_rompe` si concede otro antes de igualar y no remonta, `rescata` si iguala o vuelve adelante,
+    o `abierto`. El defecto es `abierto` con cualquier ISE de rama. Es una lectura, no un número: no mueve el ISE
+    ni el IE ni cambia cómo se cierra la rama.'
+  aplica_cuando: Rama que persigue con `sob1` ≥ 0,5.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.desenlace
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion.desenlace` (aviso, no bloquea); el backend pone `desenlaceDefecto: abierto`'
+  ejemplo: null
+  contraejemplo: 'Con ISE de rama de 7 o más concedió el 49 %, y con menos de 7 el 50 %: el corte no separa.'
+  va_con:
+  - TDE-D65-hecho-del-partido
+  - TDE-D62-ise-de-rama
+  - TDE-D61-salidas-rama
+  cede_ante: []
+  origen:
+  - TDE-D65-desenlace
+- id: TDE-D65-hecho-del-partido
+  titulo: '`se_rompe` y `rescata` piden un hecho de este partido'
+  regla: 'Para salir de `abierto` hacia cualquier lado, `porqueDesenlace` escribe un hecho del partido de hoy: un
+    dato del once o del banco confirmado, el estado del bloque rival según el DTP, el volumen previsto por el motor
+    o el DTP, o una roja rival. No valen la racha, la identidad, el perfil de la temporada ni un antecedente solo,
+    aunque se parezca.'
+  aplica_cuando: El desenlace es distinto de `abierto`.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace
+  verifica: recibo
+  chequeo: '`faltan:tde.reasignacion.desenlace` (`se_rompe` o `rescata` sin `porqueDesenlace`)'
+  ejemplo: 'Standard–Kortrijk: la zaga rival rearmada fue el hecho.'
+  contraejemplo: 'Cajamarca–UTC: «0 victorias en el Clausura» no es un hecho del partido.'
+  va_con:
+  - TDE-D6-no-identidad
+  - TDE-D44b-antecedente-cinco
+  cede_ante: []
+  origen:
+  - TDE-D65-hecho-del-partido
+- id: TDE-D65-banco-condicionado
+  titulo: El banco ofensivo como hecho, condicionado
+  regla: 'El banco ofensivo se escribe como hecho condicionado: «si recibe antes del 75 con cambios por hacer».
+    Si el gol llega en los últimos minutos, la lectura es `abierto`, y el banco que está se usa en todas las ramas
+    donde aplica.'
+  aplica_cuando: Rama que persigue con banco ofensivo en `bancoProbable`.
+  disparo: dato
+  dato_disparo: bancoProbable.{a|b}
+  se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace
+  verifica: recibo_posible
+  chequeo: 'posible: una rama que nombra un banco de `bancoProbable` condicionado a los cambios y deja `abierto`'
+  ejemplo: Hull–Ipswich lo usó en `siIguala` y no en `siRecibePrimero`.
+  contraejemplo: 'Lille–Lens: recibió al 86 sin cambios por hacer, así que el desenlace era `abierto`.'
+  va_con:
+  - TDE-D65-hecho-del-partido
+  - TDE-D66-banco-rival-lista
+  cede_ante: []
+  origen:
+  - TDE-D65-banco-condicionado
+- id: TDE-D65-hecho-del-once
+  titulo: Un hecho apoyado en el once se revisa con el once
+  regla: Si el hecho del desenlace se apoya en el sistema, en una pieza o en el seguro, la rama se revisa al salir
+    el once oficial, en el modo rehacer.
+  aplica_cuando: '`porqueDesenlace` nombra una pieza o un sistema y sale el once oficial.'
+  disparo: dato
+  dato_disparo: once oficial capturado
+  se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace (rehacer)
+  verifica: recibo_posible
+  chequeo: al rehacer la app reescribe SOB2 y C1; recalcular el ISE de rama y avisar la pieza fuera del once está
+    pendiente
+  ejemplo: 'Carabobo–La Guaira: una línea de cinco que no salió.'
+  contraejemplo: null
+  va_con:
+  - TDE-D55-once-probable-nivel-c
+  - TDE-D18-sob1-necesidad
+  cede_ante: []
+  origen:
+  - TDE-D65-hecho-del-once
+- id: TDE-D65-rival-sigue-atacando
+  titulo: «El rival sigue atacando» no es hecho para `rescata`
+  regla: 'Que el rival haya declarado «sigue atacando» en su `siMarcaPrimero` no es un hecho para `rescata`: medido,
+    el que persigue se rompió más en ese caso.'
+  aplica_cuando: '`porqueDesenlace = rescata` apoyado en que el rival no administra.'
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: Bayern–Dortmund y Flamengo–Galo lo leyeron al revés. El `comoSeArregla` del recibo todavía lo propone
+    como hecho válido (decisión 36).
+  va_con:
+  - TDE-D65-hecho-del-partido
+  cede_ante: []
+  origen:
+  - TDE-D65-rival-sigue-atacando
+- id: TDE-D66-ventaja-temprana-tardia
+  titulo: Con la ventaja manda el minuto del gol
+  regla: '`siMarcaPrimero` distingue la ventaja temprana (gol hasta el 30'') de la tardía (desde el 31''). Con ventaja
+    temprana, `siLeEmpatan` se escribe primero y con su número; con tardía, la nota lleva la referencia de la base
+    y `siLeEmpatan` sigue con su número, sin prometer una rotura que la base no muestra. El IE del que va adelante
+    no anuncia el empate ni la vuelta.'
+  aplica_cuando: Rama `siMarcaPrimero`, siempre en PRE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignacion.siMarcaPrimero.nota + siLeEmpatan {sob1, sob2}
+  verifica: criterio
+  chequeo: null
+  ejemplo: Monterrey–Tijuana perdió dos veces una ventaja tardía en cuatro minutos o menos.
+  contraejemplo: null
+  va_con:
+  - TDE-D66-referencia-minuto
+  - TDE-D44a-empate-posterior
+  - TDE-D65-desenlace
+  - TDE-D62-ise-de-rama
+  cede_ante: []
+  origen:
+  - TDE-D66-ventaja-temprana-tardia
+  - TDE-D66-sileempatan-numero
+- id: TDE-D66-referencia-minuto
+  titulo: '`ventajaPorMinuto`: se lee entera y no se copia'
+  regla: 'La referencia por minuto la calcula la app en `referencias.ventajaPorMinuto` y no se copia ni se recalcula
+    a mano: se lee con sus dos columnas, no pierde y gana. Antes del pitazo no se copia la cifra de un tramo de
+    minuto, sino que se escribe «ver `ventajaPorMinuto`» y el veredicto pone la del minuto real. La referencia no
+    se condiciona a la tipología declarada y el corte del 30'' no se mueve.'
+  aplica_cuando: Rama `siMarcaPrimero`.
+  disparo: dato
+  dato_disparo: GET …/tde/{id} → referencias.ventajaPorMinuto (tasaNoPierde, tasaGana)
+  se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: «desde el 31' no pierde nueve de cada diez, pero no gana uno de cada cuatro», leído y no copiado.
+  contraejemplo: Estudiantes–Instituto llevaba la referencia del 31' y el gol fue al 3'.
+  va_con:
+  - TDE-D66-ventaja-temprana-tardia
+  - TDE-D66-referencia-fuerza
+  cede_ante: []
+  origen:
+  - TDE-D66-referencia-minuto
+  - TDE-D66-lo-que-no-se-hace
+  campo_nuevo: aviso «la nota cita la cifra de otro tramo» (aprobado, pendiente de la app)
+- id: TDE-D66-referencia-fuerza
+  titulo: La referencia también se parte por la fuerza
+  regla: 'La nota de `siMarcaPrimero` cita las dos referencias con su fuente: el minuto (`ventajaPorMinuto`) y la
+    fuerza (`ventajaPorFuerza`, cuánto no gana con uno y con dos de ventaja según su probabilidad previa, en cinco
+    tramos). No se multiplican, no se promedian y no se copian a mano.'
+  aplica_cuando: Rama `siMarcaPrimero`.
+  disparo: dato
+  dato_disparo: GET …/tde/{id} → referencias.ventajaPorFuerza.{a|b} (con cuota; sinCuota si no hay)
+  se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: Sin cuota, `ventajaPorFuerza` trae `sinCuota` y los lados en null, y la nota lo dice.
+  va_con:
+  - TDE-D66-referencia-minuto
+  - TDE-D66-desenlace-por-fuerza
+  cede_ante: []
+  origen:
+  - TDE-D66-referencia-fuerza
+- id: TDE-D66-desenlace-por-fuerza
+  titulo: La tipología dice por dónde; las referencias, cuánto
+  regla: ECHADA-VOL, «en su plan» y «sigue atacando» dicen por dónde llegaría el empate, y cuánto lo dicen las dos
+    referencias. La nota no escribe «administra, así que no se lo empatan» ni «sigue atacando, así que amplía».
+  aplica_cuando: Rama `siMarcaPrimero`.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D44b-administra-no-defecto
+  - TDE-D66-via-empate-dtp
+  cede_ante: []
+  origen:
+  - TDE-D66-desenlace-por-fuerza
+- id: TDE-D66-via-empate-dtp
+  titulo: La vía del empate se copia del DTP del rival
+  regla: 'La nota copia las `viasGol` del rival del DTP del mismo parte, renglón por renglón y cada una con su intérprete,
+    empezando por la vía principal en juego abierto con sus titulares; el banco es un renglón más, y si el que gana
+    «sigue atacando», también va la contra de su base SOB. Sin DTP del rival se dice y se nombran, con fuente, los
+    titulares de su vía principal. Las cifras de la referencia no se copian: se escribe «ver `ventajaPorMinuto`».'
+  aplica_cuando: Rama `siMarcaPrimero`, y también `siIguala` y `siLeEmpatan` (decisión 13), cuando hay DTP del rival
+    en el parte.
+  disparo: dato
+  dato_disparo: dtp.bloques[].m2.viasGol del rival
+  se_escribe_en: tde.bloques[].reasignacion.{siMarcaPrimero, siIguala, siLeEmpatan}.nota
+  verifica: recibo_posible
+  chequeo: 'posible: comparar los intérpretes de `viasGol` del DTP rival con los nombres de la nota'
+  ejemplo: null
+  contraejemplo: '«banco + pelota parada» como resumen no cumple: falta el intérprete de cada renglón.'
+  va_con:
+  - TDE-D66-banco-rival-lista
+  - TDE-D66-desenlace-por-fuerza
+  cede_ante: []
+  origen:
+  - TDE-D66-via-empate-dtp
+  campo_nuevo: '`viasGol` estructurado por renglón en el DTP (decisión 18), para comparar de forma determinista'
+- id: TDE-D66-banco-rival-lista
+  titulo: La rama copia el banco entero
+  regla: 'La rama nombra el banco ofensivo del rival que persigue copiando `bancoProbable` entero, en una línea,
+    por rol, sin el arquero suplente y con su fuente (probable u hoja); un nombre fuera de la lista entra solo con
+    fuente y como agregado. Va en cada rama donde ese banco puede entrar: el del rival en `siMarcaPrimero`, `siLeEmpatan`,
+    `siIguala` y `siExpulsion.propia`, y el propio en las que persiguen. Con el once, un titular deja de ser banco.'
+  aplica_cuando: Toda rama donde un banco puede entrar.
+  disparo: dato
+  dato_disparo: GET …/tde/{id} → bancoProbable.{a|b} (fuente probable|hoja)
+  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  verifica: recibo_posible
+  chequeo: 'FUERA-EN-LA-HOJA (casos `noConvocado` y `dtpBanco`); posible: comparar la lista con `bancoProbable`'
+  ejemplo: 'Lens–Marseille: el banco de la rama de ventaja rompió el empate en `siIguala`.'
+  contraejemplo: Arsenal–Hull nombró como banco a un titular aun después de rehacer.
+  va_con:
+  - TDE-D63-relevo-pieza
+  - TDE-D65-banco-condicionado
+  cede_ante: []
+  origen:
+  - TDE-D66-banco-rival-lista
+- id: TDE-D64-rama-del-tramo
+  titulo: En cada tramo manda la rama del marcador
+  regla: Ganando manda `siMarcaPrimero`; perdiendo, `siRecibePrimero`; empatado después de ir ganando, `siLeEmpatan`,
+    y empatado después de ir perdiendo, `siIguala`. Antes del marcador manda la cuenta de jugadores, y un partido
+    de varios giros se juzga tramo por tramo.
+  aplica_cuando: Cierre de todo partido con goles o rojas.
+  disparo: dato
+  dato_disparo: goles y rojas con minuto
+  se_escribe_en: veredicto objetivo.tde.ramaJugada / segundoGiro
+  verifica: dato
+  chequeo: el veredicto calcula la rama jugada por tramo (`ramaJugada`, `segundoGiro`)
+  ejemplo: 'Lille–Galatasaray: tres giros antes del descanso, juzgados uno por uno.'
+  contraejemplo: null
+  va_con:
+  - TDE-D16-cuenta-jugadores
+  - TDE-D44-cinco-ramas
+  cede_ante: []
+  origen:
+  - TDE-D64-rama-del-tramo
+- id: TDE-P4-falsador-observable
+  titulo: El falsador es una condición observable pura
+  regla: El falsador se escribe como una condición observable pura y nunca se condiciona al estado del marcador,
+    porque una cláusula de marcador puede invertirse y apagar la alarma.
+  aplica_cuando: Siempre, en cada bloque.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].falsador
+  verifica: recibo_posible
+  chequeo: 'posible: avisar una cláusula de marcador en el falsador'
+  ejemplo: 'Bien escrito: «si el equipo retrocede antes del minuto 60, el IE está subvalorado».'
+  contraejemplo: 'TDE-005: «si retrocede antes del 60 sin ir ganando»; Melgar retrocedió ganando y la alarma no
+    sonó.'
+  va_con:
+  - TDE-PLA-A-falsador-por-via
+  cede_ante: []
+  origen:
+  - TDE-P4-falsador-observable
+  - TDE-IE-SAL-falsador
+- id: TDE-PLA-A-falsador-por-via
+  titulo: Un falsador por vía
+  regla: El falsador es obligatorio y va uno por vía, uno para el IE y otro para el ISE, porque un falsador único
+    no distingue cuál de los dos índices falló. El de la vía de sobreexposición es obligatorio también con IE bajo.
+  aplica_cuando: Siempre, en cada bloque.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: tde.bloques[].falsador (hoy un solo campo, con las dos vías escritas)
+  verifica: recibo_posible
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-P4-falsador-observable
+  - TDE-D8-dos-vias-siempre
+  cede_ante: []
+  origen:
+  - TDE-PLA-A-falsador-por-via
+  campo_nuevo: tde.bloques[].vias[].falsador
+- id: TDE-PLA-0-dos-bloques
+  titulo: Declaración antes, cierre después
+  regla: La declaración se llena antes del partido y el cierre después, nunca al mismo tiempo, salvo que el caso
+    se marque RETRO.
+  aplica_cuando: Siempre.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: parte (selloEn) y veredicto
+  verifica: recibo
+  chequeo: el parte se sella antes del pitazo y el veredicto se calcula a las 12 horas
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D2-anti-hindsight
+  cede_ante: []
+  origen:
+  - TDE-PLA-0-dos-bloques
+- id: TDE-D31-post-resultado
+  titulo: Si se vio el resultado, el caso es post_resultado
+  regla: Si el resultado aparece durante la investigación, el caso es `post_resultado`, se declara en ese momento
+    y sale de toda métrica. Sus hallazgos de rúbrica sí valen.
+  aplica_cuando: El analista vio el resultado durante la investigación.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: veredicto.poblacion = post_resultado
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D19-poblaciones
+  cede_ante: []
+  origen:
+  - TDE-D31-post-resultado
+- id: TDE-D19-poblaciones
+  titulo: Cada caso declara su selección
+  regla: Cada caso declara su selección (`por_resultado` o `ciega`), y toda métrica de frecuencia se calcula solo
+    sobre los ciegos.
+  aplica_cuando: Cierre de todo caso.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: veredicto.poblacion
+  verifica: dato
+  chequeo: el veredicto exige la población; solo ciega y PRE acreditan
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D31-post-resultado
+  - TDE-D2-anti-hindsight
+  cede_ante: []
+  origen:
+  - TDE-D19-poblaciones
+- id: TDE-D39-retro-traza-pre
+  titulo: Un caso RETRO declara su traza PRE
+  regla: Un caso RETRO declara qué indicadores no habrían sido puntuables antes del partido y con qué valor entraron.
+  aplica_cuando: Análisis retrospectivo, como el modo reventones.
+  disparo: dato
+  dato_disparo: modo de la corrida = reventones / RETRO
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D2-anti-hindsight
+  cede_ante: []
+  origen:
+  - TDE-D39-retro-traza-pre
+- id: TDE-D7-cierre-honesto
+  titulo: Un fallo se registra como fallo
+  regla: Los fallos se registran como fallos y una fila declarada nunca se reescribe; una corrección va aparte,
+    al lado de lo declarado.
+  aplica_cuando: Cierre del caso.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: veredicto (no re-sella el pronostico declarado)
+  verifica: recibo
+  chequeo: el backend no pisa el pronóstico declarado al volver a depositar
+  ejemplo: 'TDE-015: tres cifras (5,5, 5,3 y 5,5) conviven en columnas distintas.'
+  contraejemplo: null
+  va_con:
+  - TDE-D2-anti-hindsight
+  cede_ante: []
+  origen:
+  - TDE-D7-cierre-honesto
+- id: TDE-D9-ise-no-excusa
+  titulo: El ISE no es una excusa retroactiva
+  regla: La sobreexposición se declara antes, igual que el IE. Explicar un gol tardío como sobreexposición después
+    de verlo es hindsight con nombre nuevo.
+  aplica_cuando: Cierre con gol tardío que el ISE no declaraba.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: leccion del veredicto
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D2-anti-hindsight
+  cede_ante: []
+  origen:
+  - TDE-D9-ise-no-excusa
+- id: TDE-D4-posesion-no-control
+  titulo: La posesión no prueba que no hubo echada
+  regla: Tener la pelota en el tercio propio es la forma más engañosa de estar replegado, así que la posesión mayoritaria
+    no descarta la echada.
+  aplica_cuando: Una lectura o un cierre usan la posesión para negar la echada.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas / leccion'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Cajamarca 0-2 Sport Huancayo: 53 % de posesión y echado desde el 13''.'
+  contraejemplo: null
+  va_con:
+  - TDE-D52-posesion-interaccion
+  - TDE-D44b-amenaza-no-pelota
+  cede_ante: []
+  origen:
+  - TDE-D4-posesion-no-control
+  - TDE-DET-trampa-posesion
+- id: TDE-D52-posesion-interaccion
+  titulo: La posesión es del cruce, no del equipo
+  regla: El perfil de posesión que se usa para F4, C1 o el régimen se declara condicional al marcador, o no se declara.
+  aplica_cuando: La lectura usa la posesión (F4, C1 o régimen).
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-045: se importó un 77 % de balón cedido y el equipo terminó con más pases que el visitante.'
+  contraejemplo: null
+  va_con:
+  - TDE-D4-posesion-no-control
+  - TDE-D18-sob1-necesidad
+  - TDE-D44b-amenaza-no-pelota
+  cede_ante: []
+  origen:
+  - TDE-D52-posesion-interaccion
+- id: TDE-D3-echada-no-es-derrota
+  titulo: 'Roto no es echado: el corte es el tercer gol'
+  regla: Un equipo goleado con las líneas partidas no está replegado, está roto. La app corta el análisis de echada
+    con el tercer gol recibido (`roto`) y el cierre dice en qué minuto; con el segundo gol y el partido abierto,
+    el cierre puede decirlo en prosa, pero la clase no cambia.
+  aplica_cuando: 'Cierre: el foco recibe el tercer gol, o recibe el segundo y el partido se abre.'
+  disparo: dato
+  dato_disparo: goles y minutos del partido (eventos)
+  se_escribe_en: veredicto objetivo.tde (clase `roto`, minuto)
+  verifica: dato
+  chequeo: '`veredicto.py` marca `roto` con `recibidos >= 3` antes de la ventana (no cobrable); el texto anterior
+    cortaba en el segundo gol (decisión 14)'
+  ejemplo: 'TDE-026: Botafogo recibió cuatro en Cusco antes del 36 y el tramo final no se leyó como echada.'
+  contraejemplo: null
+  va_con:
+  - TDE-D24-rama-abandonada
+  - TDE-D29-gol-del-partido
+  cede_ante: []
+  origen:
+  - TDE-D3-echada-no-es-derrota
+  - TDE-TIP-NOECHADA-roto
+- id: TDE-D17-acierto-no-testeado
+  titulo: Un acierto que no se puso a prueba no cuenta
+  regla: Si el partido nunca presentó el escenario que la fila describía, el acierto se anota como no testeado y
+    se excluye del acierto de banda.
+  aplica_cuando: 'Cierre: el escenario declarado no se dio.'
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: veredicto (acierto_no_testeado) / cobrable=false
+  verifica: dato
+  chequeo: el veredicto marca `cobrable = false` con roja previa o con el partido roto o resuelto
+  ejemplo: El que iba a administrar se puso 1-0 al 7 y jugó con uno más.
+  contraejemplo: null
+  va_con:
+  - TDE-D24-rama-abandonada
+  cede_ante: []
+  origen:
+  - TDE-D17-acierto-no-testeado
+- id: TDE-D61-salidas-rama
+  titulo: La rama que persigue se cierra por su salida
+  regla: 'El cierre de una rama que persigue separa cuatro salidas: concedió, concedió por otra vía, no concedió
+    porque el rival administró o no hubo más goles, y marcó él. Solo «concedió» y la ausencia de régimen cuentan
+    contra la rama, y la otra vía no cuenta ni a favor ni en contra.'
+  aplica_cuando: Cierre de `siRecibePrimero`, o de `siIguala` o `siLeEmpatan` cuando vuelven a empujar.
+  disparo: dato
+  dato_disparo: goles y minutos del partido
+  se_escribe_en: veredicto objetivo.tde.salida
+  verifica: dato
+  chequeo: el veredicto calcula `salida` (concedio, marco, sinMasGoles, otra_via, otro_regimen)
+  ejemplo: 'Emelec respondió con dos goles en siete minutos: marcó él.'
+  contraejemplo: 'Antwerp–Charleroi: un penal nacido en el medio y un córner son otra vía.'
+  va_con:
+  - TDE-D61-cobro-por-salida
+  - TDE-D61-via-del-gol
+  - TDE-D14-interaccion-sin-coeficiente
+  cede_ante: []
+  origen:
+  - TDE-D61-salidas-rama
+  - TDE-D44e-cierre-sirecibe
+- id: TDE-D61-cobro-por-salida
+  titulo: La rama se cobra por su salida, no por la +15
+  regla: La rama SOB del que persigue es un régimen que va desde el gol hasta el empate o el final, y la +15 solo
+    dice si la vía se pagó rápido. Vale igual para `siIguala` y `siLeEmpatan` cuando vuelven a empujar.
+  aplica_cuando: Cierre de una rama que persigue.
+  disparo: dato
+  dato_disparo: goles y minutos
+  se_escribe_en: veredicto objetivo.tde.salida
+  verifica: dato
+  chequeo: null
+  ejemplo: Manta–Cuenca concedió a los 33 minutos del gol, y la rama se cobró igual.
+  contraejemplo: null
+  va_con:
+  - TDE-D44c-ventana-relativa
+  cede_ante: []
+  origen:
+  - TDE-D61-cobro-por-salida
+- id: TDE-D61-via-del-gol
+  titulo: Cada gol concedido declara su vía
+  regla: 'En el cierre, cada gol concedido dentro de una rama o de la ventana declara su vía, con fuente: exposición,
+    pelota parada, error individual, penal o autogol. La pelota parada y el error individual llevan la salida a
+    otra vía y no se cobran como acierto ni como error del tipo; sin fuente, el gol queda en la vía escrita, y la
+    pelota parada que era la vía escrita cuenta a favor.'
+  aplica_cuando: Cierre con un gol concedido dentro de una rama o de la ventana.
+  disparo: dato
+  dato_disparo: tipo de gol de la API (solo Penalty / Own Goal)
+  se_escribe_en: lección del lado en el veredicto, con la fuente
+  verifica: dato
+  chequeo: el veredicto marca `otra_via` solo con penal o autogol (`_otra_via`); pelota parada y error individual,
+    pendientes
+  ejemplo: 'Coritiba–Grêmio: la pelota parada era la vía escrita y contó a favor.'
+  contraejemplo: 'Troyes–Le Mans: córner, volea y rebote quedó como «concedió».'
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-D61-via-del-gol
+  - TDE-D24-via-del-gol-ventana
+  campo_nuevo: vía por gol en el veredicto ({minuto, via, fuente})
+- id: TDE-D46-fallo-de-objeto
+  titulo: Varios goles por el mismo mecanismo son fallo de objeto
+  regla: Si el cierre muestra concesión múltiple por el mismo mecanismo, se anota como fallo de objeto y no se corrige
+    la tasa hacia arriba. Queda como candidato de magnitud, con revisión a los tres casos.
+  aplica_cuando: Cierre con dos o más goles por el mismo mecanismo.
+  disparo: dato
+  dato_disparo: goles del partido por tramo
+  se_escribe_en: leccion del veredicto
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-044: tres goles en veintitrés minutos.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-D46-fallo-de-objeto
+- id: TDE-D57-hueco-que-decide
+  titulo: Un hueco nombrado que decide el partido se anota
+  regla: Si un mecanismo nombrado antes del partido, sin casillero en la rúbrica, decide el partido, el cierre anota
+    el candidato con su condición de activación y su umbral de revisión en el mismo turno, sin aplicarlo.
+  aplica_cuando: 'Cierre: el gol decisivo vino de un mecanismo nombrado y sin casillero.'
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: leccion del veredicto
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-047: la mala salida del arquero se había nombrado dos veces antes.'
+  contraejemplo: null
+  va_con:
+  - TDE-IE-C-arquero-nuevo
+  cede_ante: []
+  origen:
+  - TDE-D57-hueco-que-decide
+- id: TDE-DET-firma-bloque
+  titulo: La firma del bloque sostenido
+  regla: 'Para descartar la echada tienen que darse juntas tres señales: cero remates concedidos desde el borde
+    del área entre el 60 y el 90, remates rivales de media distancia y sin rebote, y el rival con la pelota sin
+    más córners en la última media hora. Si el IE declarado era alto y aparece la firma completa, el pronóstico
+    falló aunque el resultado sea el esperado.'
+  aplica_cuando: Cierre de un equipo con IE alto.
+  disparo: parte
+  dato_disparo: null
+  se_escribe_en: 'prosa: tde.bloques[].notas (hasta que exista el campo)'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'TDE-011: 67 minutos administrando un 1-0 sin remates desde el borde.'
+  contraejemplo: 'TDE-015: una de tres señales, con nivel B, así que la firma no se declara completa.'
+  va_con:
+  - TDE-PLA-B-cierre
+  cede_ante: []
+  origen:
+  - TDE-DET-firma-bloque
+  campo_nuevo: cierre `firma_bloque_sostenido` (si, no o parcial)
+- id: TDE-PLA-B-cierre
+  titulo: Lo que dice el cierre de un caso
+  regla: El cierre dice si el equipo se echó o se expuso, el minuto y el tipo reales, si se partió, si el gol cayó
+    en la echada o en la sobreexposición, el minuto del gol, el resultado, el nivel de dato y los proxies usados,
+    y la evaluación de banda, ventana, tipo y fractura. Lo que el veredicto ya calcula no se reescribe, y la lección
+    dice qué entra al ajuste.
+  aplica_cuando: Cierre del partido.
+  disparo: dato
+  dato_disparo: partido terminado
+  se_escribe_en: 'veredicto: objetivo.tde (ramaJugada, minuto, salida, golEnVentana, anadido…)'
+  verifica: dato
+  chequeo: el veredicto calcula `golEnVentana`, `ramaJugada`, `salida` y `anadido`
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - TDE-D23-anadido
+  - TDE-DET-firma-bloque
+  - TDE-PLA-B-leccion
+  cede_ante: []
+  origen:
+  - TDE-PLA-B-cierre
+  campo_nuevo: '`se_echo`, `se_partio` y `firma_bloque_sostenido` en el veredicto del TDE'
+- id: TDE-CAL-umbrales-revision
+  titulo: Cuándo se revisan los pesos
+  regla: Con cuatro positivos se hace una lectura cualitativa sin tocar pesos. Con ocho declarados y cinco echadas
+    ciegas o más, se hace la primera revisión de pesos por el método manual; con diez o más, Brier y error de ventana,
+    y con veinticinco o más, la regresión logística sobre los cuatro bloques. Lo que cuenta son los positivos, no
+    las declaraciones.
+  aplica_cuando: 'Mantenimiento del skill: revisión de pesos.'
+  disparo: dato
+  dato_disparo: N de declarados y de positivos
+  se_escribe_en: HISTORIAL.md del skill (no va al parte)
+  verifica: dato
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - TDE-CAL-umbrales-revision

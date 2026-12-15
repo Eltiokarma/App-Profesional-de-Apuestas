@@ -142,6 +142,20 @@ def main():
             check(f"{skill}: es un skill conocido", False, list(SKILLS))
             continue
         revisar(skill)
+    if not sys.argv[1:]:
+        dueno = {}
+        repetidos = []
+        for skill in SKILLS:
+            p = os.path.join(RAIZ, ".claude", "skills", skill, "reglas.yaml")
+            if not os.path.exists(p):
+                continue
+            d = yaml.safe_load(open(p, encoding="utf-8")) or {}
+            for x in (d.get("principios") or []) + (d.get("fichas") or []):
+                if x.get("id") in dueno:
+                    repetidos.append((x.get("id"), dueno[x.get("id")], skill))
+                dueno[x.get("id")] = skill
+        check("un id no se repite entre skills (la lección cita un id y tiene un solo dueño)",
+              not repetidos, repetidos[:10])
     print("\nTODO OK" if not fallos else f"\n{fallos} FALLAS")
     sys.exit(1 if fallos else 0)
 

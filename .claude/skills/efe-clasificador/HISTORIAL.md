@@ -149,3 +149,5 @@ que quedar también como pendiente en `docs/DEUDA.md`, con la medición que la c
   reemplaza por una rúbrica generada desde estas fichas; solo se borra si nadie lo lee (26).
 - Etapa 3: los campos nuevos que piden las fichas con `campo_nuevo`, los extremos de la caja,
   el segundo porcentaje de E-CUARENTENA y los cálculos marcados en `calculos.md` (25).
+
+`ENC-V-empate-tecnico` vive en veredicto-sad: juzga la lección, no la formación, y un id no se repite entre skills.
