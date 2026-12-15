@@ -146,7 +146,19 @@ _nucleos = sorted(os.path.relpath(os.path.join(d, f), RAIZ)
                   and os.path.basename(os.path.dirname(os.path.join(d, f))) in (
                       "teorema-del-echado", "diagnostico-tactico", "efe-clasificador", "efe-dashboard",
                       "sad-analysis", "references"))
-for rel in (*_corrida_md, os.path.join("docs", "COWORK.md"), *_nucleos):
+# …y los skills que la corrida CARGA desde DEUDA 51 (15/12/2026, prevención del
+# mantenimiento del mediodía): viven en `.claude/skills/<skill>/` (SKILL.md y
+# calculos.md; veredicto-sad SOLO ahí) y la guardia leía nada más docs/skills,
+# así que una ruta inventada o denegada al token en el skill que de verdad se
+# carga no tumbaba nada. El HISTORIAL tampoco acá (cita rutas de su época).
+_skills_repo = sorted(os.path.relpath(os.path.join(d, f), RAIZ)
+                      for d, _, fs in os.walk(os.path.join(RAIZ, ".claude", "skills"))
+                      for f in fs if f.endswith(".md") and f != "HISTORIAL.md"
+                      and os.path.basename(d) != "corrida-sad"
+                      and os.path.basename(os.path.dirname(d)) != "corrida-sad")
+check("skills del repo: la guardia de rutas lee los que la corrida carga (veredicto-sad incluido)",
+      any(r.endswith(os.path.join("veredicto-sad", "SKILL.md")) for r in _skills_repo), _skills_repo)
+for rel in (*_corrida_md, os.path.join("docs", "COWORK.md"), *_nucleos, *_skills_repo):
     t = leer(rel)
     t = re.sub(r"\$(B|SAD_API_BASE)/", " /", t)
     # `antecedentes/` también: el encargo pedía «GET antecedentes/{id}», que no
