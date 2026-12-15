@@ -1281,8 +1281,9 @@ def alertas_sancion(parte: dict, fx, nombres: dict, sanc: dict | None = None) ->
                 "codigo": "SANCION-SIN-DECLARAR", "equipo": lado, "tipo": "dato",
                 "detalle": f"La base dice que en {nombres.get(lado, lado)} no juegan "
                            + "; ".join(f"{x['nombre']} ({x['detalle']})" for x in sin)
-                           + ", y el parte no los tiene en `fuera`. Van de baja con motivo «sanción» (su rol "
-                             "pesa en el IP) o la nota dice por qué juegan, con la fuente. Lista en "
+                           + ", y el parte no los tiene en `fuera`. Van en `fuera` con motivo «sanción» (su rol "
+                             "pesa en el IP): la roja de baja, el ciclo de amarillas en duda con su rama "
+                             "(EFE-F1-amarillas); o la nota dice por qué juegan, con la fuente. Lista en "
                              "GET /analisis/cowork/f1/{id} → `sancionados`.",
                 "sancionados": [{k: x.get(k) for k in ("jugadorId", "nombre", "tipo", "fecha")} for x in sin],
             })

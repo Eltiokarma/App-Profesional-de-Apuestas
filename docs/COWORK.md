@@ -84,10 +84,10 @@ Dos matices que se ganan al mandar estructura en vez de prosa:
   pantalla lo pinta con el mismo componente que el resto de la app. Si Cowork
   manda un evento de tipo `resultado`, se descarta: el marcador es de la
   ingesta, no de una página web.
-- El **TDE** trae sus índices como números. Los niveles (verde/ámbar/rojo) los
-  manda el skill, no el backend: la escala del IE es suya, y ponerle umbrales
-  aquí sería duplicar una tabla que vive en otro lado y desalinearla con el
-  tiempo. Sin nivel, la pantalla pinta el número en neutro.
+- El **TDE** trae sus índices como números y no lleva color: `ieNivel` e
+  `iseNivel` van vacíos (TDE-P5-salida-inline, TDE-D20-sin-probabilidad). La
+  banda ordinal (bajo, medio-bajo, medio-alto, alto) la calcula la app. Sin
+  nivel, la pantalla pinta el número en neutro.
 
 ## El ciclo, de noche a mediodía
 
@@ -113,7 +113,7 @@ lista de once nombres y recalcula el impacto con las fórmulas del protocolo.
 ### Por qué el bloque F llega congelado
 
 Ninguna fuente publica el XI confirmado la noche anterior, y el protocolo lo
-prohíbe explícitamente (Disciplina 35: **el bloque F no se puntúa sin XI
+prohíbe explícitamente (EFE-F-sin-xi: **el bloque F no se puntúa sin XI
 confirmado**). Así que el parte llega con:
 
 - la **tabla F1** completa (14-16 jugadores con zona, rol y apps) — que es lo
@@ -496,8 +496,8 @@ dos son dato de primera clase:
 
 ```json
 "tde": {"bloques": [
-  {"equipo": "a", "ieNivel": "verde", "ventana": "60-75'", "indicadores": {...}},
-  {"equipo": "b", "ieNivel": "rojo", "ventana": "75-90'", "indicadores": {...}}
+  {"equipo": "a", "ventana": "60-75'", "indicadores": {...}},
+  {"equipo": "b", "ventana": "75-90'", "indicadores": {...}}
 ]}
 ```
 
@@ -516,7 +516,8 @@ la llave que contradice al `equipo` de adentro.
 
 **El índice es un número y el nivel es una etiqueta, en dos campos.** `ie` y
 `ise` llevan el valor —no hay ningún `ieValor`: ese campo es `ie`— y
-`ieNivel`/`iseNivel` la banda `verde`/`ambar`/`rojo` que decide el skill. El
+`ieNivel`/`iseNivel` van vacíos, porque el TDE no lleva color
+(TDE-P5-salida-inline); el contrato todavía acepta `verde`/`ambar`/`rojo`. El
 pipeline mandó el índice numérico en `ieNivel` durante diez partes (1550133,
 1557408, 1549491…) y el backend lo tiraba guardando `""` **sin un rechazo**:
 nueve partes sin nivel que nadie vio hasta el décimo. Ahora un número en
@@ -947,12 +948,19 @@ Escribís vos (es juicio, no se puede calcular):
   GK-FALLA-ACTIVA, FACTOR-X, COLAPSO EN CASCADA…).
   COLAPSO EN CASCADA describe el riesgo de perder una ventaja y NO predice
   goleada ni orienta hándicap o más/menos goles; G-SORPRESA amplía el rango
-  y no mueve el 1X2; GK-FALLA-ACTIVA (arquero titular con ≥ 2 errores que
-  terminaron en gol en sus últimos 5) es declarativa, sin peso, y baja al DTP
-  como vía del rival.
-  · EJE-DEBUTANTE entra al clasificador. Se activa con ≥ 2 titulares de la
-    misma línea con ≤ 1 partido juntos como titulares, leídos del grid del
-    once. Amplía el rango y baja al DTP como vía del rival.
+  y no mueve el 1X2; GK-FALLA-ACTIVA (arquero titular con ≥ 2 errores con gol
+  en sus últimos 5, documentados en crónica) es declarativa y sin peso
+  (EFE-AL-GK-FALLA-ACTIVA). En el DTP, el arquero entra en las vías de gol del
+  rival con ≥ 2 intervenciones fallidas con gol en el torneo en curso
+  (DTP-M2-viasGol-arquero).
+  · EJE-DEBUTANTE entra al clasificador (EFE-AL-EJE-DEBUTANTE). Se activa con
+    ≥ 2 titulares de la misma línea que compartieron como mucho un partido
+    como titulares en la competición, leídos del grid del once. Es declarativa
+    y sin peso: amplía el rango y el volumen concedido y baja al DTP como línea
+    a vigilar; la vía de gol la fija el DTP con un hecho del partido. Sin once
+    oficial va condicional sobre la línea, no sobre una pareja
+    (EFE-AL-EJE-condicional), y anuncia volumen concedido, no el carril ni la
+    jugada del gol (EFE-AL-EJE-anuncia).
   · F3 por zona: una zona > 40 % activa F3 aunque el IP no pase de 7, y la
     alerta nombra la zona.
   · Cada ausencia de una zona en ámbar o rojo dice si su recambio es «de
@@ -978,8 +986,10 @@ Escribís vos (es juicio, no se puede calcular):
   · Abrí en la caja de sensibilidad la rama «once alternativo» (quién
     rotaría) y escribí el porcentaje del EFE como «condicionado al once
     oficial».
-  · Con el once oficial y ≥ 3 titulares fijos rotados, B y F se recomputan
-    antes de cargar.
+  · Con el once oficial, B y F se recomputan SIEMPRE antes de cargar, y la
+    nota B dice «recomputado con el once» (EFE-F1-recomputo). Los 3 titulares
+    fijos que no arrancan son solo el corte desde el que la app lo exige
+    (EFE-RECOMPUTO-PENDIENTE).
 - LA BRECHA DE PORCENTAJE ENTRE LOS DOS EQUIPOS solo se lee si son de la
   misma base (sin ESCALA-LIGAS) y sin R-KT.2 ni T.54 en un lado. Si no, es
   «empate técnico de formación». El EFE dice cuánto creerle a la K, no quién
@@ -1026,8 +1036,8 @@ Escribís vos (es juicio, no se puede calcular):
     · riesgo MUY ALTO o ALTO con confianza media o alta → NO recomiendes que
       la racha siga. Si tu 1X2 iba por ahí, decilo en la lectura y bajá el
       peso de esa fuente.
-    · riesgo BAJO no autoriza nada: es «sin señal de reventón», no «va a
-      seguir». Seis de cada diez burbujas revientan igual.
+    · riesgo BAJO se escribe «la racha suele seguir», no «sin señal de
+      reventón» ni «seguro»: revienta una de cada tres (SAD-1.7h-riesgo-bajo).
     · la K alta NO es alarma (viene marcada «informativo, la K no puntúa»):
       lo que revienta es el rival que viene frente al nivel con el que ese
       equipo suele caer. Leé el `tramo` del rival.
@@ -1060,10 +1070,14 @@ Escribís vos (es juicio, no se puede calcular):
       vos en `alertas` (ni «CERCA_DEL_EXTREMO» ni con otro nombre): sale
       duplicada. Va en `lecturaSad.reventon` y en el falsador.
       CON K-EXTREMO O K-CERCA-EXTREMO (la total o la de la condición), LA
-      ESPINA NO DICE QUE LA RACHA SIGUE: va «cero» o al corte, o el `porque`
-      nombra el extremo (récord, franja alta) y el hecho del partido que la
-      sostiene —así el recibo no la cobra—. Si no, el backend pone
-      ESPINA-SIGUE-EN-EXTREMO y el recibo lo avisa.
+      ESPINA DICE QUE LA RACHA SIGUE SOLO CON UN HECHO DE ESTE PARTIDO nombrado
+      en el `porque` junto al extremo (récord, franja alta): nivel a favor o
+      baja rival confirmada (SAD-1.6g-extremo-sigue-hecho); así el recibo no la
+      cobra. Sin ese hecho NO va a cero por prudencia: va con la tarjeta si lee
+      el corte; si la tarjeta también dice «sigue», al otro signo con riesgo
+      alto o muy alto, salvo un hecho de la lista de cero
+      (SAD-1.6g-extremo-sin-hecho). Si la espina dice «sigue» sin el hecho, el
+      backend pone ESPINA-SIGUE-EN-EXTREMO y el recibo lo avisa.
     · LA VENTAJA SOBRE EL MERCADO LA CALCULA LA APP (`vsMercado` del GET): no la escribas ni la estimes. Quedarte en el número del
       mercado (6-B del sad v4.1) es el mejor pronóstico, no una apuesta con
       valor: no lo presentes como «valor» en el ensayo. Y el «valor en el papel» que la app
@@ -1174,7 +1188,7 @@ Escribís vos (es juicio, no se puede calcular):
   suma o resta.
   Escribí UNA línea por equipo en `lecturaSad.reventon`, por ejemplo:
   «A: muy alto (8), rival mucho más fuerte que su zona de reventón → no
-  seguir la racha de A; B: bajo, sin señal». NO copies los números al
+  seguir la racha de A; B: bajo, la racha suele seguir». NO copies los números al
   parte: el backend los recalcula al leer y los muestra al lado de tu línea.
 - La LECTURA SAD, que es lo que se lee primero cuando ya se vieron los números:
   módulo operativo, 1X2, contexto emocional, dato estructural y la paradoja del
@@ -1204,11 +1218,10 @@ Escribís vos (es juicio, no se puede calcular):
   (F1-F4, C1-C3, P1a-P4, S1-S3 y SOB1-SOB3): el IE y el ISE los calcula el
   backend con sus compuertas, y un `ie` suelto se guarda solo como lo que
   llegó. La escala es 0-10 (bandas 3 / 5 / 7), NUNCA 0-100. No mandes
-  P(echada) ni riesgo compuesto: están suspendidas. Los niveles
-  verde/ámbar/rojo sí los ponés vos: el backend no le inventa umbrales a tu
-  escala. DOS CAMPOS, NO UNO: en `ie`/`ise` va el NÚMERO y en
-  `ieNivel`/`iseNivel` va la ETIQUETA ("verde" | "ambar" | "rojo"). El número en `ieNivel`
-  vuelve en `rechazos` (y el número se rescata en `ie`). `disciplina43` solo
+  P(echada) ni riesgo compuesto: están suspendidas. Tampoco hay color:
+  `ieNivel`/`iseNivel` van vacíos y la banda ordinal la calcula la app
+  (TDE-P5-salida-inline, TDE-D20-sin-probabilidad). El NÚMERO va en `ie`/`ise`;
+  un número en `ieNivel` vuelve en `rechazos` (y se rescata en `ie`). `disciplina43` solo
   va en true si mandás las dos vías (o los indicadores): sin eso se rechaza.
 - **El marcador y el falsador parten de los GOLES ACOTADOS** (REVENTON §17): `golesAcotados` de `GET /equipos/{id}/burbujas?proximo={id}`
   (cuánto mete y cuánto recibe cada equipo, en un intervalo de dos goles con su
@@ -1399,10 +1412,11 @@ negritas, citas y tablas se pintan bien en la app.
       fuente; si falta, DTP-PENAL-SIN-EJECUTOR); `casoBloque` con `sede` y
       `competicion`, y un caso de la otra sede no responde la 6
       (P6-OTRA-SEDE). Detalle en el skill.
-    · El CHECKLIST es el del skill v1.2: respondé las SEIS preguntas del
-      bloque RIVAL (meses con el modelo · minutos de la línea · centrales de
-      oficio · banco de recambio · repliegue como plan · ¿sostuvo un
-      resultado estando empatado o abajo contra un rival obligado?). NO
+    · El CHECKLIST es el del skill (DTP-CHK-tabla): respondé las SEIS
+      preguntas del bloque RIVAL (meses con el modelo · minutos de la línea ·
+      centrales de oficio · banco de recambio · repliegue como plan · ¿sostuvo
+      alguna vez una ventaja o un empate contra un rival obligado a atacar, en
+      sede y competición comparables?). NO
       escribas la clase ni los minutos de vida útil: el backend los calcula
       (improvisado 55-65' · estructural 80-90' · `estructural no probado` si
       la 6 es no o no nombrás el partido en `casoP6` · ambiguo si no hay 3 de
@@ -1445,13 +1459,23 @@ negritas, citas y tablas se pintan bien en la app.
         · `parteTardio` (el parte se depositó por primera vez después del
         pitazo: falla de la corrida de partes).
         El XI de referencia va como LISTA de nombres, nunca como frase.
-      - VÍAS DE GOL, cuatro líneas obligatorias en `viasGol`: lo aéreo por
-        centro Y por pelota parada; el duelo aéreo con todos los que atacan
-        el área (centrales incluidos); el banco del que persigue; el
-        ejecutor de penales del rival.
+      - VÍAS DE GOL: `viasGol` recorre los ONCE renglones de la lista de
+        salida del skill (DTP-M2-viasGol-renglon1 a -renglon10-lista; el 11
+        sale de DTP-M1-via-expulsion): 1 lo aéreo, por centro y por pelota
+        parada · 2 la pelota parada por zona y origen, con materia del cruce ·
+        3 la transición de los dos, también la del favorito · 4 el error en la
+        salida bajo presión · 5 el balón largo a la espalda · 6 lado débil y
+        segunda línea · 7 la media distancia con todos sus rematadores · 8 la
+        pelota sucia del área · 9 el banco ofensivo, de los dos lados y en
+        todas las ramas · 10 el ejecutor de penales, de la base y en las dos
+        direcciones · 11 la vía de expulsión. Junto a ellos,
+        DTP-M2-viasGol-arquero.
       - PREGUNTA 6: el caso es una ventaja o un empate sostenido contra un
-        obligado en sede y competición comparables (un 0-0 sin ventaja prueba
-        menos); sostener con uno menos cuenta. ANTES de responderla, leé
+        obligado a atacar en sede y competición comparables (DTP-CHK-tabla,
+        DTP-CHK-p6-sede); un 0-0 cuenta solo si el empate le servía al que
+        defendía, si no es `cero_cero`, caso parcial (DTP-CHK-p6-tipo);
+        sostener con uno menos cuenta, con uno más no prueba
+        (DTP-CHK-p6-numerica). ANTES de responderla, leé
         `casosBloque` del RIVAL en `GET /analisis/cowork/dtp/{id}`: son los
         casos que dejaron los cierres sobre ese bloque. La pregunta 4 se
         responde con los cambios reales del DT, no con el conteo de bajas.
@@ -1511,8 +1535,11 @@ ligas que API-Football cubre, el once llega solo por la ingesta y lo cierra el
 barrido del punto 8; en las que no (Primera B de Colombia, Primera de Uruguay)
 el pantallazo es el procedimiento.
 
-- Regla dura (Disciplina 35): el bloque F no se puntúa sin XI confirmado.
-  No lo rellenes con el plantel. No lo estimes.
+- Regla dura del EFE (EFE-F-sin-xi): el bloque F no se puntúa sin XI
+  confirmado. No lo rellenes con el plantel. No lo estimes. En el TDE, en
+  cambio, el once probable es nivel de dato C: F1 no queda «sin dato», se
+  declara la confirmación pendiente y se recalcula al rehacer
+  (TDE-D55-once-probable-nivel-c, que derogó la disciplina 35).
 - Vos preparás la tabla F1 (14-16 jugadores con zona, rol y apps, desde
   `GET /analisis/cowork/f1/{id}`) y las bajas públicas. Eso es todo lo que
   tiene que existir esta noche.
@@ -1522,7 +1549,8 @@ el pantallazo es el procedimiento.
   si está a medias y el veredicto dice qué rama jugó el partido.
   Cada rama lleva su `ventana`
   RELATIVA al gol que la abre («desde el gol +15»); se agrega `siLeEmpatan`
-  (si al que marcó primero le empatan antes del 75: qué vía reabre) y
+  (si al que marcó primero le empatan, en cualquier minuto: qué vía reabre y
+  desde qué minuto, TDE-D44a-empate-posterior) y
   `siExpulsion` (roja ganando o empatando → ECHADA-NUM e ISE anulado;
   perdiendo → ISE agravado). Cada rama
   que pasa a sobreexposición (`siRecibePrimero`, `siLeEmpatan` empujando,
@@ -1546,7 +1574,8 @@ el pantallazo es el procedimiento.
   (concede otro antes de igualar) · `rescata` (iguala o vuelve adelante) ·
   `abierto`. **Desde la v0.1.25 el defecto es `abierto` con
   cualquier ISE de rama**, y `se_rompe` o `rescata` piden `porqueDesenlace`
-  con el hecho de ESTE partido; los partes de la v0.1.24 se cobran con su
+  con el hecho de ESTE partido (TDE-D65-hecho-del-partido); «el rival sigue
+  atacando» no es hecho para `rescata` (TDE-D65-rival-sigue-atacando); los partes de la v0.1.24 se cobran con su
   regla. El
   recibo lo pide en `faltan` y el veredicto lo mide por tramo. Y la ventaja se
   lee por el MINUTO del gol, no por el IE (disciplina 66): con gol hasta el 30'
@@ -1628,7 +1657,6 @@ once por su endpoint (punto 8), citando dónde lo encontraste en `fuente`.
                        "P1a": 0.5, "P1b": 1, "P1c": 0, "P2": 0.5, "P3": 0.5, "P4": 0,
                        "S1": 0.5, "S2": 0, "S3": 0.5,
                        "SOB1": 0, "SOB2": 0.5, "SOB3": 0},
-       "ieNivel": "ambar", "iseNivel": "verde",
        "tipologia": "repliegue por agotamiento", "ventana": "75-90'",
        "disciplina43": false,
        "vias": [{"nombre": "ECHADA", "indice": 5.8, "ventana": "75-90'",
@@ -1643,13 +1671,12 @@ once por su endpoint (punto 8), citando dónde lo encontraste en `fuente`.
          "siLeEmpatan": {"sob1": 0.5, "sob2": 0.5, "desenlace": "abierto",
                          "nota": "si le empatan reabre la SOB desde ese minuto"},
          "siIguala": {"sob1": 1, "sob2": 0.5, "desenlace": "rescata",
-                      "porqueDesenlace": "banco ofensivo documentado (dos delanteros de cambio)",
+                      "porqueDesenlace": "banco ofensivo documentado (dos delanteros de cambio), si recibe antes del 75 con cambios por hacer",
                       "nota": "si iba abajo y empata, sigue empujando"},
          "siExpulsion": {"propia": {"nota": "roja ganando → ECHADA-NUM, ISE anulado; perdiendo → ISE agravado"},
                          "rival": {"nota": "con uno más empuja: ventana desde la roja +15"}}}},
       {"equipo": "a",
        "indicadores": {"…los mismos 19 indicadores, puntuados para ESTE equipo…": 0},
-       "ieNivel": "verde", "iseNivel": "ambar",
        "tipologia": "sobreexposición por urgencia", "ventana": "60-75'",
        "vias": [{"nombre": "SOBREEXPOSICION", "indice": 4.7, "ventana": "60-75'",
                  "detalle": "adelanta los dos laterales con el marcador abierto"}],
@@ -1717,7 +1744,8 @@ LEÉ EL RECIBO que devuelve el POST:
 - `rechazos` con contenido = eso NO entró. Cada uno dice dónde estaba, por qué
   y qué se esperaba. Corrígelo y re-depositá completo. Los tres que más
   salieron: `tde.bloques[i].ieNivel`
-  (mandaste el número donde va la etiqueta), `equipos.{a,b}.dt` (el DT llegó
+  (mandaste el número en `ieNivel`: el número va en `ie` y el nivel,
+  vacío), `equipos.{a,b}.dt` (el DT llegó
   sin `desde` ni `meses`: la antigüedad quedó en null) y
   `equipos.{a,b}.dt.nombre` (una oración donde va un nombre).
 - `perdido`/`aviso` con contenido = este depósito dejó el parte con MENOS de lo
