@@ -40,6 +40,7 @@ from backend.analisis import desconfianza as _desconfianza
 from backend.analisis import bloque_f, db as efedb, veredicto as vered
 from backend.analisis import coherencia as _coherencia
 from backend.analisis import modo_fallo as _modo_fallo
+from backend.analisis import leccion_id as _leccion_id
 from backend.analisis import dtp_cowork as _dtp
 from backend.analisis import f1_base as _f1_base
 from backend.nombres import canonizar, normalizar
@@ -429,7 +430,7 @@ _CLAVES_VEREDICTO = {"seleccion", "modoEvaluacion", "mancha", "falsadorCumplido"
 # corregir una lección— rechazaba media docena de claves propias, y una de
 # ellas (`falsador`) además degradaba un `cumplido: false` guardado a `null`.
 _ECO_VEREDICTO = {"acredita", "falsador", "rechazos", "cerradoEn", "objetivo",
-                  "actualizadoEn", "sinPronosticoPrevio", "modoFallo"}
+                  "actualizadoEn", "sinPronosticoPrevio", "modoFallo", "avisos", "fichasDisparadas"}
 
 
 FUENTE_FICHA = "ficha de API-Football"   # procedencia del once que trae la ingesta
@@ -6471,7 +6472,8 @@ def resolver_desde_ficha(fixture_id: int) -> dict:
 OTRAS_LECCIONES_MAX = 6
 
 
-def _otras_lecciones(v, rechazos: list, donde: str) -> list[dict]:
+def _otras_lecciones(v, rechazos: list, donde: str, avisos: list | None = None,
+                     disparo: set | None = None) -> list[dict]:
     """Las lecciones de un lado después de la primera.
 
     UNA AUTOPSIA ENSEÑA MÁS DE UNA COSA. Cusco–Cristal (11/10/2026) tocó la
@@ -6493,6 +6495,9 @@ def _otras_lecciones(v, rechazos: list, donde: str) -> list[dict]:
             continue
         fuera.append({"skill": _txt(x.get("skill")), "reglaTocada": _txt(x.get("reglaTocada")),
                       "leccion": _txt(x.get("leccion")), "queP": _txt(x.get("queP"))})
+        # el id de la ficha y la clase (DEUDA 51, backend/analisis/leccion_id.py)
+        _leccion_id.validar(x, fuera[-1], rechazos, avisos if avisos is not None else [],
+                            f"{donde}[{i}]", disparo)
     if len(fuera) > OTRAS_LECCIONES_MAX:
         rechazos.append({"donde": donde, "porque": f"llegaron {len(fuera)}: se guardan las primeras "
                                                    f"{OTRAS_LECCIONES_MAX}",
@@ -6501,7 +6506,8 @@ def _otras_lecciones(v, rechazos: list, donde: str) -> list[dict]:
     return fuera
 
 
-def _lado_veredicto(x, rechazos: list | None = None, donde: str = "porLado") -> dict | None:
+def _lado_veredicto(x, rechazos: list | None = None, donde: str = "porLado",
+                    avisos: list | None = None, disparo: set | None = None) -> dict | None:
     if not isinstance(x, dict):
         return None
     v = _txt(x.get("veredicto")).lower()
@@ -6509,8 +6515,10 @@ def _lado_veredicto(x, rechazos: list | None = None, donde: str = "porLado") -> 
         return None
     out = {"veredicto": v, "queP": _txt(x.get("queP")), "leccion": _txt(x.get("leccion")),
            "skill": _txt(x.get("skill")), "reglaTocada": _txt(x.get("reglaTocada"))}
+    _leccion_id.validar(x, out, rechazos if rechazos is not None else [],
+                        avisos if avisos is not None else [], donde, disparo)
     otras = _otras_lecciones(x.get("otrasLecciones"), rechazos if rechazos is not None else [],
-                             f"{donde}.otrasLecciones")
+                             f"{donde}.otrasLecciones", avisos, disparo)
     if otras:
         out["otrasLecciones"] = otras
     # ¿LA NARRATIVA DE LA MATRIZ APARECIÓ? Cuál escenario se jugó lo dice el
@@ -6603,8 +6611,12 @@ def guardar_veredicto(fixture_id: int, payload: dict) -> dict:
 
     por_lado = {}
     rechazos: list[dict] = []
+    # LA LECCIÓN CITA SU FICHA (DEUDA 51): las que dispararon en el parte, si
+    # el GET las trae; sin ellas se valida contra el skill entero
+    disparo = _leccion_id.disparadas_del_parte(fixture_id, parte)
+    avisos: list[dict] = []
     for l in LADOS:
-        v = _lado_veredicto((payload.get("porLado") or {}).get(l), rechazos, f"porLado.{l}")
+        v = _lado_veredicto((payload.get("porLado") or {}).get(l), rechazos, f"porLado.{l}", avisos, disparo)
         if v:
             por_lado[l] = v
     if not por_lado:
@@ -6649,6 +6661,9 @@ def guardar_veredicto(fixture_id: int, payload: dict) -> dict:
         "porLado": por_lado,
         "notas": _txt(payload.get("notas")),
         "rechazos": rechazos,
+        "avisos": avisos,
+        # las fichas que dispararon al cerrar: el denominador de VER-abre-revision
+        "fichasDisparadas": sorted(disparo) if disparo is not None else None,
         # CUÁNDO SE CERRÓ EL CASO ES EVIDENCIA, NO UN `updated_at`. Re-sellarlo
         # en cada depósito corría la fecha del cierre —justo el dato con el que
         # se comprueba que el juicio se escribió antes de mirar otra cosa—. El
@@ -6738,6 +6753,7 @@ def veredicto_de(fixture_id: int) -> dict | None:
             # salvedad: vacía, no ausente, para que la pantalla no adivine
             "mancha": guardado.get("mancha", ""),
             "rechazos": guardado.get("rechazos", []),
+            "avisos": guardado.get("avisos", []),
             "actualizadoEn": guardado.get("actualizadoEn", ""),
             "objetivo": vered.objetivo(fixture_id, parte)}
 

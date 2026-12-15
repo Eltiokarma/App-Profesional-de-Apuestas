@@ -30,6 +30,7 @@ import threading
 import time
 
 from backend.analisis import db as efedb, veredicto as vered
+from backend.analisis import leccion_id as _leccion_id
 
 ESTADOS = ("pendiente", "en_revision", "aplicada", "descartada")
 # fase D: cuántos fallos con lección pendiente del MISMO skill abren la revisión.
@@ -212,6 +213,10 @@ def _item(caso, lado, clave, lv, mf, orden, propio, rival, estados, seleccion, m
         "queP": lv.get("queP", ""),
         "leccion": leccion,
         "reglaTocada": (lv.get("reglaTocada") or "").strip(),
+        # la ficha citada y la clase (DEUDA 51, leccion_id.py): '' en las viejas
+        "reglaId": _leccion_id.regla_id_de(lv, (lv.get("skill") or "").strip()),
+        "clase": (lv.get("clase") or "").strip(),
+        "reglaPropuesta": (lv.get("reglaPropuesta") or "").strip(),
         "seleccion": seleccion, "modoEvaluacion": modo, "acredita": acredita,
         "mancha": v.get("mancha", ""),
         "cohorte": caso.get("cohorte", ""),
@@ -1190,7 +1195,8 @@ def _calcular_nucleo(limite: int, clave_cohorte: str) -> dict:
         from backend.analisis import reventones as _rev
         todos += _rev.items_leccion(estados, COHORTE)
     return {"cohortes": cohortes, "todos": todos, "enCuarentena": en_cuarentena,
-            "poblacion": poblacion, "metricas": metricas}
+            "poblacion": poblacion, "metricas": metricas,
+            "disparos": _leccion_id.disparos_de_casos(casos)}
 
 
 def calentar() -> dict:
@@ -1327,6 +1333,8 @@ def inventario(skill: str = "", estado: str = "", limite: int = 400, cohorte: st
         },
         "acreditables": metricas,
         "porSkill": por_skill,
+        # las lecciones juntas por la ficha que citan, por clase (VER-abre-revision)
+        "porReglaId": _leccion_id.por_regla_id(todos, nucleo.get("disparos"), skill),
         "sinSkill": {
             "cuantas": len(huerfanas),
             "porque": "la lección no declaró de qué skill es: no se reparte a ojo",

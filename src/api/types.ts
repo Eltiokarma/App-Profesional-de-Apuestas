@@ -1780,16 +1780,50 @@ export interface IndiceTde {
   esquemaP?: string
 }
 
+/** Las siete clases de lección del skill veredicto-sad (VER-clase). */
+export type ClaseLeccion = 'regla_sostuvo' | 'mal_aplicada' | 'regla_fallo' | 'insumo' | 'imprevisto' | 'otro_skill' | 'no_dice'
+
+/** Las lecciones juntas por la ficha que citan (DEUDA 51, `backend/analisis/leccion_id.py`). */
+export interface GrupoReglaId {
+  reglaId: string
+  skill: string
+  titulo: string
+  lecciones: number
+  porClase: Partial<Record<ClaseLeccion, number>>
+  sinClase: number
+  claves: string[]
+  propuestas?: { clave: string; texto: string }[]
+  /** VER-abre-revision: partes cerrados ciegos PRE donde disparó; null = sin `fichasDisparadas` guardadas. */
+  disparo: { denominador: number | null; cerradosDondeDisparo: number | null; poblacion: string; porque: string | null }
+  reglaFallo: { lecciones: number; medibles: number | null; sobre: number | null; abreRevision: 'medible' | 'no'; nota: string }
+  /** Una mal aplicada nunca propone otro texto: pide un campo, un dato o un chequeo del recibo. */
+  malAplicada: { lecciones: number; accion: 'campo|dato|recibo'; cambiaTexto: false; nota: string }
+}
+
+export interface PorReglaId {
+  grupos: GrupoReglaId[]
+  sinReglaId: number
+  casos: number
+  casosConDisparo: number
+  clases: ClaseLeccion[]
+  nota: string
+}
+
 /** El cierre del caso 12 h después (fase B de docs/APRENDIZAJE.md). */
 export interface LadoVeredicto {
   veredicto: 'acierto' | 'parcial' | 'fallo'
   queP: string
   leccion: string
   skill: string
+  /** Texto viejo, aceptado; la regla se cita en `reglaId`. */
   reglaTocada: string
+  /** DEUDA 51: id de una ficha del skill de la lección, o «nueva» con `reglaPropuesta`. */
+  reglaId?: string
+  clase?: ClaseLeccion
+  reglaPropuesta?: string
   /** Las lecciones después de la primera: cada una es un item del inventario
    *  (clave `fixture:lado:2`, `:3`…) y hereda el veredicto del lado. */
-  otrasLecciones?: { skill: string; reglaTocada: string; leccion: string; queP: string }[]
+  otrasLecciones?: { skill: string; reglaTocada: string; reglaId?: string; clase?: ClaseLeccion; reglaPropuesta?: string; leccion: string; queP: string }[]
   /** ¿Apareció lo que la matriz escribió para el escenario jugado? Observación, sin tasa. */
   escenario?: { aparecio: 'si' | 'parcial' | 'no' | ''; que: string }
   /** por qué se cortó cada burbuja de `objetivo.otrasFamilias` marcada porExplicar */
@@ -2107,6 +2141,10 @@ export interface VeredictoParte {
   actualizadoEn?: string
   objetivo: VeredictoObjetivo
   sinPronosticoPrevio?: string[]
+  /** Avisos que no rechazan (tipo dato): un `reglaId` que no disparó en el parte. */
+  avisos?: Record<string, unknown>[]
+  /** Las fichas que dispararon al cerrar (sellado); null = el parte no traía la lista. */
+  fichasDisparadas?: string[] | null
 }
 
 /**
@@ -2416,6 +2454,10 @@ export interface LeccionItem {
   queP: string
   leccion: string
   reglaTocada: string
+  /** DEUDA 51: la ficha citada ('' si no la trae) y su clase. */
+  reglaId?: string
+  clase?: ClaseLeccion | ''
+  reglaPropuesta?: string
   seleccion: 'ciega' | 'por_resultado' | 'post_resultado'
   modoEvaluacion: 'PRE' | 'COND'
   acredita: boolean
@@ -2558,6 +2600,8 @@ export interface InventarioLecciones {
     /** ¿La espina de la burbuja acierta más que la frecuencia de cada movimiento? */
     espina?: EspinaMetricas
   }
+  /** DEUDA 51: las lecciones juntas por la ficha citada, por clase, con el denominador de VER-abre-revision. */
+  porReglaId?: PorReglaId
   porSkill: SkillAprendizaje[]
   porModoFallo?: PorModoFallo
   sinSkill: { cuantas: number; porque: string; items: LeccionItem[] }

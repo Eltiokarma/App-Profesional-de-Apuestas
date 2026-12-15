@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { HistorialValorDTO, TablaConfianzaDTO, DerrotaFavorito, DerrotasFavoritoDTO, ExplicacionDerrota, InventarioLecciones, LeccionItem, ModoFalloEtiqueta, RevisionSkillDTO, SkillAprendizaje } from '../api/types'
+import type { HistorialValorDTO, TablaConfianzaDTO, DerrotaFavorito, DerrotasFavoritoDTO, ExplicacionDerrota, InventarioLecciones, LeccionItem, ModoFalloEtiqueta, PorReglaId, RevisionSkillDTO, SkillAprendizaje } from '../api/types'
 import { getDataSource } from '../services/datasource'
 import { useAsync } from '../services/useAsync'
 import { COLOR_TRAMO } from '../lib/confianza'
@@ -163,6 +163,7 @@ export function Aprendizaje({ isMobile }: { isMobile: boolean }) {
                 ))}
               </div>
               {sel && <PanelSkill key={`${sel.skill}|${cohorte}`} sk={sel} cohorte={cohorte} recarga={recarga} onCambio={recargar} />}
+              {sel && d.porReglaId && <PorFicha pr={d.porReglaId} skill={sel.skill} />}
             </>
           )
       )}
@@ -191,6 +192,55 @@ export function Aprendizaje({ isMobile }: { isMobile: boolean }) {
         </Seccion>
       )}
     </div>
+  )
+}
+
+// LA CLASE DE CADA LECCIÓN (skill veredicto-sad, VER-clase; DEUDA 51)
+const ETIQUETA_CLASE: Record<string, string> = {
+  regla_sostuvo: 'regla sostuvo', mal_aplicada: 'mal aplicada', regla_fallo: 'regla falló',
+  insumo: 'insumo', imprevisto: 'imprevisto', otro_skill: 'otro skill', no_dice: 'no dice',
+}
+const COLOR_CLASE: Record<string, string> = {
+  regla_sostuvo: 'var(--up)', mal_aplicada: 'var(--accent)', regla_fallo: 'var(--down)',
+}
+
+/** Las lecciones del skill juntas por la ficha que citan, por clase. Solo
+ *  «regla falló», medida sobre todos los partidos ciegos PRE donde la ficha
+ *  disparó, abre una revisión; «mal aplicada» pide un campo, un dato o un
+ *  chequeo del recibo, nunca otro texto (VER-abre-revision). */
+function PorFicha({ pr, skill }: { pr: PorReglaId; skill: string }) {
+  const grupos = pr.grupos.filter((g) => g.skill === skill)
+  if (!grupos.length) return null
+  return (
+    <Seccion titulo={`POR FICHA · ${grupos.length}`} nota={pr.nota}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 6 }}>
+        {grupos.slice(0, 20).map((g) => (
+          <div key={g.reglaId} style={{ padding: '6px 0', borderTop: '1px solid var(--line)' }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
+              <span style={{ font: '700 11px var(--mono)', color: 'var(--t1)' }}>{g.reglaId}</span>
+              {g.titulo && <span style={{ font: '500 11px var(--sans)', color: 'var(--t2)' }}>{g.titulo}</span>}
+              <span style={{ marginLeft: 'auto', font: '600 10px var(--mono)', color: 'var(--t3)', fontVariantNumeric: 'tabular-nums' }}>
+                {g.lecciones} lecc.
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 3 }}>
+              {Object.entries(g.porClase).filter(([, n]) => n).map(([c, n]) => (
+                <span key={c} style={{ padding: '1px 6px', borderRadius: 5, background: 'var(--bg3)', font: '700 9.5px var(--mono)',
+                  color: COLOR_CLASE[c] ?? 'var(--t2)', fontVariantNumeric: 'tabular-nums' }}>{ETIQUETA_CLASE[c] ?? c} {n}</span>
+              ))}
+              {g.sinClase > 0 && <span style={{ font: '600 9.5px var(--mono)', color: 'var(--t3)' }}>sin clase {g.sinClase}</span>}
+            </div>
+            <div style={{ font: '500 10px var(--mono)', color: 'var(--t3)', marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
+              {g.disparo.denominador == null
+                ? `regla falló: ${g.reglaFallo.lecciones} · sin denominador (${g.disparo.porque ?? ''})`
+                : `regla falló: ${g.reglaFallo.medibles ?? 0} de ${g.disparo.denominador} partidos ciegos PRE donde disparó`
+                  + (g.reglaFallo.abreRevision === 'medible' ? ' · revisión medible' : '')}
+              {g.malAplicada.lecciones > 0 && ` · mal aplicada: pide ${g.malAplicada.accion.replace(/\|/g, ', ')}, no otro texto`}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Seccion>
   )
 }
 
@@ -972,6 +1022,18 @@ function Leccion({ it, onCambio }: { it: LeccionItem; onCambio: () => void }) {
         </span>
       </div>
       <div style={{ font: '500 12px var(--sans)', color: 'var(--t1)', marginTop: 5 }}>{it.leccion}</div>
+      {(it.reglaId || it.clase) && (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'baseline', marginTop: 3 }}>
+          {it.reglaId && <span style={{ font: '700 10.5px var(--mono)', color: 'var(--t2)' }}>ficha: {it.reglaId}</span>}
+          {it.clase && (
+            <span style={{ padding: '1px 6px', borderRadius: 5, background: 'var(--bg3)', font: '700 9.5px var(--mono)',
+              color: COLOR_CLASE[it.clase] ?? 'var(--t2)' }}>{ETIQUETA_CLASE[it.clase] ?? it.clase}</span>
+          )}
+          {it.reglaId === 'nueva' && it.reglaPropuesta && (
+            <span style={{ font: '500 10.5px var(--sans)', color: 'var(--t3)' }}>propuesta: {it.reglaPropuesta}</span>
+          )}
+        </div>
+      )}
       {it.reglaTocada && (
         <div style={{ font: '500 10.5px var(--mono)', color: 'var(--t3)', marginTop: 3 }}>regla tocada: {it.reglaTocada}</div>
       )}
