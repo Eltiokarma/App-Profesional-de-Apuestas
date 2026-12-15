@@ -1,8 +1,8 @@
 {
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
-  "teorema-del-echado": "3414e8ef8622ffe0a212e95ebe00475b0349d55da6dcb4002c1f1bd2922a7d37",
-  "diagnostico-tactico": "90f1debf4f0dff364b3c48c460576a3616ea3fbcb7edc261de188cce61e8e549",
+  "teorema-del-echado": "11ef0be23fb27f2d75fb331c62105a4c28c7b935bc2981551c7ae0e7b9046599",
+  "diagnostico-tactico": "a374d0bba35ea9ce7e1792fd9114c84f0b486b765ce19bbbad7a33471e57ec99",
   "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
   "sad-analysis": "b3938831a0f3c0470445e3ab386dab1a7b3c4f914c6cb4e0f981e80d4d078a3c",
   "veredicto-sad": "dc4fb7aa04568b7daa43fb65c0a431181a60362ba20a4df98b44bde420176463"
@@ -1011,7 +1011,7 @@
        "sin_motor"
       ]
      },
-     "se_escribe_en": "tde.bloques[].notas (prosa de la caja, hasta que exista el campo)",
+     "se_escribe_en": "tde.calculado.caja la calcula el backend; la prosa de la caja en tde.bloques[].notas",
      "verifica": "dato",
      "chequeo": "la calcula el backend: `calculado.caja` {min, max, bandaMin, bandaMax, cruzaBanda} con `indice()` sobre los `sinDato` (tde.caja_sensibilidad); no es aviso",
      "ejemplo": "TDE-031: la caja anticipó 5,54-6,42 y el motor devolvió 6,42.",
@@ -2080,7 +2080,7 @@
        "rama_sigue_atacando"
       ]
      },
-     "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota",
+     "se_escribe_en": "tde.bloques[].reasignacion.<rama>.relevoPieza (y la nota)",
      "verifica": "recibo_posible",
      "chequeo": "TDE-RELEVO-FUERA-DEL-BANCO (`faltan`, tipo dato): `reasignacion.<rama>.relevoPieza[].relevo` que no está en `bancoProbable` de su lado; las amarillas contra `amarillasEnLaCompeticion`, pendiente",
      "ejemplo": "«seguro: el doble pivote X e Y (Y con amarilla); relevo del rol: Z, del banco de la hoja».",
@@ -2384,7 +2384,7 @@
      "regla": "El falsador es obligatorio y va uno por vía, uno para el IE y otro para el ISE, porque un falsador único no distingue cuál de los dos índices falló. El de la vía de sobreexposición es obligatorio también con IE bajo.",
      "aplica_cuando": "Siempre, en cada bloque.",
      "disparo": "siempre",
-     "se_escribe_en": "tde.bloques[].falsador (hoy un solo campo, con las dos vías escritas)",
+     "se_escribe_en": "tde.bloques[].vias[].falsador (el `falsador` del bloque sigue, pero no cuenta por vía)",
      "verifica": "recibo_posible",
      "chequeo": "TDE-VIA-SIN-FALSADOR (`faltan`, tipo dato): cada `vias[]` sin `falsador` se avisa; la cláusula de marcador sigue a criterio",
      "va_con": [
@@ -3396,7 +3396,7 @@
      "regla": "El M2 escribe un veredicto (FAVORABLE, NEUTRO o DESFAVORABLE) para cada rama del marcador, igualado, arriba y persiguiendo, cada uno con su razón táctica y la vía del foco en esa rama. Mientras el parte no tenga un campo para «arriba», su veredicto va en prosa dentro de la razón de `igualadoOArriba`. El `veredicto` de siempre es el de la rama más probable, y el cierre juzga el de la rama que se jugó.",
      "aplica_cuando": "Siempre, en los dos bloques",
      "disparo": "siempre",
-     "se_escribe_en": "m2.veredictoRamas.{igualadoOArriba, persiguiendo}; m2.veredicto; m2.razon; «arriba», en prosa dentro de la razón de igualadoOArriba",
+     "se_escribe_en": "m2.veredictoRamas.{igualadoOArriba, arriba, persiguiendo}; m2.veredicto; m2.razon; antes del campo «arriba», en prosa dentro de la razón de igualadoOArriba",
      "verifica": "recibo",
      "chequeo": "M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO + M2-RAMA-ARRIBA-FALTA (`faltan`, tipo dato: ramas escritas sin `veredictoRamas.arriba`); el veredicto juzga «arriba» cuando el foco pasó más minutos arriba que igualado (`objetivo.dtp.porBloque[].subRama`)",
      "ejemplo": "Barcelona–Real Madrid: se escribió solo el de igualado y el partido se jugó en la otra rama.",
@@ -3933,7 +3933,7 @@
      "regla": "El rearme del doble pivote o del contenedor cuenta como el de la línea: todo cambio que rearma la línea de fondo o el seguro abre un tramo en que se concede. El M3 dice quién entra, cómo se reordena y quién queda atrás o de seguro después de los cambios, y eso entra como vía del rival en ese tramo, con la pelota parada inmediata y las marcas reasignadas; si el cambio toca al lateral y al de delante de la misma banda, es el costo de ese carril. Es vía, no certeza, y no lleva ventana de minutos.",
      "aplica_cuando": "Un cambio obligado o planificado de la línea de fondo (lesión, doble cambio atrás), la roja de un defensor, o el cambio del contenedor del seguro o de los dos del doble pivote; en cualquier tramo y en todas las ramas (persiguiendo, cuidando o administrando una ventaja)",
      "disparo": "parte",
-     "se_escribe_en": "m3Fases[].plan / palancas (NUEVO: quién queda atrás por rama)",
+     "se_escribe_en": "m3Fases[].plan / palancas; m3Fases[].quienQuedaAtras por rama",
      "verifica": "criterio",
      "ejemplo": "Villarreal–Espanyol: doble cambio al 59' y gol de tiro libre al 60'.",
      "contraejemplo": "Argentinos rearmó al 29' sin conceder; Bahía cambió el contenedor al 46' sin conceder.",
@@ -4397,7 +4397,7 @@
     {
      "id": "DTP-M5-rehacer-tardio",
      "titulo": "Once tardío: apertura caída, no fallo",
-     "regla": "Si DTP-REHACER trae `momento: tardio` (el once final llegó a menos de 15 minutos del pitazo) o la API corrigió la formación después del pitazo, es apertura caída por un once tardío, no un aviso ignorado ni un fallo de esta capa.",
+     "regla": "Si DTP-REHACER trae `momento: tardio` (el once final llegó a menos de 5 minutos del pitazo) o la API corrigió la formación después del pitazo, es apertura caída por un once tardío, no un aviso ignorado ni un fallo de esta capa.",
      "aplica_cuando": "DTP-REHACER con `momento` tardío o formación corregida tras el pitazo",
      "disparo": "dato",
      "dato_disparo": "DTP-REHACER.momento",

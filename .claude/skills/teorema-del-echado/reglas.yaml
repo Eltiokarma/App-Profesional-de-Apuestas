@@ -1032,7 +1032,7 @@ fichas:
   dispara:
     campo: [tde.bloques.sinDato]
     condicion: [fecha_1, sin_motor]
-  se_escribe_en: tde.bloques[].notas (prosa de la caja, hasta que exista el campo)
+  se_escribe_en: tde.calculado.caja la calcula el backend; la prosa de la caja en tde.bloques[].notas
   verifica: dato
   chequeo: 'la calcula el backend: `calculado.caja` {min, max, bandaMin, bandaMax, cruzaBanda} con `indice()` sobre los `sinDato` (tde.caja_sensibilidad); no es aviso'
   ejemplo: 'TDE-031: la caja anticipó 5,54-6,42 y el motor devolvió 6,42.'
@@ -2156,7 +2156,7 @@ fichas:
   dispara:
     campo: [tde.bloques.reasignacion.siRecibePrimero, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siIguala, tde.bloques.reasignacion.siMarcaPrimero.sob2, tde.bloques.reasignacion.siExpulsionRival]
     condicion: [tipologia_sob, rama_sigue_atacando]
-  se_escribe_en: tde.bloques[].reasignación.<rama>.nota
+  se_escribe_en: tde.bloques[].reasignacion.<rama>.relevoPieza (y la nota)
   verifica: recibo_posible
   chequeo: 'TDE-RELEVO-FUERA-DEL-BANCO (`faltan`, tipo dato): `reasignacion.<rama>.relevoPieza[].relevo` que no está en `bancoProbable` de su lado; las amarillas contra `amarillasEnLaCompeticion`, pendiente'
   ejemplo: '«seguro: el doble pivote X e Y (Y con amarilla); relevo del rol: Z, del banco de la hoja».'
@@ -2456,7 +2456,7 @@ fichas:
   aplica_cuando: Siempre, en cada bloque.
   disparo: siempre
   dato_disparo: null
-  se_escribe_en: tde.bloques[].falsador (hoy un solo campo, con las dos vías escritas)
+  se_escribe_en: tde.bloques[].vias[].falsador (el `falsador` del bloque sigue, pero no cuenta por vía)
   verifica: recibo_posible
   chequeo: 'TDE-VIA-SIN-FALSADOR (`faltan`, tipo dato): cada `vias[]` sin `falsador` se avisa; la cláusula de marcador sigue a criterio'
   ejemplo: null

@@ -732,7 +732,7 @@ fichas:
     el de la rama más probable, y el cierre juzga el de la rama que se jugó.
   aplica_cuando: Siempre, en los dos bloques
   disparo: siempre
-  se_escribe_en: m2.veredictoRamas.{igualadoOArriba, persiguiendo}; m2.veredicto; m2.razon; «arriba», en prosa dentro
+  se_escribe_en: m2.veredictoRamas.{igualadoOArriba, arriba, persiguiendo}; m2.veredicto; m2.razon; antes del campo «arriba», en prosa dentro
     de la razón de igualadoOArriba
   verifica: recibo
   chequeo: 'M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO + M2-RAMA-ARRIBA-FALTA (`faltan`, tipo dato: ramas escritas sin `veredictoRamas.arriba`); el veredicto juzga «arriba» cuando el foco pasó más minutos arriba que igualado (`objetivo.dtp.porBloque[].subRama`)'
@@ -1301,7 +1301,7 @@ fichas:
     un defensor, o el cambio del contenedor del seguro o de los dos del doble pivote; en cualquier tramo y en todas
     las ramas (persiguiendo, cuidando o administrando una ventaja)
   disparo: parte
-  se_escribe_en: 'm3Fases[].plan / palancas (NUEVO: quién queda atrás por rama)'
+  se_escribe_en: 'm3Fases[].plan / palancas; m3Fases[].quienQuedaAtras por rama'
   verifica: criterio
   ejemplo: 'Villarreal–Espanyol: doble cambio al 59'' y gol de tiro libre al 60''.'
   contraejemplo: Argentinos rearmó al 29' sin conceder; Bahía cambió el contenedor al 46' sin conceder.
@@ -1781,7 +1781,7 @@ fichas:
   - DTP-M5-rearme
 - id: DTP-M5-rehacer-tardio
   titulo: 'Once tardío: apertura caída, no fallo'
-  regla: 'Si DTP-REHACER trae `momento: tardio` (el once final llegó a menos de 15 minutos del pitazo) o la API
+  regla: 'Si DTP-REHACER trae `momento: tardio` (el once final llegó a menos de 5 minutos del pitazo) o la API
     corrigió la formación después del pitazo, es apertura caída por un once tardío, no un aviso ignorado ni un fallo
     de esta capa.'
   aplica_cuando: DTP-REHACER con `momento` tardío o formación corregida tras el pitazo

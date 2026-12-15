@@ -699,9 +699,8 @@ propio skill manda tomar del motor:
 
 Tres cuidados que la respuesta trae escritos:
 
-- **`f2` da un PISO, no un score cerrado.** El viaje largo, el cambio de
-  altitud y el calor extremo son parte de la rúbrica y NO están en nuestra
-  base: si los hay, el score sube a mano. El «próximo partido de altísima
+- **`f2` da un PISO, no un score cerrado.** El viaje, la altitud y el
+  calor NO suben `f2` a mano: lo manda la ficha TDE-D21-f2-motor. El «próximo partido de altísima
   exigencia» SÍ lo mira la app cuando lo reconoce (clásico, eliminatoria
   internacional de octavos en adelante o semifinal/final de copa nacional
   —desde el 24/10/2026—, a ≤ 5 días: `f2.exigenciaProxima`, y

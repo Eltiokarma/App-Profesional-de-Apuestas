@@ -33,7 +33,7 @@ from backend import identidad as _identidad
 LADOS = ("a", "b")
 
 # ── 1. viasGol por renglón ─────────────────────────────────────────────────
-# Los once renglones de la lista de salida (DTP-M2-viasGol-lista y sus hermanas
+# Los once renglones de la lista de salida (DTP-M2-viasGol-renglon1 y sus hermanas
 # en .claude/skills/diagnostico-tactico/reglas.yaml).
 RENGLONES = {
     1: "lo aéreo, por centro y por pelota parada",
@@ -188,7 +188,7 @@ def avisos_renglones(dtp: dict, nombres: dict) -> list[dict]:
                                     + ", ".join(f"{n} ({RENGLONES[n]})" for n in faltan)
                                     + ": son de los que la lista de salida pide siempre y de los dos lados"),
                         "comoSeArregla": ('cada renglón con zona o intérprete: {"renglon": n, "texto": "…", '
-                                          '"jugadores": ["…"]}, o «no aplica: <razón>» (DTP-M2-viasGol-lista)')})
+                                          '"jugadores": ["…"]}, o «no aplica: <razón>» (DTP-M2-viasGol-forma)')})
     return out
 
 
