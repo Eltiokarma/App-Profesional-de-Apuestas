@@ -1455,6 +1455,13 @@ def main():
           [s["skill"] for s in _fch1["skills"]] == ["veredicto-sad"]
           and c.get(A + f"/analisis/cowork/{fx}/fichas?skill=nada", headers=cw).status_code == 422
           and c.get(A + "/analisis/cowork/999999999/fichas", headers=cw).status_code == 404)
+    _breve = _fch.json()["skills"][0]["fichas"]
+    _compl = c.get(A + f"/analisis/cowork/{fx}/fichas?detalle=completo", headers=cw).json()["skills"][0]["fichas"]
+    check("fichas: por defecto van breves (regla, cuándo aplica, dónde se escribe; sin ejemplo ni chequeo) "
+          "y ?detalle=completo trae todo; otro detalle da 422",
+          _breve and all("regla" in f and "ejemplo" not in f and "chequeo" not in f for f in _breve)
+          and any("ejemplo" in f for f in _compl)
+          and c.get(A + f"/analisis/cowork/{fx}/fichas?detalle=largo", headers=cw).status_code == 422)
     check("cowork: puede leer el latido del pipeline",
           c.get(A + "/analisis/cowork/latido", headers=cw).status_code == 200)
     _esc = c.get(A + "/analisis/cowork/escaneo", headers=cw)

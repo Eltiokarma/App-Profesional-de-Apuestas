@@ -2427,6 +2427,8 @@ export interface FichasPartidoDTO {
   fixtureId: number
   /** false = disparado desde el expediente, antes del parte. */
   conParte: boolean
+  /** breve: solo titulo, regla, aplica_cuando, se_escribe_en, va_con y cede_ante. */
+  detalle?: 'breve' | 'completo'
   skills: {
     skill: string
     principios: { id: string; texto: string | null }[]

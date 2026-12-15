@@ -740,6 +740,7 @@ paths:
       parameters:
         - { name: fixtureId, in: path, required: true, schema: { type: integer } }
         - { name: skill, in: query, required: false, schema: { type: string }, description: 'solo ese skill (teorema-del-echado, diagnostico-tactico, efe-clasificador, sad-analysis, veredicto-sad)' }
+        - { name: detalle, in: query, required: false, schema: { type: string, enum: [breve, completo], default: breve }, description: 'breve (lo que carga el analista): por ficha solo titulo, regla, aplica_cuando, se_escribe_en, va_con y cede_ante, sin los vacíos. completo: también disparo, verifica, chequeo, ejemplo, contraejemplo y campo_nuevo' }
       responses:
         '200':
           description: OK

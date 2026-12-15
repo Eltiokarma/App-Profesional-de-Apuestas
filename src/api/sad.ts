@@ -170,8 +170,8 @@ export const SadApi = {
   parteCowork: (fixtureId: number) => apiGet<ParteCoworkDTO>(`/analisis/cowork/${fixtureId}`),
 
   /** Las fichas de los skills que disparan en el partido, con el porqué (DEUDA 51). */
-  fichasCowork: (fixtureId: number, skill?: string) =>
-    apiGet<FichasPartidoDTO>(`/analisis/cowork/${fixtureId}/fichas` + qs({ skill })),
+  fichasCowork: (fixtureId: number, skill?: string, detalle?: 'breve' | 'completo') =>
+    apiGet<FichasPartidoDTO>(`/analisis/cowork/${fixtureId}/fichas` + qs({ skill, detalle })),
 
   /** Llega el once y el bloque F se cierra en el backend: gratis y al instante.
    *  Sin onces, se intenta con la ficha que ya capturó la ingesta. */

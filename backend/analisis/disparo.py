@@ -785,9 +785,16 @@ CAMPOS_TEXTO = ("titulo", "regla", "aplica_cuando", "disparo", "se_escribe_en", 
                 "ejemplo", "contraejemplo", "va_con", "cede_ante")
 
 
-def respuesta(fixture_id: int, skill: str | None = None) -> dict:
+# La forma BREVE es la que carga el analista: la regla, cuándo aplica y dónde se
+# escribe (148 K caracteres para ~500 fichas en la demo, contra ~400 K con
+# ejemplo, contraejemplo, chequeo y dispara). El detalle completo se pide aparte.
+CAMPOS_BREVE = ("titulo", "regla", "aplica_cuando", "se_escribe_en", "va_con", "cede_ante")
+
+
+def respuesta(fixture_id: int, skill: str | None = None, detalle: str = "breve") -> dict:
     """GET /analisis/cowork/{id}/fichas: por skill, los principios y las fichas
-    que disparan, con su texto y el porqué."""
+    que disparan, con su texto y el porqué. `detalle=breve` (por defecto) trae
+    solo la regla, cuándo aplica y dónde se escribe; `completo`, todo."""
     ctx = Contexto(fixture_id, _parte_guardado(fixture_id))
     d = disparadas(fixture_id, ctx.parte, None, ctx)
     ctx_conds = {n: _evaluar(n, ctx) for n in CONDICIONES}
@@ -800,11 +807,12 @@ def respuesta(fixture_id: int, skill: str | None = None) -> dict:
         salida.append({
             "skill": s,
             "principios": [{"id": p["id"], "texto": p.get("texto")} for p in crudo["principios"]],
-            "fichas": [{"id": fid, **{k: por_id[fid].get(k) for k in CAMPOS_TEXTO},
+            "fichas": [{"id": fid, **{k: por_id[fid].get(k) for k in (CAMPOS_TEXTO if detalle == "completo" else CAMPOS_BREVE)
+                                        if detalle == "completo" or por_id[fid].get(k) not in (None, [], "")},
                         "porQue": d["porQue"].get(fid, [])} for fid in d["skills"].get(s, [])],
             "total": len(crudo["fichas"]),
         })
-    return {"fixtureId": int(fixture_id), "conParte": d["conParte"], "skills": salida,
+    return {"fixtureId": int(fixture_id), "conParte": d["conParte"], "detalle": detalle, "skills": salida,
             "condiciones": ctx_conds,
             "condicionesSinDato": sorted(set(d["condicionesSinDato"]) | {n for n, v in ctx_conds.items() if v is None}),
             "condicionesNoImplementadas": d["condicionesNoImplementadas"]}
