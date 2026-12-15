@@ -724,6 +724,30 @@ paths:
       responses:
         '200': { description: Borrado }
         '404': { description: No hay parte para ese fixture }
+  /analisis/cowork/{fixtureId}/fichas:
+    get:
+      summary: Las fichas de los skills que disparan en este partido, con su texto y el porqué (DEUDA 51, etapa 3)
+      description: >
+        Por skill, los principios y las fichas que valen en el partido
+        (backend/analisis/disparo.py). Una ficha vale si es `siempre`, si cumple
+        su `dispara` (una alerta presente en el parte o en el recibo recalculado,
+        un campo del parte no vacío, una condición del partido en true) o si es
+        `dato`/`parte` sin `dispara` o con todo lo suyo sin dato: falla hacia
+        ABIERTO, una regla no se pierde porque no se pudo evaluar. Funciona antes
+        de que exista el parte (desde el expediente) y después. `condiciones`
+        trae el catálogo evaluado (null = sin dato). Abierto al token de Cowork
+        (GET bajo /analisis/cowork/). 0 tokens, 0 requests.
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+        - { name: skill, in: query, required: false, schema: { type: string }, description: 'solo ese skill (teorema-del-echado, diagnostico-tactico, efe-clasificador, sad-analysis, veredicto-sad)' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FichasPartido' }
+        '404': { description: El fixture no está en nuestra base }
+        '422': { description: Skill desconocido }
   /analisis/cowork/{fixtureId}/xi:
     post:
       summary: Llega el once y se cierra el bloque F — en local, gratis y al instante
@@ -4743,6 +4767,7 @@ components:
         ventana: { type: string, description: "la ventana de 15 minutos, ej. \"75-90'\"" }
         disciplina43: { type: boolean, description: 'true = se declaran las dos vías por separado' }
         notas: { type: string, description: 'la prosa del bloque (se guarda y vuelve en el GET; una clave que el bloque no guarda vuelve en `rechazos` con su nombre)' }
+        indicadores: { type: object, additionalProperties: { type: number, nullable: true }, description: 'los indicadores puntuados del bloque, {indicador: valor} (P1a, F2, SOB2…; parte.CLAVES_BLOQUE_TDE)' }
         sinDato: { type: object, additionalProperties: { type: string }, description: 'indicadores excluidos por falta de dato, {indicador: motivo}; llega como lista o como objeto (`excluidos` también se acepta) y vuelve como objeto' }
         regimen: { description: 'disciplina 45 del TDE: en configuración dual, el régimen (texto o {inicio, duracion, nota}) además de la ventana. El eco del GET (calculado, declarado, discrepancia, heredadoDtp) se ignora en silencio' }
         vias:
@@ -5567,6 +5592,17 @@ components:
           allOf: [{ $ref: '#/components/schemas/Veredicto' }]
         creadoEn: { type: string }
         actualizadoEn: { type: string }
+        fichasDisparadas:
+          type: object
+          nullable: true
+          description: >
+            Las fichas que regían al depositar, por skill ({skill: [ids]}), selladas
+            por el backend (disparo.py) en el último depósito ANTES del pitazo; uno
+            posterior no las pisa. Es lo que el veredicto juzga. Dato calculado: si
+            llega en el POST se ignora (eco). null en un parte depositado antes de
+            la etapa 3 de DEUDA 51.
+          additionalProperties: { type: array, items: { type: string } }
+        fichasDisparadasEn: { type: string, nullable: true, description: 'cuándo se sellaron' }
     CoherenciaParte:
       type: object
       nullable: true
@@ -5669,6 +5705,19 @@ components:
               jugador: { type: string }
               porque: { type: string }
               esperado: { type: string }
+              fichas: { $ref: '#/components/schemas/FichasDelAviso' }
+        faltan:
+          type: array
+          description: 'bloques ausentes o avisos (no bloquean) y qué van a costar al cerrar el caso, mientras todavía se pueden llenar'
+          items:
+            type: object
+            additionalProperties: true
+            properties:
+              bloque: { type: string }
+              codigo: { type: string }
+              costara: { type: string }
+              comoSeArregla: { type: string }
+              fichas: { $ref: '#/components/schemas/FichasDelAviso' }
         perdido:
           type: array
           items: { type: string }
@@ -5690,7 +5739,8 @@ components:
           description: 'las alertas CALCULADAS que el GET le pone a este parte (HERENCIA-DTP, TIPOLOGIA-VS-INDICES, K-EXTREMO…) y las de coherencia selladas al depositar (COHERENCIA-*, 1155): se ven al depositar, sin otro GET (771, 806)'
           items:
             type: object
-            properties: { codigo: { type: string }, equipo: { type: string }, tipo: { type: string }, detalle: { type: string } }
+            properties: { codigo: { type: string }, equipo: { type: string }, tipo: { type: string }, detalle: { type: string },
+                          fichas: { $ref: '#/components/schemas/FichasDelAviso' } }
         aviso: { type: string, description: 'explicación del depósito destructivo; "" si no lo hubo' }
         eventosTimeline: { type: integer }
         cadena:
@@ -5711,6 +5761,60 @@ components:
             claseBloqueRival: { type: object, additionalProperties: { type: string } }
             aperturaEnCadena: { type: array, items: { type: string } }
             aperturaNoGuardada: { type: array, description: "manda la primera apertura; excepciones, las dos solo antes del pitazo: (581) una apertura sin xiReferencia se reemplaza una vez por una con XI (queda marcada reemplazaSinXi); (1120, 10/11/2026) la apertura guarda en `reciboAlCongelar.marcas` los `faltan` (`faltan:<bloque>:<codigo>`) y `rechazos` (`rechazo:<donde>`) del depósito que la congeló, y un re-depósito que corrige alguna de esas marcas y trae otra apertura la reemplaza, sellando `aperturaCorregidaEn` y `aperturaCorregidaMotivo` (las marcas corregidas). Después del pitazo nada cambia", items: { type: object, additionalProperties: true } }
+    FichasDelAviso:
+      type: array
+      description: >
+        Los ids de las fichas de los skills que nombran este código en su `chequeo`
+        o en `dispara.alerta` (DEUDA 51, etapa 3). El mapa sale del catálogo: un
+        `faltan` se busca por su `codigo` y por `faltan:<bloque>`, un rechazo por
+        `rechazo_<último campo de donde>`. Vacío si ninguna ficha lo nombra.
+      items: { type: string }
+    FichaDisparada:
+      type: object
+      required: [id, porQue]
+      properties:
+        id: { type: string }
+        titulo: { type: string, nullable: true }
+        regla: { type: string, nullable: true }
+        aplica_cuando: { type: string, nullable: true }
+        disparo: { type: string, nullable: true, enum: [siempre, dato, parte, null] }
+        se_escribe_en: { type: string, nullable: true }
+        verifica: { type: string, nullable: true }
+        chequeo: { type: string, nullable: true }
+        ejemplo: { type: string, nullable: true }
+        contraejemplo: { type: string, nullable: true }
+        va_con: { type: array, nullable: true, items: { type: string } }
+        cede_ante: { type: array, nullable: true, items: { type: string } }
+        porQue:
+          type: array
+          description: 'qué la disparó: «siempre», «alerta X», «campo ruta», «condición nombre», o «… falla hacia abierto» si no hubo dato para decidir'
+          items: { type: string }
+    FichasPartido:
+      type: object
+      required: [fixtureId, conParte, skills, condiciones]
+      properties:
+        fixtureId: { type: integer }
+        conParte: { type: boolean, description: 'false = disparado desde el expediente, antes del parte (las alertas y campos del parte, sin dato)' }
+        skills:
+          type: array
+          items:
+            type: object
+            required: [skill, principios, fichas, total]
+            properties:
+              skill: { type: string }
+              principios:
+                type: array
+                items:
+                  type: object
+                  properties: { id: { type: string }, texto: { type: string, nullable: true } }
+              fichas: { type: array, items: { $ref: '#/components/schemas/FichaDisparada' } }
+              total: { type: integer, description: 'cuántas fichas tiene el skill (disparen o no)' }
+        condiciones:
+          type: object
+          description: 'el catálogo de condiciones del partido evaluado (disparo.CONDICIONES): true, false o null = sin dato'
+          additionalProperties: { type: boolean, nullable: true }
+        condicionesSinDato: { type: array, items: { type: string } }
+        condicionesNoImplementadas: { type: array, items: { type: string }, description: 'nombradas por una ficha o un condiciones.yaml y todavía sin función en el catálogo' }
     MarcasCowork:
       type: object
       required: [partes, total]
