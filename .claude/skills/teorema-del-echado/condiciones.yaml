@@ -1,0 +1,43 @@
+# Condiciones del disparo estructurado (`dispara.condicion`) que usa el Teorema del Echado
+# y que no estaban en el catálogo semilla. Gramática: backend/analisis/fichas.py.
+# Cada condición es un predicado del expediente o del parte: dice qué dato lo decide y qué
+# fichas la usan. Las del catálogo semilla (fecha_1, sin_once, con_once, sin_motor,
+# cambio_dt_reciente, margen_mu_bajo, favorito_claro, arquero_nuevo, copa_nacional,
+# amistoso, eliminatoria, rival_internacional, partido_de_vuelta…) no se repiten acá.
+# Una condición que el backend todavía no evalúa falla hacia abierto: la ficha se incluye.
+
+# ── el partido, antes ─────────────────────────────────────────────────────────
+partido_unico_eliminatorio: {descripcion: 'Llave de eliminación directa a partido único (final única, copa a un partido o fase final única): puede ir a la prórroga.', dato: 'backend/eliminatoria.py: es_eliminatoria(ronda) con _ronda_unica(fixture) o _final_unica(ronda)', fichas: [TDE-D23-prorroga, TDE-D16-prorroga-ramas]}
+rotacion_tres_o_mas: {descripcion: 'Un equipo rotó tres titulares o más en los últimos onces (F1 = 0 por rotación).', dato: 'GET /analisis/cowork/tde/{id} → f1.{a|b}.rotadosPromedio ≥ 3 (backend/analisis/tde.py)', fichas: [TDE-D36-rotacion-coordinacion]}
+bloque_no_probado: {descripcion: 'El DTP clasifica un bloque como estructural no probado (C1 heredado = 0,5).', dato: 'dtp.bloques[].calculado.bloqueRival.clase = «estructural no probado» o c1Tde = 0.5', fichas: [TDE-D48-bloque-no-probado]}
+bloque_rival_estructural: {descripcion: 'El DTP clasifica el bloque de un equipo como estructural probado (c1Tde = 0): el EFE desactiva G-BLOQUE del que lo ataca.', dato: 'dtp.bloques[].calculado.bloqueRival.clase = «estructural» y c1Tde = 0', fichas: [TDE-INT-gbloque-ise]}
+banco_ofensivo_probable: {descripcion: 'El lado que persigue tiene en el banco probable al menos un delantero o volante ofensivo.', dato: 'bancoProbable.{a|b} de la ficha del DTP (backend/analisis/dtp_cowork.py), por rol', fichas: [TDE-D65-banco-condicionado]}
+
+# ── el TDE depositado ─────────────────────────────────────────────────────────
+sob1_uno: {descripcion: 'SOB1 = 1 en la base de un bloque del TDE o en una rama: el equipo necesita ganar.', dato: 'tde.bloques[].indicadores.SOB1 = 1, o tde.bloques[].reasignacion.<rama>.sob1 = 1', fichas: [TDE-P1a-necesita-ganar, TDE-D56-inicio-regimen, TDE-D18-sob1-necesidad]}
+s3_uno: {descripcion: 'S3 = 1 en un bloque del TDE (el rival empuja atrás al equipo).', dato: 'tde.bloques[].indicadores.S3 = 1', fichas: [TDE-IE-VEN-adelanto-s3, TDE-TIP-SUP]}
+tde_dual: {descripcion: 'Configuración dual: IE ≥ 5 e ISE ≥ 5 en el mismo bloque.', dato: 'tde.bloques[].calculado.ie ≥ 5 y tde.bloques[].calculado.ise ≥ 5 (el índice calculado, no el declarado)', fichas: [TDE-D43-dual-anula, TDE-D45-regimen-dual]}
+ie_alto: {descripcion: 'Un bloque del TDE con IE en la banda alta que pone el skill.', dato: 'tde.bloques[].ieNivel = rojo', fichas: [TDE-DET-firma-bloque]}
+relevancia_baja: {descripcion: 'P1a y SOB1 en 0,5 o menos en los dos bloques del TDE (la misma cuenta de TDE-RELEVANCIA-SIN-DECLARAR, declarada o no).', dato: 'tde.bloques[].indicadores.P1a y .SOB1 de los dos lados (backend/analisis/parte.py, TDE-RELEVANCIA-SIN-DECLARAR)', fichas: [TDE-D50-relevancia-baja]}
+misma_via_dos_bloques: {descripcion: 'Los dos bloques del TDE tienen la misma vía: dos SOB o dos ECHADA-*.', dato: 'tde.bloques[a|b].tipologia', fichas: [TDE-IE-ISE-asimetria]}
+tipologia_echada_vol: {descripcion: 'Un bloque o una rama del TDE declara ECHADA-VOL.', dato: 'tde.bloques[].tipologia o tde.bloques[].reasignacion.<rama>.tipologia = ECHADA-VOL', fichas: [TDE-TIP-VOL]}
+tipologia_echada_fis: {descripcion: 'Un bloque o una rama del TDE declara ECHADA-FIS.', dato: 'tde.bloques[].tipologia o tde.bloques[].reasignacion.<rama>.tipologia = ECHADA-FIS', fichas: [TDE-TIP-FIS]}
+tipologia_echada_sup: {descripcion: 'Un bloque o una rama del TDE declara ECHADA-SUP.', dato: 'tde.bloques[].tipologia o tde.bloques[].reasignacion.<rama>.tipologia = ECHADA-SUP', fichas: [TDE-TIP-SUP]}
+tipologia_echada_psi: {descripcion: 'Un bloque o una rama del TDE declara ECHADA-PSI.', dato: 'tde.bloques[].tipologia o tde.bloques[].reasignacion.<rama>.tipologia = ECHADA-PSI', fichas: [TDE-TIP-PSI, TDE-D44b-echada-psi]}
+tipologia_echada_num: {descripcion: 'Un bloque o una rama del TDE declara ECHADA-NUM.', dato: 'tde.bloques[].tipologia o tde.bloques[].reasignacion.<rama>.tipologia = ECHADA-NUM', fichas: [TDE-TIP-NUM]}
+tipologia_sob: {descripcion: 'Un bloque o una rama del TDE declara SOB (sobreexposición) como tipo modal.', dato: 'tde.bloques[].tipologia o tde.bloques[].reasignacion.<rama>.tipologia = SOB (o SOB-*)', fichas: [TDE-IE-ISE-ventana-sob, TDE-TIP-SOB, TDE-TIP-FRACTURA, TDE-D63-pieza-nombrada, TDE-D63-relevo-pieza]}
+rama_sigue_atacando: {descripcion: 'Una rama del TDE escribe «sigue atacando».', dato: 'texto de tde.bloques[].reasignacion.<rama>.nota (búsqueda literal de «sigue atacando»)', fichas: [TDE-D44b-amenaza-no-pelota, TDE-D62-ise-de-rama, TDE-D63-pieza-ramas-no-persiguen, TDE-D63-relevo-pieza]}
+desenlace_rescata: {descripcion: 'Una rama que persigue declara desenlace rescata.', dato: 'tde.bloques[].reasignacion.{siRecibePrimero|siLeEmpatan|siIguala}.desenlace = rescata', fichas: [TDE-D65-rival-sigue-atacando]}
+
+# ── el momento del análisis ───────────────────────────────────────────────────
+partido_empezado: {descripcion: 'El parte se deposita con el partido ya empezado o terminado (marcador conocido).', dato: 'fixtures.status_short al depositar (creadoEn del parte) distinto de NS/TBD/PST', fichas: [TDE-D13-cond-no-es-pre, TDE-D31-post-resultado]}
+modo_retro: {descripcion: 'Análisis retrospectivo: corrida en modo reventones o caso RETRO.', dato: 'modo de la corrida (reventones, backend/analisis/reventones.py) o parte depositado después del partido', fichas: [TDE-D39-retro-traza-pre]}
+
+# ── el cierre (partido jugado) ────────────────────────────────────────────────
+partido_jugado: {descripcion: 'El partido terminó: es el momento del cierre o del veredicto.', dato: 'fixtures.status_short en FT/AET/PEN', fichas: [TDE-D7-cierre-honesto, TDE-PLA-B-cierre]}
+partido_con_goles: {descripcion: 'El partido terminó con al menos un gol.', dato: 'goles con minuto de fixture_eventos (o el marcador final)', fichas: [TDE-D64-rama-del-tramo, TDE-D61-via-del-gol]}
+roja_en_el_partido: {descripcion: 'Hubo al menos una roja en el partido (en juego o ya jugado).', dato: 'tarjetas rojas de fixture_eventos', fichas: [TDE-TIP-NUM, TDE-D64-rama-del-tramo]}
+segunda_roja: {descripcion: 'Dos rojas o más en el partido: una segunda roja del mismo equipo o una que iguala el número.', dato: 'tarjetas rojas de fixture_eventos, por equipo y minuto', fichas: [TDE-D16-cuenta-jugadores]}
+gol_en_el_tramo_final: {descripcion: 'Un gol desde el minuto 75 hasta el final del tiempo reglamentario (añadido incluido, prórroga fuera).', dato: 'goles con minuto de fixture_eventos', fichas: [TDE-TIP-FRACTURA, TDE-D9-ise-no-excusa]}
+recibe_dos_o_mas: {descripcion: 'Un equipo recibe dos goles o más (el tercero lo corta como roto).', dato: 'goles con minuto de fixture_eventos; clase roto de backend/analisis/veredicto.py', fichas: [TDE-D3-echada-no-es-derrota, TDE-D46-fallo-de-objeto]}
+rama_persigue_jugada: {descripcion: 'La rama que jugó el partido es una del que persigue: siRecibePrimero, o siIguala o siLeEmpatan empujando.', dato: 'veredicto objetivo.tde.porBloque[].ramaJugada (backend/analisis/veredicto.py, desde goles con minuto)', fichas: [TDE-D61-salidas-rama, TDE-D61-cobro-por-salida]}

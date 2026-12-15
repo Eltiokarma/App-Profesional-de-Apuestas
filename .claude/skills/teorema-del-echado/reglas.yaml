@@ -75,6 +75,9 @@ fichas:
   aplica_cuando: Siempre que el bloque use la salida del motor, es decir, P1a y F2.
   disparo: dato
   dato_disparo: '`p1a.sinDato`, `p1a.muPartido` y `f2` de `GET /analisis/cowork/tde/{id}`'
+  dispara:
+    campo: [tde.bloques.indicadores.P1a, tde.bloques.indicadores.F2, tde.bloques.sinDato.P1a, tde.bloques.sinDato.F2]
+    condicion: [sin_motor]
   se_escribe_en: tde.bloques[].sinDato (P1a/F2) + tde.bloques[].notas
   verifica: dato
   chequeo: null
@@ -96,6 +99,9 @@ fichas:
   aplica_cuando: Al leer la salida de Regresión al Nivel para puntuar P1a.
   disparo: dato
   dato_disparo: p1a.formaMirada (amistosos) y p1a.muPartido
+  dispara:
+    campo: [tde.bloques.indicadores.P1a, tde.bloques.sinDato.P1a]
+    condicion: [fecha_1]
   se_escribe_en: tde.bloques[].notas
   verifica: dato
   chequeo: '`p1a.avisos` de `GET …/tde/{id}` avisa los amistosos de la forma; el recibo del parte no tiene aviso'
@@ -137,6 +143,8 @@ fichas:
   aplica_cuando: El parte declara un conflicto entre la salida del motor y otra lectura.
   disparo: parte
   dato_disparo: null
+  dispara:
+    alerta: [ESPINA-VS-RIESGO, MOTOR-NO-ELIGE-IGUAL]
   se_escribe_en: tde.bloques[].notas
   verifica: criterio
   chequeo: null
@@ -158,6 +166,8 @@ fichas:
   aplica_cuando: El equipo no jugó ningún partido oficial del torneo analizado (fecha 1).
   disparo: dato
   dato_disparo: partidos oficiales previos del equipo en ese torneo y esa temporada (0 = fecha 1)
+  dispara:
+    condicion: [fecha_1]
   se_escribe_en: tde.bloques[].sinDato {F1, F3, C3} + tde.bloques[].notas
   verifica: dato
   chequeo: null
@@ -182,6 +192,8 @@ fichas:
   aplica_cuando: Protocolo FECHA-1 activo y se quiere usar la temporada anterior.
   disparo: dato
   dato_disparo: cambio de categoría entre temporadas (ascenso o descenso)
+  dispara:
+    condicion: [fecha_1]
   se_escribe_en: tde.bloques[].sinDato / notas
   verifica: dato
   chequeo: null
@@ -199,6 +211,8 @@ fichas:
   aplica_cuando: Cambio de DT en los siete días previos al partido.
   disparo: dato
   dato_disparo: '`cambio_dt_reciente` de `backend/analisis/tde.py` (`DT_CAMBIO_DIAS = 7`)'
+  dispara:
+    condicion: [cambio_dt_reciente]
   se_escribe_en: tde.bloques[].sinDato {F1, C2} + notas
   verifica: dato
   chequeo: '`GET …/tde/{id}` trae el cambio de DT calculado y deja F1 sin dato; el recibo del parte no avisa'
@@ -237,6 +251,8 @@ fichas:
   aplica_cuando: El parte se deposita sin el once oficial.
   disparo: dato
   dato_disparo: estado pendiente_xi del parte / once capturado
+  dispara:
+    condicion: [sin_once]
   se_escribe_en: estado del parte (pendiente_xi) + modo rehacer
   verifica: dato
   chequeo: la app marca «XI NO CONFIRMADO» en `pendiente_xi` y DTP-REHACER al salir el once
@@ -256,6 +272,8 @@ fichas:
   aplica_cuando: El análisis se hace con el partido empezado o con el marcador conocido.
   disparo: dato
   dato_disparo: estado del fixture al depositar
+  dispara:
+    condicion: [partido_empezado]
   se_escribe_en: veredicto.modoEvaluacion (PRE o COND)
   verifica: dato
   chequeo: null
@@ -278,6 +296,9 @@ fichas:
   aplica_cuando: Hay EFE o DTP del mismo partido en el parte.
   disparo: dato
   dato_disparo: dtp.bloques[] (checklistBloqueRival → c1Tde, restDefense.nivelFoco)
+  dispara:
+    alerta: [HERENCIA-DTP]
+    campo: [dtp.bloques, equipos.a.bloques, equipos.b.bloques]
   se_escribe_en: tde.bloques[].indicadores {C1, SOB2} (heredados)
   verifica: recibo
   chequeo: HERENCIA-DTP (tipo dato) compara C1 y SOB2 con el DTP; B5, F4 y D3 no se comprueban
@@ -297,6 +318,8 @@ fichas:
   aplica_cuando: Modo rehacer, cuando el once cambia el rest defense o la clase del bloque en el DTP.
   disparo: dato
   dato_disparo: once oficial capturado y DTP rehecho (modo rehacer)
+  dispara:
+    alerta: [HERENCIA-DTP, DTP-REHACER]
   se_escribe_en: tde.bloques[].indicadores {SOB2, C1}
   verifica: recibo
   chequeo: HERENCIA-DTP (tipo dato); al rehacer la app reescribe SOB2 y C1 con el DTP rehecho
@@ -317,6 +340,8 @@ fichas:
   aplica_cuando: El recibo trae TIPOLOGIA-VS-INDICES, en particular después de rehacer.
   disparo: dato
   dato_disparo: alerta TIPOLOGIA-VS-INDICES del recibo
+  dispara:
+    alerta: [TIPOLOGIA-VS-INDICES]
   se_escribe_en: tde.bloques[].tipologia o tde.bloques[].notas
   verifica: recibo
   chequeo: TIPOLOGIA-VS-INDICES (tipo dato)
@@ -358,6 +383,8 @@ fichas:
   aplica_cuando: Siempre que se puntúe P1a.
   disparo: dato
   dato_disparo: GET …/tde/{id} → p1a (μ_partido, margen, umbral 0.30)
+  dispara:
+    campo: [tde.bloques.indicadores.P1a, tde.bloques.sinDato.P1a]
   se_escribe_en: tde.bloques[].indicadores.P1a
   verifica: dato
   chequeo: la app calcula P1a con μ_partido y umbral 0.30
@@ -398,6 +425,8 @@ fichas:
   aplica_cuando: Siempre que se puntúen SOB1, P1b o P1c.
   disparo: dato
   dato_disparo: tabla de posiciones y formato (TablaPosiciones / standings)
+  dispara:
+    campo: [tde.bloques.indicadores.SOB1, tde.bloques.indicadores.P1b, tde.bloques.indicadores.P1c, tde.bloques.sinDato.SOB1, tde.bloques.sinDato.P1b, tde.bloques.sinDato.P1c]
   se_escribe_en: tde.bloques[].indicadores {SOB1, P1b, P1c}
   verifica: dato
   chequeo: null
@@ -417,6 +446,8 @@ fichas:
   aplica_cuando: La competición, la altitud o el formato difieren de donde se midió el D3 del EFE.
   disparo: dato
   dato_disparo: competición del partido vs ligas del D3; altitud de la sede
+  dispara:
+    condicion: [copa_nacional, amistoso, eliminatoria, rival_internacional]
   se_escribe_en: tde.bloques[].indicadores.P2 / sinDato.P2 + notas
   verifica: recibo_posible
   chequeo: null
@@ -433,6 +464,8 @@ fichas:
   aplica_cuando: El bloque del equipo no fue atacado en los antecedentes que se citan.
   disparo: dato
   dato_disparo: dtp.bloques[] checklistBloqueRival → c1Tde = 0.5 (no probado)
+  dispara:
+    condicion: [bloque_no_probado]
   se_escribe_en: tde.bloques[].indicadores.C1 (heredado del DTP)
   verifica: recibo
   chequeo: HERENCIA-DTP (si el C1 declarado difiere del c1Tde)
@@ -454,6 +487,8 @@ fichas:
   aplica_cuando: G-BLOQUE desactivada en el EFE por bloque rival estructural.
   disparo: dato
   dato_disparo: alertas del EFE (G-BLOQUE) / c1Tde = 0 del rival
+  dispara:
+    condicion: [bloque_rival_estructural]
   se_escribe_en: tde.bloques[].indicadores {SOB1..3} + notas
   verifica: recibo_posible
   chequeo: null
@@ -472,6 +507,8 @@ fichas:
   aplica_cuando: Siempre (F2), y en particular con un viaje, una altitud o un calor que el motor no ve.
   disparo: dato
   dato_disparo: GET /analisis/cowork/tde/{id} → f2
+  dispara:
+    campo: [tde.bloques.indicadores.F2, tde.bloques.sinDato.F2]
   se_escribe_en: tde.bloques[].indicadores.F2 + notas (caja)
   verifica: dato
   chequeo: el backend devuelve el IE `sinDato` si falta F2 (`faltan:tde.ie`, aviso)
@@ -490,6 +527,8 @@ fichas:
   aplica_cuando: F1 = 0 por rotación de tres o más titulares.
   disparo: dato
   dato_disparo: GET …/tde/{id} → f1 (rotación de los últimos onces)
+  dispara:
+    condicion: [rotacion_tres_o_mas]
   se_escribe_en: 'prosa: tde.bloques[].notas'
   verifica: recibo_posible
   chequeo: null
@@ -544,6 +583,9 @@ fichas:
   aplica_cuando: Siempre que se puntúe C1.
   disparo: dato
   dato_disparo: clase del bloque rival en el DTP (herencia)
+  dispara:
+    alerta: [HERENCIA-DTP]
+    campo: [tde.bloques.indicadores.C1, tde.bloques.sinDato.C1]
   se_escribe_en: tde.bloques[].indicadores.C1 (el backend lo pisa con la herencia del DTP)
   verifica: recibo
   chequeo: 'HERENCIA-DTP (tipo dato): el backend pisa C1 con `c1Tde` del DTP y avisa la discrepancia'
@@ -578,6 +620,9 @@ fichas:
   aplica_cuando: Siempre que se puntúe C3.
   disparo: dato
   dato_disparo: ventajas de un gol de la temporada (goles con minuto de fixture_eventos)
+  dispara:
+    campo: [tde.bloques.indicadores.C3, tde.bloques.sinDato.C3]
+    condicion: [fecha_1]
   se_escribe_en: tde.bloques[].indicadores.C3
   verifica: dato
   chequeo: null
@@ -614,6 +659,8 @@ fichas:
   aplica_cuando: Siempre que se puntúe P1c.
   disparo: dato
   dato_disparo: posición en la tabla y tabla de promedios; cambio de DT
+  dispara:
+    campo: [tde.bloques.indicadores.P1c, tde.bloques.sinDato.P1c]
   se_escribe_en: tde.bloques[].indicadores.P1c
   verifica: criterio
   chequeo: null
@@ -632,6 +679,9 @@ fichas:
   aplica_cuando: Siempre que se puntúe P2.
   disparo: dato
   dato_disparo: equipos.{lado}.d3 del parte (EFE)
+  dispara:
+    alerta: [COLAPSO-EN-CASCADA]
+    campo: [tde.bloques.indicadores.P2, tde.bloques.sinDato.P2]
   se_escribe_en: tde.bloques[].indicadores.P2
   verifica: recibo_posible
   chequeo: null
@@ -706,6 +756,8 @@ fichas:
     0.
   disparo: parte
   dato_disparo: '`p1a.puedeBajar` de `GET …/tde/{id}` y el SOB1 del bloque'
+  dispara:
+    condicion: [sob1_uno]
   se_escribe_en: tde.bloques[].indicadores.P1a + tde.bloques[].notas con el hecho
   verifica: criterio
   chequeo: tde.py p1a_protector() (UMBRAL_PROTECTOR = 0.30)
@@ -728,6 +780,8 @@ fichas:
   aplica_cuando: P1a sin μ_partido del motor o con μ de nivel por defecto.
   disparo: dato
   dato_disparo: p1a.sinDato / p1a.nivelPorDefecto del GET
+  dispara:
+    condicion: [sin_motor]
   se_escribe_en: tde.bloques[].sinDato.P1a o notas
   verifica: dato
   chequeo: '`ficha()` de `tde.py`: con nivel por defecto P1a pasa a `noCalculables`; la caja calculada falta'
@@ -747,6 +801,8 @@ fichas:
   aplica_cuando: El margen de μ_partido está cerca de 0,30.
   disparo: dato
   dato_disparo: '`p1a.margen` cerca de `p1a.umbral` (falta fijar la tolerancia)'
+  dispara:
+    condicion: [margen_mu_bajo]
   se_escribe_en: tde.bloques[].notas
   verifica: recibo_posible
   chequeo: null
@@ -766,6 +822,8 @@ fichas:
   aplica_cuando: El equipo de menor μ_partido (por más de 0,30) va o puede ir ganando.
   disparo: dato
   dato_disparo: μ_partido (margen > 0.30) + rama siMarcaPrimero del de menor μ
+  dispara:
+    condicion: [favorito_claro]
   se_escribe_en: tde.bloques[].reasignacion.siMarcaPrimero.nota y tde.bloques[].vias[].detalle
   verifica: recibo_posible
   chequeo: null
@@ -788,6 +846,8 @@ fichas:
   aplica_cuando: Sale el once oficial (o el probable) y el arquero no es el habitual.
   disparo: dato
   dato_disparo: arquero titular del once oficial contra el arquero más usado en los onces previos
+  dispara:
+    condicion: [arquero_nuevo]
   se_escribe_en: tde.bloques[].notas
   verifica: dato
   chequeo: null
@@ -809,6 +869,8 @@ fichas:
   aplica_cuando: La alerta COLAPSO-EN-CASCADA está en el parte o P2 = 1.
   disparo: dato
   dato_disparo: D3 del EFE de los dos equipos
+  dispara:
+    alerta: [COLAPSO-EN-CASCADA]
   se_escribe_en: alertas del parte (COLAPSO-EN-CASCADA)
   verifica: recibo
   chequeo: 'COLAPSO-EN-CASCADA (tipo dato, calculada desde equipos.{lado}.d3). El texto de la rúbrica la disparaba
@@ -829,6 +891,8 @@ fichas:
   aplica_cuando: Siempre que se puntúe S1.
   disparo: dato
   dato_disparo: 'GET /analisis/cowork/f1/{id}: sancionados, amarillasEnLaCompeticion, conteoParcial'
+  dispara:
+    campo: [tde.bloques.indicadores.S1, tde.bloques.sinDato.S1]
   se_escribe_en: tde.bloques[].indicadores.S1 o tde.bloques[].sinDato.S1
   verifica: recibo_posible
   chequeo: null
@@ -851,6 +915,8 @@ fichas:
   aplica_cuando: Siempre que se puntúe S1.
   disparo: dato
   dato_disparo: faltas, amarillas y rojas de los titulares del once (en bruto en la base)
+  dispara:
+    campo: [tde.bloques.indicadores.S1, tde.bloques.sinDato.S1]
   se_escribe_en: tde.bloques[].indicadores.S1 + notas con los nombres
   verifica: dato
   chequeo: null
@@ -868,6 +934,8 @@ fichas:
   aplica_cuando: Siempre que se puntúe S2.
   disparo: dato
   dato_disparo: cambios con minuto y perfil del que entra (en bruto)
+  dispara:
+    campo: [tde.bloques.indicadores.S2, tde.bloques.sinDato.S2]
   se_escribe_en: tde.bloques[].indicadores.S2
   verifica: criterio
   chequeo: null
@@ -902,6 +970,8 @@ fichas:
   aplica_cuando: Siempre que se puntúe SOB1, en la base o en una rama.
   disparo: dato
   dato_disparo: posición y objetivo en la tabla
+  dispara:
+    campo: [tde.bloques.indicadores.SOB1, tde.bloques.sinDato.SOB1, tde.bloques.reasignacion.siMarcaPrimero.sob1, tde.bloques.reasignacion.siRecibePrimero.sob1, tde.bloques.reasignacion.siLeEmpatan.sob1, tde.bloques.reasignacion.siIguala.sob1]
   se_escribe_en: tde.bloques[].indicadores.SOB1 y sob1 de cada rama
   verifica: criterio
   chequeo: null
@@ -921,6 +991,9 @@ fichas:
   aplica_cuando: Siempre que se puntúe SOB2.
   disparo: dato
   dato_disparo: restDefense del DTP del foco
+  dispara:
+    alerta: [HERENCIA-DTP]
+    campo: [tde.bloques.indicadores.SOB2, tde.bloques.sinDato.SOB2]
   se_escribe_en: tde.bloques[].indicadores.SOB2 (el backend lo pisa con la herencia)
   verifica: recibo
   chequeo: HERENCIA-DTP (tipo dato)
@@ -956,6 +1029,9 @@ fichas:
   aplica_cuando: Algún indicador del bloque está en `sinDato`, incluido el protocolo FECHA-1.
   disparo: dato
   dato_disparo: tde.bloques[].sinDato no vacio
+  dispara:
+    campo: [tde.bloques.sinDato]
+    condicion: [fecha_1, sin_motor]
   se_escribe_en: tde.bloques[].notas (prosa de la caja, hasta que exista el campo)
   verifica: dato
   chequeo: null
@@ -1019,6 +1095,8 @@ fichas:
   aplica_cuando: Siempre; con más fuerza si el IE calculado está entre 5 y 7.
   disparo: dato
   dato_disparo: calculado.ie (banda 5-7)
+  dispara:
+    campo: [tde.bloques.ie]
   se_escribe_en: 'prosa: tde.bloques[].notas'
   verifica: recibo_posible
   chequeo: el backend adjunta `calibracion` y `notaNivel` a `calculado`; no avisa si la prosa no lo dice
@@ -1057,6 +1135,9 @@ fichas:
   aplica_cuando: IE ≥ 5 e ISE ≥ 5.
   disparo: dato
   dato_disparo: calculado.ie, calculado.ise
+  dispara:
+    alerta: [TDE-DUAL-SIN-INDICES]
+    condicion: [tde_dual]
   se_escribe_en: tde.bloques[].disciplina43 + tde.bloques[].notas; calculado.riesgo.dual
   verifica: recibo
   chequeo: TIPOLOGIA-VS-INDICES (tipología ECHADA en dual) y TDE-DUAL-SIN-INDICES (la prosa invoca la dual sin indices
@@ -1097,6 +1178,9 @@ fichas:
   aplica_cuando: P1a y SOB1 en 0,5 o menos en los dos bloques.
   disparo: dato
   dato_disparo: indicadores P1a y SOB1 de los dos bloques
+  dispara:
+    alerta: [TDE-RELEVANCIA-SIN-DECLARAR]
+    condicion: [relevancia_baja]
   se_escribe_en: tde.bloques[].notas (o el documento tde)
   verifica: recibo
   chequeo: TDE-RELEVANCIA-SIN-DECLARAR (tipo dato, `relevancia_tde` con ≤ 0,5; el texto viejo decía = 0,5)
@@ -1137,6 +1221,8 @@ fichas:
   aplica_cuando: S3 = 1.
   disparo: parte
   dato_disparo: indicadores.S3 = 1 (y P1a)
+  dispara:
+    condicion: [s3_uno]
   se_escribe_en: tde.bloques[].tipología / ventana
   verifica: recibo_posible
   chequeo: null
@@ -1176,6 +1262,8 @@ fichas:
   aplica_cuando: Tipo modal SOB.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_sob]
   se_escribe_en: tde.bloques[].ventana y tde.bloques[].vias[].ventana
   verifica: criterio
   chequeo: null
@@ -1194,6 +1282,8 @@ fichas:
   aplica_cuando: SOB1 = 1.
   disparo: dato
   dato_disparo: indicadores.SOB1
+  dispara:
+    condicion: [sob1_uno]
   se_escribe_en: tde.bloques[].regimen.inicio + tde.bloques[].ventana
   verifica: recibo_posible
   chequeo: null
@@ -1213,6 +1303,9 @@ fichas:
   aplica_cuando: Tipo SOB con IE ≥ 5 e ISE ≥ 5.
   disparo: dato
   dato_disparo: calculado.ie, calculado.ise, tipología
+  dispara:
+    campo: [tde.bloques.regimen]
+    condicion: [tde_dual]
   se_escribe_en: tde.bloques[].regimen {inicio, duracion, nota}
   verifica: recibo_posible
   chequeo: null
@@ -1232,6 +1325,8 @@ fichas:
   aplica_cuando: SOB1 = 1, en la base SOB o en la rama del obligado.
   disparo: dato
   dato_disparo: indicadores.SOB1 = 1
+  dispara:
+    condicion: [sob1_uno]
   se_escribe_en: tde.bloques[].notas y tde.bloques[].reasignación.<rama>.nota
   verifica: criterio
   chequeo: 'posible: SOB1 = 1 y la nota sin condición del sistema ni de la pelota'
@@ -1252,6 +1347,8 @@ fichas:
   aplica_cuando: Los dos bloques del TDE tienen la misma vía (dos SOB o dos echadas).
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [misma_via_dos_bloques]
   se_escribe_en: tde.bloques[a|b].tipología
   verifica: recibo_posible
   chequeo: null
@@ -1270,6 +1367,8 @@ fichas:
   aplica_cuando: El rival puede ir ganando con P1a = 1 y S2 alto.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [favorito_claro]
   se_escribe_en: tde.bloques[].notas o reasignacion.siRecibePrimero.nota
   verifica: criterio
   chequeo: null
@@ -1307,6 +1406,8 @@ fichas:
   aplica_cuando: Se asigna o se evalúa ECHADA-VOL.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_echada_vol]
   se_escribe_en: tde.bloques[].tipología = ECHADA-VOL
   verifica: recibo
   chequeo: '`rechazo_tipologia` (fuera de las seis) y TIPOLOGIA-VS-INDICES (tipo dato)'
@@ -1326,6 +1427,8 @@ fichas:
   aplica_cuando: Se asigna o se evalúa ECHADA-FIS, o se escribe una ventana 60-75 con otro tipo.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_echada_fis]
   se_escribe_en: tde.bloques[].tipología = ECHADA-FIS
   verifica: recibo
   chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES; posible: FIS con ventana antes del 45'
@@ -1348,6 +1451,8 @@ fichas:
   aplica_cuando: Se asigna o se evalúa ECHADA-SUP.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_echada_sup, s3_uno]
   se_escribe_en: tde.bloques[].tipología = ECHADA-SUP
   verifica: recibo
   chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
@@ -1368,6 +1473,8 @@ fichas:
   aplica_cuando: Se asigna o se evalúa ECHADA-PSI.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_echada_psi]
   se_escribe_en: tde.bloques[].tipología = ECHADA-PSI
   verifica: recibo
   chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
@@ -1386,6 +1493,8 @@ fichas:
   aplica_cuando: Roja o rearme forzado; se asigna o se evalúa ECHADA-NUM.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_echada_num, roja_en_el_partido]
   se_escribe_en: tde.bloques[].tipología = ECHADA-NUM / reasignación.siExpulsion
   verifica: recibo
   chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
@@ -1404,6 +1513,8 @@ fichas:
   aplica_cuando: Se asigna o se evalúa SOB.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_sob]
   se_escribe_en: tde.bloques[].tipología = SOB
   verifica: recibo
   chequeo: '`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)'
@@ -1425,6 +1536,8 @@ fichas:
   aplica_cuando: Cierre con gol en el tramo, o lectura del mecanismo de fractura.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [gol_en_el_tramo_final, tipologia_sob]
   se_escribe_en: tde.bloques[].vias[].detalle; en el cierre, la lección del lado
   verifica: criterio
   chequeo: null
@@ -1499,6 +1612,8 @@ fichas:
   aplica_cuando: Partido único de copa con prórroga posible.
   disparo: dato
   dato_disparo: formato de la llave (backend/eliminatoria.py)
+  dispara:
+    condicion: [partido_unico_eliminatorio, partido_de_vuelta]
   se_escribe_en: 'prosa: tde.bloques[].notas'
   verifica: recibo_posible
   chequeo: null
@@ -1538,6 +1653,8 @@ fichas:
   aplica_cuando: Al declarar en PRE y al cerrar un caso con giro.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.falsador]
   se_escribe_en: tde.bloques[].falsador / veredicto
   verifica: criterio
   chequeo: null
@@ -1614,6 +1731,8 @@ fichas:
   aplica_cuando: Rama `siMarcaPrimero`, siempre en PRE.
   disparo: dato
   dato_disparo: margen de μ_partido (p1a.margen), SOB1 por tabla, superioridad numérica
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero]
   se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero {tipología, nota}
   verifica: recibo_posible
   chequeo: 'posible: con `p1a.margen` ≥ 0,30, SOB1 = 1 o superioridad numérica, avisar una rama de ventaja que administra
@@ -1637,6 +1756,8 @@ fichas:
     uno más.
   disparo: dato
   dato_disparo: p1a.margen, SOB1, P1b, F2
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero]
   se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero {tipología, nota}
   verifica: criterio
   chequeo: null
@@ -1655,6 +1776,8 @@ fichas:
   aplica_cuando: Una rama dice «sigue atacando», al escribirla y al cerrarla.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [rama_sigue_atacando]
   se_escribe_en: tde.bloques[].reasignación.<rama>.nota / leccion
   verifica: criterio
   chequeo: null
@@ -1673,6 +1796,8 @@ fichas:
   aplica_cuando: Hay DTP del mismo equipo en el parte.
   disparo: dato
   dato_disparo: dtp.bloques[].m3 y veredictoRamas del mismo equipo
+  dispara:
+    campo: [dtp.bloques.apertura.m3Fases, dtp.bloques.apertura.m2.veredictoRamas]
   se_escribe_en: tde.bloques[].reasignación.<rama>.nota
   verifica: recibo_posible
   chequeo: null
@@ -1732,6 +1857,8 @@ fichas:
   aplica_cuando: Una rama declara ECHADA-PSI.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [tipologia_echada_psi]
   se_escribe_en: tde.bloques[].reasignacion.<rama>.tipologia y nota
   verifica: criterio
   chequeo: null
@@ -1749,6 +1876,8 @@ fichas:
   aplica_cuando: Rama de ventaja del equipo de menor μ_partido.
   disparo: dato
   dato_disparo: p1a.favorito
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero]
   se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
   verifica: criterio
   chequeo: null
@@ -1831,6 +1960,8 @@ fichas:
   aplica_cuando: Segunda roja, o roja que iguala el número.
   disparo: dato
   dato_disparo: rojas de la ficha de eventos
+  dispara:
+    condicion: [segunda_roja]
   se_escribe_en: tde.bloques[].reasignación.siExpulsion.nota
   verifica: dato
   chequeo: el veredicto calcula la rama jugada por tramo (`rojaPrevia`)
@@ -1874,6 +2005,8 @@ fichas:
   aplica_cuando: Rama `siExpulsion.propia`; aplica si la roja propia llega hasta el 45' con empate.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siExpulsion]
   se_escribe_en: tde.bloques[].reasignación.siExpulsion {nota, ventana}
   verifica: criterio
   chequeo: null
@@ -1892,6 +2025,8 @@ fichas:
   aplica_cuando: Partido único que puede ir a la prórroga.
   disparo: dato
   dato_disparo: formato de la llave / ronda (backend/eliminatoria.py)
+  dispara:
+    condicion: [partido_unico_eliminatorio, partido_de_vuelta]
   se_escribe_en: tde.bloques[].reasignacion.{siExpulsion, siLeEmpatan}.ventana
   verifica: recibo_posible
   chequeo: null
@@ -1910,6 +2045,9 @@ fichas:
   aplica_cuando: Una rama pasa a sobreexposición.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siRecibePrimero, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siIguala]
+    condicion: [rama_sigue_atacando]
   se_escribe_en: tde.bloques[].reasignación.<rama>.{sob1,sob2,sob3} → iseRama (backend)
   verifica: recibo
   chequeo: '`faltan:tde.reasignacion.sob2` (aviso, no bloquea); `iseRama` lo calcula el backend'
@@ -1928,6 +2066,8 @@ fichas:
   aplica_cuando: Rama que persigue.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siRecibePrimero, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siIguala]
   se_escribe_en: tde.bloques[].reasignación.<rama>.sob2
   verifica: recibo
   chequeo: '`faltan:tde.reasignacion.sob2`; HERENCIA-DTP con rama'
@@ -1947,6 +2087,9 @@ fichas:
   aplica_cuando: Rama que persigue y el DTP trae el nivel persiguiendo.
   disparo: dato
   dato_disparo: dtp.bloques[].m2.restDefense.nivelFocoPersiguiendo / nivelRivalPersiguiendo
+  dispara:
+    alerta: [HERENCIA-DTP]
+    campo: [dtp.bloques.apertura.m2.restDefense.nivelFocoPersiguiendo, dtp.bloques.apertura.m2.restDefense.nivelRivalPersiguiendo]
   se_escribe_en: tde.bloques[].reasignación.<rama>.sob2 (heredado)
   verifica: recibo
   chequeo: HERENCIA-DTP con `rama` (tipo dato); la app aplica la herencia al depositar
@@ -1966,6 +2109,9 @@ fichas:
   aplica_cuando: Rama que persigue o base SOB.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siRecibePrimero, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siIguala]
+    condicion: [tipologia_sob]
   se_escribe_en: tde.bloques[].reasignacion.<rama>.nota; lección del cierre
   verifica: recibo_posible
   chequeo: null
@@ -1984,6 +2130,9 @@ fichas:
   aplica_cuando: Rama de ventaja con `sob2` ≥ 0,5 o «sigue atacando», `siLeEmpatan` y `siExpulsion.rival`.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero.sob2, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siExpulsionRival]
+    condicion: [rama_sigue_atacando]
   se_escribe_en: tde.bloques[].reasignación.<rama>.nota
   verifica: recibo_posible
   chequeo: FUERA-EN-LA-HOJA (caso `noConvocado`) cubre nombres del TDE que no están en la hoja
@@ -2004,6 +2153,9 @@ fichas:
   aplica_cuando: Toda rama que nombra la pieza del seguro.
   disparo: dato
   dato_disparo: bancoProbable.{a|b} y amarillasEnLaCompeticion (f1/{id})
+  dispara:
+    campo: [tde.bloques.reasignacion.siRecibePrimero, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siIguala, tde.bloques.reasignacion.siMarcaPrimero.sob2, tde.bloques.reasignacion.siExpulsionRival]
+    condicion: [tipologia_sob, rama_sigue_atacando]
   se_escribe_en: tde.bloques[].reasignación.<rama>.nota
   verifica: recibo_posible
   chequeo: null
@@ -2025,6 +2177,8 @@ fichas:
   aplica_cuando: Rama que persigue con `sob1` ≥ 0,5.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siRecibePrimero.sob1, tde.bloques.reasignacion.siLeEmpatan.sob1, tde.bloques.reasignacion.siIguala.sob1, tde.bloques.reasignacion.siRecibePrimero.desenlace, tde.bloques.reasignacion.siLeEmpatan.desenlace, tde.bloques.reasignacion.siIguala.desenlace]
   se_escribe_en: tde.bloques[].reasignación.<rama>.desenlace
   verifica: recibo
   chequeo: '`faltan:tde.reasignacion.desenlace` (aviso, no bloquea); el backend pone `desenlaceDefecto: abierto`'
@@ -2046,6 +2200,8 @@ fichas:
   aplica_cuando: El desenlace es distinto de `abierto`.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siRecibePrimero.porqueDesenlace, tde.bloques.reasignacion.siLeEmpatan.porqueDesenlace, tde.bloques.reasignacion.siIguala.porqueDesenlace]
   se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace
   verifica: recibo
   chequeo: '`faltan:tde.reasignacion.desenlace` (`se_rompe` o `rescata` sin `porqueDesenlace`)'
@@ -2065,6 +2221,8 @@ fichas:
   aplica_cuando: Rama que persigue con banco ofensivo en `bancoProbable`.
   disparo: dato
   dato_disparo: bancoProbable.{a|b}
+  dispara:
+    condicion: [banco_ofensivo_probable]
   se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace
   verifica: recibo_posible
   chequeo: 'posible: una rama que nombra un banco de `bancoProbable` condicionado a los cambios y deja `abierto`'
@@ -2083,6 +2241,8 @@ fichas:
   aplica_cuando: '`porqueDesenlace` nombra una pieza o un sistema y sale el once oficial.'
   disparo: dato
   dato_disparo: once oficial capturado
+  dispara:
+    condicion: [con_once]
   se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace (rehacer)
   verifica: recibo_posible
   chequeo: al rehacer la app reescribe SOB2 y C1; recalcular el ISE de rama y avisar la pieza fuera del once está
@@ -2102,6 +2262,8 @@ fichas:
   aplica_cuando: '`porqueDesenlace = rescata` apoyado en que el rival no administra.'
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [desenlace_rescata]
   se_escribe_en: tde.bloques[].reasignación.<rama>.porqueDesenlace
   verifica: recibo_posible
   chequeo: null
@@ -2145,6 +2307,8 @@ fichas:
   aplica_cuando: Rama `siMarcaPrimero`.
   disparo: dato
   dato_disparo: GET …/tde/{id} → referencias.ventajaPorMinuto (tasaNoPierde, tasaGana)
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero]
   se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
   verifica: recibo_posible
   chequeo: null
@@ -2166,6 +2330,8 @@ fichas:
   aplica_cuando: Rama `siMarcaPrimero`.
   disparo: dato
   dato_disparo: GET …/tde/{id} → referencias.ventajaPorFuerza.{a|b} (con cuota; sinCuota si no hay)
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero]
   se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
   verifica: recibo_posible
   chequeo: null
@@ -2184,6 +2350,8 @@ fichas:
   aplica_cuando: Rama `siMarcaPrimero`.
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero]
   se_escribe_en: tde.bloques[].reasignación.siMarcaPrimero.nota
   verifica: criterio
   chequeo: null
@@ -2205,6 +2373,8 @@ fichas:
     en el parte.
   disparo: dato
   dato_disparo: dtp.bloques[].m2.viasGol del rival
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero, tde.bloques.reasignacion.siIguala, tde.bloques.reasignacion.siLeEmpatan]
   se_escribe_en: tde.bloques[].reasignacion.{siMarcaPrimero, siIguala, siLeEmpatan}.nota
   verifica: recibo_posible
   chequeo: 'posible: comparar los intérpretes de `viasGol` del DTP rival con los nombres de la nota'
@@ -2226,6 +2396,8 @@ fichas:
   aplica_cuando: Toda rama donde un banco puede entrar.
   disparo: dato
   dato_disparo: GET …/tde/{id} → bancoProbable.{a|b} (fuente probable|hoja)
+  dispara:
+    campo: [tde.bloques.reasignacion.siMarcaPrimero, tde.bloques.reasignacion.siRecibePrimero, tde.bloques.reasignacion.siLeEmpatan, tde.bloques.reasignacion.siIguala, tde.bloques.reasignacion.siExpulsion]
   se_escribe_en: tde.bloques[].reasignación.<rama>.nota
   verifica: recibo_posible
   chequeo: 'FUERA-EN-LA-HOJA (casos `noConvocado` y `dtpBanco`); posible: comparar la lista con `bancoProbable`'
@@ -2245,6 +2417,8 @@ fichas:
   aplica_cuando: Cierre de todo partido con goles o rojas.
   disparo: dato
   dato_disparo: goles y rojas con minuto
+  dispara:
+    condicion: [partido_con_goles, roja_en_el_partido]
   se_escribe_en: veredicto objetivo.tde.ramaJugada / segundoGiro
   verifica: dato
   chequeo: el veredicto calcula la rama jugada por tramo (`ramaJugada`, `segundoGiro`)
@@ -2318,6 +2492,8 @@ fichas:
   aplica_cuando: El analista vio el resultado durante la investigación.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [partido_empezado]
   se_escribe_en: veredicto.poblacion = post_resultado
   verifica: criterio
   chequeo: null
@@ -2352,6 +2528,8 @@ fichas:
   aplica_cuando: Análisis retrospectivo, como el modo reventones.
   disparo: dato
   dato_disparo: modo de la corrida = reventones / RETRO
+  dispara:
+    condicion: [modo_retro]
   se_escribe_en: 'prosa: tde.bloques[].notas'
   verifica: criterio
   chequeo: null
@@ -2369,6 +2547,8 @@ fichas:
   aplica_cuando: Cierre del caso.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [partido_jugado]
   se_escribe_en: veredicto (no re-sella el pronostico declarado)
   verifica: recibo
   chequeo: el backend no pisa el pronóstico declarado al volver a depositar
@@ -2386,6 +2566,8 @@ fichas:
   aplica_cuando: Cierre con gol tardío que el ISE no declaraba.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [gol_en_el_tramo_final]
   se_escribe_en: leccion del veredicto
   verifica: criterio
   chequeo: null
@@ -2421,6 +2603,8 @@ fichas:
   aplica_cuando: La lectura usa la posesión (F4, C1 o régimen).
   disparo: parte
   dato_disparo: null
+  dispara:
+    campo: [dtp.bloques.apertura.m2.posesion]
   se_escribe_en: 'prosa: tde.bloques[].notas'
   verifica: criterio
   chequeo: null
@@ -2441,6 +2625,8 @@ fichas:
   aplica_cuando: 'Cierre: el foco recibe el tercer gol, o recibe el segundo y el partido se abre.'
   disparo: dato
   dato_disparo: goles y minutos del partido (eventos)
+  dispara:
+    condicion: [recibe_dos_o_mas]
   se_escribe_en: veredicto objetivo.tde (clase `roto`, minuto)
   verifica: dato
   chequeo: '`veredicto.py` marca `roto` con `recibidos >= 3` antes de la ventana (no cobrable); el texto anterior
@@ -2479,6 +2665,8 @@ fichas:
   aplica_cuando: Cierre de `siRecibePrimero`, o de `siIguala` o `siLeEmpatan` cuando vuelven a empujar.
   disparo: dato
   dato_disparo: goles y minutos del partido
+  dispara:
+    condicion: [rama_persigue_jugada]
   se_escribe_en: veredicto objetivo.tde.salida
   verifica: dato
   chequeo: el veredicto calcula `salida` (concedio, marco, sinMasGoles, otra_via, otro_regimen)
@@ -2499,6 +2687,8 @@ fichas:
   aplica_cuando: Cierre de una rama que persigue.
   disparo: dato
   dato_disparo: goles y minutos
+  dispara:
+    condicion: [rama_persigue_jugada]
   se_escribe_en: veredicto objetivo.tde.salida
   verifica: dato
   chequeo: null
@@ -2518,6 +2708,8 @@ fichas:
   aplica_cuando: Cierre con un gol concedido dentro de una rama o de la ventana.
   disparo: dato
   dato_disparo: tipo de gol de la API (solo Penalty / Own Goal)
+  dispara:
+    condicion: [partido_con_goles]
   se_escribe_en: lección del lado en el veredicto, con la fuente
   verifica: dato
   chequeo: el veredicto marca `otra_via` solo con penal o autogol (`_otra_via`); pelota parada y error individual,
@@ -2537,6 +2729,8 @@ fichas:
   aplica_cuando: Cierre con dos o más goles por el mismo mecanismo.
   disparo: dato
   dato_disparo: goles del partido por tramo
+  dispara:
+    condicion: [recibe_dos_o_mas]
   se_escribe_en: leccion del veredicto
   verifica: criterio
   chequeo: null
@@ -2572,6 +2766,8 @@ fichas:
   aplica_cuando: Cierre de un equipo con IE alto.
   disparo: parte
   dato_disparo: null
+  dispara:
+    condicion: [ie_alto]
   se_escribe_en: 'prosa: tde.bloques[].notas (hasta que exista el campo)'
   verifica: criterio
   chequeo: null
@@ -2592,6 +2788,8 @@ fichas:
   aplica_cuando: Cierre del partido.
   disparo: dato
   dato_disparo: partido terminado
+  dispara:
+    condicion: [partido_jugado]
   se_escribe_en: 'veredicto: objetivo.tde (ramaJugada, minuto, salida, golEnVentana, anadido…)'
   verifica: dato
   chequeo: el veredicto calcula `golEnVentana`, `ramaJugada`, `salida` y `anadido`
