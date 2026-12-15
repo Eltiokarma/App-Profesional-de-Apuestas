@@ -3429,7 +3429,12 @@ class LadoVeredictoBody(BaseModel):
     leccion: str = ""
     skill: str = ""              # a qué skill le toca la lección
     reglaTocada: str = ""
-    # las lecciones después de la primera: [{skill, reglaTocada, leccion, queP}]
+    # la ficha que juzga, de una lista cerrada (DEUDA 51, backend/analisis/leccion_id.py):
+    # un id de las fichas del skill o «nueva» con `reglaPropuesta`; y su clase (VER-clase)
+    reglaId: str = ""
+    clase: str = ""
+    reglaPropuesta: str = ""
+    # las lecciones después de la primera: [{skill, reglaTocada, reglaId, clase, leccion, queP}]
     otrasLecciones: list = []
     # ¿apareció lo que la matriz escribió para el escenario jugado?
     # {aparecio: si|parcial|no, que: "…"} — observación, sin tasa

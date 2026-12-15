@@ -1,7 +1,7 @@
 // Análisis EFE y timeline de muestra para el modo demo (espejo de
 // backend/analisis/demo.py): permiten desarrollar y probar la sección
 // Análisis sin API ni créditos. Regla del proyecto: la simulación vive SOLO en demo.
-import type { InventarioLecciones, LeccionesParams, LeccionItem, BloqueParte, VeredictoParte, EfeBloque, EfeComparativo, EfeEquipo, EquipoParte, EslabonDtpDTO, JugadorParte, ParteCoworkDTO, RamaF, RolF, TimelineData, TlEvento, ZonaF } from '../api/types'
+import type { ClaseLeccion, GrupoReglaId, PorReglaId, InventarioLecciones, LeccionesParams, LeccionItem, BloqueParte, VeredictoParte, EfeBloque, EfeComparativo, EfeEquipo, EquipoParte, EslabonDtpDTO, JugadorParte, ParteCoworkDTO, RamaF, RolF, TimelineData, TlEvento, ZonaF } from '../api/types'
 
 export function timelineDemo(equipoA: string, equipoB: string): TimelineData {
   const ev = (fecha: string, equipo: string, tipo: TlEvento['tipo'], titulo: string, detalle: string, marcador = '', jornada = 0, destacado = false): TlEvento => ({
@@ -483,6 +483,35 @@ export function paginarLecciones(inv: InventarioLecciones, p?: LeccionesParams):
   }
 }
 
+/** Espejo de `leccion_id.por_regla_id` del backend: las lecciones juntas por la
+ *  ficha que citan, por clase. La demo no guarda `fichasDisparadas`, así que el
+ *  denominador de VER-abre-revision es null y se dice por qué. */
+export function porReglaIdDemo(items: LeccionItem[], skill = ''): PorReglaId {
+  const CLASES: ClaseLeccion[] = ['regla_sostuvo', 'mal_aplicada', 'regla_fallo', 'insumo', 'imprevisto', 'otro_skill', 'no_dice']
+  const propios = items.filter((i) => !skill || i.skill === skill)
+  const grupos = new Map<string, LeccionItem[]>()
+  for (const i of propios) if (i.reglaId) grupos.set(i.reglaId, [...(grupos.get(i.reglaId) ?? []), i])
+  return {
+    grupos: [...grupos.entries()].map(([reglaId, its]): GrupoReglaId => {
+      const porClase = Object.fromEntries(CLASES.map((c) => [c, its.filter((i) => i.clase === c).length])) as Record<ClaseLeccion, number>
+      return {
+        reglaId, skill: its[0].skill, titulo: '', lecciones: its.length, porClase,
+        sinClase: its.filter((i) => !i.clase).length, claves: its.map((i) => i.clave),
+        ...(reglaId === 'nueva' ? { propuestas: its.map((i) => ({ clave: i.clave, texto: i.reglaPropuesta ?? '' })) } : {}),
+        disparo: { denominador: null, cerradosDondeDisparo: null, poblacion: 'ciega + PRE, sin cuarentena ni copa nacional',
+          porque: 'ningún parte cerrado guardó `fichasDisparadas` (modo demo)' },
+        reglaFallo: { lecciones: porClase.regla_fallo, medibles: null, sobre: null, abreRevision: 'no',
+          nota: 'solo regla_fallo, contada sobre todos los partidos ciegos PRE donde la ficha disparó, puede abrir la revisión del texto' },
+        malAplicada: { lecciones: porClase.mal_aplicada, accion: 'campo|dato|recibo', cambiaTexto: false,
+          nota: 'la regla era correcta y el parte se apartó: pide un campo, un dato o un chequeo del recibo, nunca otro texto' },
+      }
+    }).sort((a, b) => b.lecciones - a.lecciones || a.reglaId.localeCompare(b.reglaId)),
+    sinReglaId: propios.filter((i) => !i.reglaId).length,
+    casos: new Set(items.map((i) => i.fixtureId)).size, casosConDisparo: 0, clases: CLASES,
+    nota: 'las lecciones juntas por la ficha que citan (VER-id-exacto), contadas por clase (VER-clase)',
+  }
+}
+
 export function leccionesDemo(skill: string, estado: string, cohorte = ''): InventarioLecciones {
   const base = (x: Partial<LeccionItem> & { clave: string }): LeccionItem => ({
     fixtureId: 9001, lado: 'b', equipo: 'Villarreal', rival: 'Atlético',
@@ -506,6 +535,7 @@ export function leccionesDemo(skill: string, estado: string, cohorte = ''): Inve
       queP: 'ganó por fuera pero sufrió el tramo final',
       leccion: 'la ventana declarada empezó diez minutos tarde: con dos cambios ofensivos antes del 65 el tramo se adelanta',
       reglaTocada: 'ventana de 15 minutos',
+      reglaId: 'TDE-D44c-ventana-relativa', clase: 'mal_aplicada',
       seleccion: 'post_resultado', acredita: false, puedeMoverNumeros: false,
       queAutoriza: 'solo fija rúbrica: aclara cómo se aplica una regla, no mueve ningún número',
     }),
@@ -625,6 +655,7 @@ export function leccionesDemo(skill: string, estado: string, cohorte = ''): Inve
         nota: 'por lado, en población ciega: la burbuja total tal como estaba antes del partido y si ese partido la reventó. La tasa por nivel se compara con la del backtest (docs/REVENTON.md §8) solo con n ≥ 10; un nivel fuera del rango ABRE la revisión de los puntos, no los mueve',
       },
     },
+    porReglaId: porReglaIdDemo(items, skill),
     porSkill,
     sinSkill: { cuantas: 0, porque: 'la lección no declaró de qué skill es: no se reparte a ojo', items: [] },
     estados: ['pendiente', 'en_revision', 'aplicada', 'descartada'],

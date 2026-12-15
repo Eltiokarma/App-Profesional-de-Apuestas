@@ -2956,6 +2956,9 @@ components:
         queP: { type: string }
         leccion: { type: string }
         reglaTocada: { type: string }
+        reglaId: { type: string, description: "la ficha citada (o «nueva»); '' si no la trae. Un veredicto viejo con el id exacto en `reglaTocada` cuenta como ese id" }
+        clase: { type: string, description: "una de las siete de VER-clase; '' si no la trae" }
+        reglaPropuesta: { type: string, description: 'con reglaId «nueva»' }
         seleccion: { type: string, enum: [ciega, por_resultado, post_resultado] }
         modoEvaluacion: { type: string, enum: [PRE, COND] }
         acredita: { type: boolean }
@@ -3067,6 +3070,57 @@ components:
             iban con la lectura por defecto del ISE de rama y qué se observó; tasa e intervalo
             solo con n ≥ 10, y «abierto» nunca se cobra.
           additionalProperties: true
+        porReglaId:
+          type: object
+          description: >
+            DEUDA 51 (backend/analisis/leccion_id.py): las lecciones juntas por la ficha que
+            citan (`reglaId`), contadas por clase, con el filtro de skill. VER-abre-revision:
+            `disparo.denominador` = partes cerrados ciegos PRE (sin cuarentena ni copa) donde la
+            ficha disparó, según `fichasDisparadas` sellada en cada veredicto; null con `porque`
+            si ningún parte la guardó, o si es «nueva». `reglaFallo.medibles` cuenta las
+            regla_fallo de esa misma población. `malAplicada.accion` es siempre
+            campo|dato|recibo y `cambiaTexto` false: una mal aplicada nunca propone otro texto.
+          properties:
+            grupos:
+              type: array
+              items:
+                type: object
+                properties:
+                  reglaId: { type: string }
+                  skill: { type: string }
+                  titulo: { type: string }
+                  lecciones: { type: integer }
+                  porClase: { type: object, additionalProperties: { type: integer } }
+                  sinClase: { type: integer }
+                  claves: { type: array, items: { type: string } }
+                  propuestas: { type: array, items: { type: object, properties: { clave: { type: string }, texto: { type: string } } } }
+                  disparo:
+                    type: object
+                    properties:
+                      denominador: { type: integer, nullable: true }
+                      cerradosDondeDisparo: { type: integer, nullable: true }
+                      poblacion: { type: string }
+                      porque: { type: string, nullable: true }
+                  reglaFallo:
+                    type: object
+                    properties:
+                      lecciones: { type: integer }
+                      medibles: { type: integer, nullable: true }
+                      sobre: { type: integer, nullable: true }
+                      abreRevision: { type: string, enum: [medible, 'no'] }
+                      nota: { type: string }
+                  malAplicada:
+                    type: object
+                    properties:
+                      lecciones: { type: integer }
+                      accion: { type: string, enum: ['campo|dato|recibo'] }
+                      cambiaTexto: { type: boolean }
+                      nota: { type: string }
+            sinReglaId: { type: integer }
+            casos: { type: integer }
+            casosConDisparo: { type: integer }
+            clases: { type: array, items: { type: string } }
+            nota: { type: string }
         porSkill:
           type: array
           items:
@@ -6115,7 +6169,20 @@ components:
         queP: { type: string, description: 'qué pasó, en una frase' }
         leccion: { type: string }
         skill: { type: string, description: 'a qué skill le toca la lección' }
-        reglaTocada: { type: string }
+        reglaTocada: { type: string, description: 'texto viejo, aceptado para no romper la rutina; la regla se cita en `reglaId`' }
+        reglaId:
+          type: string
+          description: >
+            DEUDA 51 (backend/analisis/leccion_id.py, skill veredicto-sad, VER-id-exacto): el id
+            exacto de una ficha del skill de la lección (`fichas.ids_de(skill)`), o «nueva» con
+            `reglaPropuesta`. Un id que no es del skill va a `rechazos` con `comoSeArregla` y la
+            lección se guarda sin él (nunca 422). Si el GET del parte trae `fichasDisparadas`, un id
+            válido que no disparó sale en `avisos` (tipo dato), no en rechazos.
+        clase:
+          type: string
+          enum: [regla_sostuvo, mal_aplicada, regla_fallo, insumo, imprevisto, otro_skill, no_dice]
+          description: 'VER-clase: sale de la regla y de la jugada, no del 1X2 del lado. Fuera de la lista va a `rechazos`'
+        reglaPropuesta: { type: string, description: 'solo con `reglaId: nueva`: la regla que el caso enseña (va al candidatos.yaml del skill)' }
         escenario:
           type: object
           description: '¿apareció lo que la matriz escribió para el escenario jugado (la palanca, el gatillo)? Observación para la autopsia, sin tasa'
@@ -6146,6 +6213,9 @@ components:
             properties:
               skill: { type: string }
               reglaTocada: { type: string }
+              reglaId: { type: string, description: 'como en la primera lección: id de una ficha del skill o «nueva»' }
+              clase: { type: string, enum: [regla_sostuvo, mal_aplicada, regla_fallo, insumo, imprevisto, otro_skill, no_dice] }
+              reglaPropuesta: { type: string }
               leccion: { type: string }
               queP: { type: string }
     VeredictoEntrada:
@@ -6652,3 +6722,17 @@ components:
           type: array
           items: { type: string }
           description: 'equipos cuyo eslabón no recibió veredicto por no tener pronóstico declarado'
+        avisos:
+          type: array
+          items: { type: object, additionalProperties: true }
+          description: >
+            Avisos que no rechazan nada (tipo dato). LECCION-ID-NO-DISPARO: el `reglaId` es una
+            ficha del skill pero no está en `fichasDisparadas` del parte (otro_skill o un hueco
+            del disparo). Eco: re-depositarlo no se rechaza
+        fichasDisparadas:
+          type: array
+          nullable: true
+          items: { type: string }
+          description: >
+            Las fichas que dispararon en el parte al cerrar el caso (sellado): el denominador de
+            VER-abre-revision. null = el parte no traía la lista. Eco: re-depositarlo no se rechaza

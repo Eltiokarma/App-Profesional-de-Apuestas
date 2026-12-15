@@ -517,6 +517,38 @@ Tres reglas que quedaron en el código, no en la buena voluntad de quien lea:
   no está en la lista de permitidos del token acotado: el agente lee sus
   lecciones, pero declarar aplicada la suya es del usuario.
 
+### La lección cita su ficha por id y dice su clase (DEUDA 51, 15/12/2026)
+
+`backend/analisis/leccion_id.py` · skill `veredicto-sad` (`VER-clase`,
+`VER-id-exacto`, `VER-C-*`, `VER-abre-revision`) · `backend/test_leccion_id.py`.
+
+`reglaTocada` era texto libre: solo el DTP juntó 64 nombres distintos y las
+lecciones de una misma regla no se podían juntar. Ahora cada lección del
+veredicto (la primera del lado y cada una de `otrasLecciones`) lleva:
+
+- **`reglaId`**: el id exacto de una ficha del skill de la lección
+  (`fichas.ids_de(skill)`), o `nueva` con `reglaPropuesta`;
+- **`clase`**: `regla_sostuvo`, `mal_aplicada`, `regla_fallo`, `insumo`,
+  `imprevisto`, `otro_skill` o `no_dice`.
+
+`reglaTocada` sigue aceptado como texto viejo. Un veredicto viejo que escribió
+el id exacto en `reglaTocada` cuenta como ese id al leer.
+
+- **Un id o una clase fuera de la lista va a `rechazos`** con su
+  `comoSeArregla` (dónde está la lista), y el veredicto entra igual: un 422
+  rompería la rutina.
+- **Un id válido que no disparó en el parte es aviso** (`avisos`, tipo dato,
+  `LECCION-ID-NO-DISPARO`), no rechazo: puede ser «otro_skill» o un hueco del
+  disparo. Solo se puede ver si el GET del parte trae `fichasDisparadas`. El
+  veredicto sella esa lista al cerrar (`fichasDisparadas`, null si no venía).
+- **`porReglaId` en `GET /analisis/cowork/lecciones`** junta las lecciones por
+  id y las cuenta por clase. El denominador de la revisión es el número de partes
+  cerrados ciegos PRE (sin cuarentena ni copa) donde la ficha disparó. Es null,
+  con su `porque`, si ningún parte guardó la lista. `regla_fallo` es la única
+  clase que puede abrir una revisión, y solo medida contra ese denominador.
+  `mal_aplicada` lleva `accion: campo|dato|recibo` y `cambiaTexto: false`: nunca
+  propone otro texto.
+
 ### El diseño original, para referencia
 
 Tabla propuesta en su momento (la capa de análisis sigue siendo la única que
