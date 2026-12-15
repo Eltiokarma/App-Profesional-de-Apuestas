@@ -1671,6 +1671,21 @@ export interface RamaReasignacion {
   porqueDesenlace?: string
   /** CALCULADO: la lectura por defecto del ISE de rama (≥ 7 → se_rompe) */
   desenlaceDefecto?: 'se_rompe' | 'abierto'
+  /** TDE-D63: la pieza del seguro, sus amarillas y su relevo de `bancoProbable` (o «sin relevo de rol»). */
+  relevoPieza?: { pieza: string; amarillas: number | null; relevo: string }[]
+}
+
+/** TDE-D32: la caja de sensibilidad del IE, CALCULADA por el backend con la misma fórmula. */
+export interface CajaTde {
+  min: number | null
+  max: number | null
+  bandaMin?: string
+  bandaMax?: string
+  cruzaBanda: boolean | null
+  indicadores: string[]
+  valores: number[]
+  cuentas: number
+  nota: string
 }
 
 export type DesenlaceTde = 'se_rompe' | 'rescata' | 'abierto'
@@ -1704,7 +1719,8 @@ export interface BloqueTde {
   sinDato?: Record<string, string>
   /** Disciplina 45: el régimen en configuración dual (967). */
   regimen?: string | { inicio?: number; duracion?: number; nota?: string }
-  vias?: { nombre: string; indice: number; ventana: string; detalle: string }[]
+  /** `falsador` por vía (TDE-PLA-A-falsador-por-via); sin él, TDE-VIA-SIN-FALSADOR en el recibo. */
+  vias?: { nombre: string; indice: number; ventana: string; detalle: string; falsador?: string }[]
   falsador?: string
   /** Disciplina 44 como campo: qué le pasa a las vías de este equipo si marca
    *  primero y si recibe primero. Obligatoria en PRE. */
@@ -1752,6 +1768,8 @@ export interface IndiceTde {
   notaSinS?: string
   /** El mismo promedio ANTES: con los dos se ve qué hizo cada compuerta. */
   bloquesCrudos?: Record<string, number | null>
+  /** Con indicadores sin dato: el mínimo y el máximo del IE (TDE-D32). */
+  caja?: CajaTde
   /** Tramo ordinal. NO es probabilidad: esa tabla está suspendida. */
   bandaOrdinal?: { tramo: string; nota: string }
   bandaOrdinalIse?: { tramo: string; nota: string }
@@ -1932,7 +1950,9 @@ export interface VeredictoObjetivo {
     minutos: Record<string, number> | null; veredictoDeLaRama: string; razonDeLaRama: string; veredictoUnico: string
     sinRamas?: string; sinEventos?: string
     /** solo en la vuelta de una llave: la rama con el marcador de hoy (`ramaJugada` es la del global, 1247) */
-    ramaDelPartido?: 'igualadoOArriba' | 'persiguiendo'; llave?: string }[] } | null
+    ramaDelPartido?: 'igualadoOArriba' | 'persiguiendo'; llave?: string
+    /** decisión 17: con `veredictoRamas.arriba` escrito, la sub-rama de más minutos (la que se juzga). */
+    subRama?: 'igualado' | 'arriba' | 'persiguiendo'; minutosFinos?: Record<string, number> }[] } | null
   /** El escenario que dio el marcador para cada lado y lo que la matriz había escrito para él. */
   matriz?: { nota: string } & Partial<Record<'a' | 'b', { escenario: EscenarioMatriz; escrito: Record<string, string>; declarado: boolean }>>
   /** Las otras burbujas (DC, márgenes, goles) destacadas antes del partido que
@@ -2579,6 +2599,9 @@ export interface ClaseBloqueDTO {
   respuestas: Record<string, string>
 }
 
+/** Decisión 18: una vía de gol del DTP con su renglón de la lista de salida (1..11). */
+export interface ViaGolRenglon { renglon: number; texto: string; jugadores?: string[] }
+
 export interface PosesionRama { valor: string; contraQuien: string; marcador: string; sede: string }
 
 export interface DtpBloque {
@@ -2590,7 +2613,9 @@ export interface DtpBloque {
       /** v1.4: `vuelta` = lo que expone el carril si pierde la pelota; `condicional` = duelo con nombre propio que depende del once. */
       duelosCarril: { carril: string; duelo: string; mismatch: string; vuelta?: string; condicional?: boolean }[]
       checklistBloqueRival: Record<'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6', string> & { casoP6: string; notas: string }
-      viasGol: { foco: string[]; rival: string[] }
+      /** Decisión 18 (DEUDA 51, etapa 3): `foco`/`rival` traen el texto de todas las vías;
+       *  las que llegaron por renglón vuelven además en `renglones`. */
+      viasGol: { foco: string[]; rival: string[]; renglones?: { foco: ViaGolRenglon[]; rival: ViaGolRenglon[] } }
       /** nivelFoco/nivelRival: fijo · depende · sin → SOB2 0 · 0.5 · 1 del TDE. */
       /** v1.5: `nivelFocoPersiguiendo`/`nivelRivalPersiguiendo` = el seguro cuando persigue (el SOB2 sigue heredando nivelFoco/nivelRival). */
       restDefense: { foco: string; rival: string; nivelFoco: '' | 'fijo' | 'depende' | 'sin'; nivelRival: '' | 'fijo' | 'depende' | 'sin'
@@ -2603,8 +2628,12 @@ export interface DtpBloque {
       razon: string
       /** v1.6: un veredicto por rama del estado de marcador. */
       veredictoRamas?: Record<'igualadoOArriba' | 'persiguiendo', { veredicto: string; razon: string }>
+        /** Decisión 17 (DEUDA 51, etapa 3): la rama «arriba», solo si se escribió. */
+        & { arriba?: { veredicto: string; razon: string } }
     }
-    m3Fases: { tramo: '0-25' | '25-65' | '65-80+'; plan: string; palancas: string[] }[]
+    /** DTP-M3-rearme: `quienQuedaAtras` por rama, solo lo escrito. */
+    m3Fases: { tramo: '0-25' | '25-65' | '65-80+'; plan: string; palancas: string[]
+      quienQuedaAtras?: Partial<Record<'igualadoOArriba' | 'arriba' | 'persiguiendo', string>> }[]
     m6: { competitivo: boolean | null; rotacion: string; fatiga: string; ausencias: string; otros: string }
   }
   cierre: {

@@ -403,8 +403,7 @@ fichas:
   disparo: siempre
   se_escribe_en: m2.viasGol.foco / .rival
   verifica: recibo_posible
-  chequeo: 'propuesto: con `viasGol` por renglón, que el renglón aéreo nombre centro y pelota parada en los dos
-    lados'
+  chequeo: 'VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 1 ausente en un lado se avisa; que nombre centro y pelota parada sigue a criterio'
   ejemplo: 'Pumas–Tigres: la vía de los centros se cumplió, pero raso desde la izquierda.'
   contraejemplo: null
   va_con: []
@@ -420,7 +419,7 @@ fichas:
   disparo: siempre
   se_escribe_en: m2.viasGol.foco / .rival
   verifica: recibo_posible
-  chequeo: 'propuesto: que el renglón de pelota parada nombre zona y lanzador'
+  chequeo: 'VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 2 ausente en un lado se avisa, y VIA-SOLO-CATEGORIA si no trae zona ni `jugadores`; que nombre al lanzador sigue a criterio'
   ejemplo: 'Banfield–Tucumán: el tiro libre directo de L. Gómez, que no era el lanzador habitual.'
   contraejemplo: null
   va_con:
@@ -456,7 +455,7 @@ fichas:
   disparo: siempre
   se_escribe_en: m2.viasGol.foco / .rival
   verifica: recibo_posible
-  chequeo: 'propuesto: que el renglón de transición exista en los dos lados'
+  chequeo: 'VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 3 ausente en un lado se avisa'
   ejemplo: null
   contraejemplo: null
   va_con: []
@@ -520,7 +519,7 @@ fichas:
   disparo: siempre
   se_escribe_en: m2.viasGol (renglón 6)
   verifica: recibo_posible
-  chequeo: 'propuesto: cruzar los nombres de los otros renglones contra el renglón 6'
+  chequeo: 'VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 6 ausente en un lado se avisa; cruzar los nombres de los otros renglones contra el 6 sigue propuesto'
   ejemplo: 'Juventus: Cabal, nombrado como centrador, hizo el 3-0.'
   contraejemplo: 'Nacional–Liverpool: en un espejo 3-4-1-2 el segundo palo lo cubre el carrilero del lado débil.'
   va_con:
@@ -586,8 +585,7 @@ fichas:
   disparo: siempre
   se_escribe_en: m2.viasGol.foco / .rival (renglón 9)
   verifica: recibo
-  chequeo: 'VIAS-SIN-BANCO (tipo dato). Diferencia con la app: solo mira las vías del foco; que el lado rival no
-    nombre a nadie de `bancoProbable` no se comprueba'
+  chequeo: 'VIAS-SIN-BANCO (tipo dato), en las vías del foco contra su banco y en las del rival contra el banco del rival (`vias: rival`); con `viasGol` por renglón, VIAS-RENGLON-FALTA si falta el renglón 9'
   ejemplo: 'Cambuur: el 4-0 llegó del banco con 3-0, escrito solo «si persigue».'
   contraejemplo: 'Base que no cubre el renglón: el arquero suplente no es banco ofensivo (lo dice el TDE).'
   va_con:
@@ -677,7 +675,7 @@ fichas:
   disparo: siempre
   se_escribe_en: m2.viasGol
   verifica: recibo_posible
-  chequeo: 'propuesto: una vía que solo trae la categoría, sin zona ni nombre, se avisa'
+  chequeo: 'VIA-SOLO-CATEGORIA (`faltan`, tipo dato): una vía que solo dice la categoría, sin zona ni `jugadores`'
   ejemplo: null
   contraejemplo: null
   va_con: []
@@ -696,7 +694,7 @@ fichas:
   se_escribe_en: m2.veredictoRamas.{igualadoOArriba, persiguiendo}; m2.veredicto; m2.razon; «arriba», en prosa dentro
     de la razón de igualadoOArriba
   verifica: recibo
-  chequeo: M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO
+  chequeo: 'M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO + M2-RAMA-ARRIBA-FALTA (`faltan`, tipo dato: ramas escritas sin `veredictoRamas.arriba`); el veredicto juzga «arriba» cuando el foco pasó más minutos arriba que igualado (`objetivo.dtp.porBloque[].subRama`)'
   ejemplo: 'Barcelona–Real Madrid: se escribió solo el de igualado y el partido se jugó en la otra rama.'
   contraejemplo: null
   va_con:
