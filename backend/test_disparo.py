@@ -80,7 +80,9 @@ def main():
               "falla hacia abierto" in " ".join(disparo._motivos(f_c("_nada"), cx, set(), False, set())))
         check("condición que revienta es None (falla hacia abierto), no tumba",
               "falla hacia abierto" in " ".join(disparo._motivos(f_c("_rota"), cx, set(), False, set())))
-        check("False y None juntas: no dispara (hubo un no)", disparo._motivos(f_c("_no", "_nada"), cx, set(), False, set()) == [])
+        check("False y None juntas: dispara (a medio saber se manda)",
+              "falla hacia abierto" in " ".join(disparo._motivos(f_c("_no", "_nada"), cx, set(), False, set())))
+        check("solo False: no dispara", disparo._motivos(f_c("_no"), cx, set(), False, set()) == [])
         usadas = set()
         m = disparo._motivos(f_c("_inventada"), cx, set(), False, usadas)
         check("condición no implementada: None, falla hacia abierto y queda anotada",

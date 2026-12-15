@@ -644,7 +644,10 @@ def _motivos(f: dict, ctx: Contexto, presentes: set[str], con_parte: bool, usada
             sin_dato.append(f"condición {nombre}" + ("" if nombre in CONDICIONES else " (no implementada)"))
     if si:
         return si
-    if not no:
+    if sin_dato:
+        # «o» con lo desconocido (usuario, 15/12/2026): un «no» no tapa un «sin
+        # dato»; la ficha a medio saber se manda, para no dejar sin leer una
+        # regla que podría aplicar.
         return [f"sin dato ({', '.join(sin_dato)}): falla hacia abierto"]
     return []
 
