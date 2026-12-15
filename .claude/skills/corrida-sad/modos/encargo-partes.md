@@ -16,10 +16,25 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   manda en todo. Ignorá el bloque de credenciales (usá `$SAD_API_BASE` y `$SAD_TOKEN_COWORK`, nunca los
   imprimas). Si dudás de una forma del contrato, mirá `backend/analisis/
   parte.py` (solo lectura; no modifiques el repo).
-- Skills (herramienta Skill), cargalos ANTES de puntuar:
-  `anthropic-skills:efe-clasificador`, `anthropic-skills:teorema-del-echado`,
-  `anthropic-skills:diagnostico-tactico`, `anthropic-skills:sad-analysis`.
-  Prensa con WebSearch/WebFetch (cargalos con ToolSearch
+- **Los skills son los del repo** (DEUDA 51, etapa 4). Cargalos con la
+  herramienta `Skill` ANTES de puntuar, con el nombre exacto y sin prefijo:
+  `efe-clasificador`, `teorema-del-echado`, `diagnostico-tactico` y
+  `sad-analysis`. NUNCA `anthropic-skills:*` ni otro nombre con prefijo:
+  quedaron en la cuenta y son la versión vieja; cargar los dos es pagar doble
+  y mezclar reglas. Si `Skill` no encuentra uno del repo, leé
+  `.claude/skills/<skill>/SKILL.md` con Read y decilo en la respuesta final.
+  Cargar un skill trae su SKILL.md (método y principios), nada más.
+- **Las fichas, UNA llamada después del expediente**: `GET
+  $B/analisis/cowork/{id}/fichas` (forma breve: por skill, los principios y
+  las fichas que disparan en este partido), guardada en
+  `<scratchpad>/<fixtureId>/fichas.json`. Una ficha dudosa, con
+  `?skill=<skill>&detalle=completo` (ejemplo, contraejemplo, chequeo). NO
+  leas el `reglas.yaml` entero; una ficha que este encargo o el prompt citan
+  por id y no vino en `fichas.json` se busca por su id en
+  `.claude/skills/<skill>/reglas.yaml`. `calculos.md` de un skill, solo cuando
+  haga falta un cálculo (lo que ya calcula la app no se rehace); `HISTORIAL.md`
+  nunca.
+- Prensa con WebSearch/WebFetch (cargalos con ToolSearch
   `select:WebSearch,WebFetch`).
 - **Cómo se escribe** (08/12/2026, DEUDA 49): antes de escribir el ensayo,
   leé entera `modos/estilo-ensayo.md` (en la carpeta de este skill) y escribí
@@ -61,76 +76,57 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   `analisis/cowork/antecedentes/{id}`, `fixtures/{id}`, `analisis/cowork/tde/{id}`,
   `…/dtp/{id}`, `…/f1/{id}`, `equipos/{equipoId}/burbujas?proximo={id}`,
   `predicciones/{id}`). Donde el prompt o este encargo nombran una de esas
-  rutas, leé esa parte del expediente. Del expediente: **`f1`**
-  (la tabla F1 sale de acá, con `jugadorId`; los `decisivo` no pueden
-  faltar; los `sancionados` —roja o amarillas en el último partido de esta
-  competición, calculados de la base— van en `fuera` con motivo «sanción»:
-  la roja con estado baja; el ciclo de amarillas con estado duda y su rama
-  «si juega», porque la base puede estar vieja y manda la hoja
-  (EFE-F1-amarillas). Si la prensa dice que juega, la nota del
-  equipo lo dice con la fuente —en una nota de bloque A-E, nunca `notas.F`,
-  que se rechaza—: si no, SANCION-SIN-DECLARAR) →
-  **el banco: `bancoProbable` del expediente (es UNA lista)** —antes del once es «probable» y se escribe así en las ramas del TDE, las vías
-  del DTP (banco ofensivo), B5 y la palanca de la matriz; con `fuente: hoja` son los
-  suplentes reales y ningún titular va de banco; el titular habitual de
-  `titularesHabitualesEnElBanco` se nombra primero— →
+  rutas, leé esa parte del expediente. Después, las fichas (arriba). Del
+  expediente: **`f1`** (la tabla F1 sale de acá, con `jugadorId`:
+  EFE-F1-decisivo, CW-4-f1-una-fila); los `sancionados` van en `fuera` con
+  motivo «sanción» y el estado que mandan EFE-F1-roja-base y EFE-F1-amarillas
+  (manda la ficha: el ciclo de amarillas es duda con su rama, nunca baja). Si
+  la prensa dice que juega, la nota del equipo lo dice con la fuente —en una
+  nota de bloque A-E, nunca `notas.F`, que se rechaza—: si no,
+  SANCION-SIN-DECLARAR) →
+  **el banco: `bancoProbable` del expediente (es UNA lista)**, que se escribe
+  como mandan EFE-B5-por-rol, TDE-D66-banco-rival-lista y SAD-6A-banco-matriz →
   las burbujas de los dos y la predicción, que ya vienen en el expediente
-  → prensa (DT de ESTA semana, bajas, once probable; sin buscar cuotas) →
+  → prensa (DT de ESTA semana, bajas, once probable; sin buscar cuotas:
+  CW-3b-leer-sin-cuota) →
   **EL CIEGO: `POST analisis/cowork/{id}/ciego` con tus DOS LECTURAS
   `{"ganaLocal": 55, "ganaVisita": 20, "porque": "…"}` ANTES de abrir las
-  cuotas** (docs/COWORK.md 3-bis; una vez, no se corrige; antes del sello
-  `cuotas/{id}` da 409 y la `ventajaPorFuerza` del TDE viene tapada) → las cuotas y la `ventajaPorFuerza`, que ya vienen en `despuesDelSello` de la respuesta del sello (no las pidas aparte, salvo que traiga `error`) → el JSON del parte
-  EXACTO al punto 7 (a = local).
-  El gap, la μ y el 1X2 del motor (`unXDos`) están en `GET predicciones/{id}`
-  (no existe `/estadisticas/gap`; μ son puntos: nunca un Poisson sobre μ;
-  si el servidor todavía no trae `unXDos`, se calcula con
+  cuotas** (CW-3b-dos-lecturas; docs/COWORK.md 3-bis; antes del sello
+  `cuotas/{id}` da 409 y la `ventajaPorFuerza` del TDE viene tapada) → las
+  cuotas y la `ventajaPorFuerza`, que ya vienen en `despuesDelSello` de la
+  respuesta del sello (no las pidas aparte, salvo que traiga `error`) → el
+  JSON del parte EXACTO al punto 7 (a = local).
+  El 1X2 del motor (`unXDos`), el gap y la μ están en `GET predicciones/{id}`
+  (SAD-5-unxdos, SAD-PRO-poisson-mu; no existe `/estadisticas/gap`); si el
+  servidor todavía no trae `unXDos`, se calcula con
   `backend/analisis/unxdos_motor.probabilidades(μ_local, μ_visita)` —la misma
-  función— y se dice en `pronostico.motor`); P1a del TDE ya viene calculado en `tde/{id}`, y también `referencias.ventajaPorFuerza` (la rama de ventaja la cita; el número del desenlace lo pone la fuerza). Una ventana del TDE que cambia según quién marque va
-  en la rama: `reasignacion.siMarcaPrimero.ventana`, RELATIVA al gol que la
-  abre como pide el TDE v0.1.21 («desde el gol +15»: el veredicto la cobra
-  desde el minuto de ese gol) o en minutos de reloj («60-75'»); una ventana
-  relativa sin «+N» no se puede cobrar. La apertura del DTP entra
-  a la cadena UNA vez: re-depositar no la pisa (anti-hindsight). Las bajas
-  de la base (`jugador_bajas`) pueden ser viejas: manda el parte médico de
-  esta semana.
-- `reasignacion` en
-  CADA bloque del TDE con las dos ramas (`siMarcaPrimero`,
-  `siRecibePrimero`); la ventana de una echada condicionada a ir ganando se
-  ancla al minuto de la ventaja, no al reloj; COLAPSO EN CASCADA no se
-  escribe: la calcula la app desde `d3` (EFE-AL-COLAPSO, `calculos.md` del
-  EFE); la posesión y el rest defense
-  valen contra ESTE rival y con ESTE once.
-- **La espina de la burbuja** (`lecturaSad.espina`): por
-  equipo, adónde va su K TOTAL después de este partido —`positiva` (crece:
-  gana) · `cero` (se reinicia: empata) · `negativa` (pierde); sin lectura
-  propia, la del 1X2 con `"guia": "pronostico"` (sad v4.4: `neutra` salió)—, con
-  `porque`, leyendo su gráfica de K y cómo se le cortan las burbujas
-  (`historial.*.termina` en `/burbujas`). No la acomodes a tu 1X2: lo que se
-  mide es si acierta sola. Y el ENSAYO la cuenta en un párrafo de las
-  burbujas (si no, el recibo avisa `ensayo.espina`). Si el equipo es otro en casa que afuera, leé la K
-  de la condición de hoy (`familias.local` / `familias.visita`) y declaralo
-  con `"guia": "condicion"`.
-- **La espina empieza en la tarjeta**: cada familia de
-  `/burbujas` trae `espinaTarjeta` (la espina que da la tarjeta sola, `fuerte`
-  o `debil`) y `GET /analisis/cowork/espina/calibracion` dice cuánto acierta y
-  quién gana cuando el analista la contradice. La calibración te llega en el
-  encargo (la lee el orquestador); pedila solo si no vino. Con tarjeta FUERTE, la espina la sigue salvo que un
-  skill (EFE, TDE, DTP, matriz) traiga un hecho de ESTE partido que la
-  contradiga, y entonces el `porque` dice «contra la tarjeta porque…» (si no,
-  el recibo lo cobra). Con tarjeta DÉBIL deciden los skills. El ensayo junta
-  las dos lecturas en una: qué dice la historia de las burbujas y qué le
-  agregan los skills de este partido.
-- **La espina contra el riesgo se dice**: si leés la espina contra el riesgo
-  calculado (alto y la dejás siguiendo la racha; bajo y la cortás),
-  el `porque` empieza «contra el riesgo X porque…» y el ensayo lo nombra.
-  El riesgo es de la burbuja: con racha negativa, ALTO = que reviente,
-  o sea que el equipo deje de perder.
-- **El pronóstico va en DOS LECTURAS**: `pronostico.lecturas
-  {"ganaLocal": 52, "ganaVisita": 21}` —el % de que gane ESE equipo, cada
-  uno por su lado— y el backend arma `pronostico.probabilidades` (empate =
-  100 − las dos; si se cruzan, el del motor). No mandes `probabilidades`.
-  Es cómo puede darse el partido: no olvides la pelota parada ni el gatillo
-  del que pierde. Ya no va como documento.
+  función— y se dice en `pronostico.motor`. P1a del TDE y
+  `referencias.ventajaPorFuerza` ya vienen calculados en `tde/{id}` (la rama de
+  ventaja la cita; el número del desenlace lo pone la fuerza). La apertura del
+  DTP entra a la cadena UNA vez: re-depositar no la pisa (anti-hindsight). Las
+  bajas de la base: EFE-F1-api-nivel4 (manda el parte médico de esta semana).
+- El TDE: `reasignacion` en CADA bloque, con sus ramas y la ventana de cada
+  una en su campo (TDE-D44-reasignacion-declarada, TDE-D44-cinco-ramas,
+  TDE-D44c-ventana-relativa): relativa al gol que la abre («desde el gol +15»)
+  o en minutos de reloj («60-75'»); una ventana relativa sin «+N» no se puede
+  cobrar. COLAPSO EN CASCADA no se escribe: la calcula la app desde `d3`
+  (TDE-IE-P-especial-colapso; `calculos.md` del EFE). La posesión y el rest
+  defense: DTP-POS-perfil-rival, DTP-POS-ramas, DTP-M2-rest-defense.
+- **La espina de la burbuja** (`lecturaSad.espina`, por equipo): la mandan
+  las fichas SAD-1.6-* que disparan, empezando por SAD-1.6-campo y la tarjeta
+  (SAD-1.6-p1-tarjeta-fuerte, SAD-1.6-p3-debil-skills,
+  SAD-1.6-p3-debil-condicion, SAD-1.6-p4-pronostico); no se acomoda al 1X2
+  (SAD-1.6-espina-contra-1x2) y contra el riesgo se dice
+  (SAD-1.6-contra-riesgo-dicho). El riesgo es de la burbuja: con racha
+  negativa, ALTO = que reviente, o sea que el equipo deje de perder. El
+  ensayo la cuenta en el párrafo de las burbujas (CW-5-ensayo; si no, el
+  recibo avisa `ensayo.espina`). La calibración de la espina te llega en el
+  archivo común; pedila (`GET /analisis/cowork/espina/calibracion`) solo si
+  no vino.
+- **El pronóstico va en DOS LECTURAS** (SAD-6B-probabilidades; la forma,
+  `pronostico` en docs/openapi.yaml): `pronostico.lecturas` y el backend arma
+  `pronostico.probabilidades`. No mandes `probabilidades`. Ya no va como
+  documento.
 - **Quién pasó una llave NO se deduce del marcador**. Un partido de
   copa que se fue a penales o a la vuelta de una llave: lo dice `eliminatoria`
   de `GET fixtures/{id}/ficha` (`avanzaLado`, `penales`, `global`) y el
@@ -139,15 +135,13 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   los `Shootout` no se cuentan a mano. Sin `eliminatoria` (o con `avanza`
   null), la prensa confirma o se escribe «sin confirmar». Si el recibo trae
   `ELIMINATORIA-AL-REVES`, se corrige antes de cerrar.
-- **Alertas: solo códigos que existen en los skills** (T.54, T.54-B,
-  R-KT.2, GK-DOWNGRADE, GK-FALLA-ACTIVA, FACTOR-X, G-BLOQUE, G-SORPRESA,
-  del EFE —COLAPSO EN CASCADA no: la pone la app—; DIV-MOTOR-MERCADO de `sad-analysis`, con tipo
-  `fecha` y las dos cifras… los que nombra la rúbrica). Una observación que no tiene código
-  (un DT suspendido, un plantel desarmado, una trampa del mercado) va en
-  `notas` del bloque o en la lectura, NO como alerta con un código inventado:
-  un código nuevo no lo cuenta nadie y ensucia la tira. En la corrida del
-  13/10 aparecieron cuatro (DT-SUSPENDIDO, PLANTEL-DESMANTELADO, DC-TRAMPA,
-  BAJA-ORGANIZADOR).
+- **Alertas: solo códigos que existen en los skills** (los de sus fichas de
+  alerta, como las EFE-AL-* y SAD-6A-div-motor-mercado; COLAPSO EN CASCADA
+  no: la pone la app). Una observación que no tiene código (un DT suspendido,
+  un plantel desarmado, una trampa del mercado) va en `notas` del bloque o en
+  la lectura, NO como alerta con un código inventado: un código nuevo no lo
+  cuenta nadie y ensucia la tira (13/10: DT-SUSPENDIDO,
+  PLANTEL-DESMANTELADO, DC-TRAMPA, BAJA-ORGANIZADOR).
 - `POST $B/analisis/cowork` y LEÉ EL RECIBO ENTERO: `rechazos`, `faltan`,
   `perdido`, `ladosTde`, `discrepancias`. Con algo ahí: `GET` → corregir →
   `POST` del cuerpo entero (el POST reemplaza). La `cadena` se conserva del
@@ -160,4 +154,5 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   (rechazos, faltan, aviso/perdido); EFE % de cada lado según `efe` del recibo (no releas el parte para eso); 1X2 y
   marcador; alertas (tuyas y del backend); DT de cada lado y si hubo
   DT-DISCREPANCIA; la voz del especialista depositada (por lado, si había);
-  qué quedó pendiente o roto.
+  qué quedó pendiente o roto; y si algún skill se leyó con Read porque
+  `Skill` no lo encontró.

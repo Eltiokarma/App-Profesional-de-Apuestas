@@ -26,8 +26,17 @@ nuestras probabilidades, no de la casa.
 >    listas cerradas de `mecanismos` y `senales`. Prensa de ESA fecha con
 >    WebSearch/WebFetch (cargalos con ToolSearch `select:WebSearch,WebFetch`):
 >    previa y crónica, DT, bajas, contexto (eliminatoria, descenso, altura).
-> 2. Cargá `anthropic-skills:teorema-del-echado`, `anthropic-skills:diagnostico-tactico`
->    y `anthropic-skills:efe-clasificador`. Aplicá:
+> 2. Cargá con la herramienta `Skill`, con el nombre exacto y sin prefijo,
+>    `teorema-del-echado`, `diagnostico-tactico` y `efe-clasificador` (los del
+>    repo; NUNCA `anthropic-skills:*` ni otro con prefijo: son la versión
+>    vieja de la cuenta, y cargar los dos es pagar doble y mezclar reglas). Si
+>    `Skill` no encuentra uno, leé `.claude/skills/<skill>/SKILL.md` con Read y
+>    decilo en la respuesta final. Las fichas no se leen del `reglas.yaml`
+>    entero: UNA llamada `GET $B/analisis/cowork/{fixtureId}/fichas` guardada
+>    en `<scratchpad>/{fixtureId}-{equipoId}/fichas.json` (es la lista de
+>    reglas que aplican, no una señal previa: no la cites como «visible
+>    antes»); una ficha que necesites y no vino, por su id en
+>    `.claude/skills/<skill>/reglas.yaml`. `HISTORIAL.md` nunca. Aplicá:
 >    - **TDE a los DOS equipos**, con lo que se sabía antes (IE/ISE por bloques,
 >      tipología, ventana) y contra lo que pasó (¿quién se echó, quién se
 >      sobreexpuso, en qué minuto, qué rama de la reasignación jugó?). Si la
@@ -42,8 +51,11 @@ nuestras probabilidades, no de la casa.
 >    `senalPrevia` (una frase), `queP` (qué pasó, una frase), `tde.equipo` y
 >    `tde.rival` (IE, ISE, tipología, ventana, qué rama jugó), `dtp`, `efe`,
 >    `fuentes`, y `lecciones` [{skill, reglaTocada, leccion}]: una por hallazgo
->    que toque una regla, también las confirmaciones. Leé `rechazos`.
-> 4. Respuesta final: mecanismo, señales, y las lecciones (skill · regla).
+>    que toque una regla, también las confirmaciones; en `reglaTocada` va el id
+>    exacto de la ficha, o «nueva: <la regla>» (VER-id-exacto: este endpoint
+>    todavía no tiene `reglaId`). Leé `rechazos`.
+> 4. Respuesta final: mecanismo, señales, las lecciones (skill · id) y si
+>    algún skill se leyó con Read porque `Skill` no lo encontró.
 >
 > Notas de la primera tanda (Perú, 13/10/2026):
 > - **No uses `GET …/analisis/cowork/tde/{id}` para un partido jugado**: mete ese
@@ -71,7 +83,7 @@ nuestras probabilidades, no de la casa.
 >   racha de vallas, lesión, recién llegado, suplente), `visibleAntes` (sí/no)
 >   y `fuente`. Sin prensa sobre el arquero, se dice; no se rellena.
 > - **Cargar los tres skills con la herramienta Skill es obligatorio**, no
->   copiar el formato de otro estudio: la autopsia sale de la rúbrica del skill.
+>   copiar el formato de otro estudio: la autopsia sale de las fichas del skill.
 > - Máximo **8 lecciones**: fundí las confirmaciones del mismo skill en una.
 > - Confirmá en la ficha quién fue LOCAL: la lista dice «equipo vs rival», no
 >   «local vs visita».

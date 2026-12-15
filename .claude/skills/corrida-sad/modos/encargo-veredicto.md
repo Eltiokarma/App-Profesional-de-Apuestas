@@ -23,63 +23,74 @@ Donde el prompt o este encargo dicen «leé el parte», «la ficha» u
 **Leelo en DOS pasos, no en diez** (08/12/2026, ahorro de tokens: cada
 llamada relee todo lo que ya cargaste, y el veredicto medido usó diez para
 recorrer el expediente). Paso 1: un solo comando que baje el expediente a
-`<scratchpad>/{id}/exp.json` e imprima, en este orden, `nota`, `objetivo`
-entero, el `parte` entero salvo `documentos` (con `tde` y `dtp` completos,
-bloques incluidos) y la `ficha` sin `local.jugadores`, `visitante.jugadores`
-ni `tactica.alineaciones`. Paso 2, solo si la autopsia lo pide: lo que
+`<scratchpad>/{id}/exp.json` e imprima, en este orden, `nota`, el `parte`
+entero salvo `documentos` (con `tde`, `dtp` y `fichasDisparadas` completos,
+bloques incluidos), `objetivo` entero y la `ficha` sin `local.jugadores`,
+`visitante.jugadores` ni `tactica.alineaciones` (el parte antes que el
+resultado: VER-leer-antes). Paso 2, solo si la autopsia lo pide: lo que
 quedó afuera (un jugador, una alineación, un documento), con un `python3`
 sobre el mismo archivo. No se lee menos: se lee lo mismo en menos vueltas.
 
-La autopsia es POR SKILL, no por el 1X2: cargá
-`anthropic-skills:teorema-del-echado`, `anthropic-skills:efe-clasificador`
-y `anthropic-skills:diagnostico-tactico` y seguí su procedimiento de
-cierre de caso (en el DTP, la autopsia de goles con responsables y
-MECANISMO-ABIERTO; «Cómo se cierra un caso» de CALIBRACION del TDE llena
-columnas del `registro.csv` que el veredicto no tiene: no hace falta). Cada
-hallazgo que toca una regla es UNA lección con `skill` y `reglaTocada`: la
-primera en `leccion`, las demás en `otrasLecciones` (hasta 6). Una
-confirmación de una regla también es lección («disciplina 44 declarada y
-cumplida»): es lo que cuenta casos a favor.
+**Los skills son los del repo** (DEUDA 51, etapa 4). La autopsia es POR
+SKILL, no por el 1X2 (ENC-V-por-skill): cargá con la herramienta `Skill`, con
+el nombre exacto y sin prefijo, `veredicto-sad` (la disciplina del cierre: el
+orden de lectura, la clase y el id de cada lección) y los tres del parte,
+`teorema-del-echado`, `efe-clasificador` y `diagnostico-tactico`, y seguí el
+cierre de caso de cada uno (en el DTP, la autopsia de goles con responsables
+y MECANISMO-ABIERTO). NUNCA `anthropic-skills:*` ni otro nombre con prefijo:
+quedaron en la cuenta y son la versión vieja; cargar los dos es pagar doble y
+mezclar reglas. Si `Skill` no encuentra uno del repo, leé
+`.claude/skills/<skill>/SKILL.md` con Read y decilo en la respuesta final.
+Cargar un skill trae su SKILL.md (método y principios); `calculos.md`, solo si
+hace falta un cálculo; `HISTORIAL.md`, nunca.
 
-**Antes de la primera lección del EFE, leé dos secciones de su rúbrica**
-(08/12/2026, prueba A/B a ciegas sobre tres partidos: sin ellas, 4 de 12
-lecciones leían mal la alerta y 1 redescubría una regla; con ellas, 0 de
-10, por 0,13 USD más por veredicto). En la rúbrica vigente que nombra el
-SKILL.md del EFE (`references/rubrica-efe-v*.md`, en la carpeta del
-skill): «## ALERTAS AUTOMÁTICAS» hasta «## DIAGNÓSTICO NARRATIVO» y
-«### F3» hasta «### F4», enteras. Juzgá cada alerta del EFE del parte por
-lo que esas secciones dicen que anuncia: una regla que el caso cumple es
-confirmación, no hallazgo nuevo ni contraejemplo (el COLAPSO con el D3 ❌
-que abrió el marcador queda sin probar; EJE-DEBUTANTE anuncia volumen
-concedido, no la jugada del gol; una F3 cubierta es solo confianza en la K).
+**Se juzgan SOLO las fichas que dispararon** (VER-leer-antes,
+VER-P-lista-cerrada). La lista es `fichasDisparadas` del parte (`{skill:
+[ids]}`, sellada antes del pitazo). Sus textos, en UNA llamada después del
+expediente: `GET $B/analisis/cowork/{id}/fichas` (breve), guardada en
+`<scratchpad>/{id}/fichas.json`; una dudosa, con
+`?skill=<skill>&detalle=completo`. Si el parte es viejo y `fichasDisparadas`
+viene `null`, la lista es la de ese GET, y lo decís en `notas`. NO leas el
+`reglas.yaml` entero: una ficha que este encargo cita y no vino se busca por
+su id en `.claude/skills/<skill>/reglas.yaml`.
 
-**Sin los tres skills cargados no hay POST** (08/12/2026: anoche 6 de 45
+**Cada lección cita su ficha por id y dice su clase** (la forma:
+`LadoVeredicto` en docs/openapi.yaml; la valida
+`backend/analisis/leccion_id.py`). Cada hallazgo que toca una regla es UNA
+lección con `skill`, `reglaId` y `clase`: la primera en `leccion`, las demás
+en `otrasLecciones`. `reglaId` es un id de la lista cerrada de ese skill
+(VER-id-exacto), o «nueva» con su `reglaPropuesta`; `clase` es una de las
+siete de VER-clase (VER-C-*), y sale de la regla y de la jugada, no del 1X2
+del lado. `reglaTocada` es el texto viejo: no hace falta. Una confirmación
+también es lección (VER-confirmacion), salvo ENC-V-empate-tecnico. En el
+recibo, un `reglaId` que no es del skill va a `rechazos` y uno del skill que
+no disparó sale como aviso LECCION-ID-NO-DISPARO: corregilo, o dejalo solo si
+es `otro_skill` (VER-C-otro-skill).
+
+**Antes de la primera lección del EFE, leé sus fichas de alertas y de F3**
+(08/12/2026, prueba A/B a ciegas sobre tres partidos: sin esa lectura, 4 de
+12 lecciones leían mal la alerta y 1 redescubría una regla; con ella, 0 de
+10, por 0,13 USD más por veredicto). Son las `EFE-AL-*` y `EFE-F3-*` de
+`fichas.json`, y estas aunque no hayan disparado: EFE-AL-COLAPSO-cuando,
+EFE-AL-EJE-anuncia, EFE-F3-anuncia-zona, EFE-F3-cubierta-oficio y
+EFE-F3-otra-base. Juzgá cada alerta del EFE del parte por lo que su ficha dice
+que anuncia: una regla que el caso cumple es confirmación
+(VER-C-regla-sostuvo), no hallazgo nuevo ni contraejemplo.
+
+**Sin los cuatro skills cargados no hay POST** (08/12/2026: anoche 6 de 45
 veredictos se escribieron sin cargar alguno, uno sin ninguno, y sus
 lecciones del EFE redescubrieron reglas que la rúbrica ya tiene, como la F3
 que se lee por la zona o GK-FALLA-ACTIVA declarativa). Cargalos con la
 herramienta `Skill`, no con `cat` ni `grep` sobre su SKILL.md, cuando
-quieras antes de escribir la autopsia. Si alguno no carga, no hagas el
-POST: terminá con «skills: falta <cuál>» y la corrida te relanza.
-
-**Salvo EFE-EMPATE-TECNICO «declarado y cumplido»** (17/11/2026, decisión del
-usuario del 10/11 atada a la medición A6, `backend/medir_brecha_efe.py`): NO
-escribas una lección por un empate técnico de formación que el partido
-«confirmó». Sonó en 514 de 740 partidos y el de mayor EFE ganó lo mismo con
-la alerta que sin ella (49 % contra 50 %): así escrita no se puede refutar y
-esas lecciones (138 de 568 en la tanda del 10/11, 27 de 189 en la del 17/11)
-no enseñan nada. Sí va lección si el caso la CONTRADICE con un hecho (el de
-mayor EFE ganó por lo que la brecha decía, contra el motivo de la alerta) o si
-el EFE se apartó de ella (se declaró FORMADO-contra-EN-FORMACION como ventaja
-con la alerta sonando).
+quieras antes de escribir la autopsia (el Read de arriba es solo para el que
+`Skill` no encuentra). Si alguno no carga de ninguna de las dos formas, no
+hagas el POST: terminá con «skills: falta <cuál>» y la corrida te relanza.
 
 **DTP-REHACER en el cierre: leé su `momento`** (26/10/2026: el 25/10 doce
-lecciones dijeron «sonó y no se rehízo» y la rutina había rehecho 18 partes;
-la API corrigió la formación cuando ya no quedaba disparo). `tardio` = la
-versión final del once llegó después del último disparo útil (piso de 15 min
-hasta el 31/10/2026, de 5 desde entonces): es apertura caída
-por un once TARDÍO, no un aviso ignorado — no escribas «no se rehízo» ni lo
-cargues como fallo del skill. `sinRehacer` = llegó a tiempo y nadie rehízo:
-anotalo en «Roto o a mirar» (falla de la corrida de rehacer), no como
+lecciones dijeron «sonó y no se rehízo» y la rutina había rehecho 18 partes).
+`tardio`: DTP-M5-rehacer-tardio (apertura caída por un once tardío, no un
+aviso ignorado ni un fallo del skill). `sinRehacer` = llegó a tiempo y nadie
+rehízo: anotalo en «Roto o a mirar» (falla de la corrida de rehacer), no como
 lección del DTP. `conocido` = el once ya estaba al depositar y la apertura
 igual lo contradice: ahí sí es lección. `parteTardio` = el parte se depositó
 por primera vez después del pitazo (1392): no hubo apertura previa que
@@ -87,65 +98,45 @@ rehacer; va a «Roto o a mirar» (falla de la corrida de partes), no como
 lección del DTP. Sin `momento` (partes viejos), decí que no se sabe cuándo
 llegó el once.
 
-**Una regla no se cobra hacia atrás** (27/10/2026): una alerta con
-`posteriorAlParte` (ESPINA-SIGUE-EN-EXTREMO, EFE-EMPATE-TECNICO en partes
-anteriores al 26/10) y un desenlace del TDE con `noEvaluable` son reglas que
-el parte no podía conocer: no escribas «la incumplió» ni la cargues como
-fallo. Si el caso enseña algo sobre esa regla, va como confirmación o
-contraejemplo, no como incumplimiento.
+Una regla no se cobra hacia atrás: ENC-V-no-hacia-atras (`posteriorAlParte`,
+`noEvaluable`).
 
-La matriz: `GET $B/analisis/cowork/{id}/objetivo` (antes del veredicto; el
-GET de `…/veredicto` da 404 hasta el primer POST) trae en `objetivo.matriz`
-qué escenario jugó cada equipo y qué se había escrito para él. Con
-`sinMatriz` el parte es anterior a la matriz estructurada: juzgá el
-escenario contra la prosa de `documentos[id=matriz]`. Por lado, `escenario: {aparecio: si|parcial|no,
-que}`: si la palanca o el gatillo escrito fue lo que pasó (sin tasa).
+La matriz: `objetivo.matriz` del expediente dice qué escenario jugó cada
+equipo y qué se había escrito para él; se cierra con CW-VAL-escenario en
+`porLado.<lado>.escenario`. Con `sinMatriz` el parte es anterior a la matriz
+estructurada: juzgá el escenario contra la prosa de `documentos[id=matriz]`.
 
 Las otras burbujas cortadas: `objetivo.otrasFamilias` lista, por lado, las
-burbujas de doble oportunidad, márgenes y goles que el marcador cortó. Por
-cada una con `porExplicar` (grande o en su récord), escribí en
-`porLado.<lado>.cortes` `{familia, ambito, mecanismo, porque}`, con el
-mecanismo de la lista del estudio de reventones y el HECHO que lo prueba
-(ficha, once, DT, pelota parada). Un 0-2 de local del que siempre marca en
-casa tiene que quedar explicado (REVENTON §15.2); sin hecho, `varianza`.
+que el marcador cortó; cada una con `porExplicar` va en
+`porLado.<lado>.cortes` como manda CW-VAL-cortes (el mecanismo, de la lista
+del estudio de reventones).
 
-El banco: si la ficha trae en el banco a alguien que NO es el DT del parte
-y la prensa del partido explica por qué (DT suspendido o ausente, o la
-alineación de la API está mal: Juárez 18/10 con «T. Campos» y Lema en el
-banco), declaralo con `POST $B/analisis/cowork/{id}/dt` mandando el DT del
-parte con `banco: {motivo: suspendido|ausente|api_errada, nombre, fuente}`
-—el `dt` se reemplaza entero, así que va también `nombre` y `desde`—.
-Sin eso el caso cae en cuarentena automática por DT equivocado. Si el DT
-del parte ERA el equivocado, no lo tapes: corregí `nombre` y que entre en
-cuarentena, que para eso está.
+El banco: ENC-V-banco-dt, con `POST $B/analisis/cowork/{id}/dt` (la forma de
+`banco`, en docs/openapi.yaml; el `dt` se reemplaza entero, así que va también
+`nombre` y `desde`). Sin eso el caso cae en cuarentena automática por DT
+equivocado.
 
-Lo que la app ya NO cobra, y no hace falta pelearlo: la ventana del TDE de
-un equipo que ya recibió 3 antes de ella (`clase: roto`, disciplina 3) o
-con el marcador 3 arriba (`rama_abandonada`, 24), una ventana relativa al
-gol y la de una rama declarada con su propia `ventana` (se mide esa). Y si
-la prosa del reventón de un parte de antes del 14/10 (tarde) no coincide
-con `reventonCalculado`, es la recalibración de los puntos (REVENTON
-§13.2): la prosa dice lo que la tarjeta mostraba ese día.
+Lo que la app ya NO cobra, y no hace falta pelearlo: TDE-D3-echada-no-es-derrota
+(`clase: roto`), TDE-D24-rama-abandonada y la ventana de una rama declarada
+con la suya (TDE-D44c-ventana-relativa: se mide esa). Y si la prosa del
+reventón de un parte de antes del 14/10 (tarde) no coincide con
+`reventonCalculado`, es la recalibración de los puntos (REVENTON §13.2): la
+prosa dice lo que la tarjeta mostraba ese día.
 
-**El reporte de la prensa, SOLO si el orquestador te lo marcó** (13/11/2026,
-usuario). Si tu encargo dice «prensa: sí (<motivo>)», DESPUÉS de leer lo
-calculado buscá la crónica del partido en internet (WebSearch, cargala con
-ToolSearch `select:WebSearch,WebFetch`; 2-3 búsquedas: crónica, figuras y
+**El reporte de la prensa, SOLO si el orquestador te lo marcó** (ENC-V-prensa;
+13/11/2026, usuario). Con «prensa: sí (<motivo>)», DESPUÉS de leer lo
+calculado buscá la crónica (WebSearch, cargala con ToolSearch
+`select:WebSearch,WebFetch`; 2-3 búsquedas: crónica, figuras y
 DT/conferencia, en la prensa del país de cada equipo) y escribí en `notas`
-del veredicto el reporte: «Prensa (medio, fecha): …» con las ocasiones
-claras y su minuto, los goles y cómo nacieron, el plan de cada DT, lesiones
-o cambios forzados, la expulsión que cambió el partido y lo que dijeron los
-DT; al final la lista de fuentes (medio y URL). Lo que la prensa PRUEBA
-entra donde corresponde (el `porque` de un corte, el `que` del escenario,
-una lección con su skill) con la fuente en la frase; lo que solo opina no
-es lección. Los números no se reemplazan: si la prensa da otro xG o
-posesión que la ficha, manda la ficha y la diferencia se anota en `notas`.
-Sin crónica encontrada, `notas` lo dice («Prensa: sin crónica») y seguís.
-Con «prensa: no», NO busques en internet.
+«Prensa (medio, fecha): …» con las ocasiones claras y su minuto, los goles y
+cómo nacieron, el plan de cada DT, lesiones o cambios forzados, la expulsión
+que cambió el partido y lo que dijeron los DT; al final la lista de fuentes
+(medio y URL). Con «prensa: no», NO busques en internet.
 
-`seleccion`: `ciega` si el partido salió de la agenda; `modoEvaluacion`:
-`PRE` si terminó. Con duda entre ciega y post_resultado, es post_resultado.
-`POST $B/analisis/cowork/{id}/veredicto` y leé `rechazos`. Respuesta final:
-marcador, veredicto por lado, la lista de lecciones (skill · regla) y, en
-su propia línea, `skills: TDE, EFE, DTP` con los que de verdad cargaste
-con `Skill`.
+`seleccion` y `modoEvaluacion`: CW-VAL-seleccion y CW-VAL-modo (`ciega` si el
+partido salió de la agenda; `PRE` si terminó; con duda, post_resultado).
+`POST $B/analisis/cowork/{id}/veredicto` y leé `rechazos` y `avisos`.
+Respuesta final: marcador, veredicto por lado, la lista de lecciones (skill ·
+reglaId · clase) y, en su propia línea, `skills: TDE, EFE, DTP, VER` con los
+que de verdad cargaste con `Skill` (el que leíste con Read por no
+encontrarlo, con «(Read)» al lado).

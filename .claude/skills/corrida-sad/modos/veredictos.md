@@ -27,10 +27,13 @@
    encargo».
 
    **Revisá la línea `skills:` de cada respuesta** (08/12/2026). Si falta
-   o no trae los tres (TDE, EFE, DTP), relanzá ese fixture una vez con la
-   misma orden: el veredicto es idempotente y el POST nuevo reemplaza al
-   anterior. Si el segundo intento tampoco los trae, no lo relances más y
-   anotalo en la respuesta final como «sin skills: <fixture>».
+   o no trae los cuatro (TDE, EFE, DTP y VER = `veredicto-sad`, los del
+   repo), relanzá ese fixture una vez con la misma orden: el veredicto es
+   idempotente y el POST nuevo reemplaza al anterior. Si el segundo intento
+   tampoco los trae, no lo relances más y anotalo en la respuesta final como
+   «sin skills: <fixture>». Uno marcado «(Read)» cuenta como cargado (la
+   herramienta `Skill` no encontró el del repo): no se relanza, pero va a la
+   respuesta final como «skill leído con Read: <cuál>».
 
 2-bis. **La historia del especialista** (02/12/2026, solo los equipos con
    especialista —los de la Premier y La Liga—, porque cuesta tokens; la lista
