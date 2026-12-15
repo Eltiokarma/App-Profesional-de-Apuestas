@@ -781,8 +781,12 @@ conversación se pierde en la siguiente.
    ~0,30 USD por cada uno de sus 71 disparos diarios vacíos. Se rotaron las
    cuatro el 03/11 y desde entonces una rutina de esta sesión de trabajo
    («SAD · rotar sesiones fijas de las rutinas (v8)», `trig_01Lav5mJp3ym538484gN7KaK`,
-   03:17 de Lima TODOS los días, en su PROPIA sesión fija
-   `session_01WwsfbUxpKJuVp7dUwUK5g6` desde el 16/11 —la v7,
+   03:17 de Lima TODOS los días; desde el 13/12 es la v9,
+   `trig_0184wuxtLoETfUjM9XZ5LS5v` en su PROPIA sesión fija
+   `session_01WwsfbWLYopMpYLhnvunPUt`, creada a mano desde una conversación
+   de trabajo (nivel 1 de anidamiento: la v8 estaba en el 7 de 8) —la v8,
+   `trig_01Lav5mJp3ym538484gN7KaK` en `session_01WwsfbUxpKJuVp7dUwUK5g6`
+   (341 mil), quedó desactivada; la v7,
    `trig_01BSHViEGtGc4PZ4UbGRRwXV` en `session_01WwsfbU6BK8By1FrSsp5yYb`, quedó
    desactivada al rotarse a sí misma con 204 mil; la v6,
    `trig_01G8Ry8o53XqUwJVvqoHmHd5` en `session_01WwsfbSnrVBkWjNjbrRqwgr`, quedó
@@ -801,24 +805,30 @@ conversación se pierde en la siguiente.
    la primera noche: una sesión nueva arranca en ~90 mil tokens (sistema,
    herramientas, CLAUDE.md); rehacer suma ~3.500 por disparo vacío (~250 mil
    por día) y cada disparo vacío costó ~0,10 USD con la sesión chica (antes
-   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (09/12 03:17 de Lima: rotadas las cuatro —partes
-   180 mil, veredictos 171 mil, mantenimiento 300 mil y rehacer 573 mil—; la de
-   rotar v8 tiene 724 mil y NO se rotó a propósito; las reemplazadas del 08/12
-   quedan desactivadas. Ojo: la de rotar está en el nivel 7 de anidamiento de un
-   límite de 8, así que una sucesora creada desde ella no podría crear sesiones
-   —pendiente del usuario—):
-   - partes (v34): `session_01WwsfbWaTE2p6aBygmaHhHf` · 04:47
-     `trig_01VAZMmAkm4hrpqwAp6oSJhN`, 09:52 `trig_01JgvWLefM9jiZ3DxjMFUHYB`,
-     14:56 `trig_01MEaUQX3VwxN6a7bzoqcFm7`;
-   - veredictos (v35): `session_01WwsfbTvA4NEzcvsEWbUtJp` · 20:12
-     `trig_01EjC4z3UTQyvXcTFZMcxPZo`;
-   - mantenimiento (v36): `session_01WwsfbScsxX6PBMiTzBzm2i` · 12:23
-     `trig_019RKuH2tXdDX4HSEy2aWUcN`, 17:41 `trig_01Xob7kpPge4eTaPWYu1GtxX`,
-     21:47 `trig_01DAxwo2bj6LBP5qK4R5iipu`;
-   - rehacer (v36): `session_01WwsfbVbn57BNpmH6VNAssG` · :02
-     `trig_01YHJTKdswzG94Q96i9HNuKE`, :12 `trig_01JmX9JjgDa799JHT38xX6uy`,
-     :22 `trig_01KESYxhkF8TX2JCn4cs5rLf`, :42 `trig_01AKuPbaTJNECosoa1B1vfef`,
-     :52 `trig_012nySaBdb8RK4NrJo1BPwVN` (:52 desde el 10/11, incidencia 1304).
+   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (14/12 03:19 de Lima, rotación de la rutina:
+   veredictos —175 mil— a v38, mantenimiento —215 mil— a v41 y rehacer —296 mil—
+   a v42; partes —0, todavía sin disparar— y la de rotar siguen; las rutinas
+   reemplazadas quedan desactivadas. Antes, 13/12 16:50 de Lima, rotación a mano
+   pedida por el usuario: «creo que se detuvieron». Las rutinas SÍ disparaban;
+   las sesiones quedaban en «necesita acción» por el token: partes y
+   veredictos con 403 de `SAD_TOKEN_COWORK`, y mantenimiento cortó el
+   mediodía porque la API respondía SIN token —ese día `/analisis/cowork/*`
+   daba 200 hasta sin cabecera: falta `SAD_API_TOKEN` en Railway, pendiente
+   del usuario—. Rotadas las cinco: partes —159 mil—, veredictos —138 mil—,
+   mantenimiento —156 mil—, rehacer —450 mil— y la de rotar —341 mil—; las
+   reemplazadas quedan desactivadas):
+   - partes (v37): `session_01WwsfbSQT6auxQxkxYaPqAv` · 04:47
+     `trig_016U3q5S14jjVPS1B2MtD46i`, 09:52 `trig_01B5BassZzuoHoig9zUwzMRS`,
+     14:56 `trig_01PwT7wtPuua5zwQFPmExodX`;
+   - veredictos (v38): `session_01WwsfbWW8GCTcCfXJLt7CWz` · 20:12
+     `trig_01QAU46JRLi2oAufWQRqUEut`;
+   - mantenimiento (v41): `session_01WwsfbSgegFXE4QszZN6u3M` · 12:23
+     `trig_01FNVVXf3h59Gu3XwFXc5AgQ`, 17:41 `trig_012FxVdiZcN1NRwWRwp9cy52`,
+     21:47 `trig_01HtAELGjPmkkddZ1RbuadHP`;
+   - rehacer (v42): `session_01WwsfbThPMXvSzUkVmDMppo` · :02
+     `trig_01V5KjyJdbkkKXaeqW3rbuy6`, :12 `trig_018zXb49Aziu4tsLnGYyHpGS`,
+     :22 `trig_01ACwE3u6jUQAE8wkbhyYnsY`, :42 `trig_016VmZX6CZxMdDL7pW8dBkDu`,
+     :52 `trig_01TGZ4Ze9GW3hmgNVA67qiLL` (:52 desde el 10/11, incidencia 1304).
    Medido el 03/11 con las sesiones nuevas: partes 117 USD (8 partes en el tramo
    3), veredictos 50 USD (18 veredictos), mantenimiento 29 USD por pasada,
    rehacer 41 USD en el día (hubo rehaceres reales). Las rutinas viejas quedaron desactivadas, no borradas. **Probado el mismo
@@ -1677,6 +1687,20 @@ conversación se pierde en la siguiente.
      la lee; la guardia sería que el rehacer no dé por cerrado un parte con
      EFE-RECOMPUTO-PENDIENTE. No se depositó por la API: la sesión que la
      encontró solo tenía el token de lectura.
+     **Tomada por el mantenimiento del 09/12 (mediodía).** Medido: de los 100
+     partes jugados del 02 al 09/12, 17 cierran con la alerta sonando y 14 con
+     el once de ese lado capturado 15+ minutos antes del pitazo (casi todos de
+     la Copa del Rey del 02-03/12, con rotación; el once llega 16-28 min antes
+     y el rehacer rehace el DTP pero no el EFE). El rehacer SÍ la lee
+     (`parte.REHACER_POR` la incluye desde el 17/11 y `modos/rehacer.md` pide
+     recomputar), pero con el tope encima el modo permite dejarla y decirlo en
+     `notas`. Guardia: el chequeo `recomputo-sin-atender` del escaneo (se
+     deposita; FALLAS clase 3) la grita cada vez. Que el recibo FRENE el
+     depósito rehecho con la alerta sonando sigue siendo decisión tuya
+     (estudio de lecciones del 24/11, «El recibo que frena»). Tampoco se pudo
+     depositar desde el mantenimiento: el `SAD_TOKEN_COWORK` del entorno de la
+     sesión responde como el token de lectura de la web (`POST …/incidencias`
+     → «La web no puede POST … con su token de lectura»).
 
 47. **Ahorro de tokens: lo auditado** (02/12/2026, usuario: «hay que ver cómo
    ahorramos tokens primero»; no hacer merge de los especialistas hasta

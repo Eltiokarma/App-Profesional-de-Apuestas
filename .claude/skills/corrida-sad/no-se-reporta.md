@@ -211,9 +211,13 @@
   corrida); y el `dos-partidos` de un equipo con liga y copa a 24 h justas
   (1398, 1399: Alianza Atlético y Cristal, Liga 1 el 14/11 y Copa de la Liga
   el 15/11: es la fecha de la API, la agenda ya lo marca en `conflicto` y el
-  parte confirma la fecha en prensa). Si la fecha resulta ser un aplazado sin
-  marcar (un partido que ya no se juega ese día), eso sí se reporta, con la
-  fuente.
+  parte confirma la fecha en prensa). Desde el 14/12/2026 el umbral es 36 h
+  (`jugadores.HORAS_CHOQUE`, 1574: SC Braga con la Taça el 16/12 a una hora
+  provisoria y la Conference el 17/12, 29 h): dos partidos del mismo equipo
+  en días seguidos que el calendario o la agenda ya traen con `conflicto` no
+  se reportan. Se reporta si chocan a menos de 36 h y NO viajan con
+  `conflicto` (la regla no los vio), o si la fecha resulta ser un aplazado sin
+  marcar (un partido que ya no se juega ese día), con la fuente.
   Y desde la pasada del 16/11 (tarde): el partido de la fecha que pasó y
   sigue «programado» sin marcador (1429, 1433: Alianza Lima–Cajamarca y dos
   más de la Liga 1 del 14/11, aplazados por la fecha FIFA que la API no
