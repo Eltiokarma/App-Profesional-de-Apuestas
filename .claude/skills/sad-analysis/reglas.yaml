@@ -1,0 +1,3132 @@
+# sad-analysis: principios y fichas (DEUDA 51, etapa 2).
+# El analista consulta las fichas por id; el método está en SKILL.md y la historia en HISTORIAL.md.
+skill: sad-analysis
+principios:
+
+- id: SAD-P-solo-dato
+  texto: 'El skill usa solo lo que tiene motor o dato en la app: lo que no lo tiene no se invoca ni se improvisa.'
+  origen: [SAD-P-solo-dato]
+
+- id: SAD-P-k60-lectura
+  texto: 'La lectura de cada equipo pesa las K el 60 % y el resto (EFE, TDE, DTP, regresión, leyes 3, 6 y 7) el 40 %; el número del 1X2 no lo arman las K: sigue a las tres fuentes y la lectura lo mueve solo con su porqué.'
+  origen: [SAD-P-k60-lectura]
+
+- id: SAD-P-numero-mercado
+  texto: 'El parte busca acertar más con el elegido, no sacarle valor ni margen a la casa: el número del 1X2 se queda en el del mercado salvo un dato de este partido escrito con su cifra.'
+  origen: [SAD-P-numero-mercado, CW-3b-prioridad]
+
+- id: SAD-P-disciplina33
+  texto: Cuando dos lecturas o fuentes del mismo parte se contradicen, el número se mueve con su porqué o se publican las dos con su origen; nunca se deja una en prosa y el número anclado en la otra.
+  origen: [SAD-P-disciplina33]
+
+- id: SAD-P-hecho-del-partido
+  texto: Ir contra la tarjeta, el riesgo, el extremo o el mercado pide un hecho de ESTE partido, nombrado; una frecuencia, un perfil o una sensación no son un hecho.
+  origen: [SAD-P-hecho-del-partido]
+
+- id: SAD-P-riesgo-freno
+  texto: El riesgo del reventón y el extremo son tasas y prudencia con la carga, no anuncios de corte; la estabilidad (DT, ventana, bajas) mueve la confianza, nunca el riesgo.
+  origen: [SAD-P-riesgo-freno]
+
+- id: SAD-P-confianza-no-numero
+  texto: DESCONFIAR, el origen de la burbuja, la estabilidad y el juicio de entrar mueven la confianza y la carga; ninguna sube ni baja el 1X2 respecto del mercado ni se apaga retocando el número.
+  origen: [SAD-P-confianza-no-numero]
+
+- id: SAD-P-ley9
+  texto: 'El nivel decide la dinámica, no la reputación: el nivel, el nombre o la identidad del rival nunca desactivan un gatillo K propio; si la justificación para descartar un gatillo los contiene, se para y se reevalúa.'
+  origen: [SAD-P-ley9]
+
+- id: SAD-P-no-copiar
+  texto: 'Los números que da la app (reventón, goles acotados, descarte, DESCONFIAR, origen, separación) no se copian ni se recalculan a mano: el parte los recalcula al leer y el analista escribe la lectura.'
+  origen: [SAD-P-no-copiar]
+
+- id: SAD-P-once-oficial
+  texto: 'Todo hecho, motivo o lectura que dependa del once probable se rehace cuando sale el once oficial: si la hoja lo desmiente, cae y se dice.'
+  origen: [SAD-P-once-oficial]
+fichas:
+
+- id: SAD-0-anclaje
+  titulo: Alerta de anclaje si se vieron las cuotas antes
+  regla: 'Si el analista vio las cuotas antes de leer las K, lo declara con la frase «Alerta de anclaje: vi las cuotas antes de leer las K».'
+  aplica_cuando: el analista abrió las cuotas antes de formular la espina
+  disparo: parte
+  se_escribe_en: 'prosa: lecturaSad.unXDos.texto'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-0-anclaje]
+  campo_nuevo: alerta de anclaje del parte
+
+- id: CW-3b-leer-sin-cuota
+  titulo: Antes del ciego se lee todo lo que no es la cuota
+  regla: 'Antes de sellar el 1X2 ciego se lee todo lo que no es la cuota: las K y las burbujas, el motor, el TDE, el DTP, la F1, el banco y la prensa. No se buscan cuotas ni pronósticos de casas en la prensa.'
+  aplica_cuando: siempre, antes de sellar el 1X2 ciego
+  disparo: siempre
+  se_escribe_en: ciego (POST /analisis/cowork/{id}/ciego)
+  verifica: recibo
+  chequeo: Con el token de Cowork, las cuotas de un partido por jugarse responden 409 y la ventajaPorFuerza del TDE viene tapada hasta el sello.
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-0-anclaje, CW-3b-dos-lecturas]
+  cede_ante: []
+  origen: [CW-3b-leer-sin-cuota]
+
+- id: CW-3b-dos-lecturas
+  titulo: El ciego son dos lecturas y se sella una vez
+  regla: 'El ciego son dos lecturas, ganaLocal y ganaVisita: el porcentaje de que gane cada equipo, y el empate es lo que queda. Si suman más de 100 se cruzan, el backend pone el empate del motor y el porque explica por qué se leyó a los dos ganadores. Se sella una sola vez, antes del parte y del pitazo, y un partido aRehacer vuelve a sellar antes del parte nuevo.'
+  aplica_cuando: siempre, antes de abrir la cuota; sin ciego, el parte queda fuera de la medición
+  disparo: siempre
+  se_escribe_en: ciego {ganaLocal, ganaVisita, porque}
+  verifica: recibo
+  chequeo: ciego.calzar marca «cruzadas» cuando las dos lecturas suman más de 100; el POST rechaza un segundo sello.
+  ejemplo: ganaLocal 48 y ganaVisita 25 dejan el empate en 27.
+  contraejemplo: null
+  va_con: [CW-3b-leer-sin-cuota, CW-3b-espejo, SAD-6B-probabilidades]
+  cede_ante: []
+  origen: [CW-3b-dos-lecturas, CW-9-ciego]
+
+- id: CW-3b-espejo
+  titulo: El espejo del ciego es guía, no regla
+  regla: 'Antes de escribir el número del ciego se mira el espejo: el ciego propio contra lo que pasó, por tramo, que dice si ese tramo viene corto, largo o bien. Es una guía y no una regla, porque el número sale de este partido, y el porque dice en una frase si el espejo lo movió.'
+  aplica_cuando: antes de escribir el número del ciego
+  disparo: siempre
+  se_escribe_en: ciego.porque
+  verifica: criterio
+  ejemplo: '«espejo: 50-59 corto, subí 4»'
+  contraejemplo: null
+  va_con: [CW-3b-dos-lecturas]
+  cede_ante: []
+  origen: [CW-3b-espejo]
+
+- id: CW-3b-no-acercar
+  titulo: El ciego no se acerca a la casa
+  regla: 'El ciego es la lectura propia y no un borrador: no se acerca a lo que se cree que dirá la casa. Si después de ver la cuota el pronóstico publicado se aparta del ciego, la lectura del 1X2 dice qué lo movió.'
+  aplica_cuando: el pronóstico publicado se aparta del ciego
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: si pronostico.lecturas se aparta del ciego, el porque del 1X2 nombra qué lo movió.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [CW-3b-dos-lecturas, SAD-6B-favorito-mercado]
+  cede_ante: []
+  origen: [CW-3b-no-acercar]
+
+- id: SAD-J-k-calla
+  titulo: Si K calla, la Regresión hereda
+  regla: Si K calla, la Regresión al Nivel hereda el peso de la lectura, y un gap de 0,8 o más pesa como una K en techo.
+  aplica_cuando: SAD-1F-k-calla da «calla»
+  disparo: parte
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-5-gap-estructural]
+  cede_ante: []
+  origen: [SAD-J-k-calla]
+
+- id: SAD-J-ley3-primaria
+  titulo: 'Copa continental en 3-5 días: Ley 3 primaria'
+  regla: Con partido continental en 3-5 días, la Ley 3 pasa a ser el lente primario de la lectura.
+  aplica_cuando: el equipo juega un partido continental 3 a 5 días antes o después
+  disparo: dato
+  dato_disparo: calendario del equipo (/equipos/{id}/calendario)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-5-ley3-bidireccional]
+  cede_ante: []
+  origen: [SAD-J-ley3-primaria]
+
+- id: SAD-T-ley9-reventon
+  titulo: El nivel del rival sí entra al riesgo calibrado
+  regla: La Ley 9 prohíbe usar el nombre o la reputación para apagar un gatillo, pero no prohíbe leer el riesgo calibrado del reventón, que ya incluye el nivel del rival.
+  aplica_cuando: se usa el nivel del rival en la línea del reventón
+  disparo: parte
+  se_escribe_en: lecturaSad.reventon
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-ley9, SAD-1.7-linea]
+  cede_ante: []
+  origen: [SAD-T-ley9-reventon]
+
+- id: SAD-T-descriptivas
+  titulo: Prohibidas las estadísticas descriptivas como ley
+  regla: Un porcentaje que no viene de las leyes, del motor ni de una guía calibrada de la app ilustra; no genera hipótesis.
+  aplica_cuando: se cita un porcentaje propio en la lectura
+  disparo: parte
+  se_escribe_en: prosa
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-solo-dato]
+  cede_ante: []
+  origen: [SAD-T-descriptivas]
+
+- id: SAD-0.5-escenario
+  titulo: 'Ley 4: escenario del XI y su efecto en las K'
+  regla: 'Antes de leer las K, con la F1 y la prensa, cada equipo va a un escenario: 1 mismo XI (K normales), 2 bajas periféricas (descuento leve), 3 bajas estructurales (K defensivas sin validez de estallido, K de rebote congelada, K ofensiva rival potenciada, K techo puede seguir creciendo). Se escribe la plantilla LEY 4.'
+  aplica_cuando: siempre, por equipo, antes del paso 1
+  disparo: dato
+  dato_disparo: tabla F1 (/analisis/cowork/f1/{id}) y once oficial
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: faltan si un lado no trae escenario de Ley 4 cuando la F1 tiene bajas.'
+  ejemplo: 'Newcastle–City FA Cup: bajas estructurales y las K en techo siguieron creciendo (casos_referencia caso 2)'
+  contraejemplo: null
+  va_con: [SAD-0.5-mismo-xi, SAD-0.5-rotacion-copa, SAD-0.5-bajas-zona]
+  cede_ante: []
+  origen: [SAD-0.5-escenario]
+  campo_nuevo: lecturaSad.ley4 {escenario, bajas, impactoK, kRivalBeneficiadas} por equipo
+
+- id: SAD-0.5-mismo-xi
+  titulo: Toda presión acumulada requiere el mismo XI
+  regla: Toda presión acumulada en las K requiere el mismo XI que la generó; sin ese XI se congela (el estallido no se espera).
+  aplica_cuando: el XI de hoy no es el que armó las K
+  disparo: dato
+  dato_disparo: once oficial / F1 frente a los onces de la racha
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: criterio
+  ejemplo: 'Newcastle–City (07/03/2026): se esperó el estallido sin el XI que lo acumuló'
+  contraejemplo: null
+  va_con: [SAD-0.5-escenario]
+  cede_ante: []
+  origen: [SAD-0.5-mismo-xi]
+
+- id: SAD-0.5-rotacion-copa
+  titulo: Rotación por otra competición = Escenario 3
+  regla: Un once rotado por una semifinal o una copa es Escenario 3 para el que rota y además baja el tramo del rival en el riesgo del reventón del otro lado.
+  aplica_cuando: el equipo rota por otra competición
+  disparo: dato
+  dato_disparo: once oficial / rotación confirmada
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.7b-rival-rota]
+  cede_ante: []
+  origen: [SAD-0.5-rotacion-copa]
+
+- id: SAD-0.5-bajas-zona
+  titulo: Bajas del rival, por zona
+  regla: 'Una baja ofensiva del rival le quita goles al rival: sube el empate y las celdas bajas, pero no suma victoria al otro, y menos contra un bloque estructural probado. Una baja defensiva o del arquero propia sí resta. Una baja publicada antes de la última captura de cuotas no es dato para mover al favorito, así que el ajuste propio se escribe con su zona y va al empate o al marcador.'
+  aplica_cuando: hay bajas declaradas en un lado
+  disparo: dato
+  dato_disparo: bajas de la F1 / `fuera` del parte con su zona
+  se_escribe_en: 'prosa: lecturaSad.unXDos.texto y pronostico.marcador'
+  verifica: criterio
+  ejemplo: 'Köln–Schalke (24.10.2026): +8 al local por el ataque diezmado de Schalke y salió 0-0 contra un bloque probado'
+  contraejemplo: 'Tigres–León, Pachuca–Cruz Azul: la baja defensiva propia pesó más de lo leído'
+  va_con: [SAD-6B-nodato-bajas-publicadas]
+  cede_ante: []
+  origen: [SAD-0.5-bajas-zona]
+
+- id: SAD-0.5-rotacion-defensiva
+  titulo: Rotación solo defensiva deja intacta k_goles_anotado
+  regla: Una rotación que afecta solo a la defensa deja intacta la k_goles_anotado; la dominancia en el historial directo de un jugador confirmado titular sí modifica las lecturas K.
+  aplica_cuando: la rotación o las bajas son solo de una zona
+  disparo: dato
+  dato_disparo: once oficial por zona
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: criterio
+  ejemplo: 'Newcastle–City: City rotó la defensa y su k_goles_visita_anotado no se depreció'
+  contraejemplo: null
+  va_con: [SAD-0.5-escenario]
+  cede_ante: []
+  origen: [SAD-0.5-rotacion-defensiva]
+
+- id: SAD-1A-divergencia-goles
+  titulo: k_goles general contra contextual
+  regla: Si k_goles general y k_goles contextual apuntan distinto, se reporta la tensión entre las dos y se prioriza la contextual.
+  aplica_cuando: las dos k_goles apuntan distinto
+  disparo: dato
+  dato_disparo: /constantes del equipo
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con /constantes, marcar cuándo las dos k_goles apuntan distinto y pedir que la lectura lo nombre.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1A-divergencia-goles]
+
+- id: SAD-1B-techo
+  titulo: 'Gatillo 1: techo histórico'
+  regla: 'Gatillo de techo: el valor actual de la constante se compara con la dispersión de sus picos propios. El techo pide prudencia, no cargar a que la racha siga, y no anuncia el corte; es la lectura de K-EXTREMO.'
+  aplica_cuando: evaluación de cada constante, por equipo, contra su historial propio
+  disparo: dato
+  dato_disparo: /constantes y /burbujas (historia anterior)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-1G-lectura-k]
+  cede_ante: []
+  origen: [SAD-1B-techo]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-presion-cero
+  titulo: 'Gatillo 2: presión en 0'
+  regla: 'Gatillo de presión en cero: la sequía actual de la constante se compara con las sequías previas que terminaron en un brote, y el gatillo se activa cuando la actual las iguala.'
+  aplica_cuando: evaluación de cada constante, por equipo, contra su historial propio
+  disparo: dato
+  dato_disparo: /constantes y /burbujas (historia anterior)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-1G-lectura-k]
+  cede_ante: []
+  origen: [SAD-1B-presion-cero]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-resets
+  titulo: 'Gatillo 3: resets acumulados'
+  regla: 'Gatillo de resets: se activa con dos o más resets en el ciclo activo cuando el equipo tiene historial de explosión después de un reset.'
+  aplica_cuando: evaluación de cada constante, por equipo, contra su historial propio
+  disparo: dato
+  dato_disparo: /constantes y /burbujas (historia anterior)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-1G-lectura-k]
+  cede_ante: []
+  origen: [SAD-1B-resets]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-aceleracion
+  titulo: 'Gatillo 4: desaceleración del delta'
+  regla: 'Gatillo de desaceleración: dos o más desaceleraciones consecutivas del delta piden un marcador mínimo y son, además, señal de estallido.'
+  aplica_cuando: evaluación de cada constante, por equipo, contra su historial propio
+  disparo: dato
+  dato_disparo: /constantes y /burbujas (historia anterior)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: 'Bologna–Verona (08/03/2026): 2 desaceleraciones de k_general minimizadas como «refuerza el 1-0»'
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-1G-lectura-k]
+  cede_ante: []
+  origen: [SAD-1B-aceleracion]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-convergencia
+  titulo: 'Gatillo 5: convergencia'
+  regla: 'Gatillo de convergencia: se activa con dos o más señales direccionales, sean de la misma K o de K distintas.'
+  aplica_cuando: evaluación de cada constante, por equipo, contra su historial propio
+  disparo: dato
+  dato_disparo: /constantes y /burbujas (historia anterior)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: 'Bologna–Verona: la convergencia se exigió como «múltiples K en techo» y era «múltiples señales»'
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-1G-lectura-k]
+  cede_ante: []
+  origen: [SAD-1B-convergencia]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-combinacion
+  titulo: 'Gatillo 6: combinación → marcador'
+  regla: 'Gatillo de combinación: los gatillos activos se cruzan entre sí para anticipar el marcador que puede emerger.'
+  aplica_cuando: evaluación de cada constante, por equipo, contra su historial propio
+  disparo: dato
+  dato_disparo: /constantes y /burbujas (historia anterior)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1F-k-calla, SAD-1G-lectura-k]
+  cede_ante: []
+  origen: [SAD-1B-combinacion]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-n-subidas
+  titulo: Patrón de N subidas → estallido
+  regla: Si dos o más ciclos previos terminaron en estallido después del mismo número de subidas, con un margen de una, y el ciclo actual llega a ese número, el gatillo está activo.
+  aplica_cuando: hay 2+ ciclos previos comparables
+  disparo: dato
+  dato_disparo: /constantes (ciclos)
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo (la lectura K)'
+  verifica: dato
+  ejemplo: 'Bologna–Verona: tres subidas → estallido identificado y no activado'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1B-n-subidas]
+  campo_nuevo: gatillos activos por equipo
+
+- id: SAD-1B-recibido-posterior
+  titulo: Estallido posterior de k_goles_recibido
+  regla: Si k_goles_recibido estalló en el partido anterior, ese estallido es un gatillo de goles en contra esperados para hoy.
+  aplica_cuando: k_goles_recibido estalló en el partido anterior
+  disparo: dato
+  dato_disparo: /constantes
+  se_escribe_en: 'prosa: pronostico.marcador'
+  verifica: dato
+  ejemplo: 'Bologna–Verona: k_goles_local_recibido de 47,8 a 0, registrado y no contado'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1B-recibido-posterior]
+
+- id: SAD-1C-constante-no-resultado
+  titulo: Predicción de constante ≠ de resultado
+  regla: Predecir hacia dónde va una constante no es predecir el resultado del partido.
+  aplica_cuando: se pasa de la lectura de una K al resultado
+  disparo: parte
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-k60-lectura]
+  cede_ante: []
+  origen: [SAD-1C-constante-no-resultado]
+
+- id: SAD-1C-interaccion
+  titulo: K de goles y K de rendimiento no son independientes
+  regla: Las K de goles y las K de rendimiento de un mismo equipo no se leen como si fueran independientes.
+  aplica_cuando: se combinan K de goles y de rendimiento
+  disparo: parte
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1C-interaccion]
+
+- id: SAD-1C-h2h-burbuja
+  titulo: Historial directo como burbuja
+  regla: Dos o más victorias seguidas contra el mismo rival forman una burbuja que puede reventar, y esa deuda se cobra una sola vez.
+  aplica_cuando: un equipo ganó 2+ seguidos al rival de hoy
+  disparo: dato
+  dato_disparo: H2H de la base
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: dato
+  ejemplo: 'Real Madrid–Getafe (02/03/2026): 8 victorias seguidas y perdió 0-1 (casos_referencia caso 1)'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1C-h2h-burbuja]
+
+- id: SAD-1F-k-calla
+  titulo: ¿K habla o calla?
+  regla: 'K calla solo si se cumplen todas estas condiciones: está cerca de 0 sin igualar sus sequías, no hay techo en k_goles contextual, no hay resets con patrón, no hay desaceleración con precedente y no hay ciclo identificable. Con un solo gatillo activo, K habla.'
+  aplica_cuando: siempre, por equipo
+  disparo: dato
+  dato_disparo: gatillos 1B
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo («K habla/calla»)'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: si el backend marca un gatillo activo, la lectura no puede decir «K calla».'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-J-k-calla]
+  cede_ante: []
+  origen: [SAD-1F-k-calla]
+
+- id: SAD-1G-lectura-k
+  titulo: La lectura K por equipo
+  regla: 'Por equipo se escribe la lectura K: la dirección (gana, empata o pierde, que sale de la espina), los gatillos activos con su evidencia y la confianza K, alta, media o baja. La lectura K no es el número del 1X2, y con confianza baja la lectura la heredan las leyes complementarias.'
+  aplica_cuando: siempre, por equipo
+  disparo: siempre
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6-campo]
+  cede_ante: []
+  origen: [SAD-1G-lectura-k]
+  campo_nuevo: confianza K por equipo
+
+- id: SAD-1H-anti-anclaje
+  titulo: Anti-anclaje post-lectura
+  regla: Si la primera frase interpretativa ya tenía dirección y coincide con la lectura, se sospecha, se construye la hipótesis opuesta y, si es más fuerte, se invierte.
+  aplica_cuando: la lectura coincide con la primera intuición
+  disparo: parte
+  se_escribe_en: prosa
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1H-anti-anclaje]
+
+- id: SAD-1.5-fases
+  titulo: 'Ley 3-B: fase de la trayectoria K'
+  regla: 'La Ley 3-B ubica la trayectoria K en una de tres fases: alimentación (probablemente gana, solo si la k general no tiene gatillo), inflación (contra un rival débil las K siguen subiendo) o cobro (las K convergen en el estallido y el equipo queda vulnerable).'
+  aplica_cuando: la activación de SAD-1.5-activacion se cumple
+  disparo: dato
+  dato_disparo: calendario y K
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.5-activacion]
+  cede_ante: []
+  origen: [SAD-1.5-fases]
+
+- id: SAD-1.5-activacion
+  titulo: Activación de la 3-B
+  regla: 'La Ley 3-B se activa solo si se cumplen todas: trayectoria verificable, rival futuro de nivel suficiente según el calendario de la base, condición coincidente y dos o más constantes apuntando al mismo partido futuro. «Rival débil, entonces inflación» no es escudo contra el estallido de hoy.'
+  aplica_cuando: se quiere leer la trayectoria hacia un partido futuro
+  disparo: dato
+  dato_disparo: /equipos/{id}/calendario y K
+  se_escribe_en: 'prosa: lecturaSad.reventon'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.5-activacion]
+
+- id: SAD-1.6-campo
+  titulo: Los campos de la espina
+  regla: Por equipo se escribe lecturaSad.espina con {lectura, guia, porque}. La lectura es positiva (la racha crece y gana), cero (se reinicia y empata) o negativa (pierde); la guía es total, condicion (solo si la diferencia se ve en la tarjeta) o pronostico (sin lectura propia).
+  aplica_cuando: siempre, por equipo
+  disparo: siempre
+  se_escribe_en: lecturaSad.espina.{a,b}
+  verifica: recibo
+  chequeo: rechazos lecturaSad.espina.{lado}.lectura / .guia (bloquea el campo, no el depósito); faltan ensayo.espina
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6-p1-tarjeta-fuerte]
+  cede_ante: []
+  origen: [SAD-1.6-campo]
+
+- id: SAD-1.6-p1-tarjeta-fuerte
+  titulo: 'Paso 1: la tarjeta fuerte se sigue'
+  regla: Se empieza por espinaTarjeta, después de leer espina/calibracion. Con tarjeta fuerte la espina la sigue, salvo un hecho de este partido que la contradiga.
+  aplica_cuando: espinaTarjeta fuerte (≥ 50 %)
+  disparo: dato
+  dato_disparo: espinaTarjeta.fuerte de /burbujas
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: faltan lecturaSad.espina.{lado} (contra la tarjeta fuerte sin «contra la tarjeta porque…»), sin código, no bloquea
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6-p2-hecho]
+  cede_ante: [SAD-1.6g-extremo-sigue-hecho, SAD-1.6i-riesgo-sigue-hecho, SAD-1.6i-racha-un-partido]
+  origen: [SAD-1.6-p1-tarjeta-fuerte]
+
+- id: SAD-1.6-p2-hecho
+  titulo: 'Paso 2: el hecho de ESTE partido da lectura propia'
+  regla: Con un hecho de ESTE partido, la espina es lectura propia y el porque dice «contra la tarjeta porque <el hecho>».
+  aplica_cuando: hay un hecho de la lista que contradice la tarjeta
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: faltan lecturaSad.espina.{lado} (busca «contra la tarjeta»)
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6c-contra-tarjeta-hecho]
+  cede_ante: []
+  origen: [SAD-1.6-p2-hecho]
+
+- id: SAD-1.6-p3-debil-skills
+  titulo: 'Paso 3: con tarjeta débil deciden los skills'
+  regla: 'Con tarjeta débil deciden los skills, y el porque dice cuál. Contra riesgo alto o muy alto los skills no alcanzan para «sigue»: rige SAD-1.6i-riesgo-sigue-hecho.'
+  aplica_cuando: espinaTarjeta débil
+  disparo: dato
+  dato_disparo: espinaTarjeta.fuerte = false
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Contradecir la débil con los skills acertó en Carabobo, Galatasaray, Pachuca, Nice, Monza
+  contraejemplo: Falló en Villarreal, Genk y Junior
+  va_con: []
+  cede_ante: [SAD-1.6i-riesgo-sigue-hecho]
+  origen: [SAD-1.6-p3-debil-skills]
+
+- id: SAD-1.6-p3-debil-condicion
+  titulo: La tarjeta débil de la condición no se sigue por defecto
+  regla: Con guía condicion y tarjeta débil, la espina sale de los skills y el porque no cita la tarjeta como apoyo.
+  aplica_cuando: guía condicion y espinaTarjeta débil
+  disparo: dato
+  dato_disparo: espinaTarjeta de la condición, débil
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con guía condicion y tarjeta débil, rechazar el porque que cita la tarjeta como apoyo.'
+  ejemplo: La débil de condición acertó 26 % de local (10 de 38) y 34 % de visita (12 de 35)
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-p3-debil-condicion]
+
+- id: SAD-1.6-p4-pronostico
+  titulo: 'Paso 4: sin lectura propia, guía pronostico'
+  regla: 'Sin tarjeta fuerte, sin hecho y sin lectura de los skills, la espina sigue al 1X2 declarado: positiva para el elegido, negativa para el otro y cero en los dos si el elegido es el empate. El porque dice «sin lectura propia: sigue al 1X2», y contra riesgo alto o muy alto del lado elegido rige SAD-1.6i-pronostico-no-sigue.'
+  aplica_cuando: no hay lectura propia
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.guia = pronostico
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con guía pronostico, la lectura tiene que coincidir con el elegido del 1X2.'
+  ejemplo: El elegido del 1X2 acierta 55 % (203/367) contra 40 % de la débil
+  contraejemplo: null
+  va_con: []
+  cede_ante: [SAD-1.6i-pronostico-no-sigue]
+  origen: [SAD-1.6-p4-pronostico]
+
+- id: SAD-1.6-contra-riesgo-dicho
+  titulo: Ir contra el riesgo calculado se dice
+  regla: Si la espina va contra el riesgo calculado, el porque dice «contra el riesgo alto porque…» y el ensayo lo cuenta.
+  aplica_cuando: la espina contradice el riesgo calculado
+  disparo: dato
+  dato_disparo: riesgo de /burbujas frente a la espina
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: ESPINA-VS-RIESGO (alerta dato, y faltan lecturaSad.espina.{lado}); no bloquea
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-contra-riesgo-dicho]
+
+- id: SAD-1.6a-cero-lista
+  titulo: (a) «cero» necesita un hecho de una lista cerrada
+  regla: La espina cero necesita un hecho de ESTE partido de la lista cerrada (SAD-1.6-espina-hecho-dc-alineados, -eliminatoria, -marcador-empate); la frecuencia con que el equipo corta empatando no alcanza.
+  aplica_cuando: la espina de un lado dice cero
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: una espina cero sin un hecho de la lista de cero en el porque va a faltan.'
+  ejemplo: Fallaron sin hecho Cagliari, IdV, ADT, Guabirá, Racing
+  contraejemplo: null
+  va_con: [SAD-1.6-nohecho-prudencia, SAD-1.6-nohecho-frecuencia-propia]
+  cede_ante: []
+  origen: [SAD-1.6a-cero-lista]
+
+- id: SAD-1.6-espina-hecho-dc-alineados
+  titulo: 'Hecho para cero: los dos perfiles DC al empate'
+  regla: Los dos perfiles DC de la condición apuntando al empate son hecho para cero (vale para cero aunque no valgan contra el riesgo).
+  aplica_cuando: 'los perfiles DC de los dos equipos, en su condición, apuntan al empate. Ámbito: cero.'
+  disparo: dato
+  dato_disparo: perfilDc por condición de /burbujas de los dos
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-6B-dc-alineados]
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-dc-alineados]
+
+- id: SAD-1.6-espina-hecho-eliminatoria
+  titulo: 'Hecho para cero: empate con premio en la llave'
+  regla: Una eliminatoria o partido único donde el empate a los 90 tiene premio para uno (penales, prórroga, la ida a favor) es hecho para cero.
+  aplica_cuando: 'partido de llave o partido único donde el empate a los 90 tiene premio para uno. Ámbito: cero.'
+  disparo: dato
+  dato_disparo: ronda e ida (backend/eliminatoria.py)
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: dato
+  ejemplo: Numancia–Oviedo 1644364, SS Reyes–Coria 1644377 (6-E)
+  contraejemplo: null
+  va_con: [SAD-6E-2-partido-unico]
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-eliminatoria]
+
+- id: SAD-1.6-espina-hecho-marcador-empate
+  titulo: 'Hecho para cero: los dos con empate declarado y un hecho escrito'
+  regla: Los dos lados con el empate como marcador declarado y un hecho del partido escrito son hecho para cero.
+  aplica_cuando: 'los dos lados declaran el empate como marcador y el parte escribe un hecho del partido. Ámbito: cero.'
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: comprobar que el marcador declarado es empate en los dos lados.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-marcador-empate]
+
+- id: SAD-1.6-espina-hecho-dt-nuevo
+  titulo: 'Hecho contra la tarjeta: DT nuevo con el once de vuelta'
+  regla: Un DT nuevo con el once de vuelta es un hecho de ESTE partido para contradecir la tarjeta.
+  aplica_cuando: 'cambio de DT reciente con el once titular recuperado. Ámbito: contra la tarjeta.'
+  disparo: dato
+  dato_disparo: dt del parte / T.54 y once
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Nacional: ganó un DT nuevo invicto con el once de vuelta'
+  contraejemplo: 'Espanyol 1570442: un cambio de banco sin tarjeta no es hecho (SAD-1.6-nohecho-cambio-banco)'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-dt-nuevo]
+
+- id: SAD-1.6-espina-hecho-once-roto
+  titulo: 'Hecho contra la tarjeta: once roto'
+  regla: Un once roto es un hecho de ESTE partido para contradecir la tarjeta.
+  aplica_cuando: 'el once de hoy tiene bajas estructurales. Ámbito: contra la tarjeta.'
+  disparo: dato
+  dato_disparo: F1 / once oficial
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-0.5-escenario]
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-once-roto]
+
+- id: SAD-1.6-espina-hecho-rotacion-copa
+  titulo: 'Hecho contra la tarjeta: rotación por copa'
+  regla: La rotación por copa es un hecho de ESTE partido para contradecir la tarjeta, si la confirma el club o una fuente de nivel A.
+  aplica_cuando: 'rotación por otra competición confirmada por el club o por una fuente de nivel A. Ámbito: contra la tarjeta.'
+  disparo: dato
+  dato_disparo: once oficial / fuente nivel A
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: 'Tigre–Tucumán: una rotación de una sola cadena de prensa no es hecho'
+  va_con: [SAD-1.6-nohecho-rotacion-sin-confirmar]
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-rotacion-copa]
+
+- id: SAD-1.6-espina-hecho-tde-cierra
+  titulo: 'Hecho contra la tarjeta: el TDE ve al rival cerrando'
+  regla: Un rival que el TDE ve cerrando es un hecho de ESTE partido para contradecir la tarjeta.
+  aplica_cuando: 'el TDE del parte ve al rival cerrando. Ámbito: contra la tarjeta.'
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6-espina-hecho-dt-nuevo]
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-tde-cierra]
+
+- id: SAD-1.6-espina-hecho-nivel-a-favor
+  titulo: 'Hecho para «sigue» en extremo o riesgo alto: nivel a favor'
+  regla: La diferencia de nivel a favor de la racha que la app trae en el riesgo (rival.aFavor / rival.favorito) es hecho para «sigue» en el extremo o contra el riesgo alto.
+  aplica_cuando: 'la espina dice «sigue» con K-EXTREMO o K-CERCA-EXTREMO, o con riesgo alto o muy alto. Ámbito: extremo y riesgo.'
+  disparo: dato
+  dato_disparo: rival.aFavor / rival.favorito del riesgo de /burbujas
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: dato
+  ejemplo: 'Casa Pia 1575531: un rival 1,43 de nivel arriba; PSG 1552801, Brugge 1558670'
+  contraejemplo: 'Lecciones: «nivel 0,63 como hecho cerca del extremo» salió cero (Alavés, tres veces)'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-nivel-a-favor]
+
+- id: SAD-1.6-espina-hecho-baja-rival
+  titulo: 'Hecho para «sigue»: baja del rival confirmada'
+  regla: Una baja del rival confirmada en el once o por una fuente de nivel A es hecho para «sigue» en el extremo o contra el riesgo alto.
+  aplica_cuando: 'la espina dice «sigue» con K-EXTREMO o K-CERCA-EXTREMO, o con riesgo alto o muy alto. Ámbito: extremo y riesgo.'
+  disparo: dato
+  dato_disparo: once oficial / fuente nivel A
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Sporting Cristal 1549534: Alianza sin Pavez ni Antoni; Galatasaray–Stuttgart 1635669: sin Stiller'
+  contraejemplo: 'Udinese 1550173: bajas sin comprobar en el once'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-baja-rival]
+
+- id: SAD-1.6-espina-hecho-rotacion-descanso
+  titulo: 'Hecho para «sigue» contra el riesgo: rotación o descanso corto confirmados'
+  regla: Una rotación o un descanso corto confirmados por el club o en el once son hecho para «sigue» contra el riesgo alto o muy alto. No valen como hecho en el extremo, cuya lista no los incluye.
+  aplica_cuando: 'la espina dice «sigue» contra riesgo alto o muy alto. Ámbito: solo riesgo; en el extremo no vale.'
+  disparo: dato
+  dato_disparo: once oficial / calendario
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-espina-hecho-rotacion-descanso]
+
+- id: SAD-1.6-nohecho-frecuencia-propia
+  titulo: 'No es hecho: la frecuencia propia del equipo'
+  regla: La frecuencia propia del equipo (de local, de visita, de empates; también «un rival que empata la mitad») no es un hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Gremio «0 de 15 de visita», Portuguesa, Cerro Largo; con los dos al 25 %+ de empates salió 17,7 % contra 28,7 % de la cuota (n 175)
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-frecuencia-propia]
+
+- id: SAD-1.6-nohecho-perfil
+  titulo: 'No es hecho: un perfil (EFE, altura, perfil de visita)'
+  regla: 'Contra la tarjeta va un hecho, no un perfil: la diferencia de EFE, la altura o el perfil de visita no lo son.'
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Perdieron Independiente Petrolero, Pasto y Chicó contradiciendo la tarjeta con un perfil
+  contraejemplo: 'Atlético Grau 1549529: el llano a 3.400 m con la zaga nueva valió como hecho en el extremo'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-perfil]
+
+- id: SAD-1.6-nohecho-dc-un-lado
+  titulo: 'No es hecho: un perfil DC de un solo lado'
+  regla: Un perfil DC de un solo lado no es hecho; contra el riesgo alto tampoco los de los dos lados (para cero sí).
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-6B-dc-un-lado]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-dc-un-lado]
+
+- id: SAD-1.6-nohecho-rotacion-sin-confirmar
+  titulo: 'No es hecho: rotación sin confirmar'
+  regla: Una rotación que no confirmó el club ni una fuente de nivel A no es hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Tigre–Tucumán: una sola cadena de prensa'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-rotacion-sin-confirmar]
+
+- id: SAD-1.6-nohecho-brecha-efe
+  titulo: 'No es hecho: la brecha del EFE con T.54 o escala'
+  regla: La brecha del EFE con T.54, R-KT.2 o ESCALA-LIGAS no es hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Palestino, City
+  contraejemplo: null
+  va_con: [SAD-6A-razon-que-cae]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-brecha-efe]
+
+- id: SAD-1.6-nohecho-h2h-sede
+  titulo: 'No es hecho: el H2H de la sede'
+  regla: El historial directo en la sede no es hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Aucas: «nueve visitas sin ganar»'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-h2h-sede]
+
+- id: SAD-1.6-nohecho-burbujas-enfrentadas
+  titulo: 'No es hecho: dos burbujas negativas enfrentadas'
+  regla: Dos burbujas negativas enfrentadas no son hecho, ni para cero ni para el empate.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Remo–Botafogo 1492437: cero falló y el 1X2 quedó 35/35 sin elegido'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-burbujas-enfrentadas]
+
+- id: SAD-1.6-nohecho-cambio-banco
+  titulo: 'No es hecho: un cambio de banco sin tarjeta'
+  regla: Un cambio de banco sin tarjeta no es hecho, en ninguna dirección.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Espanyol 1570442, con el interino como posible reacción
+  contraejemplo: 'Lecciones: «un debut de DT sin serie no es hecho para ir contra el riesgo alto»'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-cambio-banco]
+
+- id: SAD-1.6-nohecho-arranque-burbuja
+  titulo: 'No es hecho: «el arranque de una burbuja»'
+  regla: «El arranque de una burbuja» leído del motor y del once no es hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Metropolitanos 1646923, Santos 1492438
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-arranque-burbuja]
+
+- id: SAD-1.6-nohecho-sequia-debil
+  titulo: 'No es hecho: la sequía del débil'
+  regla: Una sequía del débil leída como vía cerrada no es hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Zulte Waregem 1558670
+  contraejemplo: null
+  va_con: [SAD-3.5-gol-debil]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-sequia-debil]
+
+- id: SAD-1.6-nohecho-prudencia
+  titulo: 'No es hecho: la prudencia (para cero)'
+  regla: 'La prudencia no es hecho para cero: la espina cero como refugio de la duda acierta lo mismo que la frecuencia. El extremo se trata en SAD-1.6g-extremo-sin-hecho.'
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Parma 1550173, Comerciantes 1549530, Feyenoord 1552207, Oriente 1645527
+  contraejemplo: null
+  va_con: [SAD-1.6g-extremo-sin-hecho]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-prudencia]
+
+- id: SAD-1.6-nohecho-perfil-club-objetivo
+  titulo: 'No es hecho: perfil del club, objetivo de tabla o rival eliminado'
+  regla: El perfil del club, el objetivo en la tabla o un rival eliminado son contexto, no un hecho para «sigue» en el extremo ni contra el riesgo.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'UTC Cajamarca 1549531: «descendido sin objetivo» es perfil; Caracas–Puerto Cabello 1646933: «obligado contra eliminado» falló'
+  contraejemplo: null
+  va_con: [SAD-6D-contexto]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-perfil-club-objetivo]
+
+- id: SAD-1.6-nohecho-baja-sin-confirmar
+  titulo: 'No es hecho: una baja sin confirmar'
+  regla: Una baja del rival sin confirmar en el once ni por fuente de nivel A no es hecho.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Udinese 1550173: bajas sin comprobar en el once'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-baja-sin-confirmar]
+
+- id: SAD-1.6-nohecho-calendario-sin-rotacion
+  titulo: 'No es hecho: calendario de otra competición sin rotación'
+  regla: El calendario de otra competición sin rotación confirmada no es hecho contra el riesgo.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: 'Lecciones: «cansancio sin rotación» como corte del elegido falló'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-calendario-sin-rotacion]
+
+- id: SAD-1.6-nohecho-promedio-volumen
+  titulo: 'No es hecho: promedio de temporada o volumen del DTP'
+  regla: Un promedio de temporada o el volumen del DTP no son hecho contra el riesgo.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-promedio-volumen]
+
+- id: SAD-1.6-nohecho-bajas-propias
+  titulo: 'No es hecho: las bajas propias sin rotación'
+  regla: Las bajas propias sin rotación no son hecho contra el riesgo.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-bajas-propias]
+
+- id: SAD-1.6-nohecho-tarjeta-fuerte-1p
+  titulo: 'No es hecho: la tarjeta fuerte en racha de un partido'
+  regla: Con racha de un partido y riesgo alto o muy alto, la tarjeta fuerte no es un hecho para «sigue».
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Cali–Tolima 1549867: «sigue» con la tarjeta fuerte y se cortó empatando'
+  contraejemplo: null
+  va_con: [SAD-1.6i-racha-un-partido]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-tarjeta-fuerte-1p]
+
+- id: SAD-1.6-nohecho-extremo-inflada
+  titulo: 'No es hecho: un extremo INFLADA'
+  regla: Un extremo INFLADA (hecho con amistosos) se nombra y pesa poco la racha, pero no es razón para ir contra la tarjeta ni contra el riesgo.
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Unionistas 1644371 en la copa; Atlético Baleares 1644343
+  contraejemplo: null
+  va_con: [SAD-1.7e-extremo]
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-extremo-inflada]
+
+- id: SAD-1.6-nohecho-otro-partido
+  titulo: 'No es hecho: el resultado de otro partido'
+  regla: 'El resultado de otro partido (o los fallos propios previos) no es un hecho de ESTE: no hay dependencia entre partidos.'
+  aplica_cuando: se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: Tras 3 fallos seguidos la base da 51 % al favorito; nuestros partes del 28/10 al 09/11, 12 de 28
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6-nohecho-otro-partido]
+
+- id: SAD-1.6b-porque-direccion
+  titulo: (b) El porque y la lectura van en la misma dirección
+  regla: Si el porqué dice que la racha se corta, la espina no lee que sigue, y al revés.
+  aplica_cuando: siempre
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto (Jev): la dirección del porque contra la lectura declarada.'
+  ejemplo: Puerto Cabello, Bucaramanga, Newcastle
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6b-porque-direccion]
+
+- id: SAD-1.6c-contra-tarjeta-hecho
+  titulo: (c) Contra la tarjeta, con un hecho, no con un perfil
+  regla: Contradecir la tarjeta pide un hecho de ESTE partido (SAD-1.6-espina-hecho-*); nada de la lista SAD-1.6-nohecho-* sirve.
+  aplica_cuando: la espina va contra la tarjeta
+  disparo: parte
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: faltan lecturaSad.espina.{lado} (contra tarjeta fuerte sin porqué); no verifica que el hecho sea de la lista
+  ejemplo: 'Nacional: DT nuevo invicto con el once de vuelta'
+  contraejemplo: 'Independiente Petrolero, Pasto, Chicó: perdieron con un perfil'
+  va_con: [SAD-P-hecho-del-partido]
+  cede_ante: []
+  origen: [SAD-1.6c-contra-tarjeta-hecho]
+
+- id: SAD-1.6d-burbuja-un-partido
+  titulo: '(d) Burbuja de un partido: «se da vuelta» = «se reinicia»'
+  regla: En una burbuja de un partido, «se da vuelta» no tiene más base que «se reinicia». Con riesgo alto o muy alto rige SAD-1.6i-racha-un-partido.
+  aplica_cuando: la racha abierta es de un solo partido
+  disparo: dato
+  dato_disparo: largo de la burbuja actual
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6i-racha-un-partido]
+  cede_ante: []
+  origen: [SAD-1.6d-burbuja-un-partido]
+
+- id: SAD-1.6e-condicion-t54-escala
+  titulo: (e) Con T.54 o ESCALA la guía es total
+  regla: Con T.54 del lado (DT de menos de seis meses) o ESCALA-LIGAS / R-KT.2, si la K de la condición se armó con otro DT o en otra categoría, la guía es total y la tarjeta débil de esa K no se cita como apoyo.
+  aplica_cuando: T.54 o ESCALA-LIGAS/R-KT.2 en el lado
+  disparo: dato
+  dato_disparo: T.54-SIN-DECLARAR / ESCALA-LIGAS calculadas
+  se_escribe_en: lecturaSad.espina.{a,b}.guia
+  verifica: recibo_posible
+  chequeo: T.54-SIN-DECLARAR y ESCALA-LIGAS (alertas dato); la guía no se cruza
+  ejemplo: Monza 1550172 la contradijo por la escala y acertó
+  contraejemplo: FC Cajamarca 1549531 siguió la fuerte de local armada con otro DT, con la reserva escrita, y perdió
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6e-condicion-t54-escala]
+
+- id: SAD-1.6e-condicion-extremo
+  titulo: (e) Con la K de la condición en el extremo la guía no es condicion
+  regla: Con K-EXTREMO-CONDICION o K-CERCA-EXTREMO-CONDICION la espina se lee con la burbuja total y, si la total no da lectura, con la guía pronostico. Si la total también está en el extremo, rige SAD-1.6g-extremo-sigue-hecho.
+  aplica_cuando: alerta K-(CERCA-)EXTREMO-CONDICION
+  disparo: dato
+  dato_disparo: alertas K-EXTREMO-CONDICION / K-CERCA-EXTREMO-CONDICION
+  se_escribe_en: lecturaSad.espina.{a,b}.guia
+  verifica: recibo_posible
+  chequeo: K-EXTREMO-CONDICION / K-CERCA-EXTREMO-CONDICION (alertas dato); la guía no se cruza
+  ejemplo: Libertad–Emelec 1639859 leyó «sigue» y se cortó
+  contraejemplo: Excelsior–Go Ahead 1552218 leyó el corte y siguió
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6e-condicion-extremo]
+
+- id: SAD-1.6f-debiles-no-suman
+  titulo: (f) Dos tarjetas débiles que concuerdan no suman
+  regla: Dos tarjetas débiles que concuerdan valen cada una lo suyo; ni se refuerzan ni se contradicen sin un hecho, y contradecirlas pide el mismo hecho que contradecir una.
+  aplica_cuando: dos tarjetas débiles concuerdan
+  disparo: dato
+  dato_disparo: espinaTarjeta de los dos lados
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: criterio
+  ejemplo: 'Atlético-MG–Cruzeiro 1492430 y América–Tijuana 1550952: iban al local y fallaron'
+  contraejemplo: 'Coventry–Sunderland 1557451: concordaban, acertaron, y contradecirlas con el descanso falló'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6f-debiles-no-suman]
+
+- id: SAD-1.6g-extremo-sigue-hecho
+  titulo: (g) En el extremo, «sigue» solo con un hecho nombrado
+  regla: 'Con K-EXTREMO o K-CERCA-EXTREMO (de la total o de la condición leída con la guía de e), la espina dice «sigue» solo con un hecho de ESTE partido nombrado en el porque: nivel a favor o baja rival confirmada.'
+  aplica_cuando: alerta K-EXTREMO o K-CERCA-EXTREMO en la burbuja que guía
+  disparo: dato
+  dato_disparo: alertas K-EXTREMO / K-CERCA-EXTREMO
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: ESPINA-SIGUE-EN-EXTREMO (alerta dato + faltan; se apaga si el porque nombra el extremo)
+  ejemplo: Atlético Grau 1549529, Sporting Cristal 1549534, Casa Pia 1575531
+  contraejemplo: UTC Cajamarca 1549531, Udinese 1550173, Atalanta 1550169, Rizespor 1584454
+  va_con: [SAD-1.6-espina-hecho-nivel-a-favor, SAD-1.6-espina-hecho-baja-rival]
+  cede_ante: []
+  origen: [SAD-1.6g-extremo-sigue-hecho]
+
+- id: SAD-1.6g-extremo-sin-hecho
+  titulo: '(g) Sin hecho en el extremo: con la tarjeta o al corte más frecuente'
+  regla: 'Sin ese hecho la espina no dice «sigue» ni va a cero por prudencia: va con la tarjeta si lee el corte; si la tarjeta también dice «sigue», al otro signo con riesgo alto o muy alto, salvo un hecho de la lista de cero.'
+  aplica_cuando: extremo sin hecho nombrado
+  disparo: dato
+  dato_disparo: alertas de extremo + espinaTarjeta + nivel de riesgo
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con extremo y sin hecho nombrado, rechazar la espina cero por prudencia. Hoy el comoSeArregla de ESPINA-SIGUE-EN-EXTREMO repite la versión vieja («cero o al corte»); lo corrige el PR de la decisión 36.'
+  ejemplo: null
+  contraejemplo: Medellín 1549728 fue a cero y la racha siguió a cuatro; Querétaro 1551021 leyó el corte y siguió (decisión 32).
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6g-extremo-sin-hecho]
+
+- id: SAD-1.6g-once-oficial
+  titulo: (g) El hecho del once probable se rehace con el oficial
+  regla: El hecho que dependía del once probable, en el extremo o contra el riesgo alto, se rehace con el once oficial. Si la hoja lo desmiente, el hecho cae, la espina vuelve a la tarjeta o al corte y el porque lo dice.
+  aplica_cuando: el hecho del extremo o el hecho contra el riesgo alto dependía del once probable y salió el oficial
+  disparo: dato
+  dato_disparo: once oficial (hoja capturada)
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con el once oficial capturado, volver a pedir el porque de la espina que dependía del probable. ALERTA-CONDICIONAL-AL-ONCE cubre solo las alertas declaradas.'
+  ejemplo: 'Mirassol–Atlético-MG 1492455: «sigue» por un once alternativo que no salió'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6g-once-oficial, SAD-1.6i-once-oficial]
+
+- id: SAD-1.6h-espina-marcador
+  titulo: (h) Espina y marcador declarado no se contradicen en silencio
+  regla: Si un lado lee positiva, el marcador no lo da perdiendo, y al revés; con marcador de empate la espina no lee positiva en uno y negativa en el otro sin decirlo.
+  aplica_cuando: siempre
+  disparo: parte
+  se_escribe_en: lecturaSad.espina y pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: cruzar la espina de cada lado con el ganador del marcador declarado.'
+  ejemplo: 'Chicó y Junior 1549726: 1-1 declarado con la espina positiva y negativa'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6h-espina-marcador]
+
+- id: SAD-1.6h-marcador-1x2
+  titulo: (h) El marcador lo gana el elegido del 1X2
+  regla: El marcador declarado lo gana el elegido del 1X2; si no, la lectura dice cuál de los dos manda y por qué.
+  aplica_cuando: siempre
+  disparo: parte
+  se_escribe_en: pronostico.marcador y lecturaSad.unXDos.texto
+  verifica: recibo_posible
+  chequeo: matrizVsPronostico en el resumen del recibo (informativo); no hay aviso marcador-vs-1X2
+  ejemplo: 'Pereira–Tolima 1549852: 1-0 local con 57 % a la visita'
+  contraejemplo: 'Willem II–PEC 1552216: a veces el acotado lee mejor'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6h-marcador-1x2]
+
+- id: SAD-1.6h-cadena
+  titulo: (h) La cadena dice lo mismo que el parte
+  regla: La apertura de cadena_dtp dice lo mismo que el 1X2 y la espina del parte; si el parte frena la carga por una alerta, la cadena no la carga, y un récord no se escribe «por N+1.º partido».
+  aplica_cuando: siempre que hay cadena
+  disparo: parte
+  se_escribe_en: cadena.{a,b}.pronostico
+  verifica: recibo_posible
+  chequeo: 'Propuesto (Jev): la apertura de la cadena contra el 1X2 y la espina del parte.'
+  ejemplo: 'Alianza Valledupar–Llaneros 1549853: el parte respetó la alerta y la cadena la dio por sexta derrota'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6h-cadena]
+
+- id: SAD-1.6i-riesgo-sigue-hecho
+  titulo: (i) Contra riesgo alto o muy alto, «sigue» pide un hecho de la lista
+  regla: 'Con riesgo alto o muy alto en la burbuja que guía, sea la total o la de la condición, la espina dice «sigue» solo con un hecho nombrado de su lista: nivel a favor, baja rival confirmada o rotación o descanso corto confirmados.'
+  aplica_cuando: riesgo alto o muy alto en la burbuja que guía, sea cual sea el largo de la racha
+  disparo: dato
+  dato_disparo: riesgo.nivel de /burbujas
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: ESPINA-VS-RIESGO (alerta dato + faltan; se apaga con «contra el riesgo … porque»); no verifica la lista
+  ejemplo: 'Galatasaray–Stuttgart 1635669: sin Stiller'
+  contraejemplo: La regla no se afloja para burbujas de tres o más partidos (decisión del usuario del 17/11).
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6i-riesgo-sigue-hecho]
+
+- id: SAD-1.6i-pronostico-no-sigue
+  titulo: (i) La guía pronostico no lleva a «sigue» contra el riesgo
+  regla: 'Si el 1X2 elige al lado de la racha con riesgo alto o muy alto, la espina de ese lado se escribe como en el extremo sin hecho (SAD-1.6g-extremo-sin-hecho), y el porque dice «sin hecho contra el riesgo alto: no sigue al 1X2». El 1X2 no cambia.'
+  aplica_cuando: guía pronostico y riesgo alto/muy alto del lado elegido
+  disparo: dato
+  dato_disparo: riesgo + elegido del 1X2
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con guía pronostico y riesgo alto del elegido, rechazar la espina «sigue» sin la frase del porque.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.6i-pronostico-no-sigue]
+
+- id: SAD-1.6i-racha-un-partido
+  titulo: (i) Una racha de un partido no sostiene al elegido
+  regla: 'Una racha de un partido no sostiene al elegido: con riesgo alto o muy alto, «viene de ganar» o «viene de perder» no es razón del 1X2 ni de la espina. Si el 1X2 elige igual a ese lado, la tira trae BURBUJA-DE-UN-PARTIDO y el porque nombra las dos salidas del corte, a cero y al otro signo.'
+  aplica_cuando: burbuja de un partido con riesgo alto o muy alto
+  disparo: dato
+  dato_disparo: largo de la racha + riesgo
+  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  verifica: recibo
+  chequeo: DESCONFIAR motivo BURBUJA-DE-UN-PARTIDO (alerta dato); las dos salidas en el porque no se verifican
+  ejemplo: 'Torque–Racing 1649057, Llaneros–Chicó 1549870: se cortaron a cero con la lectura al otro signo'
+  contraejemplo: Dinamarca 1528974 siguió ante un rival muy fuerte
+  va_con: [SAD-1.6d-burbuja-un-partido, SAD-1.7g-desconfiar]
+  cede_ante: []
+  origen: [SAD-1.6i-racha-un-partido]
+
+- id: SAD-1.6-espina-contra-1x2
+  titulo: La espina puede ir contra el 1X2
+  regla: 'En una lectura propia la espina puede ir contra el 1X2: se dice en la lectura del 1X2 y no se acomoda; se mide sola.'
+  aplica_cuando: espina propia contraria al elegido
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto
+  verifica: recibo_posible
+  chequeo: 'Propuesto: si la espina propia va contra el elegido, la lectura del 1X2 tiene que nombrarla.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: [SAD-1.6h-marcador-1x2]
+  origen: [SAD-1.6-espina-contra-1x2]
+
+- id: SAD-1.7-linea
+  titulo: Una línea de reventón por equipo, sin copiar números
+  regla: Tras leer /burbujas de los dos, una línea por equipo en lecturaSad.reventon; los números no se copian porque la app los recalcula.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: lecturaSad.reventon
+  verifica: recibo
+  chequeo: 'COHERENCIA-REVENTON (Jev, sellada, dato): el texto contra el riesgo calculado'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7-linea]
+
+- id: SAD-1.7a-freno-no-lado
+  titulo: (a) El riesgo frena la carga, no elige el lado
+  regla: Con riesgo alto o muy alto el 1X2 no carga a favor de la racha, y tampoco se da vuelta contra el favorito del mercado solo por el riesgo; con muy alto la racha sigue el 28 %, no nunca.
+  aplica_cuando: riesgo alto o muy alto en una burbuja
+  disparo: dato
+  dato_disparo: riesgo.nivel de /burbujas
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo
+  chequeo: 1X2-CARGA-CONTRA-RIESGO (alerta dato, desconfianza.alerta_carga)
+  ejemplo: 'Auxerre, América de Cali, City (47 % a que siguiera): reventaron'
+  contraejemplo: 'Palmeiras, Chelsea, Feyenoord, Cúcuta: siguieron'
+  va_con: [SAD-P-riesgo-freno]
+  cede_ante: []
+  origen: [SAD-1.7a-freno-no-lado]
+
+- id: SAD-1.7a-cargar
+  titulo: (a) Qué es cargar
+  regla: Cargar es poner al lado de la racha por encima del mercado; quedarse en el mercado no es cargar. Con riesgo alto o muy alto, el número del lado de la racha no sube sobre el mercado y el porque del 1X2 nombra el riesgo; la app lo vigila con 1X2-CARGA-CONTRA-RIESGO.
+  aplica_cuando: riesgo alto o muy alto y el elegido es el lado de la racha
+  disparo: dato
+  dato_disparo: riesgo + cuota sin margen + elegido
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo
+  chequeo: 1X2-CARGA-CONTRA-RIESGO (alerta dato); el nombre del riesgo en el porque no se verifica
+  ejemplo: Villarreal 1570442 (67 %) y Genk 1558666 (49 %) en el mercado, con el riesgo escrito
+  contraejemplo: 'Real Potosí 1645526: 63 % con la K de local en muy alto, reventó'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7a-cargar]
+
+- id: SAD-1.7a-dos-burbujas
+  titulo: (a) Riesgo alto o extremo en las dos burbujas totales
+  regla: Con riesgo alto, muy alto o extremo en las dos burbujas totales, el porque del 1X2 nombra el empate como la salida que corta las dos, como descripción y no como hecho. El elegido no sube sobre el mercado si su victoria hace seguir la racha en riesgo del otro, y la espina no dice «sigue» en los dos lados sin un hecho de SAD-1.6i-riesgo-sigue-hecho; «más empate» no es regla.
+  aplica_cuando: las dos burbujas totales en riesgo alto/muy alto o extremo
+  disparo: dato
+  dato_disparo: riesgo y alertas de extremo de los dos lados
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con riesgo alto o extremo en las dos totales, el porque del 1X2 nombra el empate.'
+  ejemplo: 'Chivas–León 1551037 y Barcelona SC–LDU 1639804: cargaron a una y salió el empate'
+  contraejemplo: Con las dos en el extremo el empate sale 25-26 % contra 26 % esperado (REVENTON §19.1)
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7a-dos-burbujas]
+
+- id: SAD-1.7b-rival-rota
+  titulo: (b) El tramo del rival se sobreestima si rota
+  regla: Cuando el rival rota por otra competición, su tramo en el riesgo se sobreestima.
+  aplica_cuando: el rival rota por otra competición
+  disparo: dato
+  dato_disparo: once oficial del rival / rotación confirmada
+  se_escribe_en: lecturaSad.reventon
+  verifica: criterio
+  ejemplo: São Paulo–Vasco, Torque
+  contraejemplo: null
+  va_con: [SAD-0.5-rotacion-copa]
+  cede_ante: []
+  origen: [SAD-1.7b-rival-rota]
+
+- id: SAD-1.7c-escala
+  titulo: (c) Con ESCALA-LIGAS el riesgo con confianza bajada
+  regla: 'Con ESCALA-LIGAS el tramo del rival compara niveles de dos bases: el riesgo se lee con la confianza bajada.'
+  aplica_cuando: alerta ESCALA-LIGAS
+  disparo: dato
+  dato_disparo: ESCALA-LIGAS calculada
+  se_escribe_en: lecturaSad.reventon
+  verifica: recibo_posible
+  chequeo: ESCALA-LIGAS (alerta dato)
+  ejemplo: Bodø, Porto, Sporting Cristal, U. Católica, West Ham, Elversberg
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7c-escala]
+
+- id: SAD-1.7d-familia-record
+  titulo: (d) FAMILIA-RECORD se sostiene
+  regla: Una burbuja en su récord no se corta por estar en récord; el corte necesita algo más que el récord.
+  aplica_cuando: alerta FAMILIA-RECORD
+  disparo: dato
+  dato_disparo: FAMILIA-RECORD calculada
+  se_escribe_en: lecturaSad.reventon
+  verifica: recibo
+  chequeo: FAMILIA-RECORD (alerta dato)
+  ejemplo: Inter Bogotá, Ameliano, Brest, Central Córdoba, Tolima, Cajamarca
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7d-familia-record]
+
+- id: SAD-1.7e-extremo
+  titulo: '(e) K-EXTREMO y K-CERCA-EXTREMO: prudencia obligatoria'
+  regla: Con K-EXTREMO o K-CERCA-EXTREMO la línea del reventón dice EXTREMO con el número de partidos, y el pronóstico no recomienda cargar a que la racha siga; la espina sigue SAD-1.6g-extremo-sigue-hecho. Un extremo INFLADA se nombra y la racha pesa poco.
+  aplica_cuando: alerta K-EXTREMO / K-CERCA-EXTREMO
+  disparo: dato
+  dato_disparo: alertas de extremo
+  se_escribe_en: lecturaSad.reventon
+  verifica: recibo
+  chequeo: K-EXTREMO, K-CERCA-EXTREMO (alertas dato) y 1X2-CARGA-CONTRA-RIESGO (dato)
+  ejemplo: 'Lecciones: «K-CERCA-EXTREMO sin hecho llevado a corte: siguió; la alerta frena la carga»'
+  contraejemplo: null
+  va_con: [SAD-1.6g-extremo-sigue-hecho]
+  cede_ante: []
+  origen: [SAD-1.7e-extremo]
+
+- id: SAD-1.7f-origen
+  titulo: '(f) El origen de la burbuja: inflada o construida'
+  regla: La línea del reventón dice el origen de cada burbuja con el dato de la app (origen de /burbujas, BURBUJA-INFLADA, BURBUJA-CONSTRUIDA); sin dato no se declara. Con el elegido inflado el 1X2 no sube sobre el mercado; con el construido el riesgo no es razón para bajarlo del mercado; las dos mueven confianza y carga, nunca el 1X2.
+  aplica_cuando: la app trae origen inflada o construida
+  disparo: dato
+  dato_disparo: 'origen de /burbujas (inflada: ganó con ≤ 25 % sin margen en uno de sus dos anteriores; construida: 10+ sin perder)'
+  se_escribe_en: lecturaSad.reventon y lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: dato
+  ejemplo: '«viene de ganar con 18 % al Bayern: burbuja inflada»'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7f-origen]
+
+- id: SAD-1.7g-desconfiar
+  titulo: (g) DESCONFIAR, la alerta de la app
+  regla: Si la tira trae DESCONFIAR (SOBRE-LA-CASA o BURBUJA-DE-UN-PARTIDO) sobre el elegido, se nombra en el porque del 1X2 y en la espina del elegido, el elegido no sube sobre el mercado y la lectura del 1X2 se escribe con el descarte; no mueve el 1X2 ni se retoca el número para apagarla.
+  aplica_cuando: alerta DESCONFIAR en la tira
+  disparo: dato
+  dato_disparo: DESCONFIAR (desconfianza.alerta_tira)
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2) y lecturaSad.espina del elegido
+  verifica: recibo
+  chequeo: DESCONFIAR (alerta dato, sellada); que se nombre en el porque no se verifica
+  ejemplo: 'Suecia–Bosnia 1528978 (ganó), Italia–Francia 1528960 (no ganó): el elegido ganó 1 de 4'
+  contraejemplo: null
+  va_con: [SAD-6B-descarte-desconfiar]
+  cede_ante: []
+  origen: [SAD-1.7g-desconfiar]
+
+- id: SAD-1.7h-riesgo-bajo
+  titulo: (h) Riesgo bajo se escribe como lo que es
+  regla: 'Riesgo bajo se escribe «la racha suele seguir», no «sin señal de reventón» ni «seguro»: revienta uno de cada tres.'
+  aplica_cuando: riesgo bajo
+  disparo: dato
+  dato_disparo: riesgo.nivel = bajo
+  se_escribe_en: lecturaSad.reventon
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar «sin señal de reventón» o «seguro» en la línea de un riesgo bajo.'
+  ejemplo: 'Bayern–Köln 1575221, 1-1: el número podía estar bien y la frase mal'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7h-riesgo-bajo]
+
+- id: SAD-1.7i-separacion
+  titulo: (i) La separación de la liga
+  regla: 'separacionLiga de /burbujas dice cuánto separa el riesgo en la liga: con baja el riesgo pesa menos en la lectura y la carga, con alta como está escrito; se dice en la línea del reventón y no mueve puntos. En copa trae la de la copa.'
+  aplica_cuando: siempre (separacionLiga presente)
+  disparo: dato
+  dato_disparo: separacionLiga de /burbujas
+  se_escribe_en: lecturaSad.reventon
+  verifica: recibo_posible
+  chequeo: 'Propuesto: la línea del reventón nombra la separación de la liga cuando la app la trae.'
+  ejemplo: 'Argentina, Colombia, Brasil: ligas de paridad, separación baja'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7i-separacion]
+
+- id: SAD-1.7j-otras-familias
+  titulo: (j) De las otras familias pesa el perfil DC de hoy
+  regla: De otrasFamilias pesa el perfil DC de la condición de hoy; márgenes y goles son narrativa, y un récord de esas familias se sostiene, no revienta.
+  aplica_cuando: se leen otrasFamilias
+  disparo: dato
+  dato_disparo: otrasFamilias de /burbujas
+  se_escribe_en: lecturaSad.reventon
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.7d-familia-record, SAD-6B-dc-alineados]
+  cede_ante: []
+  origen: [SAD-1.7j-otras-familias]
+
+- id: SAD-1.7k-cuando-revienta
+  titulo: (k) Cuándo revienta, medido
+  regla: 'La racha de un partido es la frágil y la larga se sostiene; no hay un largo típico en que toque reventar ni el típico de temporada es guía. Ganar toda la racha por la mínima es un aviso débil: se nombra, no mueve nada.'
+  aplica_cuando: se lee el largo de la racha
+  disparo: dato
+  dato_disparo: largo y márgenes de la burbuja
+  se_escribe_en: lecturaSad.reventon
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-1.7k-cuando-revienta]
+
+- id: SAD-AUD1-no-victoria
+  titulo: 'Auditoría 1: hipótesis de no-victoria del favorito'
+  regla: 'Entre el paso 1 y el 2 se arma la hipótesis de no-victoria del favorito solo con gatillos K propios, y se declara su severidad: alta con tres o más, media con dos y baja con uno; si las K callan, se escribe «las K no respaldan victoria del favorito». Con mercado a la vista, la severidad obliga a la matriz, donde la no-victoria no queda de escenario terciario. Solo sin mercado, también en el ciego antes del sello, rigen los pisos del 1X2: 25 % de no-victoria con severidad alta y 15 % con media.'
+  aplica_cuando: siempre; los pisos en porcentaje, solo sin mercado a la vista
+  disparo: siempre
+  se_escribe_en: 'prosa: lecturaSad.unXDos.texto'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: el underdog nunca va en 0 % con un gatillo activo; sin mercado, la no-victoria respeta el piso de su severidad.'
+  ejemplo: 'Bologna–Verona: Auditoría 1 filtrada usando la identidad del rival'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-AUD1-no-victoria]
+  campo_nuevo: hipótesis de no-victoria con su severidad
+
+- id: SAD-AUD-inversion
+  titulo: Regla de inversión
+  regla: Si la Auditoría 1 dijo «las K no respaldan victoria del favorito» y la conclusión es «gana», esa conclusión se justifica con una ley primaria o se invierte.
+  aplica_cuando: Auditoría 1 negativa y conclusión «gana»
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-AUD1-no-victoria]
+  cede_ante: []
+  origen: [SAD-AUD-inversion]
+
+- id: SAD-2-dc-trampa
+  titulo: Doble oportunidad trampa
+  regla: Si la cuota de doble oportunidad del favorito (1X o X2) está por encima de 1,05, se alerta. Con una K en techo, esa alerta amplifica la señal de que el favorito puede no ganar.
+  aplica_cuando: cuota 1X/X2 del favorito > 1,05
+  disparo: dato
+  dato_disparo: /cuotas/{id} (doble oportunidad)
+  se_escribe_en: 'prosa: lecturaSad.unXDos.texto'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: alerta calculada DC-TRAMPA con la cuota 1X o X2 del favorito sobre 1,05. Hoy no la calcula ningún código (diferencia para docs/DEUDA.md).'
+  ejemplo: 'Real Madrid–Getafe: 1X = 1,07 (casos_referencia caso 1)'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-2-dc-trampa]
+  campo_nuevo: alerta calculada DC-TRAMPA
+
+- id: SAD-2-cuota-inconsistente
+  titulo: Cuota inconsistente no se usa
+  regla: La app ya saca de la media la casa cuya doble oportunidad no cuadra con su propio 1X2. Si aun así la cuota de 1X queda por encima de la del 1, esa cuota no se usa y se dice.
+  aplica_cuando: 1X > cuota del 1
+  disparo: dato
+  dato_disparo: /cuotas/{id}
+  se_escribe_en: 'prosa: pronostico.mercado'
+  verifica: recibo
+  chequeo: GET /cuotas/{id} excluye de la media la casa con la doble oportunidad inconsistente (incidencia 68); lo que queda lo dice el analista.
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-2-cuota-inconsistente]
+
+- id: SAD-L5-combinada
+  titulo: La combinada de favoritos paga el margen k veces
+  regla: 'La combinada de favoritos tiene poca probabilidad, porque es el producto de la de cada partido. Nunca se escribe «el siguiente favorito va a caer»: los partidos no dependen entre sí.'
+  aplica_cuando: se habla de combinadas o de la jornada
+  disparo: parte
+  se_escribe_en: prosa
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6-nohecho-otro-partido]
+  cede_ante: []
+  origen: [SAD-L5-combinada]
+
+- id: SAD-3.5-ley7-ciclos
+  titulo: 'Ley 7: últimos 6 en la condición, ciclos no promedios'
+  regla: Se miran los últimos 6 partidos del equipo en esa condición y las K de goles, por ciclos y no por promedios; un equipo rara vez repite el marcador exacto.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: 'prosa: pronostico.marcador'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-ley7-ciclos]
+
+- id: SAD-3.5-dentro-acotado
+  titulo: El marcador declarado va dentro del acotado
+  regla: El marcador declarado se elige entre los cuatro del acotado con la Ley 7 y la lectura; sacarlo pide un hecho de ESTE partido que el modelo no ve (baja del arquero o goleador confirmada, once alternativo, vía que el DTP da por abierta), escrito con su fuente. Una sensación no lo saca.
+  aplica_cuando: hay golesAcotados
+  disparo: dato
+  dato_disparo: golesAcotados.marcadorAcotado
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: ninguno en el recibo; el veredicto mide intervalo y marcador (objetivo.golesAcotados)
+  ejemplo: 'Lecciones: «con ESCALA y ventana poco fiable el acotado no cubre al grande; salir hacia arriba fue correcto»'
+  contraejemplo: «partido cerrado», «viene goleando» no lo sacan
+  va_con: [SAD-6C-fuera-acotado]
+  cede_ante: []
+  origen: [SAD-3.5-dentro-acotado]
+
+- id: SAD-3.5-no-copiar
+  titulo: Los goles acotados no se copian
+  regla: 'Los números de los goles acotados no se copian: el parte los recalcula al leer y el veredicto mide intervalo y marcador.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: 'prosa: lectura del parte'
+  verifica: recibo
+  chequeo: lecturaSad.golesAcotados es readOnly (se ignora si llega)
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-no-copiar]
+  cede_ante: []
+  origen: [SAD-3.5-no-copiar]
+
+- id: SAD-3.5-no-mueve-1x2
+  titulo: Los goles acotados no mueven el 1X2 ni son apuesta
+  regla: Los goles acotados no mueven el 1X2 ni se recomiendan mercados de goles por ellos; el 1X2 sigue a las tres fuentes.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-no-mueve-1x2]
+
+- id: SAD-3.5-sin-dato
+  titulo: Sin acotado, celda probable sin porcentaje inventado
+  regla: Sin modelo o sin historia (sinDato), el marcador vuelve a ser lectura de la Ley 7 y del 1X2 del motor, declarado como celda probable sin porcentaje inventado.
+  aplica_cuando: golesAcotados.sinDato
+  disparo: dato
+  dato_disparo: golesAcotados.sinDato
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con golesAcotados.sinDato, rechazar un porcentaje en la celda declarada.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-sin-dato]
+
+- id: SAD-3.5-no-repite
+  titulo: El marcador no se repite por racha
+  regla: 'Que un equipo «empata 1-1 seguido» no es razón para el 1-1: el marcador no se repite más de lo que da el azar.'
+  aplica_cuando: el marcador se apoya en marcadores recientes
+  disparo: parte
+  se_escribe_en: pronostico.marcador
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-no-repite]
+
+- id: SAD-3.5-rotulo
+  titulo: Un rótulo no achica la banda de goles
+  regla: Un rótulo («los que menos marcan», «partido cerrado») no achica la banda de goles de los promedios.
+  aplica_cuando: el marcador se apoya en un rótulo
+  disparo: parte
+  se_escribe_en: pronostico.marcador
+  verifica: criterio
+  ejemplo: 'Delfín–Manta: 6 goles'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-rotulo]
+
+- id: SAD-3.5-racha-contra
+  titulo: Una racha de goles en contra no hace cierto el gol rival
+  regla: Una racha de goles en contra no convierte el gol del rival en certeza.
+  aplica_cuando: racha de goles recibidos
+  disparo: parte
+  se_escribe_en: pronostico.marcador
+  verifica: criterio
+  ejemplo: Everton–Chelsea
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-racha-contra]
+
+- id: SAD-3.5-dos-celdas
+  titulo: Dos celdas casi empatadas se nombran las dos
+  regla: Si dos celdas del marcador quedan casi empatadas, se nombran las dos.
+  aplica_cuando: dos marcadores con probabilidad casi igual
+  disparo: dato
+  dato_disparo: golesAcotados
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: si las dos celdas más probables del acotado están a menos de 2 puntos, el marcador nombra las dos.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-dos-celdas]
+
+- id: SAD-3.5-volumen-cruzado
+  titulo: El volumen de los dos lados, cruzado
+  regla: El marcador lee lo que genera uno contra lo que concede el otro (xG a favor y en contra de /stats); el xG medio de un equipo no viaja solo.
+  aplica_cuando: siempre
+  disparo: dato
+  dato_disparo: /equipos/{id}/stats (xG a favor y en contra)
+  se_escribe_en: pronostico.marcador
+  verifica: dato
+  ejemplo: 'Central Córdoba–Vélez: 0-1 por «Vélez genera poco» contra un local que concede 1,81; fue 0-5'
+  contraejemplo: 'Jaguares–Tolima: el ataque que remata y no convierte no sostiene un under'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-volumen-cruzado]
+
+- id: SAD-3.5-volumen-temporada
+  titulo: El volumen cruzado es el de la condición en la temporada
+  regla: El volumen cruzado es el de la condición en la temporada, no el de un partido.
+  aplica_cuando: se usa xG para el marcador
+  disparo: dato
+  dato_disparo: /stats por condición
+  se_escribe_en: pronostico.marcador
+  verifica: dato
+  ejemplo: 'Paris FC 1552811: los 2,19 de xG ante Monaco no sostenían el segundo gol'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-volumen-temporada]
+
+- id: SAD-3.5-goleada-rama
+  titulo: La goleada como rama nombrada
+  regla: Cuando el propio parte escribió la goleada en otro lado (TDE se_rompe, la matriz, un rival que concede el doble), la celda de goleada se nombra como rama sin sacar el marcador declarado del acotado, y el falsador la cubre.
+  aplica_cuando: TDE da se_rompe al que persigue, la matriz escribe goleada o el rival concede el doble
+  disparo: parte
+  se_escribe_en: pronostico.marcador y pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: si el TDE dice se_rompe o la matriz escribe goleada, el falsador tiene que tener una cláusula de goleada.'
+  ejemplo: «2-0, y 4-0 si abre antes del 20'»; Colo Colo 6-1 1505548 (estaba en el TDE y la matriz)
+  contraejemplo: PSG 1-5 1552801 con 26 % de 3+
+  va_con: []
+  cede_ante: [SAD-3.5-margen-apretado]
+  origen: [SAD-3.5-goleada-rama]
+
+- id: SAD-3.5-goleada-tramo3
+  titulo: La goleada se nombra si el tramo 3+ es el más probable
+  regla: La goleada se nombra como rama siempre que el tramo de tres o más goles del favorito sea, él solo, el más probable de su distribución, aunque el parte no la escriba. El margen apretado (SAD-3.5-margen-apretado) manda sobre esta ficha.
+  aplica_cuando: el tramo 3+ del favorito es el más probable
+  disparo: dato
+  dato_disparo: distribución de goles del favorito (golesAcotados)
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con el tramo 3+ del favorito como el más probable, el marcador nombra la rama de goleada.'
+  ejemplo: 'Barcelona–Aston Villa 1635627: 44 % con 2,42 goles esperados'
+  contraejemplo: null
+  va_con: []
+  cede_ante: [SAD-3.5-margen-apretado]
+  origen: [SAD-3.5-goleada-tramo3]
+
+- id: SAD-3.5-margen-apretado
+  titulo: 'El margen apretado: sin goleada contra un rival que casi nunca golean'
+  regla: 'Si el rival pierde por dos o más goles el 15 % o menos en su condición y el favorito ganó por dos o más en tres o menos de sus últimos diez, no se nombra la goleada y el marcador no da al favorito por dos o más; con una sola de las dos condiciones, se nombra la celda de un gol de diferencia. Medido: el favorito gana por 0 o 1 ocho de cada diez. No mueve el 1X2.'
+  aplica_cuando: rival de margen corto y favorito de margen corto
+  disparo: dato
+  dato_disparo: tarjeta de /burbujas (perfil del rival) y forma del favorito
+  se_escribe_en: pronostico.marcador
+  verifica: dato
+  chequeo: 'La alerta HANDICAP-APRETADO está pedida y no existe: hoy el analista lee la tarjeta (diferencia para docs/DEUDA.md).'
+  ejemplo: El favorito gana por 0 o 1 ocho de cada diez (no cubre −1,5 el 76-80 %)
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-margen-apretado]
+
+- id: SAD-3.5-sudamerica-apretado
+  titulo: En Sudamérica y México el grande gana apretado
+  regla: En ligas sudamericanas, Libertadores, Sudamericana y Liga MX, el marcador del favorito grande se elige con un gol de diferencia salvo un hecho del partido; la goleada va como rama solo con el hecho escrito en TDE o matriz.
+  aplica_cuando: liga sudamericana, Libertadores, Sudamericana o Liga MX con favorito grande
+  disparo: dato
+  dato_disparo: liga del fixture
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: en esas competiciones, un marcador de dos o más goles al favorito sin hecho escrito va a faltan.'
+  ejemplo: Brasil Serie B −19,5 puntos de cobertura del −1,5
+  contraejemplo: 'En Europa al revés: Premier +6, Eredivisie +12'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-sudamerica-apretado]
+
+- id: SAD-3.5-record-marcador
+  titulo: Con FAMILIA-RECORD el marcador no se elige por el récord
+  regla: 'Con FAMILIA-RECORD el marcador declarado no se elige por el récord, ni a que siga ni a que se corte: se elige con el volumen cruzado y, si la celda depende del récord, se dice y se nombra la otra.'
+  aplica_cuando: FAMILIA-RECORD de goles
+  disparo: dato
+  dato_disparo: FAMILIA-RECORD
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con FAMILIA-RECORD de goles, el marcador nombra la otra celda si depende del récord.'
+  ejemplo: 'Unión–Vélez 1493241: 2-1 sobre una racha de recibir gol en récord'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-record-marcador]
+
+- id: SAD-3.5-sede-prestada
+  titulo: Una racha de condición no viaja a una sede prestada
+  regla: Una racha de condición hecha en el estadio propio no viaja a una sede prestada.
+  aplica_cuando: el partido se juega en sede prestada
+  disparo: dato
+  dato_disparo: sede del fixture
+  se_escribe_en: pronostico.marcador
+  verifica: dato
+  ejemplo: São Paulo–Corinthians 1492448
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-sede-prestada]
+
+- id: SAD-3.5-gol-debil
+  titulo: El gol del débil sale del volumen cruzado
+  regla: 'El gol del débil no se da de cortesía sin volumen que lo sostenga ni se niega por una sequía: sale de lo que genera contra lo que concede el otro.'
+  aplica_cuando: el marcador da o niega un gol al débil
+  disparo: parte
+  se_escribe_en: pronostico.marcador
+  verifica: criterio
+  ejemplo: 'Cienciano 1549529: Grau sin remates al arco; Cruzeiro 1492430: F3 ATK en rojo'
+  contraejemplo: 'Zulte Waregem 1558670: la sequía no cerraba la vía'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-gol-debil]
+
+- id: SAD-3.5-penales
+  titulo: 'Los penales son varianza: van al falsador'
+  regla: 'Los penales son varianza: van al falsador como vía y no sostienen el marcador declarado.'
+  aplica_cuando: el marcador se apoyaría en penales
+  disparo: parte
+  se_escribe_en: pronostico.falsador
+  verifica: criterio
+  ejemplo: Rennes 5-2 1552806 con tres; Junior 3-2 1549850 con dos
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-3.5-penales]
+
+- id: SAD-4-factores
+  titulo: Factores de no-victoria de cada equipo
+  regla: 'Para los dos equipos se listan las condiciones que harían que no gane, independientes del rival: K techo, K silente, K en 0 prolongada, gap, ciclo de goles apagándose, Ley 3, bajas, riesgo del reventón.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: 'prosa: lecturaSad.unXDos.texto'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-4-factores]
+  campo_nuevo: factores de no-victoria por equipo
+
+- id: SAD-4-proporcional
+  titulo: Los factores van proporcionales; la no-victoria no es terciaria
+  regla: Los factores de no-victoria se reflejan en proporción en los escenarios de la matriz, y con factores para el favorito la no-victoria no puede quedar como escenario terciario. Con mercado, el número del 1X2 lo fija la regla del favorito (SAD-6B-favorito-mercado), no esta ficha.
+  aplica_cuando: el favorito tiene factores de no-victoria y se escribe la matriz
+  disparo: parte
+  se_escribe_en: matriz.{a,b} (probabilidad de cada escenario)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con factores del favorito, la no-victoria de la matriz no queda tercera.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-4-proporcional]
+
+- id: SAD-4-minimo-underdog
+  titulo: Mínimo del underdog
+  regla: Sin mercado a la vista, también en el ciego antes del sello, el underdog va en 5 % o más con dos factores, en 10 % o más con tres y en 15 % o más con cuatro. Con mercado esos pisos no rigen como porcentaje, pero el underdog nunca va en 0 % con un gatillo activo.
+  aplica_cuando: el underdog tiene factores activos; los pisos en porcentaje, solo sin mercado a la vista
+  disparo: parte
+  se_escribe_en: 'pronostico.lecturas (ciego: ganaLocal y ganaVisita)'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: el underdog nunca va en 0 % con un gatillo activo.'
+  ejemplo: 'Bologna–Verona: victoria de Verona en 0 % con 4 factores de riesgo'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-4-minimo-underdog]
+
+- id: SAD-4-simetria
+  titulo: Simetría direccional
+  regla: Si el favorito «puede no ganar» y el underdog «puede mejorar», las dos señales se suman en la misma dirección y no se leen por separado.
+  aplica_cuando: las dos señales a la vez
+  disparo: parte
+  se_escribe_en: pronostico.probabilidades
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-4-simetria]
+
+- id: SAD-5-gap-estructural
+  titulo: 'El gap: señal estructural, horizonte ~5 partidos'
+  regla: 'Un gap de 0,8 o más en valor absoluto es señal estructural, con el peso de una K en techo, y no predice goles ni marcador; con gap positivo el equipo sub-rinde y tiende a mejorar. El horizonte es de unos cinco partidos, no este, y el sobre-rendimiento fuerte persiste: nunca se escribe «le toca caerse».'
+  aplica_cuando: '|gap| ≥ 0,8 o se usa el gap en la lectura'
+  disparo: dato
+  dato_disparo: gap de /predicciones
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-gap-estructural]
+
+- id: SAD-5-dos-gaps
+  titulo: Reportar los dos gaps con su signo
+  regla: Se reportan los dos gaps (clásico y ajustado) con su signo; si discrepan, la diferencia es el calendario y eso es el hallazgo.
+  aplica_cuando: se lee la regresión
+  disparo: dato
+  dato_disparo: gap y gapAjustado de /predicciones
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: el dato estructural cita gap y gapAjustado con su signo.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-dos-gaps]
+
+- id: SAD-5-favoritismo-mu
+  titulo: Favoritismo con μ_partido, nunca con el gap
+  regla: Quién es favorito lo dice μ_partido (rival y localía reales); el gap y el gap diferencial no responden esa pregunta y pueden apuntar al revés sin error.
+  aplica_cuando: se decide quién es favorito por el motor
+  disparo: siempre
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-favoritismo-mu]
+
+- id: SAD-5-unxdos
+  titulo: El 1X2 del motor es unXDos y se copia tal cual
+  regla: El 1X2 del motor es unXDos de /predicciones, la conversión calibrada de los dos μ; se copia tal cual como fuente motor y, si viene null, se dice que el motor no corrió.
+  aplica_cuando: siempre
+  disparo: dato
+  dato_disparo: unXDos de /predicciones
+  se_escribe_en: pronostico.motor
+  verifica: recibo
+  chequeo: pronosticoVsMotor en el resumen del recibo (aviso con fiabilidadMu baja; en copa nacional no avisa)
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-unxdos]
+
+- id: SAD-5-margen-030
+  titulo: Margen de μ_partido bajo 0,30
+  regla: Con un margen de μ_partido menor que 0,30 el partido es parejo para el motor. Con mercado manda la regla del favorito (SAD-6B-favorito-mercado); sin mercado, el 1X2 queda cerca de unXDos. En los dos casos, un margen bajo no vuelve pick al empate cuando motor y mercado apuntan al mismo lado, y una localía cualitativa no alcanza para apartarse.
+  aplica_cuando: el margen |μ_local − μ_visita| es menor que 0,30
+  disparo: dato
+  dato_disparo: μ de /predicciones
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con margen bajo y motor y mercado del mismo lado, rechazar el empate como pick.'
+  ejemplo: 'Sport Boys, Chicó–Cúcuta, Pasto, Juventus–Lazio: una localía cualitativa o «DT nuevo + altura» no alcanzan'
+  contraejemplo: 'Parma: margen bajo y no se volvió pick al empate'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-margen-030]
+
+- id: SAD-5-escala-fiabilidad
+  titulo: ESCALA-LIGAS o fiabilidadMu baja
+  regla: 'Con ESCALA-LIGAS o fiabilidadMu baja, μ se publica como sale, no gobierna el 1X2 ni se invierte en silencio: se ensancha el rango y se publican los números.'
+  aplica_cuando: ESCALA-LIGAS o fiabilidadMu baja
+  disparo: dato
+  dato_disparo: fiabilidadMu de /predicciones / ESCALA-LIGAS
+  se_escribe_en: pronostico.motor y lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo
+  chequeo: pronosticoVsMotor (aviso con fiabilidadMu baja) y ESCALA-LIGAS (dato)
+  ejemplo: Porto, Fenerbahçe, LASK, Bodø
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-escala-fiabilidad]
+
+- id: SAD-5-localia-sudam
+  titulo: 'Localía sudamericana: se dice, no se recalcula μ'
+  regla: En Sudamérica la localía real (+0,48 a +0,73) se dice en la lectura; μ_partido se publica como sale y nunca se recalcula con el coeficiente de la liga.
+  aplica_cuando: liga sudamericana
+  disparo: dato
+  dato_disparo: liga del fixture
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar una μ distinta de la del motor en pronostico.motor.'
+  ejemplo: 'Moquegua–Alianza Atlético: el analista sumó +0,73, invirtió el favorito y ganó la visita 1-4'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-localia-sudam]
+
+- id: SAD-5-argentina
+  titulo: 'Argentina: nivel comprimido'
+  regla: 'En Argentina el nivel está comprimido: un diferencial chico es compresión, no paridad.'
+  aplica_cuando: liga argentina
+  disparo: dato
+  dato_disparo: liga del fixture
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-argentina]
+
+- id: SAD-5-amistosos
+  titulo: Ventana con amistosos
+  regla: Un bajón armado sobre amistosos es ruido. Un nivel inflado por amistosos se declara, y el centro del 1X2 no se ancla en el motor.
+  aplica_cuando: la ventana de nivel o de forma tiene amistosos
+  disparo: dato
+  dato_disparo: ventanaNivel (composición) de /predicciones
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: dato
+  ejemplo: Gladbach
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-amistosos]
+
+- id: SAD-R-signo-etiqueta
+  titulo: Verificar la etiqueta textual del signo
+  regla: Al leer el gap se verifica la etiqueta textual (tiende a mejorar / empeorar) además del número, para no leerlo al revés.
+  aplica_cuando: se cita el gap
+  disparo: dato
+  dato_disparo: tendencia de /predicciones
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: la tendencia citada coincide con la etiqueta de /predicciones.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-signo-etiqueta]
+
+- id: SAD-R-sin-datos
+  titulo: Sin 5 partidos no hay gap; sin 20, no hay nivel
+  regla: 'Nunca se emite gap con menos de 5 partidos ni nivel con menos de 20: se declara «sin datos», no se estima.'
+  aplica_cuando: historia corta
+  disparo: dato
+  dato_disparo: partidos del equipo en la base
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-sin-datos]
+
+- id: SAD-R-nivel-inflado
+  titulo: 'Nivel inflado por rivales débiles: contrastar con el ajustado'
+  regla: Un nivel inflado por rivales débiles se contrasta contra el gap ajustado antes de concluir.
+  aplica_cuando: racha contra rivales débiles
+  disparo: dato
+  dato_disparo: gapAjustado
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-nivel-inflado]
+
+- id: SAD-R-copa-deprime
+  titulo: La copa con rotación deprime el nivel
+  regla: 'La rotación habitual de copa deprime el nivel artificialmente: se anota en la lectura, no se corrige el número.'
+  aplica_cuando: la ventana tiene partidos de copa con rotación
+  disparo: dato
+  dato_disparo: composición de la ventana
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-copa-deprime]
+
+- id: SAD-R-composicion-ventana
+  titulo: La composición de la ventana de 5 se declara antes de leer la forma
+  regla: Antes de leer la forma se declara la composición de la ventana de 5 (amistosos, altura, copa con rotación, rival de estilo opuesto).
+  aplica_cuando: se lee la forma reciente
+  disparo: dato
+  dato_disparo: los 5 partidos de la ventana
+  se_escribe_en: 'prosa: lecturaSad.datoEstructural'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-composicion-ventana]
+
+- id: SAD-R-h2-h3
+  titulo: No reintroducir H2 ni H3
+  regla: 'No se usa «a mayor gap, más corrección» (H2) ni «el sub-rendimiento corrige más rápido» (H3): están medidas como falsas.'
+  aplica_cuando: se argumenta la velocidad de la regresión
+  disparo: parte
+  se_escribe_en: prosa
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-h2-h3]
+
+- id: SAD-R-posesion
+  titulo: La posesión es de la interacción
+  regla: 'El porcentaje de balón no se traslada de un partido a otro como si fuera del equipo: se declara condicional al marcador.'
+  aplica_cuando: se usa la posesión
+  disparo: parte
+  se_escribe_en: prosa
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-R-posesion]
+
+- id: SAD-5-ley3-bidireccional
+  titulo: Ley 3 bidireccional
+  regla: La Ley 3 se lee en las dos direcciones (alimentación y vulnerabilidad) y se presentan las dos; si la K tiene gatillo activo, domina la vulnerabilidad.
+  aplica_cuando: hay rival grande o copa próxima
+  disparo: dato
+  dato_disparo: /equipos/{id}/calendario
+  se_escribe_en: 'prosa: lecturaSad.moduloOperativo'
+  verifica: criterio
+  ejemplo: 'Bologna–Verona: Europa League en 4 días, se eligió «alimentación» sin mirar el gatillo activo'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-5-ley3-bidireccional]
+
+- id: SAD-5-ley3-rotacion-1x2
+  titulo: 'Ley 3 activa y rotación confirmada: el 1X2 baja al favorito'
+  regla: Con la Ley 3 activa y la rotación confirmada, el 1X2 baja al favorito. La rotación cuenta como dato solo si se confirmó después de la última captura de cuotas (SAD-6B-nodato-bajas-publicadas).
+  aplica_cuando: Ley 3 activa y rotación confirmada
+  disparo: dato
+  dato_disparo: calendario + once oficial
+  se_escribe_en: pronostico.lecturas y lecturaSad.unXDos.texto
+  verifica: criterio
+  ejemplo: 'Estudiantes L.P. con once mixto: 42 % y perdió en casa'
+  contraejemplo: null
+  va_con: [SAD-6B-favorito-no-recorta]
+  cede_ante: []
+  origen: [SAD-5-ley3-rotacion-1x2]
+
+- id: SAD-PRO-poisson-mu
+  titulo: Prohibido un Poisson con μ como λ
+  regla: 'μ son puntos esperados, no goles: nunca se usa como λ de un Poisson, y el 1X2 del motor es unXDos.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.marcador / pronostico.motor
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-PRO-poisson-mu]
+
+- id: SAD-PRO-motor-suspendido
+  titulo: Prohibido invocar un motor suspendido
+  regla: No se invocan Fe Perdida, la Tensión del Favorito (culebra, ICF), los canales opuestos ni el viejo predictor Poisson de goles, y los goles acotados no son ese modelo.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: 'prosa: lectura del parte'
+  verifica: recibo_posible
+  chequeo: 'Propuesto: buscar en el parte los nombres de los motores suspendidos.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-solo-dato]
+  cede_ante: []
+  origen: [SAD-PRO-motor-suspendido]
+
+- id: SAD-PRO-revertir-k
+  titulo: Prohibido revertir una K clara con complementarias en la lectura
+  regla: Una K clara no se revierte con leyes complementarias en la LECTURA; el número del 1X2 sigue a las tres fuentes.
+  aplica_cuando: K habla con claridad
+  disparo: parte
+  se_escribe_en: lecturaSad.espina
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-k60-lectura]
+  cede_ante: []
+  origen: [SAD-PRO-revertir-k]
+
+- id: SAD-6A-tres-fuentes
+  titulo: Las tres fuentes a la vista
+  regla: 'Se publican juntas las tres fuentes: motor (unXDos) en pronostico.motor, matriz de escenarios en pronostico.matriz y mercado sin margen (promedio de casas) en pronostico.mercado.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.motor · pronostico.matriz · pronostico.mercado
+  verifica: recibo_posible
+  chequeo: pronosticoVsMotor y matrizVsPronostico en el resumen (informativos); no hay faltan por fuente vacía
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-tres-fuentes]
+
+- id: CW-4-vsmercado
+  titulo: La ventaja sobre el mercado no se escribe
+  regla: La ventaja sobre el mercado la calcula la app (vsMercado) y el parte no la escribe ni la estima. Quedarse en el número del mercado es el mejor pronóstico, no una apuesta con valor, y el «valor en el papel» que marca la app no se escribe como oportunidad.
+  aplica_cuando: siempre que hay cuota
+  disparo: dato
+  dato_disparo: vsMercado del GET del parte
+  se_escribe_en: 'prosa: ensayo y lecturaSad.unXDos.texto'
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-numero-mercado]
+  cede_ante: []
+  origen: [CW-4-vsmercado]
+
+- id: CW-5-matriz-cuadra
+  titulo: La matriz cuadra con el 1X2
+  regla: 'La probabilidad de cada escenario de la matriz cuadra con el 1X2 del parte: si se aparta más de 5 puntos, el recibo lo avisa y se corrige o se explica en notas. Una fila que no se sabe va vacía, no inventada, y la pelota parada y el gatillo del que pierde son las filas que más se olvidan.'
+  aplica_cuando: se escribe la matriz
+  disparo: siempre
+  se_escribe_en: matriz.{a,b} y notas
+  verifica: recibo
+  chequeo: 'matrizVsPronostico en el resumen del recibo: avisa si un escenario se aparta más de 5 puntos del 1X2.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-4-proporcional, SAD-6A-banco-matriz]
+  cede_ante: []
+  origen: [CW-5-matriz-cuadra]
+
+- id: SAD-6A-banco-matriz
+  titulo: El banco de la matriz sale de bancoProbable
+  regla: 'La matriz la escribe el parte: su banco y la palanca del reloj salen de `bancoProbable` de /analisis/cowork/f1/{id}, no de los nombres más conocidos.'
+  aplica_cuando: se escribe la matriz
+  disparo: dato
+  dato_disparo: bancoProbable de la F1
+  se_escribe_en: matriz.{a,b}
+  verifica: recibo_posible
+  chequeo: VIAS-SIN-BANCO mira el DTP, no la matriz
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-banco-matriz]
+
+- id: SAD-6A-dos-senales
+  titulo: 'Dos señales propias contra el 1X2: mover o publicar los dos'
+  regla: Cuando dos señales propias van contra el 1X2, el número se mueve o se publican los dos con su origen; escribir la contradicción en prosa y dejar el número anclado es resolverla en silencio.
+  aplica_cuando: dos señales propias contradicen el elegido
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo
+  chequeo: 'COHERENCIA-1X2 (Jev, sellada, dato): la lectura del 1X2 contra el reparto declarado'
+  ejemplo: Alianza Atlético, Fluminense–Santos, Santos Laguna, Estudiantes de Mérida
+  contraejemplo: null
+  va_con: [SAD-P-disciplina33]
+  cede_ante: []
+  origen: [SAD-6A-dos-senales]
+
+- id: SAD-6A-perfil-dc-motor
+  titulo: El motor no ve el perfil DC del rival
+  regla: 'El motor no ve el perfil DC del rival: con un rival que no pierde el 60 % o más en su condición, el favorito por μ gana de 7 a 10 puntos menos de lo que dice el nivel. Si el 1X2 se apoya en el motor (sin cuota, o al apartarse del mercado), el perfil se nombra y se descuenta; con cuota, el número sigue la regla del favorito y el perfil solo se nombra.'
+  aplica_cuando: rival con perfilDc «no pierde» ≥ 60 % en su condición
+  disparo: dato
+  dato_disparo: perfilDc de la tarjeta de /burbujas + presencia de cuota
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: dato
+  chequeo: 'La alerta RIVAL-RESISTE está pedida y no existe: hoy el analista lee el perfil en la tarjeta (diferencia para docs/DEUDA.md).'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-perfil-dc-motor]
+
+- id: SAD-6A-descuento-dato
+  titulo: Un descuento contra el mercado pide un dato que el mercado no tenga
+  regla: Un descuento propio contra el mercado pide un dato de este partido confirmado después de la última captura de cuotas. Las bajas publicadas antes de esa captura no lo son, y la rotación por copa sirve para apartarse del motor, no del mercado.
+  aplica_cuando: el 1X2 queda bajo el mercado en un lado
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: un lado bajo el mercado sin cifra ni dato nombrado en el porque va a faltan.'
+  ejemplo: Nacional en Chicó; São Paulo–Vasco
+  contraejemplo: null
+  va_con: [SAD-6B-favorito-mercado]
+  cede_ante: []
+  origen: [SAD-6A-descuento-dato]
+
+- id: SAD-6A-delta-contrario
+  titulo: No apartarse en contra del delta sin dato propio
+  regla: El 1X2 no se aparta del mercado en la dirección contraria al delta entre la apertura y el cierre sin un dato propio que lo explique.
+  aplica_cuando: hay delta apertura → cierre
+  disparo: dato
+  dato_disparo: /cuotas/{id}/historial
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con el historial de cuotas, marcar el 1X2 que se aparta en contra del delta.'
+  ejemplo: 'Cúcuta–Águilas: local 3,6 sobre el mercado con la cuota corriéndose a la visita; ganó la visita 0-2'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-delta-contrario]
+
+- id: SAD-6A-delta-ya-esta
+  titulo: El delta ya está en la última captura
+  regla: 'El mercado que se publica es el de cierre: sumarle el delta es contarlo dos veces; el delta no sirve para apartarse del mercado en su dirección.'
+  aplica_cuando: hay delta
+  disparo: dato
+  dato_disparo: /cuotas/{id}/historial
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar «+N por el delta» en el porque del 1X2.'
+  ejemplo: 'Los Chankas–Cusco 1549533: +4 al local por el delta, ganó la visita 0-1; Parma–Udinese 1550173'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-delta-ya-esta]
+
+- id: SAD-6A-delta-sin-noticia
+  titulo: Un delta sin noticia no da vuelta al elegido
+  regla: 'Cuando el delta cambia al favorito del mercado sin noticia que lo explique, el elegido no se decide por el delta: se publican motor y mercado con sus números y se dice «delta sin causa».'
+  aplica_cuando: el delta cambia al favorito del mercado
+  disparo: dato
+  dato_disparo: /cuotas/{id}/historial
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: si el delta cambió al favorito, el porque dice «delta sin causa» o nombra la noticia.'
+  ejemplo: 'Lille–Lens 1552802: pick dado vuelta por el delta y ganó Lille'
+  contraejemplo: 'Carabobo 1646922 (motor de acuerdo) y Cienciano (mercado ≥ 50 %): seguirlo salió bien'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-delta-sin-noticia]
+
+- id: SAD-6A-motor-mercado-lados
+  titulo: Partido parejo con motor y mercado en lados distintos
+  regla: Si el mercado da al favorito menos de 50 % y el motor elige el otro lado, se escriben los dos elegidos y el pick dice cuál sigue y por qué; no habilita seguir al motor por defecto.
+  aplica_cuando: favorito del mercado < 50 % y motor del otro lado
+  disparo: dato
+  dato_disparo: unXDos y cuota sin margen
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con favorito del mercado bajo 50 % y motor del otro lado, la lectura nombra los dos elegidos.'
+  ejemplo: Cambuur–Go Ahead 1552211, Sporting Cristal–Alianza 1549534
+  contraejemplo: Parma va en contra
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-motor-mercado-lados]
+
+- id: SAD-6A-razon-que-cae
+  titulo: La razón que una alerta del parte anula no sostiene el número
+  regla: Con EFE-EMPATE-TECNICO, ESCALA-LIGAS o T.54, el porcentaje del EFE no es razón para separarse del mercado ni del motor; si era la razón, el número vuelve al mercado.
+  aplica_cuando: alerta EFE-EMPATE-TECNICO, ESCALA-LIGAS o T.54
+  disparo: dato
+  dato_disparo: alertas calculadas
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo
+  chequeo: EFE-EMPATE-TECNICO (faltan + dato; se apaga con «empate técnico de formación»), ESCALA-LIGAS y T.54-SIN-DECLARAR (dato)
+  ejemplo: Cagliari–Bologna; Aston Villa–City y Barcelona–Real Madrid se apoyaron en la brecha con T.54 y fallaron
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-razon-que-cae]
+
+- id: SAD-6A-div-motor-mercado
+  titulo: DIV-MOTOR-MERCADO
+  regla: Si mercado y motor se separan 20 puntos o más sobre el favorito, se declara DIV-MOTOR-MERCADO con las dos cifras. La alerta documenta y no ordena apostar.
+  aplica_cuando: '|mercado − motor| ≥ 20 sobre el favorito'
+  disparo: dato
+  dato_disparo: unXDos y cuota sin margen
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: calcular DIV-MOTOR-MERCADO en el backend. Hoy no está en _ALERTAS_CALCULADAS y la declara el analista (diferencia para docs/DEUDA.md).'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6A-div-motor-mercado]
+
+- id: SAD-6B-probabilidades
+  titulo: pronostico.probabilidades parte de las tres fuentes
+  regla: 'El pronóstico va en dos lecturas, pronostico.lecturas {ganaLocal, ganaVisita}: el porcentaje de que gane cada equipo, leído por su lado y movido desde las tres fuentes con su porqué. El backend calcula pronostico.probabilidades: el empate es 100 menos las dos lecturas, y si suman más de 100 se cruzan y el empate lo pone el motor. El analista no escribe probabilidades ni el empate.'
+  aplica_cuando: siempre que hay 1X2
+  disparo: siempre
+  se_escribe_en: pronostico.lecturas
+  verifica: recibo
+  chequeo: faltan pronostico.probabilidades (vacías o empate en la cima); no bloquea
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-probabilidades]
+
+- id: SAD-6B-rango-ampliado
+  titulo: FACTOR-X, EJE-DEBUTANTE, GOLEADOR-AL-BANCO y G-SORPRESA amplían el rango
+  regla: FACTOR-X, EJE-DEBUTANTE, GOLEADOR-AL-BANCO y G-SORPRESA amplían el rango, no mueven el centro.
+  aplica_cuando: alguna de esas alertas del EFE
+  disparo: dato
+  dato_disparo: alertas del EFE
+  se_escribe_en: lecturaSad.unXDos.rangoAmpliado
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con esas alertas del EFE, exigir lecturaSad.unXDos.rangoAmpliado.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-rango-ampliado]
+
+- id: SAD-6B-dc-alineados
+  titulo: Los dos perfiles DC alineados son un hecho
+  regla: Cuando el perfil DC de la condición de los dos apunta al mismo resultado (el local no pierde y el visitante no gana, cada uno en dos de cada tres o más), es un hecho de ESTE partido para el empate y para cero, nombrado una vez; el umbral no se toca.
+  aplica_cuando: perfilDc local «no pierde» ≥ 2/3 y visita «no gana» ≥ 2/3
+  disparo: dato
+  dato_disparo: perfilDc de /burbujas de los dos
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: dato
+  ejemplo: Fortaleza–Cali 76/77 empate; Palestino–Colo Colo 70/57 empate
+  contraejemplo: 'Leones–Libertad 78/79: ganó el local 4-1'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-alineados]
+
+- id: SAD-6B-dc-un-lado
+  titulo: Un perfil extremo de un solo lado es frecuencia
+  regla: Un perfil extremo de un solo lado es frecuencia, no un hecho, y no mueve el 1X2 sobre el mercado.
+  aplica_cuando: un solo lado con perfil DC extremo
+  disparo: dato
+  dato_disparo: perfilDc
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: 'Coritiba: el rival no ganaba de visita 0 de 15 y ganó; Vélez ganó 0-5'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-un-lado]
+
+- id: SAD-6B-dc-visita-no-gana
+  titulo: 'Lo que dicen juntos: «la visita no gana»'
+  regla: Los dos perfiles alineados se escriben «la visita no gana», también en el porque del 1X2 y en el marcador; con el local elegido, la celda del empate del acotado se nombra como salida.
+  aplica_cuando: perfiles DC alineados
+  disparo: dato
+  dato_disparo: perfilDc de los dos
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2) y pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con perfiles alineados y el local elegido, el marcador nombra la celda del empate.'
+  ejemplo: 'Universitario–Sport Boys 1549535, 2-2: el empate era lo que decían juntos'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-visita-no-gana]
+
+- id: SAD-6B-dc-no-restan
+  titulo: Los perfiles DC no restan a la visita bajo el mercado
+  regla: 'Los dos perfiles DC alineados no mueven el número del 1X2: no bajan la lectura de la visita bajo el mercado ni suben la del local sobre él. Si el empate crece por ellos, crece a costa de la lectura del local, y con el local en 50 % o más no crece por ellos.'
+  aplica_cuando: los perfiles DC de los dos equipos están alineados
+  disparo: dato
+  dato_disparo: perfilDc + cuota
+  se_escribe_en: pronostico.lecturas
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con perfiles alineados, la lectura de la visita no queda bajo el mercado por ellos.'
+  ejemplo: 'Medido como acierto en 195 partidos con los perfiles alineados: la visita no ganó el 80 %.'
+  contraejemplo: Rubio Ñu–Luqueño 1632055 (0-5), Metropolitanos–Carabobo 1646931
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-no-restan]
+
+- id: SAD-6B-dc-otro-dt
+  titulo: Un perfil armado con otro DT no es hecho
+  regla: 'Con T.54 del lado, el perfil DC de la condición se armó con otro DT: se nombra y no mueve el 1X2.'
+  aplica_cuando: T.54 en el lado del perfil
+  disparo: dato
+  dato_disparo: T.54 / antigüedad del DT
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con T.54 del lado, el 1X2 no se aparta del mercado citando el perfil.'
+  ejemplo: 'Vitória 1492449: el 70 % de local que no pierde era del ciclo anterior'
+  contraejemplo: null
+  va_con: [SAD-1.6e-condicion-t54-escala]
+  cede_ante: []
+  origen: [SAD-6B-dc-otro-dt]
+
+- id: SAD-6B-dc-burbuja-largo
+  titulo: La burbuja DC se lee con su largo, máximo y regularidad
+  regla: La burbuja DC se lee con su largo, su máximo y su regularidad de otrasFamilias, antes del 1X2; no se calcula a mano y no suma sola.
+  aplica_cuando: se cita una burbuja DC
+  disparo: dato
+  dato_disparo: otrasFamilias de /burbujas
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: dato
+  ejemplo: 'Universitario: 10 sin perder de local, máximo previo 19, 20 burbujas previas'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-burbuja-largo]
+
+- id: SAD-6B-dc-dos-mitades
+  titulo: Un perfil DC se cita con sus dos mitades
+  regla: Un perfil DC se cita con sus dos mitades (no pierde · no gana), aunque no mueva el número; citar solo la que confirma es elegir el dato.
+  aplica_cuando: se cita un perfil DC
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: un perfil DC citado trae las dos mitades (no pierde y no gana).'
+  ejemplo: 'Bayern–Köln 1575221: «Köln no gana de visita 68 %» sin «no pierde 67 %»'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-dos-mitades]
+
+- id: SAD-6B-dc-una-vez
+  titulo: Los dos perfiles se nombran una vez
+  regla: 'Los dos perfiles no son dos fuentes independientes de la espina y del 1X2: se nombran una vez, como el hecho del partido.'
+  aplica_cuando: perfiles DC alineados usados en espina y 1X2
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-dc-una-vez]
+
+- id: SAD-6B-favorito-no-recorta
+  titulo: El favorito de 50 %+ no se recorta por costumbre
+  regla: Con el mercado al favorito en 50 % o más y el pick al mismo lado, el número no queda bajo el mercado salvo un dato de este partido escrito con su cifra («−N puntos al favorito por <dato>»). Valen el once oficial o la rotación confirmados después de la última captura, una baja estructural posterior a la cuota y la Ley 3 confirmada.
+  aplica_cuando: mercado ≥ 50 % al favorito y pick al mismo lado
+  disparo: dato
+  dato_disparo: cuota sin margen + elegido
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: favorito bajo el mercado sin «−N puntos al favorito por <dato>» va a faltan.'
+  ejemplo: '231 partes ciegos: 66 de 78 picks de 50 %+ quedaron 7,4 bajo el mercado; en 60+ dijimos 67 y acertó el 90 %'
+  contraejemplo: null
+  va_con: [SAD-AUD1-no-victoria]
+  cede_ante: []
+  origen: [SAD-6B-favorito-no-recorta]
+
+- id: SAD-6B-favorito-mercado
+  titulo: El número del favorito es el del mercado, arriba y abajo
+  regla: El número del favorito es el del mercado hacia arriba y hacia abajo, salvo un dato escrito con su cifra; lo que NO es un dato está en la lista SAD-6B-nodato-*.
+  aplica_cuando: siempre
+  disparo: dato
+  dato_disparo: cuota sin margen
+  se_escribe_en: pronostico.probabilidades
+  verifica: recibo_posible
+  chequeo: 'Propuesto: lectura del favorito distinta del mercado sin cifra ni dato va a faltan.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-P-numero-mercado]
+  cede_ante: []
+  origen: [SAD-6B-favorito-mercado]
+
+- id: SAD-6B-nodato-motor-bajo
+  titulo: 'No es dato: el motor más bajo'
+  regla: El motor más bajo, con o sin DIV-MOTOR-MERCADO, ESCALA-LIGAS o ventana con amistosos, no es dato para bajar al favorito del mercado.
+  aplica_cuando: se baja al favorito del mercado
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar el motor como único dato de una baja del favorito.'
+  ejemplo: '12 partes con el mercado ≥ 50 % y el motor menos: siguiendo al mercado ganaron 8'
+  contraejemplo: 'Genoa–Juventus 1550171: el motor estaba más cerca'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-nodato-motor-bajo]
+
+- id: SAD-6B-nodato-frecuencia-10
+  titulo: 'No es dato: una frecuencia de menos de 10 partidos'
+  regla: Una frecuencia de la condición con menos de 10 partidos no es dato para mover al favorito.
+  aplica_cuando: se mueve el favorito por una frecuencia
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: criterio
+  ejemplo: 'Elversberg–Mainz 1575211: +7,5 por «3 de 3 de visita», y no ganó'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-nodato-frecuencia-10]
+
+- id: SAD-6B-nodato-bajas-publicadas
+  titulo: 'No es dato: rotación o bajas publicadas antes de la última captura'
+  regla: La rotación o las bajas publicadas antes de la última captura de cuotas no son dato para bajar al favorito del mercado. Solo cuenta lo que se confirmó después de esa captura.
+  aplica_cuando: se baja al favorito por bajas o rotación
+  disparo: dato
+  dato_disparo: hora de publicación de la baja frente a la última captura de cuotas
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: comparar la hora de la baja con la última captura de cuotas.'
+  ejemplo: América 1550952, Alianza Atlético 1549528
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-nodato-bajas-publicadas]
+
+- id: SAD-6B-nodato-riesgo-espina
+  titulo: 'No es dato: el riesgo del reventón y la espina'
+  regla: El riesgo del reventón y la espina contra el favorito no son dato para bajarlo del mercado.
+  aplica_cuando: se baja al favorito por riesgo o espina
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar el riesgo o la espina como único dato de una baja del favorito.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.7a-freno-no-lado]
+  cede_ante: []
+  origen: [SAD-6B-nodato-riesgo-espina]
+
+- id: SAD-6B-no-subir-cohorte
+  titulo: Ningún «+N», temperatura ni factor de la cohorte
+  regla: No se sube sobre el mercado por la tabla de la cohorte, y el 1X2 no se estira con un factor (temperatura, «+N al favorito», empate a la frecuencia), ni hacia arriba ni hacia abajo. El número se corrige solo con la regla del favorito y con las dos lecturas.
+  aplica_cuando: se ajusta el número por la calibración de la cohorte
+  disparo: parte
+  se_escribe_en: pronostico.probabilidades
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar «+N» o un factor de la cohorte en el porque del 1X2.'
+  ejemplo: Estirar con factor empeoró el Brier fuera de muestra (25.10.2026); con la visita 2+ sobre la casa, 1 de 7
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-no-subir-cohorte]
+
+- id: SAD-6B-banco-frena
+  titulo: El banco del rival en el falsador frena la subida
+  regla: El banco del rival que nombra el falsador frena la subida del elegido sobre el mercado; no lo baja.
+  aplica_cuando: el falsador nombra el banco del rival
+  disparo: parte
+  se_escribe_en: pronostico.probabilidades
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con el banco del rival en el falsador, el elegido no queda sobre el mercado.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-6C-7-banco-en-1x2]
+  cede_ante: []
+  origen: [SAD-6B-banco-frena]
+
+- id: SAD-6B-descarte
+  titulo: 'El descarte: la frase que lo sostiene'
+  regla: 'El descarte es el resultado menos probable de nuestro 1X2 y lo calcula la app; el parte escribe en pronostico.descarte la frase que lo sostiene con un hecho de este partido. Si la lectura excluye otro resultado, es una contradicción: se mueve el número o se publican los dos.'
+  aplica_cuando: siempre que hay 1X2
+  disparo: siempre
+  se_escribe_en: pronostico.descarte
+  verifica: recibo_posible
+  chequeo: 'Propuesto: faltan si no hay pronostico.descarte, y COHERENCIA (Jev) si la frase excluye otro resultado que el calculado.'
+  ejemplo: '«la visita no gana: sin su 9 y con dos centrales nuevos no tiene vía contra el bloque bajo» (COWORK)'
+  contraejemplo: 'Lecciones: «no hay un hecho que lo empuje» no excluye el empate; la tabla no es hecho para descartarlo'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6B-descarte]
+
+- id: SAD-6B-descarte-desconfiar
+  titulo: 'Con DESCONFIAR: «el otro lado no gana»'
+  regla: Con DESCONFIAR, la lectura del 1X2 se escribe como «el otro lado no gana» antes que como «gana el elegido»; es narrativa, no mueve el número.
+  aplica_cuando: alerta DESCONFIAR
+  disparo: dato
+  dato_disparo: DESCONFIAR
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con DESCONFIAR, la lectura del 1X2 incluye «el otro lado no gana».'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.7g-desconfiar]
+  cede_ante: []
+  origen: [SAD-6B-descarte-desconfiar]
+
+- id: SAD-6C-mecanismo
+  titulo: 'El falsador: observable, sobre el mecanismo, de los dos lados'
+  regla: El falsador es una condición observable pura sobre el mecanismo (quién genera, por dónde, con qué), no sobre el estado del marcador ni un minuto, y cubre los dos lados de la lectura.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.falsador
+  verifica: recibo
+  chequeo: faltan pronostico.falsador (solo si falta); el contenido no se verifica
+  ejemplo: Fluminense, Genoa–Juventus, Metropolitanos, Los Chankas, Coquimbo
+  contraejemplo: 'Braga: «si el favorito marca primero», marcó y perdió sin que sonara; Fluminense–Palmeiras: gol al 45'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-mecanismo]
+
+- id: SAD-6C-fuera-acotado
+  titulo: 'Marcador fuera del acotado: el falsador nombra la vía'
+  regla: Si el marcador declarado sale del acotado, el falsador nombra la vía de gol que lo saca de ahí; dentro del acotado no hace falta.
+  aplica_cuando: marcador declarado fuera del acotado
+  disparo: dato
+  dato_disparo: golesAcotados frente a pronostico.marcador
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: marcador fuera de los cuatro del acotado sin una vía en el falsador va a faltan.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-3.5-dentro-acotado]
+  cede_ante: []
+  origen: [SAD-6C-fuera-acotado]
+
+- id: SAD-6C-no-volumen
+  titulo: El falsador no es de volumen
+  regla: 'El xG, los remates o la posesión no separan el resultado: el falsador se escribe sobre la conversión o la vía de gol que la lectura da por cerrada.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar xG, remates o posesión en una cláusula (1X2).'
+  ejemplo: 'Aurora–Real Tomayapo: «si genera peligro en juego abierto» se cumplió'
+  contraejemplo: 'Sporting–Viseu: medía xG y no sonó con el favorito perdiendo 1-2'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-no-volumen]
+
+- id: SAD-6C-1-ficha
+  titulo: Cláusula comprobable en la ficha
+  regla: Cada cláusula es sobre lo que la ficha registra (gol con minuto, autor, asistente, tipo; tarjetas; cambios); las stats son volumen y no van en una cláusula del 1X2; la pelota parada y la transición se escriben por autor, minuto o tipo, o no van; una cláusula que la ficha no comprueba no cuenta.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: cada cláusula nombra algo que la ficha registra (gol, autor, minuto, tarjeta, cambio).'
+  ejemplo: Chapecoense–Mirassol 1492443
+  contraejemplo: 'Monza–Napoli 1550172: «remate de cabeza» dejó el falsador sin evaluar'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-1-ficha]
+
+- id: SAD-6C-2-una-condicion
+  titulo: Una condición por cláusula, nunca «A y B»
+  regla: 'Una condición observable por cláusula: dos vías son dos cláusulas que suenan cada una, nunca «A y B».'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar una cláusula con dos condiciones unidas por «y».'
+  ejemplo: 'Xerez–Cádiz 1644386: el falsador atado con «y» no sonó'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-2-una-condicion]
+
+- id: SAD-6C-3-todas-vias
+  titulo: Toma todas las vías del DTP, el penal, el banco y la vulnerabilidad propia
+  regla: El falsador toma todas las vías del DTP, incluidos el penal y el banco, más la vulnerabilidad propia que el parte declaró, y cubre la rama de goleada si la lectura la nombra.
+  aplica_cuando: siempre
+  disparo: parte
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: cada vía del DTP aparece en alguna cláusula.'
+  ejemplo: 'Carabobo–La Guaira 1646922: el gol llegó por la tercera vía; Numancia–Oviedo 1644364: el error del arquero suplente estaba en el parte'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-3-todas-vias]
+
+- id: SAD-6C-4-sin-corte-reloj
+  titulo: Ningún corte de reloj antes de la palanca escrita
+  regla: Ninguna cláusula corta el reloj antes de la palanca que el propio parte escribió (banco del favorito, cambio de régimen del TDE).
+  aplica_cuando: el parte escribe una palanca con minuto
+  disparo: parte
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: ninguna cláusula pone un minuto anterior a la palanca escrita.'
+  ejemplo: 'Poblense–Ceuta 1644368: cortaba en el 70'' con el banco escrito desde el 60'''
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-4-sin-corte-reloj]
+
+- id: SAD-6C-5-que-refuta
+  titulo: Cada cláusula dice qué refuta
+  regla: Cada cláusula dice «(1X2)» si cae el pronóstico o «(marcador)» si cae el marcador o una rama; la goleada y el gol del rival que solo rompe el marcador van como «(marcador)», que no tumba el 1X2.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: cada cláusula lleva «(1X2)» o «(marcador)».'
+  ejemplo: 'Aris–Panetolikos 1593353: «abre al 11''» era la rama del 3-0'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-5-que-refuta]
+
+- id: SAD-6C-5-1x2-imposible
+  titulo: La cláusula (1X2) nombra lo que hace imposible el pronóstico
+  regla: Una cláusula «(1X2)» nombra la vía por la que el rival se queda con el resultado (empata o gana), no un gol suyo; un gol del débil que deja al elegido ganando o remontable, o «marca primero», va como «(marcador)».
+  aplica_cuando: cláusula marcada (1X2)
+  disparo: parte
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: una cláusula (1X2) que solo pide un gol del rival va a faltan.'
+  ejemplo: «(1X2) si Liechtenstein empata o gana con un gol de pelota parada»
+  contraejemplo: 'UCV–Grau 1549560: Grau abrió al 24'' y el local ganó'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-5-1x2-imposible]
+
+- id: SAD-6C-6-no-niega-via
+  titulo: El falsador no niega una vía del DTP
+  regla: 'El falsador no niega una vía que el DTP del mismo parte escribió (banco, transición, pelota parada): la toma y nunca la declara falsa.'
+  aplica_cuando: el DTP escribe vías
+  disparo: parte
+  se_escribe_en: pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto (Jev): una cláusula que declara falsa una vía del DTP.'
+  ejemplo: 'Mainz–Bayern 1575217: «si marca un suplente, la vía fue otra», con el banco nombrado en el DTP'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-6-no-niega-via]
+
+- id: SAD-6C-7-banco-en-1x2
+  titulo: El banco del rival del falsador va también en el 1X2, con vía o rol
+  regla: El banco del rival que el falsador nombra va también en el porque del 1X2, con los nombres de bancoProbable y con la vía o el rol; con esa vía nombrada el elegido no sube sobre el mercado ni baja sin dato.
+  aplica_cuando: el falsador nombra el banco del rival
+  disparo: dato
+  dato_disparo: bancoProbable (fuente probable u hoja)
+  se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2) y pronostico.falsador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: el banco del rival del falsador aparece también en el porque del 1X2.'
+  ejemplo: Águilas–Medellín 1549863 nombró el rol (el banco) y sonó
+  contraejemplo: 'Comerciantes–Sport Boys 1549557: nombres de una rotación probable, sin sonar'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6C-7-banco-en-1x2]
+
+- id: SAD-6D-modulo
+  titulo: Módulo operativo
+  regla: 'El módulo operativo dice qué parte del SAD es usable hoy y con qué confianza: la K que habla o calla, μ con su fiabilidad y el mercado con delta o sin él.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: lecturaSad.moduloOperativo
+  verifica: recibo
+  chequeo: conLecturaSad del resumen (presencia de moduloOperativo)
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6D-modulo]
+
+- id: SAD-6D-1x2
+  titulo: 1X2 en una lectura
+  regla: La lectura del 1X2 dice las probabilidades con su porqué en un solo texto.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: lecturaSad.unXDos.texto
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6D-1x2]
+
+- id: SAD-6D-contexto
+  titulo: Contexto con fuente; lo que está en juego por los dos lados
+  regla: Presión de tabla, hinchada y clima del club con fuente citada; lo que está en juego por los dos lados con puntos y distancia al objetivo de standings, y a quién le sirve el empate. Es contexto, no un hecho.
+  aplica_cuando: siempre
+  disparo: dato
+  dato_disparo: /ligas/{ligaId}/standings (fase= en torneos cortos)
+  se_escribe_en: lecturaSad.contextoEmocional
+  verifica: dato
+  ejemplo: 'Universitario–Sport Boys 1549535: Sport Boys peleaba la Sudamericana'
+  contraejemplo: 'Caracas–Puerto Cabello 1646933: «obligado contra eliminado» falló como hecho'
+  va_con: [SAD-1.6-nohecho-perfil-club-objetivo]
+  cede_ante: []
+  origen: [SAD-6D-contexto]
+
+- id: SAD-6D-dato-estructural
+  titulo: Dato estructural
+  regla: El campo lleva el dato más duro y más confiable del partido.
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: lecturaSad.datoEstructural
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6D-dato-estructural]
+
+- id: SAD-6D-paradoja
+  titulo: Paradoja del partido
+  regla: Si la tabla y el contexto se contradicen, se escribe la paradoja del partido; si no, el campo queda vacío.
+  aplica_cuando: contradicción entre tabla y contexto
+  disparo: parte
+  se_escribe_en: lecturaSad.paradoja
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6D-paradoja]
+
+- id: CW-5-ensayo
+  titulo: El ensayo cierra con marcador y ganador y cuenta las burbujas
+  regla: 'El ensayo cuenta cómo puede darse el partido en prosa de periodista, sin siglas y con fundamento, y cierra con la probabilidad del marcador y del ganador. Lleva un párrafo de las burbujas: la espina de cada equipo, con qué K se leyó y por qué.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: ensayo
+  verifica: recibo
+  chequeo: faltan ensayo.espina si el ensayo no nombra la espina ni las burbujas.
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6-campo, SAD-1.7-linea]
+  cede_ante: []
+  origen: [CW-5-ensayo]
+
+- id: SAD-6E-poblacion
+  titulo: 'Copa nacional: rúbrica fija, fuera de métrica'
+  regla: 'Las copas nacionales forman su propia población: se analizan con la rúbrica fija y no entran en ninguna métrica.'
+  aplica_cuando: copa nacional
+  disparo: dato
+  dato_disparo: escala.copas_nacionales
+  se_escribe_en: 'prosa: lectura del parte'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6E-poblacion]
+
+- id: SAD-6E-1-mercado
+  titulo: En copa nacional el 1X2 sale del mercado
+  regla: El 1X2 de una copa nacional sale del mercado; el motor se publica como referencia y no gobierna.
+  aplica_cuando: copa nacional
+  disparo: dato
+  dato_disparo: escala.copas_nacionales
+  se_escribe_en: pronostico.probabilidades
+  verifica: recibo
+  chequeo: pronosticoVsMotor no avisa en copa nacional (copaNacional)
+  ejemplo: 'Hortaleza–Sevilla 1645578: 93 % del mercado contra 49 % del motor'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6E-1-mercado]
+
+- id: SAD-6E-2-partido-unico
+  titulo: Partido único con prórroga o penales
+  regla: En un partido único con prórroga o penales, el empate a los 90 es un hecho para la espina cero y para dejar más bajas las dos lecturas del 1X2; es una salida del chico.
+  aplica_cuando: partido único con prórroga o penales
+  disparo: dato
+  dato_disparo: formato de la ronda
+  se_escribe_en: pronostico.lecturas y lecturaSad.espina
+  verifica: dato
+  ejemplo: 'Numancia–Oviedo 1644364; SS Reyes–Coria 1644377: el 1-1 leía mejor'
+  contraejemplo: null
+  va_con: [SAD-1.6-espina-hecho-eliminatoria]
+  cede_ante: []
+  origen: [SAD-6E-2-partido-unico]
+
+- id: SAD-6E-3-categoria
+  titulo: Contra otra categoría la K de la condición no guía
+  regla: Contra un rival de otra categoría la K de la condición no se usa como guía; el hecho que corta una burbuja es la diferencia de categoría nombrada; sin tarjeta, va la guía pronostico.
+  aplica_cuando: rival de otra categoría
+  disparo: dato
+  dato_disparo: ESCALA-LIGAS / fuera del padrón
+  se_escribe_en: lecturaSad.espina
+  verifica: recibo_posible
+  chequeo: 'Propuesto: contra otra categoría, rechazar la guía condicion.'
+  ejemplo: 'Racing 1644374: la K de visita en su récord hecha en LaLiga'
+  contraejemplo: 'Coria: espina por defecto contra el de más categoría sin base'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6E-3-categoria]
+
+- id: SAD-6E-4-sin-datos
+  titulo: Rival sin datos no es «pocos goles»
+  regla: 'La falta de datos del rival no es «pocos goles»: la banda sale del volumen del grande y la goleada escrita en la matriz se nombra como rama.'
+  aplica_cuando: rival sin datos
+  disparo: dato
+  dato_disparo: historia del rival en la base
+  se_escribe_en: pronostico.marcador
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con el rival sin historia, rechazar «pocos goles» como razón del marcador.'
+  ejemplo: Huesca 1-5 con 0-1 declarado (1644366); Laredo 1644357
+  contraejemplo: 'Depor 1644342: un récord de goles recibidos no se proyecta contra otra escala'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6E-4-sin-datos]
+
+- id: SAD-6F-entrar
+  titulo: ¿Entrarías? Tu juicio del partido
+  regla: '¿Entrarías? Tu juicio del partido: después del 1X2 y del falsador se escribe pronostico.entrar {decision: entraria | dudo | noEntraria, motivos, porque}. El juicio no mueve ni retoca el número.'
+  aplica_cuando: siempre que hay 1X2
+  disparo: siempre
+  se_escribe_en: pronostico.entrar
+  verifica: recibo
+  chequeo: faltan pronostico.entrar (falta, o dudo/noEntraria sin motivo o porqué) y rechazos pronostico.entrar.decision/motivos
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6F-entrar]
+
+- id: SAD-6F-no-probabilidad
+  titulo: Entrar no es la probabilidad
+  regla: 'Entrar pregunta si el partido se puede leer, no quién gana: un elegido de 40 % puede ser «entraría» y uno de 70 %, «no entraría».'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.entrar
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6F-no-probabilidad]
+
+- id: SAD-6F-motivos
+  titulo: 'Motivos de dudo / noEntraria: lista cerrada'
+  regla: «Dudo» o «noEntraria» llevan un motivo de la lista cerrada (ONCE-INCIERTO, NADA-EN-JUEGO, LECTURA-CONTRA-EL-NUMERO, FALTAN-DATOS, CONTEXTO-RARO, OTRO) y el hecho de ESTE partido en el porque.
+  aplica_cuando: decision dudo o noEntraria
+  disparo: parte
+  se_escribe_en: pronostico.entrar.motivos y .porque
+  verifica: recibo
+  chequeo: rechazos pronostico.entrar.motivos (motivo fuera de lista) y faltan (sin motivo o porqué)
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6F-motivos]
+
+- id: SAD-6F-no-repetir-app
+  titulo: Lo que la app ya calcula no es motivo de entrar
+  regla: 'El riesgo de la burbuja, DESCONFIAR, F3 o el extremo no se repiten como motivo: el juicio es lo que el número y las alertas no dicen; si no se ve nada así, es entraria.'
+  aplica_cuando: decision dudo o noEntraria
+  disparo: parte
+  se_escribe_en: pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar un porque de entrar que solo nombra el riesgo, DESCONFIAR, F3 o el extremo.'
+  ejemplo: null
+  contraejemplo: 'Lecciones: «una baja del medio con heredero es F3/bajas, que no es motivo: dudo sin base»'
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6F-no-repetir-app]
+
+- id: SAD-6F-honesto
+  titulo: Entrar es honesto, no un refugio
+  regla: 'No se escribe «dudo» para cubrirse: entrar es un juicio honesto y se mide solo, contra lo que pasó.'
+  aplica_cuando: siempre
+  disparo: siempre
+  se_escribe_en: pronostico.entrar
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen: [SAD-6F-honesto]
+
+- id: SAD-6F-once-oficial
+  titulo: Con el once oficial, el motivo del once se rehace
+  regla: Si el motivo de entrar era el once, la decisión se rehace con el once oficial.
+  aplica_cuando: motivo ONCE-INCIERTO y salió el once oficial
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: pronostico.entrar
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con ONCE-INCIERTO y el once oficial capturado, pedir de nuevo pronostico.entrar.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-1.6g-once-oficial]
+  cede_ante: []
+  origen: [SAD-6F-once-oficial]
+
+- id: SAD-PRO-nomotivo
+  titulo: Lo medido que no es motivo (lista cerrada)
+  regla: 'Lo medido que no es motivo: ninguno de los elementos SAD-PRO-nomotivo-* se escribe como razón para desconfiar del favorito ni para mover el 1X2, la espina, la carga o el marcador. Lo que avisa es el perfil largo del rival (SAD-6A-perfil-dc-motor) y la forma de goleo (SAD-3.5-margen-apretado).'
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar como único motivo uno de los elementos SAD-PRO-nomotivo-*.'
+  ejemplo: null
+  contraejemplo: null
+  va_con: [SAD-6A-perfil-dc-motor, SAD-3.5-margen-apretado]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo]
+
+- id: SAD-PRO-nomotivo-racha-record-favorito
+  titulo: 'No es motivo: la racha sin perder del favorito en su récord'
+  regla: La racha sin perder del favorito en su récord no es motivo.
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazarla como único motivo en el porque.'
+  ejemplo: '«21 de local sin perder»: +0,4 de «no gana», n 12.187; contra la casa −3,7'
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-racha-record-favorito]
+
+- id: SAD-PRO-nomotivo-forma-bajo-casa
+  titulo: 'No es motivo: la forma reciente del favorito bajo la casa'
+  regla: La forma reciente del favorito por debajo de lo que dice la casa no es motivo.
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazarla como único motivo en el porque.'
+  ejemplo: −1,9 puntos, n 411 de 1.249
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-forma-bajo-casa]
+
+- id: SAD-PRO-nomotivo-div-70
+  titulo: 'No es motivo: DIV-MOTOR-MERCADO contra el favorito de 70 %+'
+  regla: DIV-MOTOR-MERCADO no es motivo contra el favorito de 70 %+ (se sigue declarando).
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: con el favorito en 70 % o más, rechazar DIV-MOTOR-MERCADO como motivo.'
+  ejemplo: Ganó 29 de 30 con la alerta
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-div-70]
+
+- id: SAD-PRO-nomotivo-f3-elegido
+  titulo: 'No es motivo: F3 en el elegido'
+  regla: F3 en el elegido, que llega con bajas, no es motivo.
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazar F3 del elegido como motivo.'
+  ejemplo: 22 de 25 contra 25 de 27
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-f3-elegido]
+
+- id: SAD-PRO-nomotivo-venir-empatando
+  titulo: 'No es motivo: venir empatando o de burbujas cortas'
+  regla: Venir empatando o de burbujas cortas no es motivo.
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazarlo como único motivo en el porque.'
+  ejemplo: No separa (73 equipos)
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-venir-empatando]
+
+- id: SAD-PRO-nomotivo-fecha-fifa
+  titulo: 'No es motivo: el primer partido tras la fecha FIFA'
+  regla: El primer partido tras la fecha FIFA no es motivo.
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazarlo como único motivo en el porque.'
+  ejemplo: 37 contra 41 % de «no gana», n 84
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-fecha-fifa]
+
+- id: SAD-PRO-nomotivo-burbujas-rival
+  titulo: 'No es motivo: las burbujas abiertas del rival'
+  regla: Las burbujas abiertas del rival, una racha sin perder de tres o más partidos o una racha en su récord, no son motivo.
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazarlas como único motivo en el porque.'
+  ejemplo: +0,7 y −1,5 puntos
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-burbujas-rival]
+
+- id: SAD-PRO-nomotivo-goleadas-rival
+  titulo: 'No es motivo: la burbuja de goleadas del rival'
+  regla: La burbuja de goleadas del rival, cinco o más partidos sin perder por dos o más goles, no es motivo; lo que vale es su perfil de margen (SAD-3.5-margen-apretado).
+  aplica_cuando: se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador
+  disparo: parte
+  se_escribe_en: lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque
+  verifica: recibo_posible
+  chequeo: 'Propuesto: rechazarla como único motivo en el porque.'
+  ejemplo: +2 a +3 puntos, débil
+  contraejemplo: null
+  va_con: [SAD-PRO-nomotivo]
+  cede_ante: []
+  origen: [SAD-PRO-nomotivo-goleadas-rival]
+
+- id: CW-VAL-escenario
+  titulo: 'El cierre de la matriz: ¿pasó lo escrito?'
+  regla: 'En el veredicto, por lado, se dice si la palanca para ganar o el gatillo del que perdió, tal como los escribió la matriz, fueron lo que pasó: si, parcial o no, con una frase en que. No es acierto ni entra en ninguna tasa: es la materia de la autopsia.'
+  aplica_cuando: veredicto de un partido con matriz
+  disparo: parte
+  se_escribe_en: veredicto porLado.<lado>.escenario {aparecio, que}
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: [CW-5-matriz-cuadra]
+  cede_ante: []
+  origen: [CW-VAL-escenario]
+
+- id: CW-VAL-cortes
+  titulo: Cada otra burbuja cortada se explica con un hecho
+  regla: En el veredicto, cada burbuja porExplicar de otrasFamilias lleva {familia, ambito, mecanismo, porque}. El mecanismo sale de la lista cerrada de reventones y el porque nombra el hecho que lo prueba (la ficha, el once, el DT, la pelota parada); sin un hecho, el mecanismo es varianza.
+  aplica_cuando: veredicto con burbujas porExplicar en objetivo.otrasFamilias
+  disparo: dato
+  dato_disparo: objetivo.otrasFamilias del GET del veredicto
+  se_escribe_en: veredicto porLado.<lado>.cortes
+  verifica: recibo
+  chequeo: El POST rechaza un mecanismo fuera de reventones.MECANISMOS.
+  ejemplo: Un 0-2 de local contra el que siempre marca en casa tiene que quedar explicado.
+  contraejemplo: null
+  va_con: [SAD-1.7j-otras-familias]
+  cede_ante: []
+  origen: [CW-VAL-cortes, ENC-V-cortes]
