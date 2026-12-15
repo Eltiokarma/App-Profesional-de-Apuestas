@@ -2,7 +2,7 @@
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
   "teorema-del-echado": "b4dbd3f1965f7dc97ca943834a8337b65199d80787bfc54f8609f8cfe8900bf2",
-  "diagnostico-tactico": "9bc5e0dbdb0158206e0198e93d3bd2834fd5f962f41b929e4601e5bd920f7636",
+  "diagnostico-tactico": "0a9a03cbba7064026f315e65f3005a43bd86633e9946e18767eb4133a19f1b63",
   "efe-clasificador": "f393ba05c025d695e9e3334cb9ab6d3cf1bfb6c3a6bd59a1cbc5ff72b00b061e",
   "sad-analysis": "ba0795fbe468c2184dce3100db322f337c036714f239f99e69698cc6dd27f545",
   "veredicto-sad": "df53e189a9c61aa2f774469aeea664b96827183859f610a5aa07bbbf5b852ca4"
@@ -2205,6 +2205,11 @@
      "aplica_cuando": "No existe apertura previa del mismo foco",
      "disparo": "dato",
      "dato_disparo": "insumos del DTP: `aperturaPrevia` vacía",
+     "dispara": {
+      "condicion": [
+       "sin_apertura_previa"
+      ]
+     },
      "se_escribe_en": "cierre.sinAnterior",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con `aperturaPrevia` vacía, que el cierre traiga `sinAnterior`",
@@ -2220,6 +2225,11 @@
      "aplica_cuando": "Existe `aperturaPrevia` (o `cierreContra`)",
      "disparo": "dato",
      "dato_disparo": "insumos del DTP: `aperturaPrevia` / `cierreContra`",
+     "dispara": {
+      "condicion": [
+       "con_apertura_previa"
+      ]
+     },
      "se_escribe_en": "cierre.m5.contraste",
      "verifica": "criterio",
      "va_con": [
@@ -2234,6 +2244,12 @@
      "aplica_cuando": "El partido de hoy o el que se cierra es amistoso",
      "disparo": "dato",
      "dato_disparo": "competición del fixture (amistoso)",
+     "dispara": {
+      "condicion": [
+       "amistoso",
+       "anterior_amistoso"
+      ]
+     },
      "se_escribe_en": "m6.competitivo = false; prosa del cierre: «nivel C»",
      "verifica": "dato",
      "va_con": [],
@@ -2285,6 +2301,11 @@
      "aplica_cuando": "El último partido es de copa u otra competición con rotación",
      "disparo": "dato",
      "dato_disparo": "insumos del DTP: `ultimoOnceDeLiga`",
+     "dispara": {
+      "condicion": [
+       "anterior_otra_competicion"
+      ]
+     },
      "se_escribe_en": "m1.xiReferencia / m1.sistema",
      "verifica": "dato",
      "ejemplo": "Mainz: el xiReferencia tomó arquero y dos medios del once de copa.",
@@ -2300,6 +2321,12 @@
      "regla": "Un jugador fuera de su puesto natural se nombra como rol reasignado: suele ser la grieta del equipo.",
      "aplica_cuando": "Un titular juega fuera de su puesto natural",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].apertura.m1.rolesReasignados",
+       "dtp.bloques[].calculado.contraElOnce.rolesVsGrid"
+      ]
+     },
      "se_escribe_en": "m1.rolesReasignados",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: comparar el puesto natural con la fila del grid (`rolesVsGrid`, hoy en sombra)",
@@ -2333,6 +2360,12 @@
      "regla": "El reconvertido también ataca: el rol reasignado se escribe con sus dos caras. Su vulnerabilidad va en el M1 y, si su puesto de hoy lo lleva al área, su llegada va en las `viasGol` del foco, con su zona.",
      "aplica_cuando": "Lateral que pasa, volante de lateral o central de lateral que sube",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].apertura.m1.rolesReasignados",
+       "dtp.bloques[].calculado.contraElOnce.rolesVsGrid"
+      ]
+     },
      "se_escribe_en": "m1.rolesReasignados + m2.viasGol.foco (renglón 6)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: un reasignado de banda que no aparece en las `viasGol` del foco se avisa",
@@ -2377,6 +2410,14 @@
      "aplica_cuando": "Hay parejas de la misma línea sin minutos juntos",
      "disparo": "dato",
      "dato_disparo": "insumos del DTP: parejas que nunca arrancaron juntas; EFE `EJE-DEBUTANTE`",
+     "dispara": {
+      "alerta": [
+       "EJE-DEBUTANTE"
+      ],
+      "condicion": [
+       "parejas_nuevas"
+      ]
+     },
      "se_escribe_en": "m1.minutosCompartidos",
      "verifica": "dato",
      "va_con": [
@@ -2410,6 +2451,11 @@
      "aplica_cuando": "El DTP se deposita sin once oficial",
      "disparo": "dato",
      "dato_disparo": "estado `pendiente_xi` del parte / sin once oficial capturado",
+     "dispara": {
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "m1.senalXi (prosa); duelosCarril[].condicional",
      "verifica": "dato",
      "ejemplo": "Alianza Lima–Universitario: cuatro previas dieron el mismo once y jugó un titular que ninguna nombró.",
@@ -2442,6 +2488,16 @@
      "regla": "Un mismatch contra un reconvertido, un lateral suplente o una línea nueva sostiene un FAVORABLE solo si la vía que lo ataca está nombrada (quién, por dónde, qué remate); con la vía nombrada la rama sube, sin ella va como vía a verificar y la rama no sube.",
      "aplica_cuando": "El rival alinea un reconvertido, un lateral suplente o una línea nueva",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].apertura.m1.rolesReasignados",
+       "dtp.bloques[].calculado.contraElOnce.rolesVsGrid"
+      ],
+      "condicion": [
+       "parejas_nuevas",
+       "xi_rotado"
+      ]
+     },
      "se_escribe_en": "m2.duelosCarril[].mismatch + m2.veredictoRamas.*.razon",
      "verifica": "criterio",
      "ejemplo": "Napoli–Lazio: FAVORABLE apoyado en el 2 contra 1 sobre el reconvertido; 0,92 contra 2,44 de xG.",
@@ -2459,6 +2515,14 @@
      "aplica_cuando": "El DTP se escribe sin once oficial",
      "disparo": "dato",
      "dato_disparo": "sin once oficial; alerta DTP-REHACER",
+     "dispara": {
+      "alerta": [
+       "DTP-REHACER"
+      ],
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "m2.duelosCarril[].condicional",
      "verifica": "recibo",
      "chequeo": "DTP-REHACER (tipo dato, con `momento`)",
@@ -2823,6 +2887,11 @@
      "regla": "Un FAVORABLE que se apoya en la superioridad en una zona escribe quién remata dentro del área y desde dónde le llega la pelota; sin eso, la rama es NEUTRO.",
      "aplica_cuando": "Un FAVORABLE se apoya en superioridad en una zona",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "dtp_favorable"
+      ]
+     },
      "se_escribe_en": "m2.veredictoRamas.*.razon",
      "verifica": "criterio",
      "ejemplo": "U. de Chile–U. Católica: 7 de 11 remates de afuera y 0 al arco.",
@@ -2901,6 +2970,11 @@
      "aplica_cuando": "Llega el once oficial y suena DTP-REHACER, o corre el modo `rehacer`; se rehace el bloque marcado y siempre también el del rival, porque su M2 nombra como rivales a los jugadores que cambiaron",
      "disparo": "dato",
      "dato_disparo": "once oficial; alerta DTP-REHACER",
+     "dispara": {
+      "alerta": [
+       "DTP-REHACER"
+      ]
+     },
      "se_escribe_en": "todo `dtp.bloques[]` re-depositado",
      "verifica": "recibo",
      "chequeo": "DTP-REHACER (tipo dato)",
@@ -2922,6 +2996,11 @@
      "regla": "Si los dos bloques del mismo partido dan FAVORABLE a su foco en la misma rama, se contradicen y se revisan antes de depositar.",
      "aplica_cuando": "Los dos bloques dan FAVORABLE en la misma rama",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "favorable_en_espejo"
+      ]
+     },
      "se_escribe_en": "m2.veredictoRamas (de los dos bloques)",
      "verifica": "recibo_posible",
      "chequeo": "ninguno; propuesto: dos FAVORABLE en la misma rama del mismo partido se avisan",
@@ -2936,6 +3015,15 @@
      "aplica_cuando": "Cambio de DT o de dibujo",
      "disparo": "dato",
      "dato_disparo": "cambio de DT en la base; formación distinta",
+     "dispara": {
+      "alerta": [
+       "M1-VS-ULTIMO-ONCE"
+      ],
+      "condicion": [
+       "cambio_dt_reciente",
+       "cambio_de_dibujo"
+      ]
+     },
      "se_escribe_en": "m2.checklistBloqueRival.p1 / p2",
      "verifica": "criterio",
      "ejemplo": "Rio Ave–Famalicão: 4-2-3-1 heredado por el interino; el bloque sostuvo 42 minutos.",
@@ -2976,6 +3064,11 @@
      "aplica_cuando": "Bloque improvisado",
      "disparo": "dato",
      "dato_disparo": "clase calculada = improvisado",
+     "dispara": {
+      "condicion": [
+       "bloque_improvisado"
+      ]
+     },
      "se_escribe_en": "prosa: m2.razon / m3Fases",
      "verifica": "criterio",
      "ejemplo": "Parma se rompió al 4'.",
@@ -3008,6 +3101,11 @@
      "aplica_cuando": "El caso tuvo diferencia numérica",
      "disparo": "dato",
      "dato_disparo": "rojas del partido",
+     "dispara": {
+      "condicion": [
+       "expulsion_reciente"
+      ]
+     },
      "se_escribe_en": "cierre.casoBloque.conUnoMas / conUnoMenos",
      "verifica": "dato",
      "ejemplo": "Arouca sostuvo un 1-0 del 25' al 90' con uno más desde el 6'.",
@@ -3020,6 +3118,11 @@
      "regla": "Un 0-0 cuenta como caso solo si el empate le servía al que defendía (`empate_que_sirve`); si solo le servía no perder es `cero_cero`, caso parcial que no promueve solo a estructural.",
      "aplica_cuando": "El caso es un empate",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].cierre.casoBloque"
+      ]
+     },
      "se_escribe_en": "cierre.casoBloque.tipo",
      "verifica": "criterio",
      "ejemplo": "Palmeiras–Fluminense: empate que servía.",
@@ -3033,6 +3136,11 @@
      "regla": "El caso dice si sostuvo el bloque o el arquero, con el volumen concedido en el tramo; con penal atajado o atajadas decisivas, se anota y no prueba el bloque.",
      "aplica_cuando": "Siempre que hay caso",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].cierre.casoBloque"
+      ]
+     },
      "se_escribe_en": "cierre.casoBloque.sostuvoArquero",
      "verifica": "criterio",
      "ejemplo": "Muslera ante Estudiantes.",
@@ -3047,6 +3155,11 @@
      "aplica_cuando": "La 6 se responde «sí» con un caso de la cadena",
      "disparo": "dato",
      "dato_disparo": "`casosBloque[].linea` contra el once",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].apertura.m2.checklistBloqueRival.casoP6"
+      ]
+     },
      "se_escribe_en": "m2.checklistBloqueRival.p6",
      "verifica": "recibo_posible",
      "chequeo": "ninguno; propuesto: comparar `casosBloque[].linea` con el once y avisar si cambió la pareja central o la mitad de la línea",
@@ -3062,6 +3175,11 @@
      "aplica_cuando": "La cadena trae casos de los dos signos",
      "disparo": "dato",
      "dato_disparo": "`casosBloque` con fecha",
+     "dispara": {
+      "condicion": [
+       "casos_bloque_mixtos"
+      ]
+     },
      "se_escribe_en": "m2.checklistBloqueRival.p6",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con casos de los dos signos en la cadena, avisar si la 6 no sigue al más reciente comparable",
@@ -3076,6 +3194,14 @@
      "aplica_cuando": "La 6 se responde «sí»",
      "disparo": "dato",
      "dato_disparo": "`casosBloque[].sede/competicion` y la sede de hoy",
+     "dispara": {
+      "alerta": [
+       "P6-OTRA-SEDE"
+      ],
+      "campo": [
+       "dtp.bloques[].apertura.m2.checklistBloqueRival.casoP6"
+      ]
+     },
      "se_escribe_en": "cierre.casoBloque.sede/competicion; m2.checklistBloqueRival.casoP6",
      "verifica": "recibo",
      "chequeo": "P6-OTRA-SEDE (`faltan`, sin rechazo)",
@@ -3090,6 +3216,11 @@
      "aplica_cuando": "En el cierre, el bloque concedió con el marcador igualado",
      "disparo": "dato",
      "dato_disparo": "minuto del gol y marcador previo",
+     "dispara": {
+      "condicion": [
+       "gol_recibido_igualado"
+      ]
+     },
      "se_escribe_en": "cierre.m5.preguntaChecklistFallida (vacía) + prosa: «no puesta a prueba»",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con el gol recibido en marcador igualado, que `preguntaChecklistFallida` vaya vacía",
@@ -3195,6 +3326,15 @@
      "aplica_cuando": "Falta el organizador",
      "disparo": "dato",
      "dato_disparo": "baja del organizador (once / fuera)",
+     "dispara": {
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ],
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "m2.posesion (rama)",
      "verifica": "criterio",
      "ejemplo": "Stuttgart: ganando desde el 14' cedió el 63 % y salió de contra.",
@@ -3239,6 +3379,11 @@
      "aplica_cuando": "Hay partido anterior con goles",
      "disparo": "dato",
      "dato_disparo": "goles del partido anterior en los insumos",
+     "dispara": {
+      "condicion": [
+       "anterior_con_goles"
+      ]
+     },
      "se_escribe_en": "cierre.m4Goles[{gol, minuto, via, disparador, secuencia, definicion, responsablesMerito, responsablesError, absolucion}]",
      "verifica": "dato",
      "va_con": [
@@ -3297,6 +3442,11 @@
      "aplica_cuando": "Gol «sin fuente» de un partido anterior",
      "disparo": "dato",
      "dato_disparo": "goles «sin fuente» en la cadena del equipo",
+     "dispara": {
+      "condicion": [
+       "goles_sin_fuente_en_cadena"
+      ]
+     },
      "se_escribe_en": "cierre.m4Goles (del cierre siguiente)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: goles «sin fuente» de la cadena del equipo listados en los insumos del cierre siguiente",
@@ -3325,6 +3475,12 @@
      "aplica_cuando": "≥ 2 goles recibidos con mecanismo común en el mismo partido o consecutivos",
      "disparo": "dato",
      "dato_disparo": "insumos: `partidoAnterior.mecanismoAbiertoCandidato` (corte grueso: dos o más goles recibidos)",
+     "dispara": {
+      "condicion": [
+       "mecanismo_candidato",
+       "recibio_en_dos_seguidos"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.{activo, mecanismo}",
      "verifica": "dato",
      "va_con": [
@@ -3338,6 +3494,11 @@
      "regla": "El mecanismo se nombra con precisión y por la zona o el rol, no por el intérprete ni por la categoría («envío al segundo palo con marca zonal y sin hombre al rechace», no «pelota parada»).",
      "aplica_cuando": "Mecanismo activo",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "mecanismo_activo"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.mecanismo",
      "verifica": "criterio",
      "ejemplo": "Porto concedió por el mismo carril con otro lateral.",
@@ -3352,6 +3513,11 @@
      "aplica_cuando": "Mecanismo activo y hay partido siguiente",
      "disparo": "dato",
      "dato_disparo": "once siguiente contra la línea implicada; cambio de DT",
+     "dispara": {
+      "condicion": [
+       "mecanismo_activo"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.lineaRepite",
      "verifica": "dato",
      "va_con": [],
@@ -3364,6 +3530,11 @@
      "aplica_cuando": "Mecanismo con dos goles en el mismo partido",
      "disparo": "dato",
      "dato_disparo": "cambios del partido (eventos de la ficha)",
+     "dispara": {
+      "condicion": [
+       "mecanismo_candidato"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.correccionEnVivo",
      "verifica": "dato",
      "ejemplo": "Villarroel: los cambios del 55-56 fueron ofensivos y no cortaron la frecuencia.",
@@ -3377,6 +3548,11 @@
      "aplica_cuando": "Mecanismo activo con mecánica que viaja",
      "disparo": "dato",
      "dato_disparo": "`mecanismoAbierto` en la cadena del rival",
+     "dispara": {
+      "condicion": [
+       "mecanismo_abierto_rival"
+      ]
+     },
      "se_escribe_en": "m2.viasGol.rival (del partido siguiente)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: un `mecanismoAbierto` activo en la cadena del rival que no aparece en sus `viasGol` se avisa",
@@ -3396,6 +3572,12 @@
      "aplica_cuando": "Frecuencia cumplida sin fuente de la jugada",
      "disparo": "dato",
      "dato_disparo": "frecuencia (pares ≤ 15') + goles «sin fuente»",
+     "dispara": {
+      "condicion": [
+       "mecanismo_candidato",
+       "recibio_en_dos_seguidos"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.sinMecanica = true",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: frecuencia cumplida y goles «sin fuente» sin `sinMecanica` se avisa",
@@ -3412,6 +3594,11 @@
      "regla": "Un mecanismo de transición o de pérdida con el equipo volcado viaja con régimen `persiguiendo`: va en la rama persiguiendo del M2 siguiente y se juzga solo si el equipo tuvo que perseguir; si no, el cierre lo anota como no puesto a prueba.",
      "aplica_cuando": "Mecanismo de transición o de pérdida con el equipo volcado",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "mecanismo_activo"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.regimen",
      "verifica": "criterio",
      "ejemplo": "Tigres–León: el de pivote único no se arrastró porque León replegó.",
@@ -3425,6 +3612,12 @@
      "aplica_cuando": "Par de goles con diez, por autogol o penal, o ya resuelto",
      "disparo": "dato",
      "dato_disparo": "rojas, autogoles, penales del par",
+     "dispara": {
+      "condicion": [
+       "mecanismo_candidato",
+       "recibio_en_dos_seguidos"
+      ]
+     },
      "se_escribe_en": "cierre.mecanismoAbierto.mecanismo (NUEVO: reserva)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: un par con roja, autogol o penal sin reserva escrita se avisa",
@@ -3440,6 +3633,11 @@
      "aplica_cuando": "Hay apertura previa",
      "disparo": "dato",
      "dato_disparo": "`aperturaPrevia`",
+     "dispara": {
+      "condicion": [
+       "con_apertura_previa"
+      ]
+     },
      "se_escribe_en": "cierre.m5.planFuncionoHastaMin",
      "verifica": "criterio",
      "va_con": [],
@@ -3474,6 +3672,11 @@
      "aplica_cuando": "Hay apertura previa",
      "disparo": "dato",
      "dato_disparo": "`aperturaPrevia`",
+     "dispara": {
+      "condicion": [
+       "con_apertura_previa"
+      ]
+     },
      "se_escribe_en": "cierre.m5.contraste.{aciertos, fallos}",
      "verifica": "criterio",
      "va_con": [],
@@ -3486,6 +3689,11 @@
      "aplica_cuando": "Hay apertura previa con sus veredictos por rama",
      "disparo": "dato",
      "dato_disparo": "`dtp.porBloque[].ramaJugada` (la calcula la app)",
+     "dispara": {
+      "condicion": [
+       "con_apertura_previa"
+      ]
+     },
      "se_escribe_en": "veredicto: dtp.porBloque[].ramaJugada",
      "verifica": "dato",
      "va_con": [
@@ -3502,6 +3710,11 @@
      "aplica_cuando": "Cierre con stats",
      "disparo": "dato",
      "dato_disparo": "`partidoAnterior.stats`",
+     "dispara": {
+      "condicion": [
+       "anterior_con_stats"
+      ]
+     },
      "se_escribe_en": "cierre.m5.contraste (prosa)",
      "verifica": "dato",
      "ejemplo": "Emelec–Guayaquil City: 30 remates y 2,35 de xG contra 9 atajadas.",
@@ -3519,6 +3732,11 @@
      "aplica_cuando": "Cierre con stats",
      "disparo": "dato",
      "dato_disparo": "remates dentro y fuera del área (pendiente en los insumos)",
+     "dispara": {
+      "condicion": [
+       "anterior_con_stats"
+      ]
+     },
      "se_escribe_en": "cierre.m5 (prosa)",
      "verifica": "dato",
      "ejemplo": "Kocaelispor: 14 remates, 10 de afuera, 0,59 de xG.",
@@ -3534,6 +3752,11 @@
      "aplica_cuando": "Cierre con stats",
      "disparo": "dato",
      "dato_disparo": "stats de los dos lados del partido",
+     "dispara": {
+      "condicion": [
+       "anterior_con_stats"
+      ]
+     },
      "se_escribe_en": "cierre.m5.contraste (prosa)",
      "verifica": "dato",
      "ejemplo": "Groningen: FAVORABLE con 2,18 contra 2,48 de xG es NEUTRO por volumen.",
@@ -3551,6 +3774,11 @@
      "aplica_cuando": "Hubo penales en el partido",
      "disparo": "dato",
      "dato_disparo": "penales del partido (eventos de la ficha)",
+     "dispara": {
+      "condicion": [
+       "anterior_con_penal"
+      ]
+     },
      "se_escribe_en": "cierre.m5 (prosa)",
      "verifica": "dato",
      "ejemplo": "Sevilla–Alavés: cerca de 0,8 de 1,61 era el penal.",
@@ -3564,6 +3792,11 @@
      "aplica_cuando": "La ficha no trae stats",
      "disparo": "dato",
      "dato_disparo": "`partidoAnterior.stats` vacío",
+     "dispara": {
+      "condicion": [
+       "anterior_sin_stats"
+      ]
+     },
      "se_escribe_en": "cierre.m5 (prosa: «no evaluable por volumen»)",
      "verifica": "dato",
      "va_con": [],
@@ -3576,6 +3809,12 @@
      "aplica_cuando": "Hubo cambios de la línea de fondo o rojas de defensores",
      "disparo": "dato",
      "dato_disparo": "eventos de la ficha",
+     "dispara": {
+      "condicion": [
+       "expulsion_reciente",
+       "cambio_atras_anterior"
+      ]
+     },
      "se_escribe_en": "cierre.m5 (prosa)",
      "verifica": "dato",
      "va_con": [
@@ -3590,6 +3829,11 @@
      "aplica_cuando": "DTP-REHACER con `momento` tardío o formación corregida tras el pitazo",
      "disparo": "dato",
      "dato_disparo": "DTP-REHACER.momento",
+     "dispara": {
+      "alerta": [
+       "DTP-REHACER"
+      ]
+     },
      "se_escribe_en": "cierre.m5.contraste (prosa)",
      "verifica": "recibo",
      "chequeo": "DTP-REHACER (tipo dato, `momento`). Diferencia: el skill y la alerta cortan en 15 minutos, y el encargo del veredicto toma 5 minutos como piso desde el 31/10",
@@ -3616,6 +3860,11 @@
      "aplica_cuando": "Hubo una roja que dejó la rama jugada mayormente con diferencia numérica",
      "disparo": "dato",
      "dato_disparo": "rojas con minuto; minutos con diferencia por rama (pendiente de la app)",
+     "dispara": {
+      "condicion": [
+       "expulsion_reciente"
+      ]
+     },
      "se_escribe_en": "cierre.m5 (prosa)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: minutos con diferencia numérica por rama calculados en el veredicto (pendiente de la app)",
@@ -3630,6 +3879,15 @@
      "aplica_cuando": "Eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado",
      "disparo": "dato",
      "dato_disparo": "calendario (días a la próxima copa o eliminación); rotación anunciada",
+     "dispara": {
+      "campo": [
+       "dtp.bloques[].apertura.m6.rotacion"
+      ],
+      "condicion": [
+       "copa_o_eliminacion_cerca",
+       "xi_rotado"
+      ]
+     },
      "se_escribe_en": "m6.rotacion + m2 (capa de nombres en dos versiones)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con copa o eliminación a 6 días o menos, avisar si la capa de nombres va en una sola versión",
@@ -3659,6 +3917,12 @@
      "aplica_cuando": "Baja de un desequilibrante",
      "disparo": "dato",
      "dato_disparo": "bajas (`fuera`)",
+     "dispara": {
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ]
+     },
      "se_escribe_en": "m6.ausencias",
      "verifica": "criterio",
      "va_con": [],
@@ -3671,6 +3935,13 @@
      "aplica_cuando": "XI nuevo o equipo en reconstrucción",
      "disparo": "dato",
      "dato_disparo": "cambios de XI y parejas nuevas (insumos)",
+     "dispara": {
+      "condicion": [
+       "parejas_nuevas",
+       "xi_rotado",
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "m6.otros",
      "verifica": "criterio",
      "va_con": [],
@@ -3683,6 +3954,11 @@
      "aplica_cuando": "Primera fecha del torneo",
      "disparo": "dato",
      "dato_disparo": "insumos del DTP: primera fecha",
+     "dispara": {
+      "condicion": [
+       "fecha_1"
+      ]
+     },
      "se_escribe_en": "m6.otros + m2.viasGol",
      "verifica": "dato",
      "va_con": [],
@@ -3706,6 +3982,12 @@
      "aplica_cuando": "Hay EFE en el mismo parte",
      "disparo": "dato",
      "dato_disparo": "bloque `equipos` del parte; tabla F1",
+     "dispara": {
+      "campo": [
+       "equipos.a.bloques",
+       "equipos.b.bloques"
+      ]
+     },
      "se_escribe_en": "prosa (no hay campo de herencia en el DTP)",
      "verifica": "criterio",
      "va_con": [
@@ -3721,6 +4003,11 @@
      "aplica_cuando": "Los insumos del DTP traen `sinCarriles` en el XI de referencia: el once capturado no trae grid, como pasa en cerca de un tercio de los onces",
      "disparo": "dato",
      "dato_disparo": "`partidoAnterior.xi.sinCarriles` en los insumos del DTP (`dtp_cowork.py`)",
+     "dispara": {
+      "condicion": [
+       "sin_carriles"
+      ]
+     },
      "se_escribe_en": "m2.duelosCarril[].carril",
      "verifica": "recibo_posible",
      "chequeo": "`avisos_carril` no cobra los dos carriles de banda cuando un duelo dice «sin dato» (incidencia 628); que el carril no se deduzca de la posición todavía no se comprueba",
@@ -3740,6 +4027,14 @@
      "aplica_cuando": "Se rehace el DTP con el once oficial, o se deposita con el once de un solo lado capturado",
      "disparo": "dato",
      "dato_disparo": "`bancoProbable[].fuente` de `GET …/analisis/cowork/dtp/{id}`; el detalle de DTP-REHACER y `dtp.bloques[].calculado.contraElOnce`",
+     "dispara": {
+      "alerta": [
+       "DTP-REHACER"
+      ],
+      "condicion": [
+       "once_de_un_lado"
+      ]
+     },
      "se_escribe_en": "m2.viasGol (renglón 9) y m2.veredictoRamas.*.razon",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: un banco que se dice «hoja» en un lado cuyo `bancoProbable` no trae `fuente: hoja` se avisa",
@@ -3758,6 +4053,11 @@
      "aplica_cuando": "Modo rehacer, cuando un titular del once oficial reemplaza a uno que la apertura nombraba en un duelo",
      "disparo": "dato",
      "dato_disparo": "once oficial contra `xiReferencia`; alerta DTP-REHACER",
+     "dispara": {
+      "alerta": [
+       "DTP-REHACER"
+      ]
+     },
      "se_escribe_en": "m2.duelosCarril; notas",
      "verifica": "criterio",
      "ejemplo": "Willem II–PEC Zwolle (incidencia 1259, 06/11/2026): los duelos del extremo Slory pasaron a Vilhena, que juega por dentro, con la misma frase",
@@ -3774,6 +4074,11 @@
      "aplica_cuando": "Modo rehacer, al reemplazar en el parte los nombres del once viejo",
      "disparo": "dato",
      "dato_disparo": "alerta DTP-REHACER o modo `rehacer`",
+     "dispara": {
+      "alerta": [
+       "DTP-REHACER"
+      ]
+     },
      "se_escribe_en": "dtp.bloques[].cierre (no se toca)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: comparar el cierre re-depositado con el de la apertura y avisar si cambió",
