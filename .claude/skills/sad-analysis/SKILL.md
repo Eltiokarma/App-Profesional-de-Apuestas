@@ -1,7 +1,6 @@
 ---
 name: sad-analysis
 description: Síntesis del sistema SAD para el análisis pre-partido. Lee las K y las burbujas de cada equipo (la espina y el reventón), la Regresión al Nivel y el mercado, y arma el 1X2 ciego, el pronóstico con sus tres fuentes, el marcador, el falsador y el juicio de entrar.
-disable-model-invocation: true
 ---
 
 # sad-analysis

@@ -19,12 +19,12 @@ Cada skill vive en `.claude/skills/<skill>/` y tiene cinco archivos. El test
 ---
 name: <skill>
 description: <una o dos oraciones: qué hace y cuándo se usa>
-disable-model-invocation: true
 ---
 ```
 
-`disable-model-invocation: true` queda hasta la etapa 4. Hasta entonces la corrida
-sigue cargando los skills de la cuenta, y los nuevos no se disparan solos.
+Desde la etapa 4 (15/12/2026) el frontmatter no lleva
+`disable-model-invocation`: la corrida carga estos skills por su nombre, sin
+prefijo, y nunca los `anthropic-skills:*` de la cuenta, que son la versión vieja.
 
 El cuerpo lleva tres partes:
 

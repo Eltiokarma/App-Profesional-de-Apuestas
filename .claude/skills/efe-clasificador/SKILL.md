@@ -1,7 +1,6 @@
 ---
 name: efe-clasificador
 description: Rúbrica del EFE (Estado de Formación de Equipo) del sistema SAD, en fichas con id. Se usa en cada parte pre-partido para puntuar los bloques A a E, leer la tabla F1, el bloque F, el calendario G y el matchup H de los dos equipos, declarar las alertas y escribir la caja de sensibilidad, y en el veredicto para citar la ficha que se aplicó.
-disable-model-invocation: true
 ---
 
 # EFE: el estado de formación de cada equipo

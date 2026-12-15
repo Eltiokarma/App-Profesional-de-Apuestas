@@ -1,7 +1,6 @@
 ---
 name: diagnostico-tactico
 description: Diagnóstico Táctico de Partido (DTP), la capa de juego del sistema SAD. Lee la alineación, clasifica el bloque rival, arma el mapa de duelos por carril con las vías de gol, el plan por fases, la autopsia de goles con responsables y el MECANISMO-ABIERTO, abriendo cada análisis con el cierre del partido anterior.
-disable-model-invocation: true
 ---
 
 # Diagnóstico Táctico de Partido (DTP)

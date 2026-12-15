@@ -1,7 +1,6 @@
 ---
 name: veredicto-sad
 description: Disciplina con la que se cierra un partido jugado del sistema SAD y se escribe la lección. Se usa en el modo veredictos de la corrida, junto con los skills del parte, para juzgar cada ficha que disparó con lo que el parte dijo antes del pitazo.
-disable-model-invocation: true
 ---
 
 # Veredicto SAD

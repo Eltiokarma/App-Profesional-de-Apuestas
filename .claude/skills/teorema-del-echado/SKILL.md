@@ -1,7 +1,6 @@
 ---
 name: teorema-del-echado
 description: Rúbrica del Teorema del Echado (TDE) del sistema SAD, en fichas con id. Se usa en cada parte pre-partido para leer el riesgo del tramo final de cada equipo por sus dos vías, la echada y la sobreexposición, con el IE, el ISE, la causa modal, la ventana de 15 minutos y las ramas por marcador, y en el veredicto para citar la ficha que se aplicó.
-disable-model-invocation: true
 ---
 
 # TDE: el riesgo del tramo final por sus dos vías
