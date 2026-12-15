@@ -42,37 +42,31 @@ casi siempre no hay nada que hacer.
 > Tus archivos van SOLO en `<scratchpad>/rehacer-{id}/`. El partido {id}
 > arranca a las {hora Lima}; hora tope de depósito: el pitazo − 5 minutos.
 > Credenciales en `$SAD_API_BASE`/`$SAD_TOKEN_COWORK` (nunca las imprimas).
-> Cargá `anthropic-skills:diagnostico-tactico` y `anthropic-skills:sad-analysis`;
-> **con EFE-RECOMPUTO-PENDIENTE, también `anthropic-skills:efe-clasificador`**
-> (1068, 17/11/2026).
+> Cargá con la herramienta `Skill`, con el nombre exacto y sin prefijo,
+> `diagnostico-tactico` y `sad-analysis`; **con EFE-RECOMPUTO-PENDIENTE,
+> también `efe-clasificador`** (1068, 17/11/2026). Son los del repo: NUNCA
+> `anthropic-skills:*` ni otro con prefijo (son la versión vieja de la
+> cuenta; cargar los dos es pagar doble y mezclar reglas). Si `Skill` no
+> encuentra uno, leé `.claude/skills/<skill>/SKILL.md` con Read y decilo en la
+> respuesta final. Las fichas no se leen del `reglas.yaml` entero: después del
+> GET del parte, UNA llamada `GET $B/analisis/cowork/{id}/fichas` guardada en
+> `<scratchpad>/rehacer-{id}/fichas.json` (una dudosa, con
+> `?skill=<skill>&detalle=completo`; una citada acá que no vino, por su id en
+> `.claude/skills/<skill>/reglas.yaml`). `HISTORIAL.md` nunca.
 >
 > 1. `GET $B/analisis/cowork/{id}` (el parte entero: lo vas a devolver
 >    ENTERO), `GET $B/fixtures/{id}/ficha` (el once oficial, con grid) y
->    `GET $B/analisis/cowork/dtp/{id}` (su `bancoProbable` con `fuente: hoja` son los
->    suplentes reales: las listas de banco del DTP y de las ramas del TDE se reescriben
->    con ella, 17/11/2026). **Un lado sin hoja no tiene banco real** (1538,
->    Instituto–River: el once de Instituto llegó después del partido y el
->    DTP escribió su banco «fuente: hoja oficial»): si el `bancoProbable` de
->    un lado no trae `fuente: hoja`, ese banco se escribe «probable» y no se
->    toca con nombres de la hoja. El motivo está en el detalle de la
->    alerta DTP-REHACER y en `dtp.bloques[].calculado.contraElOnce`.
-> 2. En el bloque del DTP marcado —y SIEMPRE también en el bloque del rival,
->    porque su M2 nombra como rivales a los jugadores que cambiaron (incidencia
->    525, DTP v1.5)—: rehacé **M1** con el once oficial
->    (`sistema` y `xiReferencia` = los once titulares de la ficha) y **M2** en
->    sus dos capas (DTP v1.4): lo estructural (carriles, zonas, mecanismos)
->    se revisa; los duelos con nombre propio se reescriben con ESTE once, en
->    las dos direcciones del carril. Una vía de gol que dependía de un
->    jugador que no está, se saca; la del que entró, se escribe.
->    **Cambiar el nombre no es reescribir** (06/11/2026, incidencia 1259,
->    Willem II–PEC Zwolle: los duelos del extremo Slory pasaron a Vilhena,
->    que juega por dentro, con la misma frase): el duelo del que entró se
->    escribe con SU rol y su casilla del grid; si no hay tiempo para eso, el
->    duelo se saca y se dice en `notas`, no se deja con el rol del que salió.
-> 3. **El sistema sale del grid** (incidencia 849): `m1.sistema` es la
->    formación de la ficha oficial (o la del grid si la API la corrigió), no
->    la que traía la apertura; actualizar solo `xiReferencia` deja la alerta
->    sonando.
+>    `GET $B/analisis/cowork/dtp/{id}` (su `bancoProbable`: las listas de
+>    banco del DTP y de las ramas del TDE se reescriben como manda
+>    ENC-R-banco-hoja, también para el lado sin hoja). El motivo está en el
+>    detalle de la alerta DTP-REHACER y en `dtp.bloques[].calculado.contraElOnce`.
+> 2. Rehacé el DTP como manda DTP-M2-rehacer: el bloque marcado y SIEMPRE
+>    también el del rival, con **M1** (`sistema` y `xiReferencia` = los once
+>    titulares de la ficha) y **M2** con ESTE once, en las dos direcciones
+>    del carril. **Cambiar el nombre no es reescribir**: ENC-R-nombre.
+> 3. **El sistema sale del grid**: DTP-M1-sistema-del-grid (`m1.sistema` es
+>    la formación de la ficha oficial, no la de la apertura); actualizar solo
+>    `xiReferencia` deja la alerta sonando.
 > 4. **Todo lo que NOMBRA al once viejo se reescribe** (incidencia 850, La
 >    Guaira y Vasco: se rehízo el DTP y el TDE, la matriz, el falsador y el
 >    ensayo siguieron con la línea de cinco y con un titular que arrancó en el
@@ -89,12 +83,10 @@ casi siempre no hay nada que hacer.
 >    corregido con `POST …/{id}/especialista` (antes del pitazo lo reemplaza).
 >    Y al revés: un jugador de `fuera` que está en la hoja (titular o banco)
 >    sale de `fuera` (1213, Pollero entró y marcó). **El `cierre` de cada
->    bloque del DTP NO entra en el reemplazo de nombres** (1258): es la
->    autopsia del partido ANTERIOR, con los nombres de ese día. Lo demás no
->    se toca, **salvo con EFE-RECOMPUTO-PENDIENTE**: entonces el EFE de ese lado
->    se rehace en el orden de la v1.10 (F1 → bajas de la hoja → B6 → EJE → B y
->    F → D1 y H), con las filas `delOnceOficial` que sumó la app y sin
->    borrarlas, y la nota del bloque B dice «recomputado con el once» (eso
+>    bloque del DTP NO entra en el reemplazo de nombres**: ENC-R-cierre-intacto.
+>    Lo demás no se toca, **salvo con EFE-RECOMPUTO-PENDIENTE**: entonces el
+>    EFE de ese lado se rehace como mandan EFE-F1-orden-rehacer y
+>    EFE-F1-recomputo («recomputado con el once» en la nota del bloque B; eso
 >    calla la alerta SOLO si los puntajes A–E se movieron respecto del depósito
 >    anterior al once: la frase con los mismos puntajes la deja sonando con
 >    `fraseSinRecomputo`, 1467). **Sin sub-scores estructurados** (B1–B6 solo
@@ -102,29 +94,20 @@ casi siempre no hay nada que hacer.
 >    nota con la hoja; eso no es inventar (1470). Si con el tope encima no
 >    alcanza, no escribas la frase: la alerta queda y se dice en `notas`. Sin ella, no se toca una baja decisiva que no juega ni
 >    la rama del TDE que dependía de un intérprete. **El hecho de la espina**
->    (sad-analysis v4.6, 1.6 (i) y 1.7 (g)) que se apoyaba en el once probable
->    se revisa con la hoja: si el jugador o el sistema que lo sostenía no está,
->    la espina vuelve a la tarjeta o se reescribe con el hecho de hoy. Si el 1X2 se mueve,
->    movelo con su porqué en la lectura del 1X2 (disciplina 33); si no, no.
+>    que se apoyaba en el once probable: SAD-1.6g-once-oficial. Si el 1X2 se
+>    mueve, movelo con su porqué en la lectura del 1X2 (disciplina 33); si no, no.
 >    Antes de depositar, listá en tu respuesta los nombres que salieron y
 >    confirmá que ninguno queda en el texto como titular.
 >    **Reemplazar no es pegar un nombre encima** (26/11/2026, incidencia 1507,
 >    Atlético–Viking: «Moi de pivote en lugar de Moi», «Belko (o Belko)»):
 >    donde la frase ya nombraba al que entra, re-escribila entera. Si el
 >    recibo trae NOMBRE-REPETIDO, corregí cada frase que nombra y re-depositá.
->    **El TDE hereda del DTP, y al rehacer el que se mueve es el TDE**
->    (31/10/2026, incidencia 634, decisión del usuario): si el once cambia el
->    nivel del rest defense o la clase del bloque, el SOB2 y el C1 del
->    `tde.bloques[]` de ese equipo se reescriben con el valor del DTP rehecho.
->    NUNCA se devuelve el DTP al nivel de la apertura para que se calle
->    HERENCIA-DTP: eso deja el DTP más viejo que el once.
->    **Y si al moverlos suena TIPOLOGIA-VS-INDICES** (el ISE quedó bajo el
->    IE o al revés; 11/11/2026, incidencia 1298, aprobada por el usuario:
->    Fortuna–Telstar y PSG–Troyes la cambiaron a mano, Valencia–Real Madrid la
->    dejó): cargá `anthropic-skills:teorema-del-echado` y re-juzgá la
->    tipología modal de ese bloque con el skill; si el skill la sostiene,
->    decilo en `tde.bloques[].notas` con el porqué. Nunca la cambies a mano
->    sin el skill ni la dejes callada. No mueve pesos ni umbrales del TDE.
+>    **El TDE hereda del DTP, y al rehacer el que se mueve es el TDE**:
+>    ENC-R-herencia (SOB2 y C1 del `tde.bloques[]` de ese equipo).
+>    **Y si al moverlos suena TIPOLOGIA-VS-INDICES**: cargá
+>    `teorema-del-echado` (con `Skill`, sin prefijo) y seguí ENC-R-tipologia
+>    (lo que sostiene va en `tde.bloques[].notas`). No mueve pesos ni umbrales
+>    del TDE.
 > 5. `POST $B/analisis/cowork` con el cuerpo ENTERO (el POST reemplaza; la
 >    cadena conserva la primera apertura, eso no se toca). El cuerpo es la
 >    respuesta del GET con tus cambios, **`entrada` incluida**: ahí viajan los
@@ -135,7 +118,8 @@ casi siempre no hay nada que hacer.
 >    siguiente; si sigue, decí por qué (`contraElOnce.motivos`).
 > 6. Después del pitazo NO deposites: decilo. Respuesta final: qué cambió
 >    en M1/M2, qué otras secciones reescribiste por el once (paso 4), si se
->    movió el 1X2 (de cuánto a cuánto) y si la alerta se fue.
+>    movió el 1X2 (de cuánto a cuánto), si la alerta se fue y si algún skill
+>    se leyó con Read porque `Skill` no lo encontró.
 
 4. Depositá lo roto como incidencias (`.claude/skills/corrida-sad/incidencias.md`;
    `origen: "partes"`, `corrida: "rehacer

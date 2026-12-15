@@ -54,6 +54,12 @@ Archivos de esta carpeta, y quién los lee:
   quien va a depositar una incidencia, antes de depositarla, y el
   mantenimiento cuando la amplía (paso 7-bis).
 
+Los skills de análisis son los del repo (`.claude/skills/<skill>/`, DEUDA 51):
+se cargan con `Skill` por su nombre exacto, sin prefijo, y NUNCA
+`anthropic-skills:*` (la versión vieja de la cuenta). Sus fichas vienen de
+`GET $B/analisis/cowork/{id}/fichas`, no del `reglas.yaml` entero. Cada encargo
+dice cuáles y cómo.
+
 ## Credenciales (antes de nada)
 
 - `SAD_API_BASE` = la base de la API, terminada en `/api/v1`.
