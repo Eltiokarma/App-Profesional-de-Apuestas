@@ -1,0 +1,130 @@
+# Condiciones del expediente que usa el `dispara` de las fichas de diagnostico-tactico
+# y que no estaban en el catálogo semilla (DEUDA 51, etapa 3).
+#
+# Cada una: qué dice, qué dato de la base, de los insumos del DTP
+# (`backend/analisis/dtp_cowork.py`, `insumos_equipo`) o del parte la decide, y qué
+# fichas la usan. Las del catálogo semilla (sin_once, con_once, amistoso, fecha_1,
+# cambio_dt_reciente, expulsion_reciente, sin_carriles…) no se repiten acá.
+#
+# Las que leen el parte depositado (marcadas «del parte») solo pueden decidirse
+# después del depósito: sirven al recibo y al veredicto, no al expediente previo.
+
+sin_apertura_previa:
+  descripcion: el equipo foco no tiene apertura previa en su cadena, así que el DTP abre sin cierre
+  dato: insumos del DTP, `aperturaPrevia` vacía (o `partidoAnterior` null)
+  fichas: [DTP-CAD-sin-anterior]
+
+con_apertura_previa:
+  descripcion: hay una apertura previa del mismo foco que el cierre de hoy tiene que contrastar
+  dato: insumos del DTP, `aperturaPrevia` no vacía o `cierreContra` presente
+  fichas: [DTP-CAD-validar, DTP-M5-plan, DTP-M5-contraste, DTP-M5-rama-jugada]
+
+anterior_amistoso:
+  descripcion: el partido que se cierra fue un amistoso
+  dato: insumos del DTP, `partidoAnterior.amistoso`
+  fichas: [DTP-M6-amistoso]
+
+anterior_otra_competicion:
+  descripcion: el último partido fue de copa u otra competición, y el M1 se apoya en el último once de liga
+  dato: insumos del DTP, `ultimoOnceDeLiga` presente
+  fichas: [DTP-M1-referencia-competicion]
+
+anterior_con_goles:
+  descripcion: el partido que se cierra tuvo goles
+  dato: insumos del DTP, `partidoAnterior.goles` no vacío o `partidoAnterior.marcador` distinto de 0-0
+  fichas: [DTP-M4-autopsia]
+
+anterior_con_stats:
+  descripcion: la ficha del partido que se cierra trae estadísticas
+  dato: insumos del DTP, `partidoAnterior.stats` con algún valor (tiros, tiros al arco, xG, pases)
+  fichas: [DTP-M5-volumen-conversion, DTP-M5-volumen-en-area, DTP-M5-contra-lo-concedido]
+
+anterior_sin_stats:
+  descripcion: la ficha del partido que se cierra no trae estadísticas
+  dato: insumos del DTP, `partidoAnterior.stats` con todos los valores vacíos
+  fichas: [DTP-M5-sin-stats]
+
+anterior_con_penal:
+  descripcion: hubo un penal (convertido o errado) en el partido que se cierra
+  dato: 'eventos de la ficha del partido anterior (`tactica_de`): un `Goal` con detalle de penal, o un penal errado («Missed Penalty», que `partidoAnterior.goles` excluye)'
+  fichas: [DTP-M5-penales-xg]
+
+cambio_atras_anterior:
+  descripcion: en el partido que se cierra salió un defensor por cambio
+  dato: eventos de sustitución de la ficha del partido anterior contra la posición D de `partidoAnterior.xi.titulares`
+  fichas: [DTP-M5-rearme]
+
+parejas_nuevas:
+  descripcion: hay parejas de la misma línea que nunca arrancaron juntas
+  dato: insumos del DTP, `parejasNuevas` no vacío
+  fichas: [DTP-M1-minutos-compartidos, DTP-M2-mismatch-reconvertido, DTP-M6-reconstruccion]
+
+xi_rotado:
+  descripcion: el once cambia mucho respecto del anterior (umbral por validar con el backtest de las fichas, no calibrado)
+  dato: insumos del DTP, `cambiosXi.entraron` con 4 o más nombres; con once oficial, 4 o más titulares fuera de `xiReferencia`
+  fichas: [DTP-M2-mismatch-reconvertido, DTP-M6-rotacion, DTP-M6-reconstruccion]
+
+cambio_de_dibujo:
+  descripcion: el equipo cambió de dibujo
+  dato: insumos del DTP, `cambiosXi.formacionAntes` distinta de `formacionAhora`; con once oficial, su formación distinta de `partidoAnterior.xi.formacion`
+  fichas: [DTP-CHK-p1-modelo]
+
+copa_o_eliminacion_cerca:
+  descripcion: el equipo juega una copa o un partido de eliminación a 6 días o menos (antes o después de hoy)
+  dato: calendario del equipo (`/equipos/{id}/calendario`, etiquetas de `backend/calendario.py`)
+  fichas: [DTP-M6-rotacion]
+
+casos_bloque_mixtos:
+  descripcion: la cadena trae casos de la pregunta 6 de los dos signos (uno que sostuvo y otro que no)
+  dato: insumos del DTP, `casosBloque` con `sostuvo` true y false
+  fichas: [DTP-CHK-p6-reciente]
+
+gol_recibido_igualado:
+  descripcion: en el partido que se cierra el equipo recibió un gol con el marcador igualado
+  dato: insumos del DTP, `partidoAnterior.goles` (minuto, aFavor) recorridos en orden
+  fichas: [DTP-CHK-p6-sostener-no-arranque]
+
+goles_sin_fuente_en_cadena:
+  descripcion: la cadena del equipo tiene goles «sin fuente» de partidos anteriores
+  dato: cadena_dtp del equipo, `cierre.m4Goles[]` con `via` vacía
+  fichas: [DTP-M4-reclasificar]
+
+mecanismo_candidato:
+  descripcion: el equipo recibió dos o más goles en el partido que se cierra
+  dato: insumos del DTP, `partidoAnterior.mecanismoAbiertoCandidato` presente
+  fichas: [DTP-MEC-activacion, DTP-MEC-correccion, DTP-MEC-sin-mecanica, DTP-MEC-reserva]
+
+recibio_en_dos_seguidos:
+  descripcion: el equipo recibió gol en cada uno de sus dos últimos partidos (el par de goles puede ser de partidos consecutivos)
+  dato: goles en contra de los dos últimos partidos terminados en la base
+  fichas: [DTP-MEC-activacion, DTP-MEC-sin-mecanica, DTP-MEC-reserva]
+
+mecanismo_activo:
+  descripcion: del parte; el cierre declara un mecanismo abierto activo
+  dato: parte depositado, `dtp.bloques[].cierre.mecanismoAbierto.activo` = true
+  fichas: [DTP-MEC-nombrar, DTP-MEC-linea-repite, DTP-MEC-regimen]
+
+mecanismo_abierto_rival:
+  descripcion: la cadena del rival trae un mecanismo abierto activo
+  dato: cadena_dtp del rival, último cierre con `mecanismoAbierto.activo` = true
+  fichas: [DTP-MEC-efecto]
+
+bloque_improvisado:
+  descripcion: del parte; la clase calculada del bloque es improvisado
+  dato: parte depositado, `dtp.bloques[].calculado.bloqueRival.clase` = improvisado
+  fichas: [DTP-CHK-vida-util-techo]
+
+dtp_favorable:
+  descripcion: del parte; algún bloque da FAVORABLE en su veredicto o en una rama
+  dato: parte depositado, `dtp.bloques[].apertura.m2.veredicto` o `m2.veredictoRamas.*.veredicto` = FAVORABLE
+  fichas: [DTP-M2-favorable-quien-remata]
+
+favorable_en_espejo:
+  descripcion: del parte; los dos bloques dan FAVORABLE en la misma rama
+  dato: parte depositado, `dtp.bloques[].apertura.m2.veredictoRamas.<rama>.veredicto` = FAVORABLE en los dos equipos
+  fichas: [DTP-M2-espejo-favorable]
+
+once_de_un_lado:
+  descripcion: hay once oficial capturado de un solo equipo del partido
+  dato: 'tabla `alineaciones` de sad.db para el fixture de hoy: titulares (`titular=1`) de un equipo y del otro no'
+  fichas: [ENC-R-banco-hoja]
