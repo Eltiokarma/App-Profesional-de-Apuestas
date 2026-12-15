@@ -388,6 +388,8 @@ fichas:
       lo que la brecha decía, contra el motivo de la alerta, o si se declaró
       una ventaja de formación con la alerta sonando.
     disparo: dato
+    dispara:
+      alerta: [EFE-EMPATE-TECNICO]
     dato_disparo: alerta EFE-EMPATE-TECNICO en el parte
     se_escribe_en: "prosa: porLado.<lado>.otrasLecciones"
     verifica: criterio
@@ -549,6 +551,8 @@ fichas:
       Al abrir un parte de un equipo con partes anteriores, y al citar en un
       veredicto la lección abierta que el parte aplicó o descartó.
     disparo: dato
+    dispara:
+      condicion: [con_antecedentes]
     dato_disparo: antecedentes del equipo (GET …/antecedentes/{id})
     se_escribe_en: "prosa: notas"
     verifica: criterio

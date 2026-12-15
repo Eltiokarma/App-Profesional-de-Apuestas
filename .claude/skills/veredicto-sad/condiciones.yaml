@@ -1,0 +1,7 @@
+# veredicto-sad: condiciones nuevas del disparo estructurado (`dispara.condicion`).
+# Las del catálogo semilla (copa_nacional, con_once, riesgo_reventon_alto, k_extremo…)
+# no se repiten acá. Cada una: qué dice, qué dato la decide y qué fichas la usan.
+con_antecedentes:
+  descripcion: el equipo tiene partes o veredictos anteriores con lecciones abiertas
+  dato: GET /analisis/cowork/antecedentes/{fixtureId} no vacío
+  fichas: [CW-5-antecedentes]
