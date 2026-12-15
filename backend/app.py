@@ -3414,6 +3414,19 @@ def cowork_parte(fixture_id: int):
     return dto
 
 
+@app.get(API + "/analisis/cowork/{fixture_id}/fichas")
+def cowork_fichas(fixture_id: int, skill: str | None = None):
+    """LAS FICHAS QUE DISPARAN EN ESTE PARTIDO (DEUDA 51, etapa 3): por skill,
+    los principios y las fichas que valen, con su texto y el porqué. Funciona
+    antes del parte (desde el expediente) y después. Falla hacia abierto: una
+    ficha sin dato para decidir, vale. 0 tokens, 0 requests."""
+    from backend.analisis import disparo, fichas
+    if skill and skill not in fichas.skills():
+        raise HTTPException(422, f"skill desconocido: {skill} (uno de {', '.join(fichas.skills())})")
+    get_fixture(fixture_id)   # 404 si no está en nuestra base
+    return disparo.respuesta(fixture_id, skill)
+
+
 @app.delete(API + "/analisis/cowork/{fixture_id}")
 def cowork_borrar(fixture_id: int):
     """Descarta el parte (y su once) para volver a depositarlo limpio."""

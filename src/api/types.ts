@@ -2378,6 +2378,46 @@ export interface ParteCoworkDTO {
   bancoDesmentido?: Partial<Record<'a' | 'b', BancoDesmentidoLado>>
   creadoEn: string
   actualizadoEn: string
+  /** Las fichas de los skills que regían al depositar ({skill: [ids]}), selladas
+   *  por el backend antes del pitazo (DEUDA 51, etapa 3); null en partes viejos. */
+  fichasDisparadas?: Record<string, string[]> | null
+  fichasDisparadasEn?: string | null
+}
+
+/** Una ficha de un skill que dispara en el partido, con el porqué (GET …/{id}/fichas). */
+export interface FichaDisparadaDTO {
+  id: string
+  titulo?: string | null
+  regla?: string | null
+  aplica_cuando?: string | null
+  disparo?: 'siempre' | 'dato' | 'parte' | null
+  se_escribe_en?: string | null
+  verifica?: string | null
+  chequeo?: string | null
+  ejemplo?: string | null
+  contraejemplo?: string | null
+  va_con?: string[] | null
+  cede_ante?: string[] | null
+  /** Qué la disparó: «siempre», «alerta X», «campo ruta», «condición nombre» o «… falla hacia abierto». */
+  porQue: string[]
+}
+
+/** GET /analisis/cowork/{id}/fichas: por skill, principios y fichas que disparan. */
+export interface FichasPartidoDTO {
+  fixtureId: number
+  /** false = disparado desde el expediente, antes del parte. */
+  conParte: boolean
+  skills: {
+    skill: string
+    principios: { id: string; texto: string | null }[]
+    fichas: FichaDisparadaDTO[]
+    /** Cuántas fichas tiene el skill, disparen o no. */
+    total: number
+  }[]
+  /** El catálogo de condiciones del partido: true, false o null (sin dato). */
+  condiciones: Record<string, boolean | null>
+  condicionesSinDato?: string[]
+  condicionesNoImplementadas?: string[]
 }
 
 export interface XiLadoDTO {

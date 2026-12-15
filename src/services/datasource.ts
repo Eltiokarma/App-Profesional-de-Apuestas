@@ -44,6 +44,7 @@ import type {
   NivelDTO,
   JugadorParte,
   ParteCoworkDTO,
+  FichasPartidoDTO,
   MarcasCoworkDTO,
   InventarioLecciones,
   LeccionesParams,
@@ -74,6 +75,7 @@ import { CONFIG, type DataSourceMode } from '../config'
 import { MARKET_DEFS, MATCHES, STANDINGS, TEAMS } from '../data'
 import { SIMULACION_DEMO } from '../data/simulacionDemo'
 import { dtpDemo, efeDemo, leccionesDemo, paginarLecciones, parteCoworkDemo, timelineDemo } from '../data/efeDemo'
+import { fichasCoworkDemo } from '../data/fichasDemo'
 import { oddsFor, rng } from '../lib/odds'
 import { levelBin } from '../motor/discretizer'
 import { teamEngine } from '../motor/engine'
@@ -190,6 +192,8 @@ export interface SadDataSource {
   /** El parte que dejó Cowork para este partido (docs/COWORK.md); null si no hay.
    *  Es el camino barato: análisis escrito con la suscripción, cero créditos. */
   parteCowork(fixtureId: number): Promise<ParteCoworkDTO | null>
+  /** Las fichas de los skills que disparan en el partido, con el porqué (DEUDA 51). */
+  fichasCowork(fixtureId: number, skill?: string): Promise<FichasPartidoDTO>
   /** ¿Cuáles de estos partidos ya tienen parte? La marca al costado de cada
    *  tarjeta en la lista de partidos; solo vienen los que lo tienen. */
   marcasCowork(fixtureIds: number[]): Promise<MarcasCoworkDTO>
@@ -929,6 +933,10 @@ class MockDataSource implements SadDataSource {
     return p
   }
 
+  async fichasCowork(fixtureId: number, skill?: string): Promise<FichasPartidoDTO> {
+    return fichasCoworkDemo(fixtureId, skill)
+  }
+
   async marcasCowork(fixtureIds: number[]): Promise<MarcasCoworkDTO> {
     // la demo tiene parte para todo partido de la lista: el jugado, con su
     // caso cerrado; el que viene, esperando once (como de noche)
@@ -1435,6 +1443,7 @@ class HttpDataSource implements SadDataSource {
       if (e instanceof ApiError && e.status === 404) return null
       throw e
     })
+  fichasCowork = (fixtureId: number, skill?: string) => SadApi.fichasCowork(fixtureId, skill)
   marcasCowork = (fixtureIds: number[]) =>
     fixtureIds.length ? SadApi.coworkMarcas(fixtureIds) : Promise.resolve({ partes: {}, total: 0 })
   resolverXi = (fixtureId: number, body: { a?: XiLadoDTO; b?: XiLadoDTO; desdeFicha?: boolean }) =>

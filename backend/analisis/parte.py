@@ -128,7 +128,10 @@ _COLUMNAS_NUEVAS = (("veredicto_json", "TEXT"), ("cohorte", "TEXT"), ("cuarenten
                     # los puntajes A–E de cada lado en el último depósito ANTES de su once
                     # (21/11/2026, incidencia 1467): «recomputado con el once» con los mismos
                     # puntajes no es un recómputo (EFE v1.11, cambio 4 de la v1.9)
-                    ("efe_antes_once_json", "TEXT"))
+                    ("efe_antes_once_json", "TEXT"),
+                    # las fichas de los skills que regían al depositar (DEUDA 51, etapa 3):
+                    # calculadas por backend/analisis/disparo.py, nunca escritas por el analista
+                    ("fichas_disparadas_json", "TEXT"))
 # el registro del revisor nació sin `via`; se añade en caliente igual
 _COLUMNAS_LOG = (("via", "TEXT"),)
 
@@ -407,7 +410,9 @@ _ECO_PARTE = {"partido", "estado", "creadoEn", "actualizadoEn", "xi", "veredicto
               # el 1X2 ciego se sella en su endpoint antes del parte; en el eco se ignora
               "ciego",
               # la voz del especialista (05/12/2026) va en su endpoint, aparte del parte
-              "especialistas"}
+              "especialistas",
+              # las fichas disparadas las sella el backend (disparo.py): eco, no se depositan
+              "fichasDisparadas", "fichasDisparadasEn"}
 _ECO_EQUIPO = {"total", "maximoAlcanzable", "porcentaje", "clasificacion", "disponibilidad",
                "sinBloques", "bloquesSinDeclarar", "notaTotales"}
 # LAS FILAS QUE LA APP SUMA AL LEER (14/11/2026, incidencia 1404, rehacer de
@@ -4497,6 +4502,9 @@ def guardar(payload: dict) -> dict:
     # se corrige en el mismo depósito, sin otro GET.
     resumen["alertasAlLeer"] = _alertas_al_leer(parte["fixtureId"])
     resumen["desconfianza"] = _sellar_desconfianza(parte["fixtureId"])
+    # LAS FICHAS QUE RIGEN (DEUDA 51, etapa 3): se sellan con el parte y cada aviso del recibo nombra las suyas
+    from backend.analisis import disparo as _disparo
+    _disparo.depositar(parte, resumen, _antes_del_pitazo(ahora, fx["date"]))
     print(f"[cowork] parte {resumen['estado']}: {resumen['partido']} "
           f"({resumen['jugadores']['a']}+{resumen['jugadores']['b']} jugadores, "
           f"{len(parte['documentos'])} documentos, "
@@ -5876,8 +5884,8 @@ def dto(fixture_id: int) -> dict | None:
         fila = con.execute(
             "SELECT fixture_id, fecha, equipo_a, equipo_b, estado, version, parte_json, "
             "xi_json, creado_en, actualizado_en, cohorte, cuarentena_json, coherencia_json, "
-            "banco_desmentido_json, deposito_previo_en, desconfianza_primera_json, efe_antes_once_json "
-            "FROM parte_cowork WHERE fixture_id=?",
+            "banco_desmentido_json, deposito_previo_en, desconfianza_primera_json, efe_antes_once_json, "
+            "fichas_disparadas_json FROM parte_cowork WHERE fixture_id=?",
             (fixture_id,),
         ).fetchone()
     if not fila:
@@ -6155,7 +6163,14 @@ def dto(fixture_id: int) -> dict | None:
                             if fila["banco_desmentido_json"] else {}),
         "creadoEn": fila["creado_en"],
         "actualizadoEn": fila["actualizado_en"],
+        # las fichas que regían al depositar, selladas (disparo.py): lo que el veredicto juzga
+        **_fichas_selladas(fila["fichas_disparadas_json"]),
     }
+
+
+def _fichas_selladas(crudo) -> dict:
+    from backend.analisis import disparo as _disparo
+    return _disparo.sellado(crudo)
 
 
 def _previas_especialista(fixture_id: int) -> list[dict]:
