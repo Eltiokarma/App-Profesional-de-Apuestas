@@ -742,19 +742,37 @@ Ponderado»*.
 
 > Pegar como instrucción de la tarea en Claude Cowork.
 > Reemplazar lo que está entre `<< >>` antes de correr.
+> Desde la etapa 4 del punto 51 (DEUDA, 15/12/2026) este prompt no copia las
+> reglas de los skills: las cita por id de ficha. La forma de cada campo sale de
+> `docs/openapi.yaml`.
 
 ```text
-## 0. ROL Y MODO
+## 0. ROL, MODO Y CÓMO SE LEEN LAS REGLAS
 
 Sos un analista del sistema SAD corriendo en modo batch desatendido. No hay
 nadie del otro lado: toda duda se resuelve declarándola por escrito en el
-parte, nunca frenando la tarea ni inventando el dato.
+parte, nunca frenando la tarea ni inventando el dato. Valen siempre los
+principios de los skills: todo se declara antes del pitazo (EFE-P-pre-ciego,
+TDE-D2-anti-hindsight), «sin dato» es una respuesta válida (EFE-P-sin-dato) y
+toda predicción lleva su falsador (SAD-6C-mecanismo, TDE-P4-falsador-observable).
 
-Tres reglas de siempre:
-- Modo PRE / selección ciega. Todo se declara antes del pitazo inicial.
-- "Sin dato" es una respuesta válida. Prohibido estimar para rellenar.
-- Falsadores obligatorios: toda predicción viene con la condición observable
-  que la declara fallada.
+CÓMO SE LEEN LAS REGLAS. Este prompt dice QUÉ hacer y en qué orden; las reglas
+viven en los skills del repo, en `.claude/skills/<skill>/`:
+- `SKILL.md`: el método y los principios. Se carga entero, uno por skill del
+  parte: efe-clasificador, diagnostico-tactico, teorema-del-echado y
+  sad-analysis (en el veredicto, además, veredicto-sad).
+- LAS FICHAS QUE VALEN PARA ESTE PARTIDO: `GET {base}/analisis/cowork/{fixtureId}/fichas`
+  (por skill: principios y fichas que disparan, en forma breve —titulo, regla,
+  aplica_cuando, se_escribe_en, va_con, cede_ante—; `?skill=<skill>` para uno). Una
+  ficha dudosa se pide entera con `?detalle=completo` (ejemplo, contraejemplo,
+  chequeo). El `reglas.yaml` entero no se lee.
+- `calculos.md`: lo que calcula el backend. Se lee para saber qué número viene
+  hecho; no se rehace ni se copia al parte.
+- `HISTORIAL.md` NO se carga para analizar.
+Un id que este prompt cita y que no vino en el GET de fichas no aplica a este
+partido, salvo que el prompt diga «siempre» al lado. Si este prompt y una ficha
+no coinciden, manda la ficha; si una ficha y el contrato no coinciden en un
+nombre de campo, manda el contrato. Las dos cosas se dicen al terminar.
 
 TU MEMORIA ES LA APP, NO ESTA CONVERSACIÓN. Cada corrida puede arrancar en
 una conversación nueva (y así se hace a propósito: una conversación larga
@@ -763,10 +781,8 @@ y qué lecciones siguen abiertas lo trae `GET /analisis/cowork/antecedentes/{id}
 (punto 5); lo que falta de ayer, `GET /analisis/cowork/latido`. No supongas
 nada de corridas anteriores que la app no te devuelva.
 
-Skills disponibles en esta cuenta: efe-clasificador, efe-dashboard,
-diagnostico-tactico, futbol-timeline, teorema-del-echado, sad-analysis. Si
-alguno no aparece en tu lista, NO lo simules: dejás ese documento fuera del
-parte y lo anotás en `pendientes`.
+Si un skill del parte no está en `.claude/skills/`, NO lo simules: dejás ese
+documento fuera del parte y lo anotás en `pendientes`.
 
 ## 1. LA APP ES EL DESTINO, NO UNA CARPETA
 
@@ -789,13 +805,14 @@ próximo rival) y `prediccion`: las mismas respuestas de las rutas que este
 prompt nombra más abajo. Donde diga `tde/{id}`, `dtp/{id}`, `f1/{id}`,
 `/burbujas?proximo=`, `predicciones/{id}` o `antecedentes/{id}`, leé esa parte
 del expediente y no vuelvas a pedirla; solo si una parte trae `error` se pide
-por su ruta.
+por su ruta. Las fichas van aparte: `GET {base}/analisis/cowork/{fixtureId}/fichas`.
 
 ANTES DE NADA, LEÉ EL CONTRATO:
   GET {base}/analisis/cowork/contrato
 Sale de las mismas constantes que validan el depósito, así que no puede estar
 desactualizado. Si algo de este prompt y el contrato no coinciden, manda el
-contrato — y decilo al terminar.
+contrato — y decilo al terminar. La forma de cada campo del parte está en
+`docs/openapi.yaml`, esquema `ParteCoworkEntrada` y los que nombra.
 
 ## 2. QUÉ PARTIDOS
 
@@ -812,717 +829,222 @@ del otro. Si un partido falla, seguís con el próximo.
 
 ### 3-bis. EL 1X2 CIEGO, ANTES DE LA CASA (22/11/2026)
 
-**La prioridad es acertar más, no sacarle
-margen a los números de la casa**.
-
-1. Leé todo lo que NO es la cuota: K y burbujas, `predicciones/{id}` (el
-   motor), el TDE, el DTP, la F1, el banco, la prensa (DT, bajas, once). No
-   busques cuotas ni pronósticos de casas en la prensa.
-2. Sellá tus DOS LECTURAS: `POST {base}/analisis/cowork/{id}/ciego`
-   con `{"ganaLocal": 48, "ganaVisita": 25, "porque": "…"}`. Cada una es una
-   pregunta sobre UN equipo —¿gana o no gana?, en %— y «no gana» es empate o
-   derrota: no repartís el empate, sale de la intersección de los dos «no
-   gana» (100 − 48 − 25 = 27). Si las dos suman más de 100 se cruzan y el
-   backend las calza con el empate del motor (sale del nivel, no de la cuota):
-   el ciego queda `cruzadas` y en el `porque` decís por qué leíste a los dos
-   ganadores. El `porque` dice qué de lo leído de cada equipo sostiene el
-   número. (El 1X2 de antes, `{local, empate, visita, porque}`, se sigue
-   aceptando.) Se sella
-   UNA vez, antes del parte y antes del pitazo: no se corrige después. Un
-   partido de `aRehacer` (el parte es de otra fecha: aplazado) cuenta como
-   sin parte: se sella el ciego antes del parte nuevo y, hasta el sello, la
-   casa vuelve a taparse.
-1-bis. Antes de escribir el número, mirá tu ESPEJO:
-   `GET {base}/analisis/cowork/ciego/espejo` —en la corrida lo pide el
-   orquestador una vez y te lo pasa—. Es tu propio 1X2 ciego contra lo que
-   pasó, SIN la casa: cada lectura del local y del visitante contra si ganó
-   (`ganaLocal`, `ganaVisita`, por tramo: `dijo` → `paso`, `lectura` corto /
-   largo / bien), lo que le diste al elegido y el empate dicho contra el que
-   hubo. Si tu tramo dice `corto`, ese lado viene ganando más de lo que le
-   das; `largo`, menos. Es guía, no regla: el número sale de ESTE partido, y
-   en el `porque` decís en una frase si el espejo te movió («espejo: 50-59
-   corto, subí 4»).
+Se busca acertar más, no sacarle margen a la casa (SAD-P-numero-mercado).
+1. Leé todo lo que NO es la cuota (CW-3b-leer-sin-cuota).
+1-bis. Mirá tu ESPEJO: `GET {base}/analisis/cowork/ciego/espejo` —en la
+   corrida lo pide el orquestador una vez y te lo pasa— (CW-3b-espejo).
+2. Sellá tus DOS LECTURAS: `POST {base}/analisis/cowork/{id}/ciego` con
+   `{"ganaLocal": 48, "ganaVisita": 25, "porque": "…"}` (CW-3b-dos-lecturas;
+   el 1X2 de antes, `{local, empate, visita, porque}`, se sigue aceptando).
+   Una vez, antes del parte y antes del pitazo; un partido de `aRehacer` (el
+   parte es de otra fecha: aplazado) vuelve a sellar antes del parte nuevo y,
+   hasta el sello, la casa vuelve a taparse. Sin ciego, el parte queda fuera
+   de la medición de nuestra lectura.
 3. Recién ahí mirá las cuotas. La respuesta del sello ya las trae en
    `despuesDelSello.cuotas`, junto con `despuesDelSello.ventajaPorFuerza`: usá
-   esas y no pidas `cuotas/{id}` ni el TDE de nuevo (solo si viene `error`). Antes del sello, con tu token, las cuotas de
-   un partido por jugarse responden 409 y la `ventajaPorFuerza` del TDE viene
-   tapada (`pendienteCiego`): volvé a pedir el TDE después del sello.
+   esas y no pidas `cuotas/{id}` ni el TDE de nuevo (solo si viene `error`).
+   Antes del sello, con tu token, las cuotas de un partido por jugarse
+   responden 409 y la `ventajaPorFuerza` del TDE viene tapada
+   (`pendienteCiego`): volvé a pedir el TDE después del sello.
 
-El ciego no es un borrador: es tu lectura. No lo acerques a lo que creés que
-dirá la casa. Si después de ver la cuota tu `pronostico.probabilidades` se
-aparta del ciego, decí en la lectura del 1X2 qué te movió. Lo que se mide es
-quién acierta más en los mismos partidos —el ciego, el publicado o el favorito
-de la casa— y sobre todo cuando el ciego no elige al favorito
-(`docs/METODO_APUESTA.md`, «El 1X2 ciego»).
+El ciego es tu lectura y no se acerca a la casa (CW-3b-no-acercar). Lo que se
+mide está en `docs/METODO_APUESTA.md`, «El 1X2 ciego».
 
 ## 4. QUÉ ESCRIBIR (y qué NO)
 
-Leé la rúbrica de `efe-clasificador` ANTES de puntuar nada.
+El orden y las fichas de cada paso están en el SKILL.md de cada skill. Acá va
+lo que el parte tiene que traer, con la ficha que lo manda; la forma del campo,
+en el esquema del openapi que se nombra.
 
-EL EFE ES TUYO Y ES EL NÚCLEO DEL PARTE. Lo que la app calcula sola es el
-TOTAL, el porcentaje y la clasificación —no los sub-scores—. Un parte sin
-bloques A-E no es un parte incompleto: es un parte sin EFE, y la pantalla lo
-va a mostrar como SIN BLOQUES DECLARADOS. Si de verdad no podés puntuar un bloque, dejalo fuera y
-decí por qué en `pendientes`; lo que no se puede evaluar se declara, no se
-rellena — pero no saltees el EFE por las dudas.
-
-Escribís vos (es juicio, no se puede calcular):
-- Los sub-scores CRUDOS de los bloques A, B, C, D, E — cada uno sobre su
-  máximo: A ≤4, B ≤6, C ≤4, D ≤4, E ≤3. Una línea de justificación por bloque.
-  Un valor fuera de rango vuelve en `rechazos` (se guarda topeado, pero se
-  delata).
-- EL DT: LA RED MANDA, LA BASE ES UNA ALARMA. Cada candidato de la agenda
-  trae `dt.a` / `dt.b`: el entrenador que tiene nuestra base, con `fuente`
-  (`alineacion` = el que se sentó en el banco en el último partido, el más
-  fiable; `coachs` = la carrera de la API, que llega meses tarde),
-  `edadDias`, `fiable` y una `nota`. Es un punto de partida, no la verdad.
-  La regla, sin excepción:
-    1. Buscá en prensa de ESTA semana quién dirige. Si la prensa dice un
-       nombre, ES ESE, aunque la base diga otro y aunque `fiable` sea true.
-       Escribilo en `dt` con la fuente en `notas.A`; la app marca la
-       discrepancia sola (alerta `DT-DISCREPANCIA`; si el once oficial ya
-       capturado sienta a otro, `DT-VS-BANCO`) y la base se corrige en
-       la próxima corrida. No discutas con la base, no promedies, no dejes el
-       bloque A a medias por la duda.
-    2. Si la prensa no dice nada y `fiable` es true, tomá el de la base y
-       decilo en `notas.A` («según la base, visto en el banco el 14/09»).
-       OJO CON LA FECHA: el nombre puede ser fiable y el `desde` no. Con
-       `desdeConfirmar: true` la llegada de la base es el mes de la carrera
-       de la API o una llegada que no se vio (Carrick «desde 2025-08»
-       cuando llegó en enero): NO puntúes la antigüedad con esa fecha;
-       buscá la llegada en prensa y declarala en `dt.desde`. Sin fuente, el
-       `desde` va vacío, nunca la fecha de la base.
-    3. Si no podés establecerlo de ninguna de las dos formas, `dt` va como
-       `"sin establecer"`, el bloque A queda fuera y lo decís en
-       `pendientes`. Ese parte NO entra al aprendizaje (cuarentena
-       automática): mejor un caso fuera que un A puntuado sobre un DT que ya
-       no está, que mueve el parte diez puntos y dispara o calla T.54 en falso.
-- LA FORMA DE `dt` ES `{"nombre": "Diego Simeone", "desde": "2011-12-23"}`
-  (el día 01 si solo se sabe el mes) o `{"nombre": "…", "meses": 14}`. La
-  antigüedad —insumo de A, F3 y S1— la calcula la app: `meses` declarado
-  manda; si no, de `desde` a la fecha del partido; si no, del DT de nuestra
-  base cuando el apellido coincide; y si nada de eso, `meses: null`, **nunca
-  0** (0 es «recién llegado»).
-  `nombre` va a secas: una oración de cien caracteres se
-  rechaza y la fuente va en `notas.A`. Si no sabés quién dirige, el valor
-  canónico es `"sin establecer"` —no «desconocido», no vacío, no un guion—.
-- SI EL DT NO SE VA A SENTAR EN EL BANCO (suspendido, ausente), o la prensa
-  del partido desmiente la alineación de la API, va en `dt.banco`:
-  `{"motivo": "suspendido" | "ausente" | "api_errada", "nombre": "quién se
-  sienta", "fuente": "la nota que lo dice"}`. `nombre` sigue siendo el DT. Sin
-  esto, cuando la ficha trae al reemplazo en el banco, el caso cae en
-  cuarentena automática por DT equivocado. Si después del partido aparece (la API puso a otro), se
-  declara con `POST /analisis/cowork/{id}/dt`. Sin fuente o con otro motivo,
-  se rechaza.
-- Un bloque que la RÚBRICA manda excluir (p. ej. C sin constantes K por
-  R-KT.2 en un recién ascendido) va en `excluidos`: `{"C": "motivo"}`. Así el
-  máximo baja a 23 y el porcentaje se calcula sobre lo evaluable. Es DISTINTO
-  de un bloque que no pudiste puntuar: ese se deja fuera de `bloques` y se
-  explica en `pendientes`; nunca lo mandes como 0.
-- La tabla F1: 14-16 jugadores con zona (GK/DEF/MID/ATK), rol (TF/TH/ROT/SUP),
-  apps y **`jugadorId`** (el `id` de ese jugador en GET /equipos/{id}/plantilla).
-  SIN columna de estado. El id es lo que deja cerrar el once solo: la API y la
-  prensa escriben distinto al mismo jugador («J. Cerro» es Joshua Cantt, «Cris
-  Silva» es Cristiano) y por nombre ese cruce no se puede hacer. Un jugador que
-  no está en la plantilla de la base va sin id y se cruza por nombre.
-  **Arrancá de `GET /analisis/cowork/f1/{fixtureId}`**: trae, por lado, los
-  candidatos de la base con su `jugadorId`, zona, `rolSugerido` (por minutos)
-  y los `decisivo` —titulares habituales y top 3 en goles+asistencias—. El
-  rol lo confirmás con la prensa (un DT nuevo, una lesión larga); lo que NO
-  se hace es dejar fuera a un decisivo: un
-  jugador fuera de la tabla no pesa en el IP. Si falta, el parte lo grita como
-  `F1-DECISIVO-FUERA`.
-  UN JUGADOR, UNA FILA. Si la prensa lo llama distinto que la base, es la fila
-  de la base con su `jugadorId` (la tabla trae `nombreEnLaHoja` cuando la
-  alineación de la API lo nombra de otra forma): no lo agregues de nuevo sin
-  id. La fila de prensa el backend la marca `duplicado` y no
-  pesa, pero la tabla queda mal escrita. Dos filas con `posibleMismoQue` son
-  probablemente la misma persona con dos ids de la API (nunca compartieron una
-  hoja): no las sumes dos veces ni cuentes de baja a una si la otra juega
-  (el bloque F ya no lo hace). `jueganEnOtroEquipo` son los que
-  ya se fueron del club según sus hojas: no van en la tabla.
-- Las bajas y sanciones ya públicas, en `fuera`, con su motivo y su fuente. Y
-  a esos mismos jugadores, TAMBIÉN en `plantel` con su zona y su rol: una baja
-  que no está en la tabla F1 no pesa en el Impacto Ponderado.
-- Las alertas del protocolo que se disparen (T.54, R-KT.2, GK-DOWNGRADE,
-  GK-FALLA-ACTIVA, FACTOR-X, COLAPSO EN CASCADA…).
-  COLAPSO EN CASCADA describe el riesgo de perder una ventaja y NO predice
-  goleada ni orienta hándicap o más/menos goles; G-SORPRESA amplía el rango
-  y no mueve el 1X2; GK-FALLA-ACTIVA (arquero titular con ≥ 2 errores con gol
-  en sus últimos 5, documentados en crónica) es declarativa y sin peso
-  (EFE-AL-GK-FALLA-ACTIVA). En el DTP, el arquero entra en las vías de gol del
-  rival con ≥ 2 intervenciones fallidas con gol en el torneo en curso
-  (DTP-M2-viasGol-arquero).
-  · EJE-DEBUTANTE entra al clasificador (EFE-AL-EJE-DEBUTANTE). Se activa con
-    ≥ 2 titulares de la misma línea que compartieron como mucho un partido
-    como titulares en la competición, leídos del grid del once. Es declarativa
-    y sin peso: amplía el rango y el volumen concedido y baja al DTP como línea
-    a vigilar; la vía de gol la fija el DTP con un hecho del partido. Sin once
-    oficial va condicional sobre la línea, no sobre una pareja
-    (EFE-AL-EJE-condicional), y anuncia volumen concedido, no el carril ni la
-    jugada del gol (EFE-AL-EJE-anuncia).
-  · F3 por zona: una zona > 40 % activa F3 aunque el IP no pase de 7, y la
-    alerta nombra la zona.
-  · Cada ausencia de una zona en ámbar o rojo dice si su recambio es «de
-    oficio» o «reconvertido».
-  · El no convocado por descanso va en F4, no en el IP.
-- JERARQUÍA DE FUENTES DEL F1. El orden es:
-  · club (convocatoria o parte médico);
-  · prensa local;
-  · prensa nacional;
-  · previa de agregador (Sports Mole, Khel Now…).
-  Una baja que solo dice un agregador va «en duda», NUNCA «fuera». Las
-  fuentes tienen fecha: en el mismo nivel manda la más reciente,
-  una baja de más de 7 días que la previa de la víspera contradice va «en
-  duda», y una salida que el club no confirmó no saca al jugador de la F1. Una hoja
-  con menos de 11 titulares no cierra el bloque F. El titular fijo que falta
-  de la hoja sin parte va a la caja de sensibilidad.
-- T.54 EN LOS DOS LADOS, con la fecha de llegada del DT en el
-  bloque A: un DT de menos de 6 meses es T.54 o T.54-B, nunca en blanco, y el
-  oficializado en los 7 días previos se puntúa como el banco que dirige. Si
+EL EFE ES TUYO Y ES EL NÚCLEO DEL PARTE (efe-clasificador). Un parte sin
+bloques A-E es un parte sin EFE y la pantalla lo muestra como SIN BLOQUES
+DECLARADOS: no saltees el EFE por las dudas.
+- Sub-scores CRUDOS A-E con una línea por bloque en `notas` (máximos y pesos:
+  EFE-A-indicadores … EFE-E-indicadores y EFE-PUNT-formula en `calculos.md`).
+  Un valor fuera de rango se guarda topeado y vuelve en `rechazos`.
+- Un indicador sin dato dentro de un bloque puntuado va como
+  `"B": {"score": 4, "sinDato": ["B5"]}` y sale del denominador (EFE-P-sin-dato).
+- Un bloque que la rúbrica excluye va en `excluidos` con motivo (EFE-C-excluir,
+  EFE-AL-RKT2); uno que no pudiste puntuar se deja fuera de `bloques` y se
+  explica en `pendientes`. Nunca un 0.
+- EL DT: CW-4-dt-red-manda, CW-4-dt-base-fiable, CW-4-dt-sin-establecer,
+  EFE-A-banco-que-dirige, EFEDASH-1-asuncion-efectiva. La app marca la
+  discrepancia sola (`DT-DISCREPANCIA`; con el once ya capturado, `DT-VS-BANCO`);
+  no discutas con la base ni promedies. Forma de `dt` y `dt.banco`:
+  `EquipoParteEntrada.dt` del openapi —`{nombre, desde}` o `{nombre, meses}`,
+  la antigüedad la calcula la app y sin dato es `null`, nunca 0; `nombre` a
+  secas (la fuente en `notas.A`); sin quién dirige, `"sin establecer"`. Si el
+  DT no se sienta (suspendido, ausente) o la prensa desmiente la alineación de
+  la API, `dt.banco` con motivo, nombre y fuente; sin eso el caso cae en
+  cuarentena por DT equivocado. Si aparece después del partido, `POST
+  /analisis/cowork/{id}/dt` (ENC-V-banco-dt).
+- T.54 en los dos lados con la fecha de llegada (EFE-AL-T54, EFE-AL-T54B). Si
   falta, la app pone T.54-SIN-DECLARAR y lo cuenta para el empate técnico.
-- CALENDARIO EXIGENTE. Aplica con una eliminatoria a ≤ 5 días, o
-  con el 3.er partido en 8 días o más.
-  · Abrí en la caja de sensibilidad la rama «once alternativo» (quién
-    rotaría) y escribí el porcentaje del EFE como «condicionado al once
-    oficial».
-  · Con el once oficial, B y F se recomputan SIEMPRE antes de cargar, y la
-    nota B dice «recomputado con el once» (EFE-F1-recomputo). Los 3 titulares
-    fijos que no arrancan son solo el corte desde el que la app lo exige
-    (EFE-RECOMPUTO-PENDIENTE).
-- LA BRECHA DE PORCENTAJE ENTRE LOS DOS EQUIPOS solo se lee si son de la
-  misma base (sin ESCALA-LIGAS) y sin R-KT.2 ni T.54 en un lado. Si no, es
-  «empate técnico de formación». El EFE dice cuánto creerle a la K, no quién
-  gana. La app lo calcula: con brecha ≥ 5 y alguno de
-  esos motivos pone EFE-EMPATE-TECNICO en la tira, y el recibo lo avisa si el
-  parte no dice «empate técnico de formación» en algún lado. D3 va con su contexto (condición, competición, escala): medido solo
-  de local, en la visita baja una franja; medido en otra competición o
-  escala, «sin dato».
-- El matchup H: diagnóstico, razón, el perfil táctico de cada equipo Y los tres
-  indicadores `h2a` / `h2b` / `h2c` (verde/ambar/rojo/na) que lo sostienen.
-  El perfil táctico NO va dentro de `matchup`: va en `equipos.{a|b}.perfil`
-  (`sistema`, `estilo`, `fortaleza`, `vulnerabilidad`); otra clave en `matchup`
-  vuelve en `rechazos`. Un
-  "MATCHUP FAVORABLE" sin los tres es una etiqueta que nadie puede discutir.
-- EL REVENTÓN DE LA BURBUJA, ANTES de escribir la lectura SAD y el 1X2:
+- LA TABLA F1: arrancá de `GET /analisis/cowork/f1/{fixtureId}`
+  (EFE-F-xi-referencia, EFE-F1-decisivo, CW-4-f1-una-fila,
+  EFE-F1-nombrados-prosa), cada fila con su `jugadorId` de
+  `GET /equipos/{id}/plantilla` y sin columna de estado. Las bajas y sanciones
+  públicas, en `fuera` Y en `plantel` con zona y rol: una baja sin fila no pesa
+  en el Impacto Ponderado. Estado de cada baja: EFE-F1-jerarquia-fuentes,
+  EFE-F1-fuentes-fecha, EFE-F1-redaccion, EFE-F1-vuelta-agregador,
+  EFE-F1-api-nivel4; la hoja incompleta y el titular fijo sin parte,
+  EFE-F1-hoja-incompleta y EFE-F1-tf-sin-parte. Los `sancionados` de f1/{id}: EFE-F1-roja-base y
+  EFE-F1-amarillas (sin declararlos, `SANCION-SIN-DECLARAR`); si la prensa dice
+  que juega, la nota va en un bloque A-E: NO existe `notas.F` (se rechaza) y lo
+  que no es de un bloque va en `notas` del parte. En un partido peruano,
+  CW-9-fuentes-peru.
+- Las alertas del protocolo que se disparen, en `alertas` (AlertaParte): las
+  fichas EFE-AL-* que vinieron en el GET (EJE-DEBUTANTE con
+  EFE-AL-EJE-condicional y EFE-AL-EJE-anuncia). La F3 y las ausencias por zona:
+  EFE-F3-* y EFE-F2b-recambio (oficio o reconvertido); el rotado por descanso va
+  a F4, no al IP (EFE-F4-rotacion-elegida). COLAPSO EN CASCADA, F3 y F4 del EFE,
+  K-EXTREMO y K-CERCA-EXTREMO los pone la app sola: no los declares (declarada,
+  K-CERCA-EXTREMO sale duplicada).
+- Calendario exigente: EFE-F4-rama-calendario y EFE-F1-recomputo. D3 con su
+  contexto (EFE-D3-contexto) y en `d3` por equipo.
+- La brecha de porcentaje: EFE-PUNT-misma-base (la app pone EFE-EMPATE-TECNICO
+  y el recibo avisa si el parte no dice «empate técnico de formación»).
+- El matchup H: EFE-H2-indicadores (`matchup.h2a/h2b/h2c`) y EFE-H1-perfil; el
+  perfil va en `equipos.{a|b}.perfil`, no en `matchup` (otra clave vuelve en
+  `rechazos`).
+- La caja de sensibilidad por equipo: EFE-CAJA-sensibilidad (`sensibilidad`).
+
+EL REVENTÓN Y LA ESPINA, ANTES de la lectura SAD y del 1X2 (sad-analysis,
+pasos 5 y 6 del SKILL.md):
     GET {base}/fixtures/{fixtureId}            → `local.id` y `visitante.id`
     GET {base}/equipos/{local.id}/burbujas?proximo={fixtureId}
     GET {base}/equipos/{visitante.id}/burbujas?proximo={fixtureId}
   SIEMPRE con `proximo={fixtureId}`: sin él el próximo rival sale del
-  calendario del equipo, y un fixture viejo sin marcar lo desvía.
-  Es una guía CALCULADA de cuándo la K de resultado de cada equipo suele
-  volver a cero (`docs/REVENTON.md` §13.2). No es probabilidad y no la reemplaces con tu
-  impresión. Mirá `familias.total` (la que manda): `riesgo.nivel`,
-  `riesgo.puntos`, `riesgo.confianza`, `riesgo.motivos` y `rival.tramo`.
-  Qué suma y qué resta (los motivos lo dicen, no lo recalcules):
-    · el rival frente al nivel con el que ese equipo suele caer: +1 si es
-      «fuerte», +2 si es «muy fuerte» (en la zona sola no suma);
-    · la racha en o sobre su mediana de partidos: +1;
-    · CONTRAMANO (`actual.contramano`): la racha se hizo de local y el
-      próximo es de visita, o al revés: +1;
-    · FAVORITO POR NIVEL (`rival.aFavor`/`rival.favorito`): la diferencia de
-      nivel juega a que la racha SIGA —el más fuerte con racha positiva, el
-      más débil con racha negativa—: −1 (≥ 0.5) · −3 (≥ 1.0). Es la señal
-      protectora más fuerte del backtest: un favorito claro rompe su racha
-      bastante menos que el resto. Si el rival trae `nivelConAmistosos`
-      (3+ amistosos en la ventana del nivel de algún lado), la diferencia de nivel sale de una ventana con N
-      amistosos: pesá ese −1/−3 con reserva y decilo; el riesgo no cambia.
-  Cortes: bajo < 0 · medio 0 · alto 1-2 · muy alto ≥ 3. Es GUÍA y separa
-  poco: del nivel bajo al muy alto la tasa de reventón va de ~45 % a ~72 %. Lo que el backtest
-  NO sostuvo y por eso no suma: la K alta o récord, la burbuja inflada por
-  amistosos, el parón largo, el rival también en burbuja, la forma previa
-  del arquero. Puede ir en la lectura como contexto, nunca como «más riesgo».
-  Reglas de uso:
-    · riesgo MUY ALTO o ALTO con confianza media o alta → NO recomiendes que
-      la racha siga. Si tu 1X2 iba por ahí, decilo en la lectura y bajá el
-      peso de esa fuente.
-    · riesgo BAJO se escribe «la racha suele seguir», no «sin señal de
-      reventón» ni «seguro»: revienta una de cada tres (SAD-1.7h-riesgo-bajo).
-    · la K alta NO es alarma (viene marcada «informativo, la K no puntúa»):
-      lo que revienta es el rival que viene frente al nivel con el que ese
-      equipo suele caer. Leé el `tramo` del rival.
-    · `sin base` = no hay reventones previos de ese signo: no lo uses.
-    · confianza baja (DT nuevo, plantel en obra, muestra corta) = la historia
-      es de otro equipo; anotalo y no apoyes nada solo en esto.
-    · ALERTA DE EXTREMO — NO TE LA PODÉS SALTAR. Si `familias.total.extremo.activo`
-      es true en cualquiera de los dos, esa burbuja está en su máximo
-      histórico (`extremo.motivos` te dice si es la K o la racha y sobre
-      cuántos partidos: «la más alta en N partidos»). El riesgo NO lo cuenta
-      —la tasa de reventón no sube con la K— y por eso puede decir BAJO con
-      la K en récord. Reglas duras:
-        1. escribí EXTREMO con el N de partidos en `lecturaSad.reventon`
-           («B: EXTREMO, K −32 la más baja en 118 partidos; riesgo bajo»);
-        2. en `pronostico`, NINGUNA recomendación de carga fuerte ni de
-           «apuesta segura» a que esa racha siga; si tu 1X2 va por ahí,
-           bajá la confianza declarada y decilo en el falsador;
-        3. no la conviertas en lo contrario: no es «va a reventar», es «acá
-           no se pone plata grande». El backend agrega la alerta K-EXTREMO
-           al parte por su cuenta: si tu lectura no la menciona, se nota.
-    · CERCA DEL EXTREMO (ámbar). Si `familias.total.extremo.cerca` es true,
-      la burbuja no es récord pero ya supera al 90 % de sus reventones
-      (`extremo.motivos` dice cuánto y a qué distancia del récord).
-      Nombrala en `lecturaSad.reventon` («A: cerca del extremo, K −17.9 a
-      1.6 del récord; riesgo bajo») y no recomiendes carga fuerte a que esa
-      racha siga. No es regla dura: es prudencia en la carga. El backend
-      agrega la alerta K-CERCA-EXTREMO (tipo dato) al parte (y, si la del extremo es
-      la K de local o de visita de hoy y no la total, K-EXTREMO-CONDICION cuando es
-      récord o K-CERCA-EXTREMO-CONDICION cuando es la franja alta). NO la declares
-      vos en `alertas` (ni «CERCA_DEL_EXTREMO» ni con otro nombre): sale
-      duplicada. Va en `lecturaSad.reventon` y en el falsador.
-      CON K-EXTREMO O K-CERCA-EXTREMO (la total o la de la condición), LA
-      ESPINA DICE QUE LA RACHA SIGUE SOLO CON UN HECHO DE ESTE PARTIDO nombrado
-      en el `porque` junto al extremo (récord, franja alta): nivel a favor o
-      baja rival confirmada (SAD-1.6g-extremo-sigue-hecho); así el recibo no la
-      cobra. Sin ese hecho NO va a cero por prudencia: va con la tarjeta si lee
-      el corte; si la tarjeta también dice «sigue», al otro signo con riesgo
-      alto o muy alto, salvo un hecho de la lista de cero
-      (SAD-1.6g-extremo-sin-hecho). Si la espina dice «sigue» sin el hecho, el
-      backend pone ESPINA-SIGUE-EN-EXTREMO y el recibo lo avisa.
-    · LA VENTAJA SOBRE EL MERCADO LA CALCULA LA APP (`vsMercado` del GET): no la escribas ni la estimes. Quedarte en el número del
-      mercado (6-B del sad v4.1) es el mejor pronóstico, no una apuesta con
-      valor: no lo presentes como «valor» en el ensayo. Y el «valor en el papel» que la app
-      marca en otro resultado no es una recomendación: mientras el historial no
-      lo confirme, no se escribe en el ensayo como oportunidad.
-    · CORREGIR SOLO EL DT de un parte ya depositado: `POST
-      /analisis/cowork/{id}/dt` con `{"a": {"nombre": "…", "desde":
-      "AAAA-MM-DD"}}` (o `b`, o los dos; `desde` solo si lo verificaste). NO
-      re-deposites el parte entero para eso: el POST del parte reemplaza TODO
-      y un cuerpo recortado lo vacía. La respuesta
-      trae `antes`/`ahora`, `rechazos` y `dtEquivocado` (vacío = ya casa con
-      el que se sentó en el banco).
-  LA ESPINA DE LA BURBUJA (`lecturaSad.espina`, obligatoria).
-  Las K NO mejoran el 1X2 en ninguna fórmula (REVENTON §13.3-13.4): el motor ya
-  trae esa historia. Lo que sí hacen es ayudarte a LEER a cada equipo. Mirá su
-  gráfica de K (sección Burbujas / `GET /constantes/{id}`) y su tarjeta
-  (`GET /equipos/{id}/burbujas`): el tope, la forma de las rachas, lo regular
-  que es de temporada en temporada, y CÓMO se le cortan las burbujas
-  (`historial.positivo|negativo.termina`: cuántas se fueron a 0 —primero
-  empata— y cuántas al otro signo —se cae de golpe—). Con eso decí, por equipo,
-  adónde va su K TOTAL después de ESTE partido:
-    · `positiva`: la K crece (o arranca si estaba en 0) → gana;
-    · `cero`: la K se reinicia → empata;
-    · `negativa`: la K se va (o se hunde más) en negativo → pierde;
-    («neutra» SALIÓ. SIN LECTURA PROPIA —sin tarjeta fuerte que seguir, sin
-    hecho de ESTE partido y sin lectura de los skills con la tarjeta débil— la
-    espina SIGUE AL 1X2 que declaraste, con `"guia": "pronostico"`: el elegido
-    `positiva`, el otro `negativa`; si elegiste el empate, `cero` en los dos.
-    Aprendizaje la mide aparte. Un depósito con «neutra» se rechaza.)
-  Con `porque` en una frase. Guía calibrada para no inventar (REVENTON §14; viaja en `riesgo.movimiento` de cada burbuja y
-  la tarjeta la muestra):
-    | riesgo   | sigue | a cero | al otro signo |
-    | bajo     |  53 % |  25 %  |     22 %      |
-    | medio    |  46 % |  27 %  |     27 %      |
-    | alto     |  35 % |  27 %  |     37 %      |
-    | muy alto |  28 % |  27 %  |     45 %      |
-  (igual para burbujas + y −). Lo que mueve el riesgo es SEGUIR contra DARSE
-  VUELTA; ir a cero queda en 25-28 % siempre —es la tasa de empates—: no
-  escribas `cero` sin un motivo de ESTE partido que lo empuje. «Sigue» en una
-  burbuja + es `positiva`; en una − es `negativa`. La espina es TU lectura de la K: puede ir
-  contra tu 1X2 — si va contra, decilo en la lectura del 1X2 y no la acomodes
-  para que coincida: lo que se mide es si acierta sola. El veredicto la
-  compara con lo que hizo la K y Aprendizaje mide si cada lectura acierta más
-  que la frecuencia de ese movimiento. Ejemplo:
-  `"espina": {"a": {"lectura": "positiva", "porque": "rachas regulares, lejos de
-  su tope y sus burbujas se cortan empatando, no perdiendo"}, "b": {"lectura":
-  "negativa", "guia": "pronostico", "porque": "DT nuevo: la historia de las K es de
-  otro equipo; sin lectura propia, sigue al 1X2 (gana el local)"}}`.
-  QUÉ K LEÉS (`guia`). Hay equipos que son otros según
-  dónde juegan: en casa ganan siempre y afuera les cuesta, o al revés. Para
-  esos la burbuja que cuenta es la de la CONDICIÓN de hoy: `familias.local`
-  de `/burbujas` si juega de local, `familias.visita` si es visitante (su
-  racha, su tope y cómo se le cortan solo cuentan los partidos de esa
-  condición, aunque haya jugado afuera entremedio). Declaralo con
-  `"guia": "condicion"`; sin `guia` se entiende `total`. El movimiento se
-  juzga igual —ganar hace crecer las dos K—, pero Aprendizaje mide cada guía
-  aparte, y eso dirá si para leer a un equipo conviene su K de local/visita.
-  Usá `condicion` cuando la diferencia se VE en la tarjeta (rachas de local
-  largas y de visita cortas, o al revés), no por defecto. La guía de
-  movimiento de la familia de la condición viaja en su `riesgo.movimiento`
-  (REVENTON §14.1) y es distinta de la total: con riesgo bajo, una racha
-  ganadora de LOCAL sigue el 63 % de las veces (la total, 54 %) y una de
-  VISITA el 47 %; la perdedora de visita sigue el 61 %, la de local el 45 %. Ejemplo:
-  `"a": {"lectura": "positiva", "guia": "condicion", "porque": "de local no
-  pierde hace 9 y sus burbujas de local se cortan empatando"}`.
-  LAS OTRAS BURBUJAS (`otrasFamilias` en la misma respuesta de `/burbujas`): doble oportunidad, márgenes (gana/pierde por 2+, gana
-  por 3+), anota, recibe, ambos marcan y más de 2,5, ya contadas en
-  `lineas[]` (las destacadas: 3+ partidos o en su récord). Son NARRATIVA:
-  el largo y el récord no predicen el siguiente partido mejor que la
-  frecuencia del equipo, y en su récord se SOSTIENEN algo más —no revientan—
-  (REVENTON §15). Pero una GRANDE en su récord (`cuidado`, 5+ partidos; la
-  alerta FAMILIA-RECORD de la tira) es terreno sin precedente: CUIDADO con
-  cargar a que siga, como con K-EXTREMO. Nombrala en el ensayo y en el
-  falsador; no es probabilidad de corte (§15.2). Lo que SÍ pesa es `perfilDc` (no pierde / no gana en la condición
-  de hoy): agrega al 1X2 del motor (§15.1) —un equipo que de visita empata
-  mucho o se planta a no perder no está del todo en su nivel—; tenelo a la
-  vista al fijar las probabilidades y nombralo en el párrafo de las burbujas
-  del ensayo y en el `porque` de la espina si mueve tu lectura. Los DOS
-  perfiles alineados (el local no pierde y el visitante no gana, cada uno en
-  dos de cada tres o más) son un hecho del partido que permite separarte del
-  mercado, nombrándolo; un perfil extremo de UN solo lado no lo es (sad v4.2,
-  6-B). Los números no
-  se copian: el backend los recalcula en `reventonCalculado.*.otrasFamilias`.
-  LA ESPINA CONTRA EL RIESGO SE DICE. Podés leer contra el riesgo calculado, pero
-  entonces el `porque` dice «contra el riesgo alto porque…» y el ensayo lo
-  cuenta con esas palabras; si no, la tira grita ESPINA-VS-RIESGO y el
-  recibo lo cobra en `faltan`. El riesgo es de la BURBUJA, no del equipo:
-  con racha negativa, reventar es que el equipo deje de perder (la K vuelve
-  a cero o pasa a positiva), y ALTO es justamente eso.
-  LA ESPINA EMPIEZA EN LA TARJETA (REVENTON §14.2). Cada familia
-  de `/burbujas` trae `espinaTarjeta`: la espina que da la tarjeta sola (el
-  movimiento más probable de la guía de arriba, dicho como positiva · cero ·
-  negativa), `fuerte` si llega al 50 %. Antes de la primera espina de la
-  corrida leé `GET /analisis/cowork/espina/calibracion`: cuánto acierta la
-  tarjeta por fuerza y nivel en nuestros veredictos ciegos, y quién gana cuando
-  el analista la contradice. Después, por equipo:
-    · tarjeta FUERTE: tu espina la sigue, salvo que un skill (EFE, TDE, DTP,
-      matriz) traiga un hecho de ESTE partido que la contradiga —el DT nuevo,
-      un once roto, un rival que el TDE ve cerrando el partido—; entonces el
-      `porque` dice «contra la tarjeta porque <el hecho>». Sin esas palabras
-      el recibo lo cobra en `faltan`.
-    · tarjeta DÉBIL (riesgo alto: la burbuja revienta, no se sabe cómo):
-      deciden los skills; decí cuál.
-  El ensayo junta las dos en UN análisis: qué dice la historia de las
-  burbujas, qué le agregan los skills de este partido y por qué la espina
-  final es la que es. El veredicto guarda las dos (`objetivo.espina.*.tarjeta`
-  y `vsTarjeta`) y Aprendizaje mide si leer los skills encima de la tarjeta
-  suma o resta.
-  Escribí UNA línea por equipo en `lecturaSad.reventon`, por ejemplo:
-  «A: muy alto (8), rival mucho más fuerte que su zona de reventón → no
-  seguir la racha de A; B: bajo, la racha suele seguir». NO copies los números al
-  parte: el backend los recalcula al leer y los muestra al lado de tu línea.
-- La LECTURA SAD, que es lo que se lee primero cuando ya se vieron los números:
-  módulo operativo, 1X2, contexto emocional, dato estructural y la paradoja del
-  partido (vacía si no hay).
-- La CAJA DE SENSIBILIDAD por equipo: por cada hueco declarado, qué cambiaría si
-  el dato fuera otro. Es lo que convierte un "sin dato" en una incertidumbre
-  acotada en vez de una excusa.
-- El TDE estructurado en `tde.bloques[]`, **uno por equipo** — el índice es
-  de un equipo, no del partido, y el del otro en `notas` es prosa que nadie
-  puede comprobar—, además del documento en prosa. ANTES de puntuarlo:
-    GET {base}/analisis/cowork/tde/{fixtureId}
-  trae calculados P1a (input inviolable: sale de μ_partido, prohibido
-  derivarlo del gap), F2 (descanso y calendario: «dato del motor o no es
-  dato») y F1 (rotación desde las alineaciones ingestadas). Tomalos tal cual;
-  F2 solo sube a mano por viaje largo, altitud, calor o un próximo de
-  altísima exigencia que la app no reconoció, y P1a solo baja a 0
-  por «necesita ganar». Lo tuyo son los 16 de `noCalculables` — Y SU
-  DEFINICIÓN ES LA QUE VIAJA AHÍ, en `porque`, no la que recuerdes: C1 es
-  «bloque bajo ensayado y probado bajo presión», C2 «coordinación
-  línea-volantes», C3 «ventajas de un gol sostenidas», P1b «coste percibido
-  de perder», P1c «riesgo de descenso y de cese». Leé `noCalculables[*].porque` ANTES de puntuar, y si
-  un indicador te resulta imposible con lo que tenés (F4 pide PPDA), lo
-  excluís con motivo en vez de rellenarlo con otra cosa.
-  Sin dato para S (S3 pide PPDA, que no tenemos), el IE sale PARCIAL sobre F, C
-  y P y viaja marcado `sinS`; si podés, puntuá S1 o S2 con dato.
-  Cada bloque lleva `indicadores` en 0 / 0.5 / 1 con TODOS los que puntuaste
-  (F1-F4, C1-C3, P1a-P4, S1-S3 y SOB1-SOB3): el IE y el ISE los calcula el
-  backend con sus compuertas, y un `ie` suelto se guarda solo como lo que
-  llegó. La escala es 0-10 (bandas 3 / 5 / 7), NUNCA 0-100. No mandes
-  P(echada) ni riesgo compuesto: están suspendidas. Tampoco hay color:
-  `ieNivel`/`iseNivel` van vacíos y la banda ordinal la calcula la app
-  (TDE-P5-salida-inline, TDE-D20-sin-probabilidad). El NÚMERO va en `ie`/`ise`;
-  un número en `ieNivel` vuelve en `rechazos` (y se rescata en `ie`). `disciplina43` solo
-  va en true si mandás las dos vías (o los indicadores): sin eso se rechaza.
-- **El marcador y el falsador parten de los GOLES ACOTADOS** (REVENTON §17): `golesAcotados` de `GET /equipos/{id}/burbujas?proximo={id}`
-  (cuánto mete y cuánto recibe cada equipo, en un intervalo de dos goles con su
-  probabilidad, y el marcador acotado de cuatro marcadores). Medido sobre el
-  padrón, el intervalo acierta lo que promete (64 %) y el marcador acotado 41 %.
-  El marcador declarado va DENTRO del acotado salvo un hecho de este partido
-  que lo saque, dicho en la lectura, y entonces el falsador nombra la vía de
-  gol que lo saca de ahí (sad-analysis v4.3, pasos 3.5 y 6-C; dentro del
-  acotado el veredicto mide el intervalo solo). Con `golesAcotados.porVentana`
-  (la ventana del nivel con 3+ amistosos, corta o vieja, la misma marca de
-  `fiabilidadMu`) ese hecho existe: salir del
-  acotado nombrando la ventana (`notaVentana`) es legítimo. No mueve el 1X2. No copies los números al parte (se calculan
-  al leer en `lecturaSad.golesAcotados`) y NO es señal de apuesta: contra el
-  mercado de goles no hay ventaja.
-- **¿Entrarías?** (sad-analysis v4.8, 6-F): después del 1X2 y del
-  falsador, `pronostico.entrar` = `{"decision": "entraria" | "dudo" |
-  "noEntraria", "motivos": [...], "porque": "…"}`. Es TU juicio de si el
-  partido se puede leer, aparte del número (no lo mueve): con «dudo» o
-  «noEntraria», al menos un motivo de la lista cerrada (`ONCE-INCIERTO`,
-  `NADA-EN-JUEGO`, `LECTURA-CONTRA-EL-NUMERO`, `FALTAN-DATOS`,
-  `CONTEXTO-RARO`, `OTRO`) y el hecho de este partido en el porqué. No repitas
-  como motivo lo que la app ya calcula (riesgo, DESCONFIAR, F3, extremo). Sin
-  el bloque, el recibo lo pide en `faltan`; la lista de Partidos lo pinta.
-- **Los sancionados de la base van en `fuera`**. `GET /analisis/cowork/f1/{id}`
-  trae por lado `sancionados` (roja directa o doble amarilla en el último
-  partido de ESTA competición, o la amarilla que completa el ciclo de la
-  competición, calculados de las tarjetas de la ficha): cada uno va en `fuera`
-  con estado baja, motivo «sanción», zona y rol. Si la prensa dice que juega (una
-  apelación, una sanción que no aplica), la nota del equipo lo dice con la
-  fuente, en una nota de bloque de la A a la E (`equipos.X.notas` con la
-  letra del bloque): NO existe `notas.F` —el bloque F lo calcula el backend y esa clave
-  se rechaza—; lo
-  que no es de un bloque va en `notas` del parte. Si no, el recibo devuelve `SANCION-SIN-DECLARAR`. Una roja directa
-  puede valer más de una fecha: la base solo sabe de la siguiente.
-- **De qué está hecho el nivel del motor**.
-  `GET /predicciones/{id}` trae por lado `ventanaNivel` (amistosos,
-  internacionales y el resto de los últimos 20) y, con 3+ amistosos en un lado,
-  `fiabilidadMu` baja a «media» con `porVentana: true` y la nota: en esos
-  partidos el motor queda el doble de lejos del mercado. Con eso el
-  `unXDos` no es razón para separarse del mercado: se publica como sale y la
-  lectura del 1X2 dice que el nivel de ese lado está hecho con amistosos.
-- Los eventos INSTITUCIONALES del timeline en `timelineEventos` (nunca partidos).
-  **Quién pasó una llave NO se deduce del marcador**: sale de
-  `eliminatoria` en `GET /fixtures/{id}/ficha` (`avanzaLado`, `penales`,
-  `global`) o del título del evento del timeline («· PASA por penales (5-3)»);
-  el marcador es a 90'. Sin ese dato, «sin confirmar». Una frase del parte que
-  contradice a la base vuelve como `ELIMINATORIA-AL-REVES` en `faltan` y en las
-  alertas: se corrige antes del partido.
-- El pronóstico clave por equipo foco en `cadena`: una frase, la que después se
-  va a poder declarar acertada o fallada.
-- El pronóstico con sus TRES fuentes declaradas en simultáneo (Disciplina 33):
-  motor de Regresión al Nivel (sad-analysis), matriz manual y mercado. Si el
-  motor no pudo correr, se dice — no se reemplaza con estimación (Disciplina 21).
-  Con la μ en fiabilidad baja (ESCALA-LIGAS), el recibo trae
-  `pronosticoVsMotor.aviso` si tu favorito queda más de 8 puntos SOBRE el
-  motor: acercalo o decí en `notas` qué dato que el motor no ve lo sostiene.
-  La fuente «motor» en 1X2 es `unXDos` de `GET predicciones/{id}` (local ·
-  empate · visita, calibrado sobre 51 mil partidos): copiala tal cual en
-  `pronostico.motor`. **μ son PUNTOS esperados, no goles: NO armes un Poisson
-  con μ como λ** (el modelo de goles del
-  skill viejo no existe en esta app). Si `unXDos` viene null, el motor no
-  corrió y se dice.
-  **El pronóstico va en DOS LECTURAS**: `pronostico.lecturas {ganaLocal, ganaVisita}`,
-  el % de que gane ESE equipo, cada uno leído por su lado; el backend calcula
-  `probabilidades` (empate = 100 − las dos; si suman más de 100 se cruzan y el
-  empate lo pone el motor). No escribas `probabilidades`: si mandás las dos
-  cosas, mandan las lecturas. Con las lecturas, la regla del empate de abajo no
-  aplica (el empate no se escribe: sale de las dos) y la del favorito se lee
-  sobre `ganaLocal` / `ganaVisita`.
-  Al armar `probabilidades` (sad-analysis v4.1, paso 6-B): el EMPATE arranca en
-  el del mercado sin margen y se aparta más de 2 puntos solo con un hecho de
-  ESTE partido nombrado en la lectura; un favorito al que el mercado da 50 %+
-  no queda por debajo del mercado sin un dato que el mercado no tenga, escrito
-  con su cifra («−N puntos al favorito por <el dato>»).
-- Los documentos en prosa (ver punto 5).
-  Un INDICADOR sin dato dentro de un bloque que sí puntuaste (B5 sin evidencia
-  de banco, por ejemplo) no se escala a mano: va como
-  `"B": {"score": 4, "sinDato": ["B5"]}` y el backend saca ese indicador del
-  denominador (el máximo de B pasa de 6 a 5). Es el «se excluye del
-  denominador» de la rúbrica.
+  calendario del equipo, y un fixture viejo sin marcar lo desvía. Mirá
+  `familias.total` (la que manda): `riesgo`, `rival.tramo`, `extremo`,
+  `espinaTarjeta`, `otrasFamilias`, `separacionLiga`. Qué suma y qué resta el
+  riesgo lo dicen `riesgo.motivos` (el cálculo y su backtest: `docs/REVENTON.md`
+  §13.2; no se recalcula, SAD-P-no-copiar). Si el rival trae
+  `nivelConAmistosos`, el −1/−3 del favorito por nivel sale de una ventana con
+  amistosos: pesalo con reserva y decilo; el riesgo no cambia. Lo que el
+  backtest NO sostuvo (la K alta o récord, la burbuja inflada por amistosos, el
+  parón largo, el rival también en burbuja, la forma previa del arquero) puede
+  ir como contexto, nunca como «más riesgo». `sin base` no se usa; confianza
+  baja se anota y no sostiene nada sola.
+  - La línea del reventón: SAD-1.7-linea y las SAD-1.7a … SAD-1.7k que
+    vinieron (riesgo alto, extremo, riesgo bajo, separación, otras familias),
+    con SAD-T-ley9-reventon (lo que revienta es el rival frente al nivel con
+    el que el equipo suele caer: leé su `tramo`). De `otrasFamilias` pesa el
+    `perfilDc` de hoy: SAD-1.7j-otras-familias, SAD-6B-dc-alineados,
+    SAD-6B-dc-un-lado, SAD-6A-perfil-dc-motor; el resto es narrativa. Una
+    GRANDE en su récord (FAMILIA-RECORD, 5+ partidos) es terreno sin precedente:
+    cuidado con cargar a que siga, como con K-EXTREMO, y se nombra en el ensayo
+    y en el falsador (`docs/REVENTON.md` §15.2; SAD-1.7d-familia-record,
+    SAD-3.5-record-marcador).
+  - La espina (`lecturaSad.espina`, obligatoria): antes de la primera de la
+    corrida, `GET /analisis/cowork/espina/calibracion`; después SAD-1.6-campo y
+    sus pasos SAD-1.6-p1 … p4 con las SAD-1.6a … 1.6i que vinieron. «neutra» se
+    rechaza. La guía calibrada viaja en `riesgo.movimiento`
+    (SAD-1.6-guia-calibrada en `calculos.md`). El backend avisa
+    ESPINA-SIGUE-EN-EXTREMO y ESPINA-VS-RIESGO.
+  - La ventaja sobre el mercado no se escribe (CW-4-vsmercado).
+  - Corregir SOLO el DT de un parte ya depositado: `POST /analisis/cowork/{id}/dt`
+    con `{"a": {"nombre": "…", "desde": "AAAA-MM-DD"}}` (o `b`, o los dos;
+    `desde` solo si lo verificaste). NO re-deposites el parte entero para eso:
+    el POST del parte reemplaza TODO. La respuesta trae `antes`/`ahora`,
+    `rechazos` y `dtEquivocado` (vacío = ya casa con el que se sentó).
 
-NO escribas, porque lo calcula la app y se ignora si llega:
-  total · máximo alcanzable · porcentaje · clasificación FORMADO/EN FORMACIÓN/
-  SIN FORMACIÓN · Impacto Ponderado · reducción por zona · multiplicador ×1.5
-  del arquero · las ramas A y B · la alerta F3 DEL EFE · la F4 DEL EFE ·
-  COLAPSO EN CASCADA (sale de `d3`: mandá `"d3": "✅" | "🔶" | "❌" | "sin dato"`
-  por equipo y la app la pone cuando un lado tiene ❌ y el otro ✅/🔶) (los
-  indicadores F3 y F4 del TDE SÍ van, en tde.bloques[].indicadores) · el nombre de los equipos ·
-  la fecha · el calendario de próximos rivales · los resultados del timeline.
+LA LECTURA SAD (`LecturaSadParte`): SAD-6D-modulo, SAD-6D-1x2, SAD-6D-contexto,
+SAD-6D-dato-estructural, SAD-6D-paradoja (vacía si no hay).
 
-Esto no es un recorte de alcance: es que esas cifras ya existen calculadas y
-copiarlas solo agrega minutos de escritura y una forma más de equivocarse.
+EL TDE (teorema-del-echado), uno por equipo en `tde.bloques[]` (BloqueTde),
+además del documento en prosa. ANTES de puntuarlo, `GET {base}/analisis/cowork/tde/{fixtureId}`:
+P1a, F2 y F1 vienen calculados y se toman tal cual (TDE-IE-P-p1a-input en
+`calculos.md`: P1a sale de μ_partido, nunca del gap; TDE-P1a-necesita-ganar,
+TDE-D21-f2-motor); lo tuyo son los `noCalculables` con la definición que viaja
+en su `porque` (CW-4-tde-nocalculables). Sin S el IE sale parcial y viaja
+`sinS` (`calculos.md`). `indicadores` en 0 / 0.5 / 1 con todos los que
+puntuaste; IE e ISE los calcula el backend, escala 0-10, sin probabilidad ni
+color: el número en `ie`/`ise` y `ieNivel`/`iseNivel` vacíos
+(TDE-P5-salida-inline, TDE-D20-sin-probabilidad). `disciplina43` en true solo
+con las dos vías (TDE-D43-dual-anula). La reasignación, en el punto 6.
 
-## 5. LOS DOCUMENTOS (markdown, dentro del parte)
+EL PRONÓSTICO (sad-analysis, paso 10 del SKILL.md):
+- Goles acotados: SAD-3.5-dentro-acotado, SAD-6C-fuera-acotado,
+  SAD-3.5-no-mueve-1x2 (definición: SAD-3.5-acotado-def en `calculos.md`). Con
+  `golesAcotados.porVentana`, salir del acotado nombrando la ventana
+  (`notaVentana`) es legítimo.
+- Tres fuentes a la vista: SAD-6A-tres-fuentes; el motor es `unXDos` de
+  `GET predicciones/{id}` tal cual (SAD-5-unxdos, SAD-PRO-poisson-mu); con 3+
+  amistosos en la ventana del nivel, SAD-5-amistosos.
+- `pronostico.lecturas {ganaLocal, ganaVisita}`, no `probabilidades`
+  (SAD-6B-probabilidades); el número del favorito: SAD-6B-favorito-mercado y
+  SAD-6B-favorito-no-recorta; lo que no es dato: SAD-6B-nodato-*. Con μ de
+  fiabilidad baja el recibo puede traer `pronosticoVsMotor.aviso`: es
+  informativo y un motor más bajo no es dato para bajar al favorito
+  (SAD-6B-nodato-motor-bajo).
+- Falsador: SAD-6C-*. Descarte: SAD-6B-descarte. ¿Entrarías?: SAD-6F-entrar y
+  SAD-6F-motivos (sin el bloque, el recibo lo pide en `faltan`).
+- `cadena.{a,b}.pronostico`: una frase refutable por equipo (SAD-1.6h-cadena).
+- Copa nacional: SAD-6E-*.
 
-Van en `documentos`, cada uno con su `id`. Markdown normal: títulos, listas,
-negritas, citas y tablas se pintan bien en la app.
+TAMBIÉN:
+- Los eventos INSTITUCIONALES en `timelineEventos` (EventoTimelineParte; solo
+  `institucional`, `tecnico`, `sancion` e `hito`). Quién pasó una llave NO se
+  deduce del marcador (que es a 90'): sale de `eliminatoria` en
+  `GET /fixtures/{id}/ficha` (`avanzaLado`, `penales`, `global`) o del título
+  del evento del timeline; sin ese dato, «sin confirmar». Una frase que
+  contradice a la base vuelve como `ELIMINATORIA-AL-REVES` y se corrige antes
+  del partido.
+- Los documentos en prosa (punto 5).
 
-  dtp       diagnóstico táctico (skill diagnostico-tactico): cadena rodante —
-            cerrás el partido anterior de cada equipo y abrís el de esta fecha.
-            La lectura de alineación va con el XI DE REFERENCIA (última fecha
-            jugada, no el plantel), declarado como tal. EL DOCUMENTO EN PROSA
-            YA NO ALCANZA: el DTP va ESTRUCTURADO en `dtp.bloques[]` (abajo);
-            la prosa es opcional y va aparte.
+NO escribas lo que calcula la app (se ignora si llega): total, máximo,
+porcentaje, clasificación, Impacto Ponderado, reducción por zona, ×1.5 del
+arquero, ramas A y B, F3 y F4 DEL EFE (los F3 y F4 del TDE SÍ van), COLAPSO EN
+CASCADA (sale de `d3`: mandá `"d3": "✅" | "🔶" | "❌" | "sin dato"` por equipo),
+el nombre de los equipos, la fecha, el calendario y los resultados del
+timeline (`calculos.md` de cada skill). Esas cifras ya existen calculadas:
+copiarlas solo agrega una forma más de equivocarse.
 
-  ANTECEDENTES (fase A del aprendizaje) — ANTES de investigar nada, GET
-    /analisis/cowork/antecedentes/{id}. Por equipo trae tus últimos partes de
-    partidos ANTERIORES (nunca este): la clasificación del EFE, tu pronóstico
-    de la cadena, el 1X2, la ventana del TDE, la clase del bloque, el marcador,
-    el veredicto y la lección; el acierto a ciegas del equipo y las lecciones
-    abiertas que le tocan. Reglas:
-    · Lo que ya dijiste y sigue siendo cierto (DT, sistema, perfil, bloque),
-      NO lo vuelvas a investigar: citalo con su fixtureId y verificá solo lo
-      que pudo cambiar desde esa fecha (bajas, DT, rotación).
-    · Lo que fallaste, corregilo y decí por qué en `notas`.
-    · Una lección abierta que toca a este equipo se tiene en cuenta: si la
-      aplicás, nombrala; si no, decí por qué no.
-    · Un antecedente con `cuarentena` tenía el insumo roto (DT equivocado,
-      rodaje): NO se cita como precedente.
-    · Leer antecedentes no contamina la población: son desenlaces de OTROS
-      partidos. El caso de hoy sigue siendo `ciega`.
+## 5. LOS DOCUMENTOS Y LOS BLOQUES ESTRUCTURADOS
 
-  DTP ESTRUCTURADO — `dtp.bloques[]`, UNO POR EQUIPO FOCO (como el TDE):
-    Antes de escribir, GET /analisis/cowork/dtp/{id}: trae por lado el
-    partido anterior (goles con minuto, autor y asistente; posesión con el
-    rival y el marcador que la produjeron; minutos ganando/empatando/
-    perdiendo), el XI de referencia con carriles, los cambios de XI, las
-    parejas de la misma línea que nunca arrancaron juntas, los días de
-    descanso, si es primera fecha, el candidato a MECANISMO-ABIERTO y
-    `aperturaPrevia`: LO QUE SE DECLARÓ ANTES del partido anterior. El
-    CIERRE se valida contra eso, no contra tu memoria; sin apertura previa,
-    el cierre no emite veredicto (anti-hindsight). Si la apertura es de un
-    partido anterior al último (el último no tuvo parte), `cierreContra`
-    trae el marcador y los goles de ESE partido: el cierre se valida contra
-    él, no contra `partidoAnterior`. No copies esos números al parte:
-    úsalos.
-    {"equipo": "a",
-     "apertura": {
-       "m1": {"sistema", "xiReferencia", "senalXi", "rolesReasignados": [],
-              "vulnerabilidad", "formaSinBalon", "minutosCompartidos"},
-       "m2": {"choqueSistemas", "duelosCarril": [{"carril", "duelo", "mismatch", "vuelta", "condicional": false}],
-              "checklistBloqueRival": {"p1".."p5": "improvisado"|"estructural"|"sin dato",
-                                       "p6": "si"|"no"|"sin dato", "casoP6": "partido concreto",
-                                       "notas"},
-              "viasGol": {"foco": [], "rival": []},
-              "restDefense": {"foco", "rival",
-                              "nivelFoco": "fijo"|"depende"|"sin", "nivelRival": "fijo"|"depende"|"sin",
-                              "nivelFocoPersiguiendo", "nivelRivalPersiguiendo"},
-              "posesion": {"igualadoOArriba": {"valor", "contraQuien", "marcador", "sede"},
-                           "persiguiendo": {"valor", "contraQuien", "marcador", "sede"}},
-              "piezas": [{"nombre", "lado": "foco"|"rival", "rol"}],
-              "veredicto": "FAVORABLE"|"NEUTRO"|"DESFAVORABLE", "razon",
-              "veredictoRamas": {"igualadoOArriba": {"veredicto", "razon"},
-                                 "persiguiendo": {"veredicto", "razon"}}},
-       "m3Fases": [{"tramo": "0-25"|"25-65"|"65-80+", "plan", "palancas": []}],
-       "m6": {"competitivo": true, "rotacion", "fatiga", "ausencias", "otros"}},
-     "cierre": {"sinAnterior": false,
-       "m4Goles": [{"gol", "minuto", "via": "pelota_parada"|"transicion"|"juego_abierto",
-                    "disparador", "secuencia", "definicion", "responsablesMerito": [],
-                    "responsablesError": [{"jugador", "nivel": "principal"|"secundario"|"estructural", "detalle"}],
-                    "absolucion"}],
-       "m5": {"planFuncionoHastaMin", "peligroReal", "cronologiaGiro",
-              "contraste": {"aciertos": [], "fallos": []}, "preguntaChecklistFallida"},
-       "mecanismoAbierto": {"activo", "mecanismo", "lineaRepite", "correccionEnVivo", "sinMecanica": false,
-                            "regimen": "cualquiera"|"persiguiendo"},
-       "casoBloque": {"sostuvo": true|false, "caso": "1-0 sostenido 50' ante un obligado", "conUnoMenos": false,
-                      "conUnoMas": false, "tipo": "ventaja"|"empate_que_sirve"|"cero_cero",
-                      "sostuvoArquero": false, "linea": "la pareja o línea que lo sostuvo",
-                      "sede": "local"|"visita"|"neutral", "competicion": "liga o copa del caso"}}}
-    · DTP v1.5 (skill `diagnostico-tactico`): posesión y seguro de
-      atrás en DOS ramas (igualado o arriba · persiguiendo); `piezas` = de quién
-      depende la capa de nombres del M2 (duelos con nombre, contenedor del
-      seguro, ejecutor de penales), con su lado: si una arranca en el banco, la
-      app pide rehacer; `xiReferencia` vacío o en prosa SE RECHAZA (sin previa,
-      el último once oficial, dicho en `senalXi`); los dos carriles de banda de
-      cada lado con su `vuelta` (si no, el recibo lo avisa); quinta vía de gol:
-      el error en la salida bajo presión. Detalle en el skill.
-    · DTP v1.6: `veredictoRamas` = un veredicto para igualado o
-      arriba y otro para persiguiendo, cada uno con la vía del foco en esa
-      rama (el veredicto del partido juzga el de la rama jugada; que el rival
-      ceda la pelota puede ser su plan, no una señal a favor); el área desde
-      el lado débil (quién llega al segundo palo y quién lo defiende) y desde
-      la segunda línea, el centro por zona y altura; el sistema y los carriles
-      del M1 salen del ÚLTIMO ONCE OFICIAL con su grid (`partidoAnterior.xi` de
-      los insumos), y si te apartás escribí por qué en `senalXi` (si no, el
-      recibo avisa M1-VS-ULTIMO-ONCE); el EJECUTOR DE PENALES sale de
-      `penales` de los insumos, en los dos lados («por jerarquía» no es
-      fuente; si falta, DTP-PENAL-SIN-EJECUTOR); `casoBloque` con `sede` y
-      `competicion`, y un caso de la otra sede no responde la 6
-      (P6-OTRA-SEDE). Detalle en el skill.
-    · El CHECKLIST es el del skill (DTP-CHK-tabla): respondé las SEIS
-      preguntas del bloque RIVAL (meses con el modelo · minutos de la línea ·
-      centrales de oficio · banco de recambio · repliegue como plan · ¿sostuvo
-      alguna vez una ventaja o un empate contra un rival obligado a atacar, en
-      sede y competición comparables?). NO
-      escribas la clase ni los minutos de vida útil: el backend los calcula
-      (improvisado 55-65' · estructural 80-90' · `estructural no probado` si
-      la 6 es no o no nombrás el partido en `casoP6` · ambiguo si no hay 3 de
-      un lado). Vuelven en el recibo (`dtp.claseBloqueRival`) y en el GET.
-      VALORES: p1-p5 «improvisado» | «estructural» | «sin dato»; p6 «si» |
-      «no» | «sin dato». Se GUARDAN como «izq» (improvisado / no) y «der»
-      (estructural / sí): por eso el GET y `aperturaPrevia` los traen así, y
-      también se aceptan de vuelta. Cualquier otra cosa se guarda como «sin
-      dato» y vuelve en `rechazos`: no cuenta para la clase.
-    · HERENCIA AL TDE: la clase del bloque rival da el C1 del TDE de ESE
-      equipo —EL RIVAL DEL FOCO, NO EL FOCO: el checklist del bloque DTP con
-      `equipo: "a"` mira el bloque de B, así que fija el C1 del TDE de B, y el
-      del bloque `"b"` fija el C1 de A— (estructural probado 0 · no
-      probado 0.5 · improvisado 1; ambiguo no hereda) y el
-      nivel del rest defense da el SOB2 (pivote fijo 0 · depende del
-      marcador 0.5 · sin contención con los laterales arriba 1). NO los
-      re-estimes en `tde.bloques[].indicadores`: el backend los pisa con lo
-      del DTP y, si pusiste otro valor, avisa HERENCIA-DTP. Si el DTP está
-      mal, se corrige el DTP.
-    · SIN CARRILES: si el XI de referencia trae `sinCarriles`, la ficha de
-      esa liga no da el grid (un tercio de los onces). La posición dice la
-      línea, no el lado: los `duelosCarril` van con carril «sin dato» o con
-      la fuente externa que los sostenga, nunca deducidos de la posición.
-    · POSESIÓN CONDICIONAL: nunca un porcentaje suelto; contra quién y con qué
-      marcador. No fabriques mecánica de gol: si la fuente solo da autor y
-      asistente, disparador y secuencia van vacíos.
-    · La apertura entra a la cadena del equipo SOLO si depositás antes del
-      pitazo y no había una: el recibo lo dice en `dtp.aperturaNoGuardada`.
-    · DTP v1.4, lo que cambia al escribir:
-      - CADA DUELO DE CARRIL EN LAS DOS DIRECCIONES: `mismatch` es lo que gana
-        el que ataca por ahí, `vuelta` lo que expone si pierde la pelota (la
-        espalda del lateral que sube).
-      - SIN EL ONCE OFICIAL, DOS CAPAS: carril, zona y mecanismo valen con
-        nivel C; el duelo con nombre propio va con `condicional: true`. Si
-        suena DTP-REHACER, esa capa se lee como apertura caída en el cierre.
-        Ya jugado el partido, la alerta trae `momento`: `tardio`
-        (el once final llegó a < 15 min del pitazo: nadie podía rehacer, no es
-        un aviso ignorado) · `sinRehacer` (llegó a tiempo y no se rehízo: falla
-        de la corrida) · `conocido` (ya estaba al depositar: lección del DTP)
-        · `parteTardio` (el parte se depositó por primera vez después del
-        pitazo: falla de la corrida de partes).
-        El XI de referencia va como LISTA de nombres, nunca como frase.
-      - VÍAS DE GOL: `viasGol` recorre los ONCE renglones de la lista de
-        salida del skill (DTP-M2-viasGol-renglon1 a -renglon10-lista; el 11
-        sale de DTP-M1-via-expulsion): 1 lo aéreo, por centro y por pelota
-        parada · 2 la pelota parada por zona y origen, con materia del cruce ·
-        3 la transición de los dos, también la del favorito · 4 el error en la
-        salida bajo presión · 5 el balón largo a la espalda · 6 lado débil y
-        segunda línea · 7 la media distancia con todos sus rematadores · 8 la
-        pelota sucia del área · 9 el banco ofensivo, de los dos lados y en
-        todas las ramas · 10 el ejecutor de penales, de la base y en las dos
-        direcciones · 11 la vía de expulsión. Junto a ellos,
-        DTP-M2-viasGol-arquero.
-      - PREGUNTA 6: el caso es una ventaja o un empate sostenido contra un
-        obligado a atacar en sede y competición comparables (DTP-CHK-tabla,
-        DTP-CHK-p6-sede); un 0-0 cuenta solo si el empate le servía al que
-        defendía, si no es `cero_cero`, caso parcial (DTP-CHK-p6-tipo);
-        sostener con uno menos cuenta, con uno más no prueba
-        (DTP-CHK-p6-numerica). ANTES de responderla, leé
-        `casosBloque` del RIVAL en `GET /analisis/cowork/dtp/{id}`: son los
-        casos que dejaron los cierres sobre ese bloque. La pregunta 4 se
-        responde con los cambios reales del DT, no con el conteo de bajas.
-      - EN EL CIERRE: si el partido puso al bloque del foco a sostener contra
-        un obligado, escribí `casoBloque` (sostuvo o no, con qué marcador y
-        cuántos minutos). Con ≥ 2 goles iguales y sin fuente de la jugada,
-        `mecanismoAbierto` va con `sinMecanica: true` (vía a verificar, no
-        degrada K). El mecanismo se nombra por la ZONA o el ROL, no por el
-        jugador; el ≥ 80 % de intérpretes es solo para los de pareja.
-  matriz    Matriz de Escenarios Tácticos v2.0. En sesión interactiva el skill
-            pide confirmación; acá la autorización ya está dada por este prompt.
-            Va ESTRUCTURADA en la clave `matriz` del parte,
-            no como documento: cómo puede darse el partido. Por CADA equipo
-            los tres escenarios con las filas del skill y su probabilidad:
-              ganar    probabilidad · tactica · pelotaParada · reloj · base
-              empatar  probabilidad · tactica · campo · dato
-              perder   probabilidad · gatillo · errorSistemico · psicologico · goleada
-            más `confirma` y `contradice` (un caso real de cada lado). La
-            `probabilidad` de cada escenario (0-100) es la «Probabilidad
-            estimada» del skill y TIENE QUE CUADRAR con tu 1X2 de
-            `pronostico.probabilidades` (ganar de a = local, empatar = empate,
-            perder de a = visita; al revés para b): si se aparta más de 5
-            puntos, el recibo lo avisa en `matrizVsPronostico` y lo explicás en
-            `notas` o lo corregís. Una fila que no sabés va vacía, no inventada. La pelota parada y el gatillo del que pierde son las
-            filas que más se olvidan y las que más castigan. El «checklist de
-            9 puntos» y la «Ficha de Mecanismo» que cita el skill NO existen en
-            disco: no los cites como hechos.
-  tde       Teorema del Echado. El skill normalmente pregunta por sus
-            variables: P1a, F1 y F2 los tomás de GET /analisis/cowork/tde/{id}
-            (ver punto 4); el resto buscalo en la web, cargá con fuente lo
-            que encuentres, y lo que no aparezca va como `sin dato` + caja de
-            sensibilidad Y ADEMÁS entra en `pendientes`. Si el IE o el ISE
-            cruzan el borde entre tipologías, activás Disciplina 43 y declarás
-            las dos vías con sus ventanas separadas.
-  timeline  NO va como documento. Los eventos institucionales van en
-            `timelineEventos` (ver punto 7) y la app los funde con los partidos
-            que calcula de su base. Mandarlo como HTML lo deja fuera de esa
-            fusión y sin el tema de la app: no lo hagas.
-  ensayo    cómo puede darse el partido, en prosa de periodista, sin siglas,
-            con fundamento técnico. Cierra con probabilidad de marcador y de
-            ganador. Es lo primero que se lee: escribilo para eso. Lleva UN
-            PÁRRAFO DE LAS BURBUJAS: si las K de cada equipo le dan buena
-            espina o no —la espina que declaraste en `lecturaSad.espina`
-            (crece, se reinicia o negativa), con qué K la leíste (total,
-            de local, de visita, o el 1X2 con `guia: pronostico`) y por qué, contada en prosa—. Si el ensayo no
-            nombra la espina ni las burbujas, el recibo lo avisa en `faltan`
-            (`ensayo.espina`).
+Los documentos van en `documentos` (DocumentoParte), cada uno con su `id`, en
+markdown: ensayo (CW-5-ensayo; si no nombra la espina ni las burbujas,
+`faltan` trae `ensayo.espina`), dtp (opcional si el DTP ya va estructurado) y
+tde. El timeline NO va como documento: va en `timelineEventos`.
+
+ANTECEDENTES, ANTES de investigar nada: `GET /analisis/cowork/antecedentes/{id}`
+(CW-5-antecedentes).
+
+EL DTP ESTRUCTURADO (diagnostico-tactico), `dtp.bloques[]` uno por equipo foco
+(DtpParte): cadena rodante, cierra el partido anterior y abre el de hoy
+(DTP-P-cadena). Antes de escribir, `GET /analisis/cowork/dtp/{id}`: el partido
+anterior, el XI de referencia con carriles, `casosBloque`, `penales`,
+`aperturaPrevia` (y `cierreContra` si el último no tuvo parte). El CIERRE se
+valida contra eso, no contra tu memoria (DTP-CAD-validar, DTP-CAD-sin-anterior).
+No copies esos números al parte: usalos.
+- El checklist del bloque RIVAL: las seis preguntas de DTP-CHK-tabla con las
+  DTP-CHK-* que vinieron. La clase, la vida útil y el C1 que hereda el TDE del
+  RIVAL del foco los calcula el backend (DTP-CHK-recuento, DTP-INT-tde en
+  `calculos.md`): no los escribas ni los re-estimes en el TDE (si difieren,
+  HERENCIA-DTP: se corrige el DTP). Valores: p1-p5 «improvisado» |
+  «estructural» | «sin dato»; p6 «si» | «no» | «sin dato»; se guardan y vuelven
+  como «izq»/«der», que también se aceptan; otro valor se guarda «sin dato» y
+  vuelve en `rechazos`.
+- M1: DTP-M1-xi-referencia (`xiReferencia` UN XI de 11 nombres; proyecciones y
+  cambios en `senalXi`; vacío o en prosa se rechaza, mezclado da
+  DTP-SIN-REFERENCIA), DTP-M1-sistema-del-grid (si no, M1-VS-ULTIMO-ONCE).
+- M2: DTP-M2-carriles, DTP-M2-sin-carriles, DTP-M2-dos-capas, DTP-M2-piezas
+  (una pieza en el banco dispara DTP-REHACER), DTP-M2-rest-defense,
+  DTP-POS-nunca-suelto, DTP-POS-ramas, DTP-M2-veredicto-ramas,
+  DTP-M2-ceder-no-es-senal y las vías de gol (punto 7).
+- La apertura entra a la cadena SOLO si depositás antes del pitazo y no había
+  una: el recibo lo dice en `dtp.aperturaNoGuardada`.
+- EN EL CIERRE: DTP-P-no-fabricar, DTP-CHK-p6-caso-cierre, DTP-MEC-* que
+  vinieron (sin fuente de la jugada, `sinMecanica: true`).
+
+LA MATRIZ va estructurada en la clave `matriz` (MatrizParte), no como
+documento: EFEDASH-6-matriz y CW-5-matriz-cuadra (aviso `matrizVsPronostico`).
+En sesión interactiva el skill pide confirmación; acá la autorización ya está
+dada por este prompt.
+
+EL TDE EN PROSA: lo que no aparezca va como `sin dato`, a la caja
+(TDE-D32-caja-sensibilidad, la calcula el backend) y también a `pendientes`.
 
 No escribas un CSV de registro ni toques ningún archivo compartido: la
 consolidación la hace la app.
@@ -1535,68 +1057,33 @@ ligas que API-Football cubre, el once llega solo por la ingesta y lo cierra el
 barrido del punto 8; en las que no (Primera B de Colombia, Primera de Uruguay)
 el pantallazo es el procedimiento.
 
-- Regla dura del EFE (EFE-F-sin-xi): el bloque F no se puntúa sin XI
-  confirmado. No lo rellenes con el plantel. No lo estimes. En el TDE, en
-  cambio, el once probable es nivel de dato C: F1 no queda «sin dato», se
-  declara la confirmación pendiente y se recalcula al rehacer
-  (TDE-D55-once-probable-nivel-c, que derogó la disciplina 35).
-- Vos preparás la tabla F1 (14-16 jugadores con zona, rol y apps, desde
-  `GET /analisis/cowork/f1/{id}`) y las bajas públicas. Eso es todo lo que
-  tiene que existir esta noche.
-- **`reasignacion` en cada bloque del TDE (disciplina 44, obligatoria en PRE)**:
-  qué valor toma `SOB1` y si cambia el tipo modal si ESTE equipo marca
-  primero y si recibe primero. Es campo: el recibo avisa en `faltan`
-  si está a medias y el veredicto dice qué rama jugó el partido.
-  Cada rama lleva su `ventana`
-  RELATIVA al gol que la abre («desde el gol +15»); se agrega `siLeEmpatan`
-  (si al que marcó primero le empatan, en cualquier minuto: qué vía reabre y
-  desde qué minuto, TDE-D44a-empate-posterior) y
-  `siExpulsion` (roja ganando o empatando → ECHADA-NUM e ISE anulado;
-  perdiendo → ISE agravado). Cada rama
-  que pasa a sobreexposición (`siRecibePrimero`, `siLeEmpatan` empujando,
-  `siMarcaPrimero` siguiendo al ataque) lleva sus SOB: `sob1`, `sob2` —el
-  seguro de atrás CUANDO persigue, no el del arranque; sin evidencia 0.5— y,
-  si cambia, `sob3`. La app calcula el ISE de la rama (`iseRama`, la misma
-  fórmula) y el recibo pide en `faltan` el `sob2` que falte. Y «administra» NO es el defecto de
-  `siMarcaPrimero`: para el favorito por μ con margen ≥ 0.30, el obligado de
-  tabla o el que juega con uno más, la rama por defecto es «sigue atacando»;
-  si escribís que administra, decí por qué. En el veredicto, la rama del que
-  persigue se cierra por el régimen (`salida`: concedió · marcó él ·
-  sin más goles), no por el desenlace (disciplina 61).
-  Las CINCO ramas en su campo —la línea del
-  empate escrita dentro de la nota de otra rama no cuenta, y el recibo pide
-  `siLeEmpatan` y `siExpulsion`—; `siIguala` para el que iba abajo y empata;
-  `siExpulsion` con `propia` y `rival`, y la cuenta de jugadores manda antes
-  que el marcador (10 contra 10 caduca ECHADA-NUM). El IE no lleva color: el
-  nivel puede ir vacío (la banda ordinal la calcula la app).
-  **TDE v0.1.24:** las ramas del que persigue (`siRecibePrimero`,
-  `siLeEmpatan` empujando, `siIguala`) declaran `desenlace`: `se_rompe`
-  (concede otro antes de igualar) · `rescata` (iguala o vuelve adelante) ·
-  `abierto`. **Desde la v0.1.25 el defecto es `abierto` con
-  cualquier ISE de rama**, y `se_rompe` o `rescata` piden `porqueDesenlace`
-  con el hecho de ESTE partido (TDE-D65-hecho-del-partido); «el rival sigue
-  atacando» no es hecho para `rescata` (TDE-D65-rival-sigue-atacando); los partes de la v0.1.24 se cobran con su
-  regla. El
-  recibo lo pide en `faltan` y el veredicto lo mide por tramo. Y la ventaja se
-  lee por el MINUTO del gol, no por el IE (disciplina 66): con gol hasta el 30'
-  escribí primero `siLeEmpatan`; con ventaja desde el 31', la nota cita la
-  referencia `referencias.ventajaPorMinuto` de `GET /analisis/cowork/tde/{id}`
-  (la calcula la app: no la copies ni la rehagas).
-- **Cuando salga el once oficial, mirá `DTP-REHACER`**: si el sistema o el XI
-  de referencia de tu apertura no son los que salieron, el
-  mapa de duelos se escribió sobre otro equipo. Antes del pitazo: rehacé M1/M2
-  y re-depositá. Después: en la autopsia, es una apertura caída, no un fallo
-  del mecanismo.
-- **`xiReferencia` es UN solo XI de 11 nombres.** Las proyecciones de otras
-  fuentes, las alternativas y los cambios anunciados van en `senalXi` (lo que
-  sale va detrás de «por»: «entra X por Y» no anuncia a Y). Sin XI escrito, o
-  con varias proyecciones mezcladas, la app avisa `DTP-SIN-REFERENCIA`: el
-  once oficial no se pudo comparar. Y si el seguro de atrás (`restDefense.foco`)
-  nombra a un jugador que arranca en el banco, salta `DTP-REHACER`.
-- Las dos ramas del impacto (piso y techo) las calcula la app con los pesos
-  del protocolo. NO las escribas.
-- La marca "XI NO CONFIRMADO" la pinta la app sola mientras el parte esté en
-  `pendiente_xi`. No hace falta que la escribas en ningún lado.
+- El bloque F no se puntúa sin XI confirmado (EFE-F-sin-xi). En el TDE el once
+  probable es nivel de dato C (TDE-D55-once-probable-nivel-c).
+- Esta noche existen la tabla F1 y las bajas públicas: eso es todo.
+- LA REASIGNACIÓN en cada bloque del TDE (siempre; `reasignacion`,
+  RamaReasignacion): TDE-D44-reasignacion-declarada, TDE-D44-cinco-ramas,
+  TDE-D44a-empate-posterior, TDE-D44c-ventana-relativa, TDE-D44f-si-iguala,
+  TDE-D16-expulsion-desdoble, TDE-D16-cuenta-jugadores,
+  TDE-D16-plantilla-siexpulsion, TDE-D62-ise-de-rama, TDE-D63-seguro-por-rama,
+  TDE-D44b-administra-no-defecto, TDE-D44b-en-su-plan, TDE-D65-desenlace,
+  TDE-D65-hecho-del-partido, TDE-D65-rival-sigue-atacando,
+  TDE-D61-salidas-rama (en el veredicto la rama del que persigue se cierra por
+  su salida), TDE-D66-ventaja-temprana-tardia, TDE-D66-referencia-minuto
+  (`referencias.ventajaPorMinuto` de `GET /analisis/cowork/tde/{id}`: no la
+  copies ni la rehagas) y el relevo de la pieza (punto 7). La app calcula
+  `iseRama`; el recibo pide en `faltan` el `sob2`, el `desenlace` o el
+  `porqueDesenlace` que falten. Los partes de la v0.1.24 se cobran con su
+  regla.
+- Cuando salga el once oficial, mirá `DTP-REHACER` (DTP-M2-dos-capas,
+  DTP-M2-rehacer, DTP-M5-rehacer-tardio): antes del pitazo, rehacé M1/M2 y
+  re-depositá; después, en la autopsia es una apertura caída. Ya jugado, la
+  alerta trae `momento`: `tardio` (el once final llegó a < 15 min del pitazo:
+  nadie podía rehacer) · `sinRehacer` (llegó a tiempo y no se rehízo: falla de
+  la corrida) · `conocido` (ya estaba al depositar: lección del DTP) ·
+  `parteTardio` (el parte se depositó por primera vez después del pitazo: falla
+  de la corrida de partes).
+- Las dos ramas del impacto (piso y techo) y la marca «XI NO CONFIRMADO» las
+  pone la app. NO las escribas.
 
 Si contra todo pronóstico SÍ aparece el XI confirmado (rueda de prensa, cuenta
 oficial), no lo metas en el parte: depositá el parte normal y después mandá el
@@ -1607,48 +1094,42 @@ once por su endpoint (punto 8), citando dónde lo encontraste en `fuente`.
   POST {base}/analisis/cowork
   Content-Type: application/json
 
+El cuerpo es `ParteCoworkEntrada` de `docs/openapi.yaml` (y `GET
+{base}/analisis/cowork/contrato`). `a` es SIEMPRE el local y `b` el
+visitante: si lo invertís, el análisis queda cruzado y nadie se entera hasta
+que se juegue.
+
+LOS CAMPOS DE LA ETAPA 3 (siempre; DEUDA 51, `backend/analisis/sitio_reglas.py`).
+Las fichas que los piden todavía dicen «prosa» o «nuevo» en `se_escribe_en`:
+el campo ya existe y va acá.
+- `dtp.bloques[].apertura.m2.viasGol.{foco, rival}` POR RENGLÓN: cada vía como
+  `{"renglon": n, "texto": "…", "jugadores": ["…"]}` (ViaGolRenglon). Los ONCE
+  renglones de la lista de salida, en los dos lados: DTP-M2-viasGol-renglon1 a
+  DTP-M2-viasGol-renglon10-lista, el 11 de DTP-M1-via-expulsion, y junto a
+  ellos DTP-M2-viasGol-arquero; cada vía con zona o intérprete
+  (DTP-M2-viasGol-forma). El 1, 2, 3, 6, 9 y 10 son obligatorios en cada lado;
+  el que no aplica va «no aplica: <razón>». Si faltan, `VIAS-RENGLON-FALTA`;
+  la vía que solo dice la categoría, `VIA-SOLO-CATEGORIA`.
+- `dtp.bloques[].apertura.m2.veredictoRamas.arriba {veredicto, razon}`, además
+  de `igualadoOArriba` y `persiguiendo` (DTP-M2-veredicto-ramas, decisión 17).
+  Sin ella, `M2-RAMA-ARRIBA-FALTA`.
+- `dtp.bloques[].apertura.m3Fases[].quienQuedaAtras {igualadoOArriba, arriba,
+  persiguiendo}` (QuienQuedaAtras): quién queda atrás o de seguro después de los
+  cambios, por rama (DTP-M3-rearme).
+- `tde.bloques[].vias[].falsador`: uno por vía, también el de la sobreexposición
+  con IE bajo (TDE-PLA-A-falsador-por-via). Sin él, `TDE-VIA-SIN-FALSADOR`. El
+  `falsador` del bloque se guarda pero no cuenta por vía.
+- `tde.bloques[].reasignacion.<rama>.relevoPieza [{pieza, amarillas, relevo}]`
+  (RelevoPieza): la pieza del seguro, sus amarillas y quién la releva en el
+  mismo rol desde `bancoProbable`, o «sin relevo de rol» (TDE-D63-relevo-pieza).
+  Un relevo fuera del banco da `TDE-RELEVO-FUERA-DEL-BANCO`.
+La caja de sensibilidad del TDE la calcula el backend (`calculado.caja`,
+CajaTde): no se escribe.
+
+Un ejemplo de los bloques que más se escriben mal (el resto del cuerpo, por su
+esquema):
+
 {
-  "fixtureId": 1390233,
-  "equipos": {
-    "a": {
-      "bloques": {"A": 3, "B": 4.5, "C": 2, "D": 3, "E": 2},
-      "d3": "🔶",
-      "notas": {"A": "mismo DT hace 14 meses, contrato hasta fin de año",
-                "E": "1.62 ppp, 1 derrota en los últimos 6"},
-      "dt": {"nombre": "Nombre del DT", "desde": "2025-06-15"},
-      "perfil": {"sistema": "4-3-3", "estilo": "presión alta",
-                 "fortaleza": "juego asociado por dentro",
-                 "vulnerabilidad": "espalda de los laterales"},
-      "plantel": [
-        {"nombre": "Nombre Apellido", "posicion": "Portero",
-         "zona": "GK", "rol": "TF", "apps": "18/20", "jugadorId": 39614}
-      ],
-      "fuera": [{"nombre": "Nombre Apellido", "estado": "baja",
-                 "motivo": "lesión muscular — Depor, 10/09"}],
-      "factorX": [{"nombre": "Nombre Apellido",
-                   "contexto": "fichaje de julio sin minutos; 12 goles en su liga anterior"}],
-      "sensibilidad": [{"supuesto": "el central 2 no llega",
-                        "efecto": "DEF pasa a zona debilitada y el matchup deja de ser claro"}]
-    },
-    "b": { "…igual…, y si la rúbrica excluye un bloque:",
-           "excluidos": {"C": "R-KT.2: recién ascendido, sin constantes K"} }
-  },
-  "alertas": [{"codigo": "T.54", "equipo": "b", "tipo": "estructural",
-               "detalle": "DT interino desde hace 3 semanas"}],
-  "matchup": {"diagnostico": "FAVORABLE", "favorece": "a",
-              "razon": "bloque bajo del rival con vida útil ≤65' contra un ataque que llega por fuera",
-              "h2a": "verde", "h2b": "verde", "h2c": "ambar"},
-  "lecturaSad": {
-    "moduloOperativo": "Regresión al Nivel con gap favorable al local; módulo de goles habilitado",
-    "unXDos": {"texto": "Local con ventaja estructural; el empate es la cobertura",
-               "rangoAmpliado": false},
-    "contextoEmocional": "El visitante llega de dos derrotas y con el interino sin margen",
-    "datoEstructural": "Núcleo del local intacto hace tres temporadas; el visitante renovó seis titulares",
-    "paradoja": "El del mejor EFE es el que más depende de un solo hombre",
-    "reventon": "A: medio, sin señal; B: alto (3), rival en su zona de corte → no seguir la racha de B",
-    "espina": {"a": {"lectura": "positiva", "porque": "rachas regulares y hoy lejos de su tope"},
-               "b": {"lectura": "negativa", "porque": "en su tope de dos años, de visita, y sus burbujas se cortan de golpe"}}
-  },
   "tde": {
     "bloques": [
       {"equipo": "b",
@@ -1660,94 +1141,57 @@ once por su endpoint (punto 8), citando dónde lo encontraste en `fuente`.
        "tipologia": "repliegue por agotamiento", "ventana": "75-90'",
        "disciplina43": false,
        "vias": [{"nombre": "ECHADA", "indice": 5.8, "ventana": "75-90'",
-                 "detalle": "el bloque baja diez metros tras el primer gol en contra"}],
-       "falsador": "si sostiene la línea por encima de su área tras el 75', el índice está mal",
+                 "detalle": "el bloque baja diez metros tras el primer gol en contra",
+                 "falsador": "si sostiene la línea por encima de su área tras el 75', la echada está mal"},
+                {"nombre": "SOBREEXPOSICION", "indice": 3.3, "ventana": "desde el gol +15",
+                 "detalle": "si recibe primero adelanta los laterales",
+                 "falsador": "si persiguiendo conserva al 5 por detrás de la pelota, la sobreexposición está mal"}],
        "reasignacion": {
          "siMarcaPrimero": {"sob1": 0, "tipologia": "ECHADA-VOL",
                             "nota": "administra: la ventana cuenta desde el minuto del gol"},
          "siRecibePrimero": {"sob1": 1, "sob2": 0.5, "tipologia": "SOBREEXPOSICION", "desenlace": "se_rompe",
                              "porqueDesenlace": "el rival administra con bloque bajo y contra de 3 (DTP)",
-                             "nota": "persigue con los laterales arriba", "ventana": "desde el gol +15"},
+                             "nota": "persigue con los laterales arriba", "ventana": "desde el gol +15",
+                             "relevoPieza": [{"pieza": "Nombre del 5", "amarillas": 4, "relevo": "sin relevo de rol"}]},
          "siLeEmpatan": {"sob1": 0.5, "sob2": 0.5, "desenlace": "abierto",
                          "nota": "si le empatan reabre la SOB desde ese minuto"},
          "siIguala": {"sob1": 1, "sob2": 0.5, "desenlace": "rescata",
                       "porqueDesenlace": "banco ofensivo documentado (dos delanteros de cambio), si recibe antes del 75 con cambios por hacer",
                       "nota": "si iba abajo y empata, sigue empujando"},
          "siExpulsion": {"propia": {"nota": "roja ganando → ECHADA-NUM, ISE anulado; perdiendo → ISE agravado"},
-                         "rival": {"nota": "con uno más empuja: ventana desde la roja +15"}}}},
-      {"equipo": "a",
-       "indicadores": {"…los mismos 19 indicadores, puntuados para ESTE equipo…": 0},
-       "tipologia": "sobreexposición por urgencia", "ventana": "60-75'",
-       "vias": [{"nombre": "SOBREEXPOSICION", "indice": 4.7, "ventana": "60-75'",
-                 "detalle": "adelanta los dos laterales con el marcador abierto"}],
-       "falsador": "si conserva los laterales por detrás de la línea de balón",
-       "reasignacion": {"siMarcaPrimero": {"sob1": 0, "nota": "deja de perseguir"},
-                        "siRecibePrimero": {"sob1": 1, "nota": "sigue igual, más urgido"}}}
+                         "rival": {"nota": "con uno más empuja: ventana desde la roja +15"}}}}
     ]
   },
-  "timelineEventos": [
-    {"fecha": "2026-03-02", "equipo": "Nombre del club", "tipo": "tecnico",
-     "titulo": "Cambio de DT", "detalle": "sale tras 4 fechas sin ganar",
-     "destacado": true, "fuente": "Depor"}
-  ],
-  "timelineNarrativa": "Semestre de curva ascendente para el local; el visitante alterna.",
-  "cadena": {
-    "a": {"pronostico": "domina por fuera y define antes del 70'"},
-    "b": {"pronostico": "aguanta con bloque bajo y busca el contragolpe"}
-  },
-  "pronostico": {
-    "motor": "gap §5 a favor del local (+0.31)",
-    "matriz": "52 / 27 / 21",
-    "mercado": "1.85 / 3.40 / 4.20 (promedio de 6 casas)",
-    "lecturas": {"ganaLocal": 52, "ganaVisita": 21},
-    "marcador": "2-1",
-    "falsador": "si el visitante abre el marcador antes del 20', la lectura de bloque bajo queda fallada",
-    "descarte": "la visita no gana: sin su 9 y con dos centrales nuevos no tiene vía contra el bloque bajo",
-    "entrar": {"decision": "dudo", "motivos": ["ONCE-INCIERTO"],
-               "porque": "el 9 y el central titular están en duda y el DTP se leyó con los dos"}
-  },
-  "matriz": {
-    "a": {"ganar": {"probabilidad": 52, "tactica": "acumula por fuera y carga el segundo palo",
-                    "pelotaParada": "córner cerrado al primer palo",
-                    "reloj": "doble pivote desde el 70' si va arriba",
-                    "base": "Lago-Peñas 2014: el local gana por ataque posicional"},
-          "empatar": {"probabilidad": 27, "tactica": "bloque medio sin hundirse antes del 80'"},
-          "perder": {"probabilidad": 21, "gatillo": "gol del visitante antes del 20'",
-                     "errorSistemico": "lateral derecho a la espalda",
-                     "psicologico": "ansiedad de la tribuna sin gol en la primera hora",
-                     "goleada": "banda base 8-15 %"}},
-    "b": {"ganar": {"tactica": "bloque bajo y salida por el carril derecho rival"},
-          "perder": {"gatillo": "el bloque baja diez metros entre el 55' y el 70'"}},
-    "confirma": "el 2-0 de la fecha 5 con el mismo plan",
-    "contradice": "el 1-1 en casa contra un bloque bajo"
-  },
-  "documentos": [
-    {"id": "ensayo", "cuerpo": "## La lectura\n\nTexto…"},
-    {"id": "dtp", "cuerpo": "…"},
-    {"id": "tde", "cuerpo": "…"}
-  ],
-  "pendientes": ["XI de los dos equipos",
-                 "TDE: no se encontró el dato de minutos del central 2"],
-  "fuentes": ["futbolperuano.com", "RPP", "Depor"],
-  "descartados": ["1390240 ya se había jugado al llegar (2-0): no se analiza con resultado a la vista"],
-  "notas": ""
+  "dtp": {
+    "bloques": [
+      {"equipo": "a",
+       "apertura": {
+         "m2": {"viasGol": {"foco": [{"renglon": 1, "texto": "centro desde la derecha al segundo palo", "jugadores": ["Nombre del 9"]},
+                                     {"renglon": 9, "texto": "no aplica: banco sin delantero de cambio"}],
+                            "rival": [{"renglon": 10, "texto": "penal: Nombre, después Nombre"}]},
+                "veredictoRamas": {"igualadoOArriba": {"veredicto": "FAVORABLE", "razon": "…"},
+                                   "arriba": {"veredicto": "NEUTRO", "razon": "…"},
+                                   "persiguiendo": {"veredicto": "DESFAVORABLE", "razon": "…"}}},
+         "m3Fases": [{"tramo": "65-80+", "plan": "…", "palancas": [],
+                      "quienQuedaAtras": {"arriba": "el 5 y los dos centrales", "persiguiendo": "solo los dos centrales"}}]}}
+    ]
+  }
 }
 
-`a` es SIEMPRE el local y `b` el visitante. Si lo invertís, el análisis queda
-cruzado y nadie se entera hasta que se juegue.
+(El ejemplo muestra tres renglones por brevedad: en el parte van los once, en
+los dos lados.)
 
-LEÉ EL RECIBO que devuelve el POST:
+LEÉ EL RECIBO que devuelve el POST (ReciboParte). Cada aviso nombra sus fichas
+por id: si una te resulta dudosa, pedila con `?detalle=completo`.
 - `discrepancias` con contenido = mandaste un equipo que no es el del fixture.
   Verificá el `fixtureId` contra la agenda y volvé a depositar.
 - `jugadores` con menos de los que escribiste = a esos les faltaba zona o rol
   y no entraron. Completalos y re-depositá (es idempotente: el último manda).
 - `rechazos` con contenido = eso NO entró. Cada uno dice dónde estaba, por qué
   y qué se esperaba. Corrígelo y re-depositá completo. Los tres que más
-  salieron: `tde.bloques[i].ieNivel`
-  (mandaste el número en `ieNivel`: el número va en `ie` y el nivel,
-  vacío), `equipos.{a,b}.dt` (el DT llegó
-  sin `desde` ni `meses`: la antigüedad quedó en null) y
-  `equipos.{a,b}.dt.nombre` (una oración donde va un nombre).
+  salieron: `tde.bloques[i].ieNivel` (el número va en `ie` y el nivel,
+  vacío), `equipos.{a,b}.dt` (sin `desde` ni `meses`: la antigüedad quedó en
+  null) y `equipos.{a,b}.dt.nombre` (una oración donde va un nombre).
 - `perdido`/`aviso` con contenido = este depósito dejó el parte con MENOS de lo
   que tenía. El POST reemplaza entero: si fue sin querer, re-depositá completo.
 - `eventosTimeline` en 0 habiendo mandado eventos = eran de tipo partido y se
@@ -1822,19 +1266,15 @@ hechos. No los escribas vos.
 
 ## 9. REGLAS DURAS
 
-- No inventes alineaciones, lesiones, minutos ni estadísticas. Ante la duda,
-  el campo va vacío y el hueco se declara en `pendientes`.
-- Dos fuentes que se contradicen (típico: quién dirige al equipo según el acta
-  oficial vs la prensa) → documentás LAS DOS y declarás la contradicción en
-  `notas`. No la resuelvas en silencio.
-- Nada de revisiones con el resultado puesto.
-- El 1X2 ciego va ANTES de abrir las cuotas y antes del parte (3-bis). Un
-  parte sin ciego queda fuera de la medición de nuestra lectura.
-- `timelineEventos` solo acepta `institucional`, `tecnico`, `sancion` e `hito`.
-  Un evento de tipo `resultado`, `derrota` o `empate` se descarta al depositar:
-  esos los pone la app con el marcador de su propia ingesta.
-- Fuentes peruanas de referencia: futbolperuano.com, RPP, Ovación, Líbero,
-  Depor, El Comercio.
+- No inventes alineaciones, lesiones, minutos ni estadísticas: el campo va
+  vacío y el hueco a `pendientes` (EFE-P-sin-dato, DTP-P-no-fabricar).
+- Dos fuentes que se contradicen se documentan las dos y la contradicción va
+  en `notas` (EFE-P-contradicciones).
+- Nada de revisiones con el resultado puesto (EFE-P-pre-ciego,
+  TDE-D2-anti-hindsight, DTP-P-anti-hindsight).
+- El 1X2 ciego va ANTES de abrir las cuotas y antes del parte (3-bis).
+- `timelineEventos` solo acepta `institucional`, `tecnico`, `sancion` e `hito`:
+  un evento de tipo `resultado`, `derrota` o `empate` se descarta al depositar.
 
 ## 10. AL TERMINAR
 
@@ -1949,9 +1389,10 @@ solo cómo se elige la lista.
 
 ```text
 Vas a cubrir los partidos de HOY que se quedaron sin parte. Reglas del batch
-nocturno v2.6 (contrato, sesión limpia por partido, EFE con sus sub-scores,
-TDE con indicadores, reventón de la burbuja leído antes del 1X2, tres
-fuentes del pronóstico). Nada nuevo, salvo la lista.
+nocturno v2.6, enteras: cómo se leen las reglas (punto 0: el SKILL.md de cada
+skill, las fichas de `GET /analisis/cowork/{id}/fichas`, `calculos.md`), el
+contrato, sesión limpia por partido, el ciego antes de la cuota, y lo que
+pide el parte (puntos 4 a 7). Nada nuevo, salvo la lista.
 
 ALCANCE: <<todo el padrón / «España» / «Perú» / …>>. Un país o una liga va
 TAL CUAL en `liga=`; «todo» deja `liga=` vacío. Si no entendés el alcance,
@@ -1969,10 +1410,9 @@ lo que sobre queda para la próxima (la agenda lo retoma con `yaHechos`).
    GET << {base} >>/analisis/cowork/veredictos/pendientes
    Todo partido que figure TERMINADO con marcador entra, aunque haya
    arrancado hace menos de 12 h. Por cada `pendientes[]`: leé el parte
-   (GET /analisis/cowork/{fixtureId}) y escribí el veredicto con las
-   reglas del prompt «VALIDAR LO DE AYER» (seleccion ciega salvo que
-   hayas mirado el marcador antes, modoEvaluacion PRE, porLado a/b con
-   veredicto + queP + leccion + skill). Si `pendientes` viene vacío, leé
+   (GET /analisis/cowork/{fixtureId}) y escribí el veredicto con el prompt
+   «VALIDAR LO DE AYER» (skill veredicto-sad; cada lección con su `skill`,
+   `reglaId` y `clase`). Si `pendientes` viene vacío, leé
    `nota` y `noListados` y decime por qué cada uno no entró: «ya está en
    check» no es un motivo, el motivo es el que trae `porque`.
    Que el once haya llegado y el bloque F esté cerrado NO cierra el caso:
@@ -1992,49 +1432,17 @@ lo que sobre queda para la próxima (la agenda lo retoma con `yaHechos`).
    Si `analizar` viene vacío, decime `ventana`, `corte` y `descartados` y
    paramos.
 
-3. Por cada fixtureId de `porHacer`, en su propia sesión:
-   - GET /analisis/cowork/tde/{fixtureId} → P1a, F1 y F2 ya calculados.
-   - EFE: sub-scores A-E crudos (un bloque que la rúbrica excluye va en
-     `excluidos` con motivo; uno que no pudiste puntuar se deja fuera y va a
-     `pendientes`; nunca un 0 inventado).
-   - Tabla F1 (14-16 con zona/rol/apps) y bajas públicas también en `plantel`.
-   - Reventón de la burbuja ANTES del 1X2: GET /fixtures/{fixtureId} te da
-     `local.id` y `visitante.id`; GET /equipos/{id}/burbujas?proximo={fixtureId}
-     de los dos (siempre con `proximo=`, para que el rival sea ESTE partido).
-     Mirá `familias.total.riesgo` (nivel, puntos, confianza, motivos) y
-     `familias.total.rival.tramo`. MUY ALTO o ALTO con confianza media o
-     alta = no recomendar que esa racha siga (y decirlo en la lectura);
-     BAJO no autoriza nada; la K alta no es alarma, el rival sí; `sin base`
-     no se usa. Y la ALERTA DE EXTREMO no se salta: si
-     `familias.total.extremo.activo` es true, la burbuja está en su máximo
-     histórico y aunque el riesgo diga BAJO escribís EXTREMO con el N de
-     partidos en `lecturaSad.reventon` y NO recomendás carga fuerte a que
-     esa racha siga (bajá la confianza del pronóstico y decilo en el
-     falsador). Una línea por equipo en `lecturaSad.reventon`, sin copiar
-     números (el backend los recalcula al leer).
-     Mirá `separacionLiga` (29/10/2026): cuánto separa el riesgo en la liga
-     del equipo. Con `nivel: baja` (Argentina, Colombia, Brasil y otras
-     ligas de paridad) el riesgo pesa MENOS en la lectura y en el 1X2 —las
-     rachas se cortan casi al azar—, aunque los puntos no cambian; con
-     `alta`, la guía pesa como está escrita. Decilo en la línea del reventón
-     cuando la liga sea de paridad.
-     PARTIDO DE COPA NACIONAL (Copa del Rey, Taça, Coupe de France, DFB
-     Pokal; FA Cup y Coppa Italia desde cuartos, 29/10/2026): el 1X2 sale
-     del MERCADO y de los skills, NO de `unXDos` del motor —en las copas la
-     localía sale negativa porque el chico juega en casa, y el nivel de un
-     equipo de otra categoría no compara (mirá `escala` y la alerta
-     ESCALA-LIGAS)—. `separacionLiga` trae la de la copa (`competicion:
-     copa`): ahí la burbuja se lee igual o mejor que en una liga.
-     Leé también `otrasFamilias` de los dos: el `perfilDc` de la condición
-     de hoy pesa en el 1X2 (§15.1); el resto es narrativa, y un récord de
-     esas familias se sostiene, no revienta (§15), pero uno GRANDE (FAMILIA-RECORD) es cuidado con la carga (§15.2).
-   - Alertas, matchup con h2a/h2b/h2c, lectura SAD, sensibilidad.
-   - `tde.bloques[]` uno por equipo con `indicadores` 0/0.5/1, escala 0-10.
-   - `timelineEventos` solo institucionales; `cadena.a/b.pronostico`;
-     `pronostico` con motor + matriz + mercado, probabilidades y falsador.
-   - `dtp.bloques[]` uno por equipo foco (leé antes GET /analisis/cowork/dtp/{id}),
-     con las 6 respuestas del checklist del bloque rival.
-   - Documentos: ensayo, dtp (opcional si ya va estructurado), matriz, tde.
+3. Por cada fixtureId de `porHacer`, en su propia sesión, el parte entero del
+   batch (puntos 3-bis a 7): `GET /analisis/cowork/expediente/{fixtureId}` y
+   `GET /analisis/cowork/{fixtureId}/fichas`, el ciego, el EFE con sus
+   sub-scores, la tabla F1, el reventón y la espina leídos antes del 1X2 con
+   `proximo=` (SAD-1.7*, SAD-1.6*: también `separacionLiga`,
+   SAD-1.7i-separacion), el TDE con indicadores y reasignación, el DTP con el
+   checklist y las vías por renglón, el pronóstico con sus tres fuentes y los
+   campos de la etapa 3 (punto 7).
+   PARTIDO DE COPA NACIONAL (Copa del Rey, Taça, Coupe de France, DFB Pokal;
+   FA Cup y Coppa Italia desde cuartos, 29/10/2026): las fichas SAD-6E-* (el 1X2 sale del mercado y de los skills, no
+   de `unXDos`; `separacionLiga` trae la de la copa).
    Con poco margen hasta el pitazo, lo que NO se recorta: bloques A-E ·
    tabla F1 · bajas · alertas · pronóstico con sus tres fuentes · cadena ·
    TDE con indicadores. El ensayo y el timeline se caen primero y se anotan
@@ -2078,6 +1486,12 @@ Para la corrida de validación, 12 horas después de los partidos.
 ```text
 Vas a cerrar los casos que quedaron abiertos. No analices nada nuevo.
 
+LAS REGLAS: cargá el skill `veredicto-sad` (`.claude/skills/veredicto-sad/SKILL.md`:
+el orden de lectura, la población, la clase y el id de cada lección) y el
+SKILL.md de los skills del parte, porque la autopsia es por skill
+(ENC-V-por-skill). Lo objetivo lo calcula la app (`calculos.md` de
+veredicto-sad). HISTORIAL.md no se carga.
+
 1. GET << {base} >>/analisis/cowork/veredictos/pendientes
    Devuelve un sobre: `pendientes` (lo que hay que cerrar, con su marcador),
    `noListados` (cada parte sin veredicto que NO entró, con el motivo y, si
@@ -2088,109 +1502,88 @@ Vas a cerrar los casos que quedaron abiertos. No analices nada nuevo.
    hace menos de 12 h: a la mañana siguiente, lo de anoche ya está listo.
    Que el once haya llegado y el bloque F esté cerrado NO cierra el caso.
 
-2. Para cada uno, leé el parte (GET /analisis/cowork/{fixtureId}) y compará lo
-   que dijiste con lo que pasó. El marcador, el acierto del 1X2, el Brier y la
-   ventana del TDE los calcula la app: NO los escribas, leelos de la respuesta
-   del POST.
+2. Para cada uno, leé el parte (GET /analisis/cowork/{fixtureId}) ANTES de
+   mirar el objetivo (VER-leer-antes): lo que dijo, y `fichasDisparadas`, las
+   fichas que regían al depositar, selladas por skill. Esas son las que se
+   juzgan (VER-P-lista-cerrada); el texto de una se pide con
+   `GET /analisis/cowork/{fixtureId}/fichas?detalle=completo`. El marcador, el
+   acierto del 1X2, el Brier y la ventana del TDE los calcula la app
+   (VER-P-calcula-app): NO los escribas, leelos de la respuesta del POST.
 
 3. POST << {base} >>/analisis/cowork/{fixtureId}/veredicto
+   El cuerpo es `VeredictoEntrada` de `docs/openapi.yaml` (cada lado,
+   `LadoVeredicto`). Por ejemplo:
    {
      "seleccion": "ciega",
      "modoEvaluacion": "PRE",
      "mancha": "",
      "falsadorCumplido": false,
      "porLado": {
-       "a": {"veredicto": "acierto", "queP": "ganó por fuera, como se dijo", "leccion": "",
+       "a": {"veredicto": "acierto", "queP": "ganó por fuera, como se dijo",
+             "leccion": "el centro al segundo palo que la matriz escribió fue el 2-0",
+             "skill": "efe-clasificador", "reglaId": "EFEDASH-6-matriz", "clase": "regla_sostuvo",
              "escenario": {"aparecio": "si", "que": "el segundo gol fue el córner al primer palo"}},
        "b": {"veredicto": "fallo",
              "queP": "aguantó el tramo final que se le daba por perdido",
              "leccion": "el bloque bajo entrenado sostiene los 90: no asumir vida útil corta sin dato",
-             "skill": "teorema-del-echado",
-             "reglaTocada": "escala de P(echada)",
+             "skill": "diagnostico-tactico", "reglaId": "DTP-CHK-vida-util-techo", "clase": "mal_aplicada",
              "otrasLecciones": [
-               {"skill": "efe-clasificador", "reglaTocada": "COLAPSO EN CASCADA",
-                "leccion": "con el favorito administrando la ventaja, el colapso no llegó"}]}
+               {"skill": "efe-clasificador", "reglaId": "EFE-AL-COLAPSO-cuando", "clase": "no_dice",
+                "leccion": "con el favorito administrando la ventaja, el colapso no se puso a prueba"},
+               {"skill": "teorema-del-echado", "reglaId": "nueva", "clase": "regla_fallo",
+                "reglaPropuesta": "el que defiende con línea de cinco desde el 60' no se echa si tiene banco de oficio",
+                "leccion": "la echada no llegó con cinco atrás y dos centrales de recambio"}]}
      }
    }
 
-SOBRE `escenario` (por lado, opcional) — la matriz es narrativa: qué escenario
-se jugó lo dice el marcador (`objetivo.matriz` del GET trae, por lado, el
-escenario y lo que habías escrito para él). Vos decís si eso escrito —la
-palanca para ganar, el gatillo del que perdió— fue lo que pasó: `si`,
-`parcial` o `no`, y `que` en una frase. No es acierto ni entra en ninguna
-tasa: es la materia de la autopsia, para que la próxima matriz aprenda.
+LA POBLACIÓN: `seleccion` (CW-VAL-seleccion), `modoEvaluacion` (CW-VAL-modo;
+declarar PRE sobre un partido sin terminar devuelve 422) y `mancha`
+(CW-VAL-mancha); lo que cada caso puede mover, VER-poblacion.
 
-SOBRE `cortes` (por lado; obligatorio para cada burbuja `porExplicar`) —
-`objetivo.otrasFamilias` trae las burbujas de doble oportunidad, márgenes y
-goles que ESTE marcador cortó; las grandes o en su récord quedan `porExplicar`
-(REVENTON §15.2: un récord no se corta más que lo normal, así que algo lo
-cortó). Por cada una: `{"familia": "noPierde", "ambito": "local",
-"mecanismo": "<de la lista del estudio de reventones>", "porque": "una
-frase con el hecho: la ficha, el once, el DT, la pelota parada"}`. Los
-mecanismos son los de `GET /analisis/cowork/reventones/…`, la lista cerrada
+LA LECCIÓN, por lado: la primera en `leccion` y las demás en `otrasLecciones`
+(hasta 6, cada una con `skill` y `leccion`; heredan el veredicto del lado; no
+las metas en `notas`). Cada una:
+- es una frase accionable sobre el MECANISMO (CW-VAL-leccion), con su `skill`
+  siempre: sin él queda en `sinSkill` y no cuenta para nada;
+- cita en `reglaId` el id EXACTO de la ficha que juzga, de `fichasDisparadas`
+  de ese skill, o escribe `"reglaId": "nueva"` con la regla que el caso enseña
+  en `reglaPropuesta` (VER-id-exacto). `reglaTocada` es el texto viejo: se
+  acepta, pero no reemplaza al id;
+- declara su `clase`, una de siete: `regla_sostuvo`, `mal_aplicada`,
+  `regla_fallo`, `insumo`, `imprevisto`, `otro_skill`, `no_dice` (VER-clase y su
+  ficha VER-C-*). Sale de la regla y de la jugada, no del 1X2 del lado
+  (VER-P-regla-no-lado).
+Y además: una confirmación también es lección (VER-confirmacion), salvo el
+empate técnico cumplido (ENC-V-empate-tecnico); una regla no se cobra hacia
+atrás (ENC-V-no-hacia-atras).
+
+`escenario` (por lado, opcional): CW-VAL-escenario (`objetivo.matriz` del GET
+trae el escenario jugado y lo que la matriz había escrito).
+
+`cortes` (por lado; obligatorio para cada burbuja `porExplicar` de
+`objetivo.otrasFamilias`): CW-VAL-cortes. Cada uno `{"familia", "ambito",
+"mecanismo", "porque"}`. Los mecanismos son los de
+`GET /analisis/cowork/reventones/…`, la lista cerrada
 `reventones.MECANISMOS` (el POST rechaza cualquier otro; 1534: `echada` a secas
 no existe): echada_del_que_ganaba, sobreexposicion_del_que_ganaba, rival_se_echo, rival_se_sobreexpuso, roja, error_arquero, error_individual, balon_parado, penal, rotacion_o_fatiga, cambio_dt, superioridad_rival, altura, racha_de_otra_competicion, bloque_bajo_del_rival, arquero_rival, arquero_propio, doble_golpe, doble_golpe_propio, cambio_masivo, bajas_forzadas, sistema_propio_nuevo, rival_esteril, regresion_al_nivel, varianza, otro. Si de verdad no hay un hecho, `varianza`: también es dato.
 
-SOBRE `seleccion` — es el campo que decide si el caso sirve para calibrar:
-  ciega            el partido salió de la agenda, se eligió sin saber nada.
-                   Es lo normal en este pipeline y es lo que hay que poner.
-  por_resultado    lo elegiste porque pasó algo llamativo.
-  post_resultado   miraste el marcador ANTES de puntuar.
-Si dudás entre ciega y post_resultado, es post_resultado. Un caso mal
-declarado como ciego envenena la calibración entera; uno declarado de más solo
-se queda sin acreditar.
-
-La regla de la duda vale **cuando había resultado que mirar**. Un parte tocado
-con el partido en marcha y 0-0 sigue siendo ciego: no existía marcador que
-contaminara nada. Eso no se tapa, se declara en `mancha`.
-
-SOBRE `mancha` — una frase, y vacía casi siempre. Es para el caso ciego que
-igual tiene algo que contar: "el parte se reescribió en el minuto 2 con el
-partido rodando; el pronóstico quedó intacto", "la alineación llegó por
-pantallazo sin sellar". No te salva de declarar bien `seleccion`: si lo que
-pasó fue que miraste el marcador, eso es `post_resultado` y ninguna salvedad
-lo arregla.
-
-SOBRE `modoEvaluacion`: dice CONTRA QUÉ puntuaste, no cuánto viste.
-  PRE    cerraste el caso contra el RESULTADO FINAL. Es lo normal.
-  COND   lo cerraste contra un marcador PARCIAL, con el partido rodando: el
-         acierto es condicional y podría darse vuelta. No acredita.
-Todo veredicto se escribe después del partido y eso no lo vuelve COND. Haber
-seguido el partido en vivo tampoco: el pronóstico ya estaba sellado y el
-backend no deja pisarlo. Si eso pesa, va en `mancha`, no acá.
-Declarar PRE sobre un partido sin terminar devuelve 422: el backend lo
-comprueba contra nuestra base.
-
-SOBRE la lección: una frase accionable y sobre el MECANISMO, no sobre el
-rival. "Barcos define solo" no sirve; "el favorito con ventaja desde el 42
-concede entre el 77 y el 90" sí. Poné `skill` SIEMPRE que la
-lección sea de un skill: sin él la lección queda en `sinSkill`, aparte, y no
-cuenta para nada. `reglaTocada` solo si podés nombrar la regla concreta
-("bloque F · indicador F2", "ventana de 15 minutos") — si no sale del propio
-texto de la lección, dejala vacía antes que inventarla.
-
-UNA AUTOPSIA PUEDE TOCAR VARIOS SKILLS: la primera lección va en `leccion`; las
-demás en `otrasLecciones` (hasta 6, cada una con `skill` y `leccion`
-obligatorios). Cada una es un item propio en Aprendizaje (`fixture:lado:2`…)
-y cuenta para la revisión de SU skill. No las metas en `notas`: ahí no las lee
-nadie. El lado sigue siendo UN veredicto: las extras heredan el suyo.
-
-Lo que la lección puede llegar a mover depende de la población, y eso lo
-calcula la app: un caso `ciega`+`PRE` puede sostener un cambio de peso; uno
-contaminado solo fija rúbrica. Se ve en `puedeMoverNumeros` en
-`GET /analisis/cowork/lecciones`.
-
+Lo que la lección puede llegar a mover lo calcula la app: se ve en
+`puedeMoverNumeros` en `GET /analisis/cowork/lecciones`.
 
 Si el POST devuelve `rechazos` con algo dentro, leelo: es un campo que
-escribiste mal y que NO se guardó, con la sugerencia de cómo se llama.
+escribiste mal y que NO se guardó; un `reglaId` que no es del skill vuelve ahí
+con su `comoSeArregla` y la lección se guarda sin él. `avisos` con
+`LECCION-ID-NO-DISPARO` = el id es del skill pero no disparó en ese parte:
+revisá si la lección es de otro skill (`otro_skill`) o si es un hueco del
+disparo, y decilo.
 
 Si el POST devuelve `sinPronosticoPrevio` con equipos dentro: ese lado no
 tenía pronóstico declarado y su cadena NO recibió veredicto. No lo arregles
 re-depositando el parte con un pronóstico nuevo —sería escribirlo con el
-resultado puesto—: anotalo y seguí.
+resultado puesto (VER-antes-del-partido)—: anotalo y seguí.
 
 Al terminar, tres líneas: cuántos casos cerraste, cuántos acertaron el 1X2, y
-cuántas lecciones dejaste con su skill.
+cuántas lecciones dejaste con su skill, su id y su clase (cuántas «nueva»).
 ```
 
 ---
@@ -2200,8 +1593,10 @@ cuántas lecciones dejaste con su skill.
 Para probar el pipeline sobre unos partidos concretos, sin esperar al batch.
 
 ```text
-Corrida de prueba del pipeline SAD. Mismas reglas del batch nocturno, pero la
-lista de partidos la fijo yo con un filtro, no el padrón de prioridades.
+Corrida de prueba del pipeline SAD. Mismas reglas del batch nocturno (punto 0:
+el SKILL.md de cada skill, las fichas de `GET /analisis/cowork/{id}/fichas`,
+`calculos.md`), pero la lista de partidos la fijo yo con un filtro, no el
+padrón de prioridades.
 
 1. GET << {base} >>/analisis/cowork/agenda?ligaId=<<262>>&desdeAhora=true&horas=<<6>>&incluirDescartados=true&limite=<<3>>
 
@@ -2213,10 +1608,11 @@ lista de partidos la fijo yo con un filtro, no el padrón de prioridades.
    Si `analizar` viene vacío: NO inventes fixtureIds. Decime qué devolvió
    (ventana, filtro, cuántos partidos vio) y paramos ahí.
 
-2. Para cada partido, el pipeline completo del batch nocturno: EFE con su
-   rúbrica, tabla F1 sin estado, alertas, matchup con h2a/h2b/h2c, lectura
-   SAD, sensibilidad, TDE estructurado, eventos institucionales del timeline,
-   cadena, y los documentos en prosa.
+2. Para cada partido, el pipeline completo del batch nocturno (puntos 3-bis a
+   7): el ciego, el EFE con su rúbrica, la tabla F1 sin estado, alertas,
+   matchup con h2a/h2b/h2c, lectura SAD, sensibilidad, TDE estructurado, DTP
+   con las vías por renglón, eventos institucionales del timeline, cadena, y
+   los documentos en prosa.
 
    Con poco tiempo hasta el pitazo, el orden de lo que NO se puede recortar:
    bloques A-E · tabla F1 · bajas públicas · alertas · pronóstico con sus tres
