@@ -1943,6 +1943,13 @@ conversación se pierde en la siguiente.
      - **La regla provisional de veredicto-sad**: `VER-leer-antes` usa las
        fichas que el parte cita y las que disparan sus alertas mientras el
        expediente no traiga la lista.
+   - **Etapa 3, hecha en parte (15/12/2026)**:
+     - **Qué está en la app.** Cada ficha condicional dice qué la dispara (`dispara`: alerta, campo o condición). `backend/analisis/disparo.py` calcula qué fichas valen en cada partido, con `GET /analisis/cowork/{id}/fichas`, y sella `fichasDisparadas` con el parte. Cada aviso del recibo nombra sus fichas. La lección cita `reglaId` de una lista cerrada, con su `clase`, y se cuenta por ficha (`porReglaId`). Además entraron los campos nuevos del DTP y del TDE (`backend/analisis/sitio_reglas.py`), los chequeos de sad y del EFE (`backend/analisis/recibo_reglas.py`) y la corrección de textos de la decisión 36.
+     - **Pendiente: las condiciones.** De las ~160 que nombran los `condiciones.yaml`, `disparo.CONDICIONES` implementa solo las 24 de la semilla. Las demás dan None y fallan hacia abierto, así que la carga por partido todavía no baja lo previsto.
+     - **Pendiente: la gramática del disparo.** Solo tiene «o», y las fichas con «A y B» se disparan de más.
+     - **Pendiente: los avisos sin medir.** DC-TRAMPA, con el umbral literal de 1,05, va a sonar en casi todos los partidos: hay que medirlo antes de confiar. VIAS-RENGLON-FALTA y M2-RAMA-ARRIBA-FALTA sonarán hasta que el prompt pida esos campos, y eso entra en la etapa 4.
+     - **Pendiente: la pantalla.** Todavía no muestra los campos nuevos (renglones, arriba, quienQuedaAtras, caja, relevo).
+     - **Pendiente: decisiones 25 y 5.** B6, D1, E2-E4, A1-A2 y H3 en la app, con sus vectores dorados, y las diferencias texto-app de los HISTORIAL.
 
 ## Siguientes pasos (en orden)
 

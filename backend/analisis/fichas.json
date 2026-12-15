@@ -1,10 +1,10 @@
 {
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
-  "teorema-del-echado": "855da65edd0d1ad3f225422f846ca93b38b965f789c80d051e1f1190304a3411",
-  "diagnostico-tactico": "0a9a03cbba7064026f315e65f3005a43bd86633e9946e18767eb4133a19f1b63",
-  "efe-clasificador": "adb7d8e282c2011e60896e6cb8ff4ad5c91efa4e6a6791fb8c3244baf5eed88c",
-  "sad-analysis": "30ff2e69ad6395b6965a2f6116b0b213337279c2b091d2ac764099046fc0a83f",
+  "teorema-del-echado": "3414e8ef8622ffe0a212e95ebe00475b0349d55da6dcb4002c1f1bd2922a7d37",
+  "diagnostico-tactico": "90f1debf4f0dff364b3c48c460576a3616ea3fbcb7edc261de188cce61e8e549",
+  "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
+  "sad-analysis": "b3938831a0f3c0470445e3ab386dab1a7b3c4f914c6cb4e0f981e80d4d078a3c",
   "veredicto-sad": "dc4fb7aa04568b7daa43fb65c0a431181a60362ba20a4df98b44bde420176463"
  },
  "skills": {
@@ -1013,6 +1013,7 @@
      },
      "se_escribe_en": "tde.bloques[].notas (prosa de la caja, hasta que exista el campo)",
      "verifica": "dato",
+     "chequeo": "la calcula el backend: `calculado.caja` {min, max, bandaMin, bandaMax, cruzaBanda} con `indice()` sobre los `sinDato` (tde.caja_sensibilidad); no es aviso",
      "ejemplo": "TDE-031: la caja anticipó 5,54-6,42 y el motor devolvió 6,42.",
      "contraejemplo": "TDE-032: el bloque F entre 5,59 y 7,35 cruzaba de banda y el parte debía decirlo.",
      "va_con": [
@@ -2081,6 +2082,7 @@
      },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota",
      "verifica": "recibo_posible",
+     "chequeo": "TDE-RELEVO-FUERA-DEL-BANCO (`faltan`, tipo dato): `reasignacion.<rama>.relevoPieza[].relevo` que no está en `bancoProbable` de su lado; las amarillas contra `amarillasEnLaCompeticion`, pendiente",
      "ejemplo": "«seguro: el doble pivote X e Y (Y con amarilla); relevo del rol: Z, del banco de la hoja».",
      "contraejemplo": "Un pivote que entra por el pivote mantiene el seguro.",
      "va_con": [
@@ -2384,6 +2386,7 @@
      "disparo": "siempre",
      "se_escribe_en": "tde.bloques[].falsador (hoy un solo campo, con las dos vías escritas)",
      "verifica": "recibo_posible",
+     "chequeo": "TDE-VIA-SIN-FALSADOR (`faltan`, tipo dato): cada `vias[]` sin `falsador` se avisa; la cláusula de marcador sigue a criterio",
      "va_con": [
       "TDE-P4-falsador-observable",
       "TDE-D8-dos-vias-siempre"
@@ -3144,7 +3147,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.viasGol.foco / .rival",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: con `viasGol` por renglón, que el renglón aéreo nombre centro y pelota parada en los dos lados",
+     "chequeo": "VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 1 ausente en un lado se avisa; que nombre centro y pelota parada sigue a criterio",
      "ejemplo": "Pumas–Tigres: la vía de los centros se cumplió, pero raso desde la izquierda.",
      "va_con": [],
      "cede_ante": []
@@ -3157,7 +3160,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.viasGol.foco / .rival",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: que el renglón de pelota parada nombre zona y lanzador",
+     "chequeo": "VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 2 ausente en un lado se avisa, y VIA-SOLO-CATEGORIA si no trae zona ni `jugadores`; que nombre al lanzador sigue a criterio",
      "ejemplo": "Banfield–Tucumán: el tiro libre directo de L. Gómez, que no era el lanzador habitual.",
      "va_con": [
       "DTP-M2-viasGol-renglon2-materia"
@@ -3191,7 +3194,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.viasGol.foco / .rival",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: que el renglón de transición exista en los dos lados",
+     "chequeo": "VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 3 ausente en un lado se avisa",
      "va_con": [],
      "cede_ante": []
     },
@@ -3243,7 +3246,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.viasGol (renglón 6)",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: cruzar los nombres de los otros renglones contra el renglón 6",
+     "chequeo": "VIAS-RENGLON-FALTA (`faltan`, tipo dato): con `viasGol` por renglón, el renglón 6 ausente en un lado se avisa; cruzar los nombres de los otros renglones contra el 6 sigue propuesto",
      "ejemplo": "Juventus: Cabal, nombrado como centrador, hizo el 3-0.",
      "contraejemplo": "Nacional–Liverpool: en un espejo 3-4-1-2 el segundo palo lo cubre el carrilero del lado débil.",
      "va_con": [
@@ -3300,7 +3303,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.viasGol.foco / .rival (renglón 9)",
      "verifica": "recibo",
-     "chequeo": "VIAS-SIN-BANCO (tipo dato). Diferencia con la app: solo mira las vías del foco; que el lado rival no nombre a nadie de `bancoProbable` no se comprueba",
+     "chequeo": "VIAS-SIN-BANCO (tipo dato), en las vías del foco contra su banco y en las del rival contra el banco del rival (`vias: rival`); con `viasGol` por renglón, VIAS-RENGLON-FALTA si falta el renglón 9",
      "ejemplo": "Cambuur: el 4-0 llegó del banco con 3-0, escrito solo «si persigue».",
      "contraejemplo": "Base que no cubre el renglón: el arquero suplente no es banco ofensivo (lo dice el TDE).",
      "va_con": [
@@ -3382,7 +3385,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.viasGol",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: una vía que solo trae la categoría, sin zona ni nombre, se avisa",
+     "chequeo": "VIA-SOLO-CATEGORIA (`faltan`, tipo dato): una vía que solo dice la categoría, sin zona ni `jugadores`",
      "va_con": [],
      "cede_ante": [],
      "campo_nuevo": "m2.viasGol estructurado por renglón (etapa 3, decisión 18)"
@@ -3395,7 +3398,7 @@
      "disparo": "siempre",
      "se_escribe_en": "m2.veredictoRamas.{igualadoOArriba, persiguiendo}; m2.veredicto; m2.razon; «arriba», en prosa dentro de la razón de igualadoOArriba",
      "verifica": "recibo",
-     "chequeo": "M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO",
+     "chequeo": "M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO + M2-RAMA-ARRIBA-FALTA (`faltan`, tipo dato: ramas escritas sin `veredictoRamas.arriba`); el veredicto juzga «arriba» cuando el foco pasó más minutos arriba que igualado (`objetivo.dtp.porBloque[].subRama`)",
      "ejemplo": "Barcelona–Real Madrid: se escribió solo el de igualado y el partido se jugó en la otra rama.",
      "va_con": [
       "DTP-M2-rama-cita-renglones",
@@ -5674,7 +5677,7 @@
      "disparo": "siempre",
      "se_escribe_en": "equipos.{lado}.bloques.B.sinDato [\"B5\"]; notas.B",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: B5 🔶 sin un nombre de `bancoProbable` en la nota B se rechaza o pasa a `sinDato`",
+     "chequeo": "B5-AMBAR-SIN-NOMBRE (faltan, tipo dato): B5 🔶 sin un nombre de bancoProbable en la nota B",
      "ejemplo": "Pereira: B5 bajo por no encontrar nada, y los dos que entraron al descanso hicieron el empate.",
      "contraejemplo": "São Paulo: puntuó bajo por las bajas y Lucas Moura entró y cambió el partido.",
      "va_con": [],
@@ -5689,7 +5692,7 @@
      "dato_disparo": "bancoProbable (fuente probable | hoja)",
      "se_escribe_en": "equipos.{lado}.notas.B; dtp.bancoOfensivo; ramas del TDE; matriz.{lado}.ganar.reloj",
      "verifica": "recibo",
-     "chequeo": "VIAS-SIN-BANCO (tipo dato)",
+     "chequeo": "VIAS-SIN-BANCO (tipo dato); B5-SIN-BANCO (faltan, tipo dato): la nota B no nombra a nadie de bancoProbable",
      "ejemplo": "Independiente: el que decidió, Tempone, no estaba en la palanca.",
      "va_con": [],
      "cede_ante": []
@@ -6328,7 +6331,7 @@
      },
      "se_escribe_en": "prosa: nota de la F3; sensibilidad",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: la nota de la F3 nombra quién cubre la zona roja",
+     "chequeo": "F3-NOTA-INCOMPLETA (faltan, tipo dato): la nota que dice F3 nombra la zona y quién la cubre",
      "ejemplo": "Aurora: H. Vaca, delantero por delantero, marcó.",
      "va_con": [],
      "cede_ante": []
@@ -6659,7 +6662,7 @@
      },
      "se_escribe_en": "alertas[EJE-DEBUTANTE]",
      "verifica": "dato",
-     "chequeo": "ALERTA-CONDICIONAL-AL-ONCE (tipo dato) si quedó condicional con el once",
+     "chequeo": "ALERTA-CONDICIONAL-AL-ONCE (tipo dato) si quedó condicional con el once; EJE-DEBUTANTE-SIN-DECLARAR (faltan, tipo dato): parejasNuevas sobre el once oficial",
      "ejemplo": "Mainz: parejas que habían arrancado juntas una vez, los dos penales.",
      "va_con": [
       "EFE-AL-EJE-condicional",
@@ -8846,7 +8849,7 @@
      },
      "se_escribe_en": "pronostico.marcador y lecturaSad.unXDos.texto",
      "verifica": "recibo_posible",
-     "chequeo": "matrizVsPronostico en el resumen del recibo (informativo); no hay aviso marcador-vs-1X2",
+     "chequeo": "MARCADOR-CONTRA-1X2 (faltan, tipo dato); se apaga si lecturaSad.unXDos.texto nombra el marcador",
      "ejemplo": "Pereira–Tolima 1549852: 1-0 local con 57 % a la visita",
      "contraejemplo": "Willem II–PEC 1552216: a veces el acotado lee mejor",
      "va_con": [],
@@ -9277,7 +9280,7 @@
      },
      "se_escribe_en": "prosa: lecturaSad.unXDos.texto",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: alerta calculada DC-TRAMPA con la cuota 1X o X2 del favorito sobre 1,05. Hoy no la calcula ningún código (diferencia para docs/DEUDA.md).",
+     "chequeo": "DC-TRAMPA (faltan, tipo dato, con el ciego sellado) si el 1X o X2 del favorito pasa 1,05 y la lectura no lo nombra",
      "ejemplo": "Real Madrid–Getafe: 1X = 1,07 (casos_referencia caso 1)",
      "va_con": [],
      "cede_ante": [],
@@ -9339,7 +9342,7 @@
      },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
-     "chequeo": "ninguno en el recibo; el veredicto mide intervalo y marcador (objetivo.golesAcotados)",
+     "chequeo": "MARCADOR-FUERA-ACOTADO (faltan, tipo dato) si sale de los cuatro sin vía en el falsador; el veredicto mide intervalo y marcador (objetivo.golesAcotados)",
      "ejemplo": "Lecciones: «con ESCALA y ventana poco fiable el acotado no cubre al grande; salir hacia arriba fue correcto»",
      "contraejemplo": "«partido cerrado», «viene goleando» no lo sacan",
      "va_con": [
@@ -10325,7 +10328,7 @@
      },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: calcular DIV-MOTOR-MERCADO en el backend. Hoy no está en _ALERTAS_CALCULADAS y la declara el analista (diferencia para docs/DEUDA.md).",
+     "chequeo": "DIV-MOTOR-MERCADO (faltan, tipo dato, con el ciego sellado) si la separación es de 20+ y el parte no la declara",
      "va_con": [],
      "cede_ante": []
     },
@@ -10682,7 +10685,7 @@
      "disparo": "siempre",
      "se_escribe_en": "pronostico.descarte",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: faltan si no hay pronostico.descarte, y COHERENCIA (Jev) si la frase excluye otro resultado que el calculado.",
+     "chequeo": "DESCARTE-SIN-FRASE (faltan, tipo dato, recibo_reglas.aviso_descarte); la COHERENCIA (Jev) con el resultado calculado sigue propuesta",
      "ejemplo": "«la visita no gana: sin su 9 y con dos centrales nuevos no tiene vía contra el bloque bajo» (COWORK)",
      "contraejemplo": "Lecciones: «no hay un hecho que lo empuje» no excluye el empate; la tabla no es hecho para descartarlo",
      "va_con": [],
@@ -10736,7 +10739,7 @@
      },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: marcador fuera de los cuatro del acotado sin una vía en el falsador va a faltan.",
+     "chequeo": "MARCADOR-FUERA-ACOTADO (faltan, tipo dato, recibo_reglas.avisos_marcador); se apaga con una vía en el falsador o con la ventana nombrada si golesAcotados.porVentana",
      "va_con": [
       "SAD-3.5-dentro-acotado"
      ],
@@ -10750,7 +10753,7 @@
      "disparo": "siempre",
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: rechazar xG, remates o posesión en una cláusula (1X2).",
+     "chequeo": "FALSADOR-VOLUMEN-1X2 (faltan, tipo dato): xG, remates, tiros o posesión en una cláusula (1X2)",
      "ejemplo": "Aurora–Real Tomayapo: «si genera peligro en juego abierto» se cumplió",
      "contraejemplo": "Sporting–Viseu: medía xG y no sonó con el favorito perdiendo 1-2",
      "va_con": [],
@@ -10778,7 +10781,7 @@
      "disparo": "siempre",
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: rechazar una cláusula con dos condiciones unidas por «y».",
+     "chequeo": "FALSADOR-A-Y-B (faltan, tipo dato): «y si», «y además», «y también», «y a la vez» en una cláusula",
      "ejemplo": "Xerez–Cádiz 1644386: el falsador atado con «y» no sonó",
      "va_con": [],
      "cede_ante": []
@@ -10827,7 +10830,7 @@
      "disparo": "siempre",
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
-     "chequeo": "Propuesto: cada cláusula lleva «(1X2)» o «(marcador)».",
+     "chequeo": "FALSADOR-SIN-ETIQUETA (faltan, tipo dato, recibo_reglas.avisos_falsador)",
      "ejemplo": "Aris–Panetolikos 1593353: «abre al 11'» era la rama del 3-0",
      "va_con": [],
      "cede_ante": []
