@@ -413,6 +413,31 @@ CONDICIONES: dict[str, Callable[[Contexto], bool | None]] = {
 }
 
 
+# Las condiciones de cada skill viven en su propio módulo
+# (`backend/analisis/condiciones_<skill>.py`, cada uno con su dict CONDICIONES
+# sobre este mismo `Contexto`). Se suman acá; una condición repetida es un error
+# de programación y la guardia de `test_disparo` lo marca.
+CONDICIONES_SEMILLA = frozenset(CONDICIONES)
+MODULOS_CONDICIONES = ("condiciones_tde", "condiciones_dtp", "condiciones_efe", "condiciones_sad")
+REPETIDAS: list[tuple[str, str]] = []
+
+
+def _sumar_modulos() -> None:
+    import importlib
+    for nombre in MODULOS_CONDICIONES:
+        try:
+            mod = importlib.import_module(f"backend.analisis.{nombre}")
+        except ModuleNotFoundError as e:
+            if e.name == f"backend.analisis.{nombre}":
+                continue
+            raise
+        for k, fn in getattr(mod, "CONDICIONES", {}).items():
+            if k in CONDICIONES:
+                REPETIDAS.append((k, nombre))
+                continue
+            CONDICIONES[k] = fn
+
+
 def _evaluar(nombre: str, ctx: Contexto) -> bool | None:
     fn = CONDICIONES.get(nombre)
     if fn is None:
@@ -783,3 +808,6 @@ def respuesta(fixture_id: int, skill: str | None = None) -> dict:
             "condiciones": ctx_conds,
             "condicionesSinDato": sorted(set(d["condicionesSinDato"]) | {n for n, v in ctx_conds.items() if v is None}),
             "condicionesNoImplementadas": d["condicionesNoImplementadas"]}
+
+
+_sumar_modulos()
