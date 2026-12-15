@@ -985,7 +985,7 @@ fichas:
   dato_disparo: null
   se_escribe_en: equipos.{lado}.bloques.B.sinDato ["B5"]; notas.B
   verifica: recibo_posible
-  chequeo: 'propuesto: B5 🔶 sin un nombre de `bancoProbable` en la nota B se rechaza o pasa a `sinDato`'
+  chequeo: 'B5-AMBAR-SIN-NOMBRE (faltan, tipo dato): B5 🔶 sin un nombre de bancoProbable en la nota B'
   ejemplo: 'Pereira: B5 bajo por no encontrar nada, y los dos que entraron al descanso hicieron el empate.'
   contraejemplo: 'São Paulo: puntuó bajo por las bajas y Lucas Moura entró y cambió el partido.'
   va_con: []
@@ -1003,7 +1003,7 @@ fichas:
   dato_disparo: bancoProbable (fuente probable | hoja)
   se_escribe_en: equipos.{lado}.notas.B; dtp.bancoOfensivo; ramas del TDE; matriz.{lado}.ganar.reloj
   verifica: recibo
-  chequeo: VIAS-SIN-BANCO (tipo dato)
+  chequeo: 'VIAS-SIN-BANCO (tipo dato); B5-SIN-BANCO (faltan, tipo dato): la nota B no nombra a nadie de bancoProbable'
   ejemplo: 'Independiente: el que decidió, Tempone, no estaba en la palanca.'
   contraejemplo: null
   va_con: []
@@ -1640,7 +1640,7 @@ fichas:
     campo: ['equipos.{lado}.disponibilidad.zonasCriticas']
   se_escribe_en: 'prosa: nota de la F3; sensibilidad'
   verifica: recibo_posible
-  chequeo: 'propuesto: la nota de la F3 nombra quién cubre la zona roja'
+  chequeo: 'F3-NOTA-INCOMPLETA (faltan, tipo dato): la nota que dice F3 nombra la zona y quién la cubre'
   ejemplo: 'Aurora: H. Vaca, delantero por delantero, marcó.'
   contraejemplo: null
   va_con: []
@@ -1977,7 +1977,7 @@ fichas:
     condicion: [parejas_nuevas]
   se_escribe_en: alertas[EJE-DEBUTANTE]
   verifica: dato
-  chequeo: ALERTA-CONDICIONAL-AL-ONCE (tipo dato) si quedó condicional con el once
+  chequeo: 'ALERTA-CONDICIONAL-AL-ONCE (tipo dato) si quedó condicional con el once; EJE-DEBUTANTE-SIN-DECLARAR (faltan, tipo dato): parejasNuevas sobre el once oficial'
   ejemplo: 'Mainz: parejas que habían arrancado juntas una vez, los dos penales.'
   contraejemplo: null
   va_con:

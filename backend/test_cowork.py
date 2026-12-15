@@ -1786,7 +1786,9 @@ def main():
     lleno = _parte(sin_ficha)
     lleno["cadena"] = {"a": {"pronostico": "A domina el balón parado"}}
     lleno["pronostico"] = {"probabilidades": {"local": 50, "empate": 30, "visita": 20},
-                           "falsador": "si el visitante abre antes del 20', la lectura falla",
+                           "falsador": "(1X2) si el visitante empata o gana con un gol de pelota parada",
+                           # completo también para las fichas (recibo_reglas, DEUDA 51 etapa 3)
+                           "descarte": "la visita no gana: sin su 9 no tiene vía contra el bloque bajo",
                            "entrar": {"decision": "entraria"}}
     rec0 = c.post(f"{A}/analisis/cowork", json=lleno).json()
     # el aviso del 1X2 CIEGO (22/11/2026) se prueba en backend/test_ciego.py: este

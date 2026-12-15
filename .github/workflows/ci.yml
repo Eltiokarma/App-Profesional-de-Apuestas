@@ -110,7 +110,9 @@ jobs:
       - name: Tests del chequeo previo del EFE (qué cuesta antes de gastar)
         run: python -m backend.test_preflight
       - name: Tests del parte de Cowork (bloque F calculado y cruce del once)
-        run: python -m backend.test_cowork
+        run: |
+          python -m backend.test_cowork
+          python -m backend.test_recibo_reglas
       - name: La lección del veredicto cita su ficha por id y dice su clase (DEUDA 51)
         run: python -m backend.test_leccion_id
       - name: Qué veredictos llevan la crónica de prensa (importantes + 50 % del día, perdidos primero)
