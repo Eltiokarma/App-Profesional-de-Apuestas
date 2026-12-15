@@ -1,0 +1,180 @@
+# Las condiciones del disparo estructurado (`dispara.condicion`) del skill efe-clasificador
+# que no están en el catálogo semilla. Cada una es un predicado del expediente del partido:
+# se cumple si vale para alguno de los dos equipos. `dato` dice qué dato de la base o del
+# expediente la decide; `fichas`, qué fichas de reglas.yaml la usan.
+# Las del catálogo semilla (sin_once, con_once, cambio_dt_reciente, ascendido, …) no se
+# repiten acá.
+arqueros_alternados:
+  descripcion: 'Más de un arquero puede atajar: dos o más se alternan en los últimos onces, o el titular
+    de hoy no es el que más atajó.'
+  dato: Dos o más arqueros con titularidades en los últimos onces (`f1_base.onces_recientes`), o `arquero_suplente`
+    de `arquero.py`.
+  fichas:
+  - EFE-B6-rehace-con-once
+  - EFE-B6-arco-sin-dueno
+  - EFE-B6-rotacion-no-vulnerable
+  - EFE-B6-continuidad-no-via
+bajas_api:
+  descripcion: La base trae bajas del equipo cargadas desde la API para este partido.
+  dato: Filas de `jugador_bajas` (lesión, `Missing Fixture`, «Questionable») de alguno de los dos equipos
+    para el fixture.
+  fichas:
+  - EFE-F1-api-nivel4
+banco_decisivo:
+  descripcion: 'El banco de alguno de los dos equipos ya decidió partidos: hay un suplente con goles o
+    asistencias entrando.'
+  dato: '`bancoProbable` con algún jugador con `golesDesdeBanco` o `asistenciasDesdeBanco` mayor que cero.'
+  fichas:
+  - EFE-B5-F4-separados
+  - EFE-B5-un-partido
+bloque_bajo:
+  descripcion: Alguno de los dos equipos lleva la etiqueta 🛡️ BLOQUE BAJO.
+  dato: Etiqueta `BLOQUE_BAJO` de `calendario.etiquetas_de_rival` (formación dominante con cinco defensores).
+  fichas:
+  - EFE-AL-G-BLOQUE
+  - EFEDASH-1-H2c-bloque
+  - EFEDASH-4-bloque-no-probado
+clasico:
+  descripcion: El partido es un clásico.
+  dato: Etiqueta `CLASICO` de `calendario.etiquetas_de_rival`.
+  fichas:
+  - EFE-G-modificador
+club_peruano:
+  descripcion: Juega un club peruano, en una competición peruana o internacional.
+  dato: País del club en la base (`teams.country` = Peru) para alguno de los dos equipos.
+  fichas:
+  - CW-9-fuentes-peru
+copa:
+  descripcion: El partido es de una copa, nacional o internacional de clubes, y no de liga.
+  dato: Tipo de la competición en la base (`Cup` de API-Football), o la competición en `escala.copas_nacionales`.
+  fichas:
+  - EFE-D3-contexto
+  - EFE-F3-rol-del-dia
+  - EFE-F4-rama-dos-lados-copa
+  - EFEDASH-N-copa-confianza
+dt_desde_por_confirmar:
+  descripcion: La base trae al DT pero su fecha de llegada no sirve para puntuar antigüedad, o el registro
+    no es fiable.
+  dato: '`parte.dt_de_base(team_id)` con `desdeConfirmar` verdadero o `fiable` falso.'
+  fichas:
+  - CW-4-dt-base-fiable
+dt_dos_partidos:
+  descripcion: El DT que dirige a alguno de los dos equipos dirigió dos partidos o menos.
+  dato: Partidos con ese DT en el banco de la hoja (`alineaciones`), contados desde `dt.desde`, menor
+    o igual a 2.
+  fichas:
+  - EFE-F4-t54-nivel-c
+  - EFE-F4-d1-condicionado
+  - EFE-B5-condicionado
+dt_semana:
+  descripcion: El DT de alguno de los dos equipos se oficializó, cambió o fue suspendido en los siete
+    días previos al partido.
+  dato: '`dt.desde` del parte o la llegada del DT en la base (`entrenadores`, `parte.dt_de_base`) a menos
+    de 7 días de la fecha del fixture; también el banco de la hoja distinto del DT de la base (`parte.dt_del_banco`).'
+  fichas:
+  - EFE-A-banco-que-dirige
+dt_sin_base:
+  descripcion: La base no sabe quién dirige a alguno de los dos equipos.
+  dato: '`parte.dt_de_base(team_id)` sin nombre para alguno de los dos equipos.'
+  fichas:
+  - CW-4-dt-sin-establecer
+equipo_sorpresa:
+  descripcion: Alguno de los dos equipos lleva la etiqueta 🔥 EQUIPO SORPRESA.
+  dato: Etiqueta `EQUIPO_SORPRESA` de `calendario.etiquetas_de_rival` (gap §5 con los últimos 5 de liga).
+  fichas:
+  - EFE-AL-G-SORPRESA
+  - EFE-G-modificador
+goleador_al_banco:
+  descripcion: El máximo goleador de la temporada de alguno de los dos equipos está disponible y no arranca
+    en el once.
+  dato: 'Goles de la temporada de la plantilla de la base contra el once oficial: el goleador no es titular,
+    no está sancionado (`f1.sancionados`) ni en `fuera` como baja.'
+  fichas:
+  - EFEDASH-1-GOLEADOR-AL-BANCO
+hoja_incompleta:
+  descripcion: La hoja del partido trae menos de 11 titulares en alguno de los dos lados.
+  dato: Titulares de la alineación del fixture (`alineaciones`) menos de 11 en un lado.
+  fichas:
+  - EFE-F1-hoja-incompleta
+k_insuficientes:
+  descripcion: Alguno de los dos equipos no tiene K suficientes en la base para puntuar el bloque C.
+  dato: Serie de K del equipo en `levels`/`constants` vacía o más corta que la ventana del motor.
+  fichas:
+  - EFE-C-excluir
+matchup_no_neutro:
+  descripcion: El diagnóstico del matchup no es neutro.
+  dato: '`matchup.diagnostico` del parte = `FAVORABLE` o `DESFAVORABLE`.'
+  fichas:
+  - EFE-H-modificador
+misma_base:
+  descripcion: 'Los dos equipos están en la misma base: misma liga o categoría, ninguno recién ascendido
+    y ninguno con DT de menos de seis meses.'
+  dato: Sin ESCALA-LIGAS (`escala.py`), sin `calendario._es_ascendido` en ningún lado y `dt.desde` de
+    los dos a seis meses o más.
+  fichas:
+  - EFE-PUNT-brecha-ordena
+nada_en_juego:
+  descripcion: 'Alguno de los dos equipos ya no tiene nada en juego en la fase: clasificado o eliminado,
+    con una fase final o una copa por delante.'
+  dato: 'Tabla de posiciones de la base (`standings`): la distancia a la zona de clasificación o de eliminación
+    ya no se puede cubrir con los puntos que quedan en la fase.'
+  fichas:
+  - EFE-F1-rotables-rama
+  - EFE-F1-banco-probable
+  - EFE-B5-F4-separados
+  - EFE-B5-condicionado
+  - EFE-F4-rama-tres-cosas
+  - EFE-F4-rama-por-hecho
+  - EFE-F4-contraargumento
+  - EFE-F4-rotables-lineas
+  - EFE-CAJA-sensibilidad
+once_tardio:
+  descripcion: El once oficial se capturó a menos de 20 minutos del pitazo.
+  dato: '`xi.{lado}.capturadoEn` del once oficial contra la hora del fixture (`fixtures.date`): menos
+    de 20 minutos.'
+  fichas:
+  - EFE-F1-once-tardio
+parejas_nuevas:
+  descripcion: Alguna línea del once puede salir con titulares que compartieron como mucho un partido
+    juntos en la competición.
+  dato: '`parejasNuevas` de los insumos de `dtp_cowork.py` no vacío (sobre el once oficial o el XI de
+    referencia).'
+  fichas:
+  - EFE-AL-EJE-DEBUTANTE
+  - EFE-AL-EJE-condicional
+racha_sin_ganar:
+  descripcion: Alguno de los dos equipos lleva tres partidos de liga o más seguidos sin ganar.
+  dato: Resultados de liga de la base, los últimos tres o más sin victoria.
+  fichas:
+  - EFE-E-sin-ganar
+sancionados:
+  descripcion: Alguno de los dos equipos tiene un jugador sancionado según la base, por roja o por ciclo
+    de amarillas.
+  dato: '`f1.sancionados` (`backend/sanciones.py`) no vacío para alguno de los dos equipos.'
+  fichas:
+  - EFE-F1-roja-base
+  - EFE-F1-amarillas
+sin_formacion:
+  descripcion: Alguno de los dos equipos sale SIN FORMACIÓN en el EFE.
+  dato: '`equipos.{lado}.clasificacion` = `SIN_FORMACION` (lo calcula `parte.py` con el porcentaje).'
+  fichas:
+  - EFE-F3-otra-base
+sistema_distinto_hoja:
+  descripcion: Al cerrar el partido, el sistema que jugó el equipo no es el que el parte declaró.
+  dato: Formación de la hoja (`alineaciones.formation`) distinta de `equipos.{lado}.perfil.sistema`.
+  fichas:
+  - EFE-F4-h-no-verificado
+tres_en_condicion:
+  descripcion: El equipo tiene tres partidos o más en la condición de hoy, local o visita, dentro de la
+    ventana.
+  dato: Partidos de la ventana del equipo en la condición del fixture (local o visita), tres o más.
+  fichas:
+  - EFE-D3-serie-condicion
+  - EFE-E-condicion
+zona_reducida:
+  descripcion: Alguna zona de alguno de los dos equipos queda en ámbar o en rojo por las ausencias.
+  dato: '`equipos.{lado}.disponibilidad.reduccionNivel` con alguna zona `ambar` o `rojo` (lo calcula `bloque_f.py`).'
+  fichas:
+  - EFE-F2b-recambio
+  - EFE-F2b-zona-rol
+  - EFE-H-zona-critica
