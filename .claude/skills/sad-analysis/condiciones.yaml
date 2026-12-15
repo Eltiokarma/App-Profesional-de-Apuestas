@@ -1,0 +1,227 @@
+# sad-analysis: condiciones nuevas del disparo estructurado (`dispara.condicion`).
+# Las del catálogo semilla (copa_nacional, con_once, riesgo_reventon_alto, k_extremo…)
+# no se repiten acá. Cada una: qué dice, qué dato la decide y qué fichas la usan.
+aparta_del_mercado:
+  descripcion: el 1X2 del parte se aparta de la probabilidad sin margen de la casa en algún lado
+  dato: pronostico.probabilidades contra la cuota sin margen (vsMercado)
+  fichas: [SAD-6A-descuento-dato]
+burbuja_un_partido:
+  descripcion: la burbuja abierta de algún lado es de un solo partido
+  dato: lecturaSad.reventonCalculado.{lado}.actual.partidos = 1
+  fichas: [SAD-1.6d-burbuja-un-partido, SAD-1.6i-racha-un-partido]
+celdas_empatadas:
+  descripcion: las dos celdas más probables del marcador acotado están a menos de 2 puntos
+  dato: lecturaSad.golesAcotados.masProbables
+  fichas: [SAD-3.5-dos-celdas]
+con_banco_probable:
+  descripcion: la F1 trae bancoProbable no vacío para algún lado
+  dato: bancoProbable de GET /analisis/cowork/f1/{fixtureId}
+  fichas: [SAD-6B-banco-frena, SAD-6C-7-banco-en-1x2]
+con_constantes:
+  descripcion: el equipo tiene constantes K calculadas en la base, sobre las que se evalúan los gatillos 1B y se dice si K habla o calla
+  dato: /equipos/{id}/constantes no vacío para algún lado
+  fichas: [SAD-1B-techo, SAD-1B-presion-cero, SAD-1B-resets, SAD-1B-aceleracion, SAD-1B-convergencia, SAD-1B-combinacion, SAD-1F-k-calla]
+con_f1:
+  descripcion: la tabla F1 del partido trae filas para al menos un lado (hay plantel con titulares fijos para leer el escenario de la Ley 4)
+  dato: GET /analisis/cowork/f1/{fixtureId}
+  fichas: [SAD-0.5-escenario]
+con_separacion_liga:
+  descripcion: la app trae la separación de la liga para la burbuja de algún lado
+  dato: separacionLiga de /equipos/{id}/burbujas
+  fichas: [SAD-1.7i-separacion]
+continental_cerca:
+  descripcion: el equipo juega un partido de copa continental de clubes entre 3 y 5 días antes o después de este
+  dato: /equipos/{id}/calendario de cada lado
+  fichas: [SAD-J-ley3-primaria, SAD-1.5-fases, SAD-1.5-activacion, SAD-5-ley3-bidireccional]
+cuota_inconsistente:
+  descripcion: alguna casa trae la doble oportunidad inconsistente con el 1X2 (1X más alta que la cuota del 1) y GET /cuotas la excluye de la media
+  dato: GET /cuotas/{fixtureId}
+  fichas: [SAD-2-cuota-inconsistente]
+dc_alineados:
+  descripcion: 'los perfiles DC de los dos equipos en su condición apuntan al empate: el local no pierde y la visita no gana, los dos en 2/3 o más'
+  dato: otrasFamilias.perfilDc (noPierde del local, noGana de la visita) de /burbujas de los dos
+  fichas: [SAD-1.6-espina-hecho-dc-alineados, SAD-6B-dc-alineados, SAD-6B-dc-visita-no-gana, SAD-6B-dc-no-restan, SAD-6B-dc-dos-mitades, SAD-6B-dc-una-vez]
+dc_extremo_un_lado:
+  descripcion: un solo lado trae un perfil DC extremo (no pierde o no gana en 2/3 o más) y el otro no lo acompaña
+  dato: otrasFamilias.perfilDc de /burbujas de los dos
+  fichas: [SAD-6B-dc-un-lado, SAD-6B-dc-dos-mitades]
+dc_trampa:
+  descripcion: la cuota de doble oportunidad del favorito (1X o X2) supera 1,05
+  dato: GET /cuotas/{fixtureId} (doble oportunidad)
+  fichas: [SAD-2-dc-trampa]
+delta_cambia_favorito:
+  descripcion: el movimiento de la cuota cambió al favorito del mercado
+  dato: GET /cuotas/{fixtureId}/historial (favorito en la apertura y en la última captura)
+  fichas: [SAD-6A-delta-sin-noticia]
+delta_cuota:
+  descripcion: la cuota se movió entre la apertura y la última captura
+  dato: GET /cuotas/{fixtureId}/historial
+  fichas: [SAD-6A-delta-contrario, SAD-6A-delta-ya-esta]
+div_motor_mercado:
+  descripcion: el mercado y el motor se separan 20 puntos o más sobre el favorito
+  dato: unXDos de /predicciones contra la cuota sin margen
+  fichas: [SAD-6A-div-motor-mercado]
+divergencia_k_goles:
+  descripcion: la k_goles general y la contextual (la de la condición de hoy) de un equipo apuntan en sentidos distintos
+  dato: /equipos/{id}/constantes
+  fichas: [SAD-1A-divergencia-goles]
+dos_tarjetas_debiles:
+  descripcion: las tarjetas de la espina de los dos lados son débiles y apuntan al mismo desenlace
+  dato: lecturaSad.reventonCalculado.a/b.espinaTarjeta (fuerte = false en los dos)
+  fichas: [SAD-1.6f-debiles-no-suman]
+espina_cero:
+  descripcion: 'la espina de algún lado dice cero (se reinicia: empata)'
+  dato: lecturaSad.espina.{lado}.lectura en cero / se reinicia
+  fichas: [SAD-1.6a-cero-lista, SAD-1.6-nohecho-frecuencia-propia, SAD-1.6-nohecho-perfil, SAD-1.6-nohecho-dc-un-lado, SAD-1.6-nohecho-rotacion-sin-confirmar, SAD-1.6-nohecho-brecha-efe, SAD-1.6-nohecho-h2h-sede, SAD-1.6-nohecho-burbujas-enfrentadas, SAD-1.6-nohecho-cambio-banco, SAD-1.6-nohecho-arranque-burbuja, SAD-1.6-nohecho-sequia-debil, SAD-1.6-nohecho-prudencia, SAD-1.6-nohecho-perfil-club-objetivo, SAD-1.6-nohecho-baja-sin-confirmar, SAD-1.6-nohecho-calendario-sin-rotacion, SAD-1.6-nohecho-promedio-volumen, SAD-1.6-nohecho-bajas-propias, SAD-1.6-nohecho-tarjeta-fuerte-1p, SAD-1.6-nohecho-extremo-inflada, SAD-1.6-nohecho-otro-partido]
+espina_contra_elegido:
+  descripcion: la espina propia de algún lado contradice al elegido del 1X2 del parte
+  dato: lecturaSad.espina.{a,b}.lectura contra el máximo de pronostico.probabilidades
+  fichas: [SAD-1.6-espina-contra-1x2, SAD-6A-dos-senales]
+espina_contra_tarjeta:
+  descripcion: la espina de algún lado va contra la tarjeta de su burbuja
+  dato: lecturaSad.espina.{lado}.lectura contra reventonCalculado.{lado}.espinaTarjeta (o la de la condición si la guía es condicion)
+  fichas: [SAD-1.6-p2-hecho, SAD-1.6-espina-hecho-tde-cierra, SAD-1.6c-contra-tarjeta-hecho, SAD-1.6-nohecho-frecuencia-propia, SAD-1.6-nohecho-perfil, SAD-1.6-nohecho-dc-un-lado, SAD-1.6-nohecho-rotacion-sin-confirmar, SAD-1.6-nohecho-brecha-efe, SAD-1.6-nohecho-h2h-sede, SAD-1.6-nohecho-burbujas-enfrentadas, SAD-1.6-nohecho-cambio-banco, SAD-1.6-nohecho-arranque-burbuja, SAD-1.6-nohecho-sequia-debil, SAD-1.6-nohecho-prudencia, SAD-1.6-nohecho-perfil-club-objetivo, SAD-1.6-nohecho-baja-sin-confirmar, SAD-1.6-nohecho-calendario-sin-rotacion, SAD-1.6-nohecho-promedio-volumen, SAD-1.6-nohecho-bajas-propias, SAD-1.6-nohecho-tarjeta-fuerte-1p, SAD-1.6-nohecho-extremo-inflada, SAD-1.6-nohecho-otro-partido, SAD-PRO-nomotivo, SAD-PRO-nomotivo-racha-record-favorito, SAD-PRO-nomotivo-forma-bajo-casa, SAD-PRO-nomotivo-div-70, SAD-PRO-nomotivo-f3-elegido, SAD-PRO-nomotivo-venir-empatando, SAD-PRO-nomotivo-fecha-fifa, SAD-PRO-nomotivo-burbujas-rival, SAD-PRO-nomotivo-goleadas-rival]
+estallido_k_recibido:
+  descripcion: la k_goles_recibido de un equipo estalló (se reseteó tras una subida) en su partido anterior
+  dato: /equipos/{id}/constantes, último partido
+  fichas: [SAD-1B-recibido-posterior]
+favorito_50:
+  descripcion: el favorito del mercado tiene 50 % o más sin margen y el 1X2 del parte lo elige
+  dato: cuota sin margen y elegido de pronostico.probabilidades
+  fichas: [SAD-6B-favorito-no-recorta]
+favorito_bajo_mercado:
+  descripcion: el 1X2 del parte le da al favorito del mercado menos que la casa sin margen
+  dato: pronostico.probabilidades contra la cuota sin margen
+  fichas: [SAD-6B-nodato-motor-bajo, SAD-6B-nodato-frecuencia-10, SAD-6B-nodato-bajas-publicadas, SAD-6B-nodato-riesgo-espina, SAD-PRO-nomotivo, SAD-PRO-nomotivo-racha-record-favorito, SAD-PRO-nomotivo-forma-bajo-casa, SAD-PRO-nomotivo-div-70, SAD-PRO-nomotivo-f3-elegido, SAD-PRO-nomotivo-venir-empatando, SAD-PRO-nomotivo-fecha-fifa, SAD-PRO-nomotivo-burbujas-rival, SAD-PRO-nomotivo-goleadas-rival]
+fiabilidad_mu_baja:
+  descripcion: la μ del motor sale de una ventana poco fiable
+  dato: fiabilidadMu de /predicciones (porVentana o nivel bajo)
+  fichas: [SAD-5-escala-fiabilidad]
+gap_ajustado_distinto:
+  descripcion: el gap y el gapAjustado de algún lado apuntan en sentidos distintos (nivel inflado o deprimido por los rivales)
+  dato: gap y gapAjustado de /predicciones
+  fichas: [SAD-R-nivel-inflado]
+gap_alto:
+  descripcion: el gap de la regresión de algún lado es de 0,8 o más en valor absoluto
+  dato: gap de /predicciones
+  fichas: [SAD-5-gap-estructural]
+guia_condicion_debil:
+  descripcion: un lado escribe la espina con guía condicion y la tarjeta de la condición es débil
+  dato: lecturaSad.espina.{lado}.guia = condicion y reventonCalculado.{lado}.condicion.espinaTarjeta.fuerte = false
+  fichas: [SAD-1.6-p3-debil-condicion]
+guia_pronostico:
+  descripcion: un lado escribe la espina con guía pronostico (sin lectura propia)
+  dato: lecturaSad.espina.{lado}.guia = pronostico
+  fichas: [SAD-1.6-p4-pronostico, SAD-1.6i-pronostico-no-sigue]
+h2h_racha:
+  descripcion: uno de los dos equipos ganó los 2 o más últimos enfrentamientos directos con el rival de hoy
+  dato: historial directo (H2H) de la base
+  fichas: [SAD-1C-h2h-burbuja]
+historia_corta:
+  descripcion: algún lado tiene menos de 20 partidos en la base (sin nivel), o menos de 5 (sin gap)
+  dato: partidos del equipo en la base / ventanaNivel de /predicciones
+  fichas: [SAD-R-sin-datos]
+k_ciclos_previos:
+  descripcion: una constante K del equipo tiene 2 o más ciclos previos cerrados comparables (subida y estallido)
+  dato: /equipos/{id}/constantes (historia de ciclos)
+  fichas: [SAD-1B-n-subidas]
+liga_argentina:
+  descripcion: el partido es de la liga argentina
+  dato: liga del fixture
+  fichas: [SAD-5-argentina]
+liga_mx:
+  descripcion: el partido es de la Liga MX
+  dato: liga del fixture
+  fichas: [SAD-3.5-sudamerica-apretado]
+liga_sudamericana:
+  descripcion: el partido es de una liga sudamericana, de la Libertadores o de la Sudamericana
+  dato: liga del fixture (padrón extractor.ligas_vivo)
+  fichas: [SAD-3.5-sudamerica-apretado, SAD-5-localia-sudam]
+marcador_empate:
+  descripcion: el marcador declarado del parte es un empate
+  dato: pronostico.marcador (goles iguales)
+  fichas: [SAD-1.6-espina-hecho-marcador-empate]
+marcador_fuera_acotado:
+  descripcion: el marcador declarado no está entre los marcadores del acotado
+  dato: pronostico.marcador contra lecturaSad.golesAcotados.masProbables / marcadorAcotado
+  fichas: [SAD-6C-fuera-acotado]
+margen_apretado:
+  descripcion: el rival rara vez pierde por 2 o más y el favorito gana por margen corto
+  dato: tarjeta y otrasFamilias (pierde/gana por 2+) de /burbujas de los dos
+  fichas: [SAD-3.5-margen-apretado]
+motor_mercado_lados_distintos:
+  descripcion: el favorito del mercado tiene menos de 50 % y el motor elige el otro lado
+  dato: unXDos de /predicciones y cuota sin margen
+  fichas: [SAD-6A-motor-mercado-lados]
+nivel_a_favor:
+  descripcion: el nivel del rival de hoy queda a favor de la racha de un lado en la línea del reventón
+  dato: lecturaSad.reventonCalculado.{lado}.rival.aFavor / favorito (/burbujas)
+  fichas: [SAD-1.6-espina-hecho-nivel-a-favor]
+once_incierto_con_oficial:
+  descripcion: el parte dio ONCE-INCIERTO como motivo de entrar y el once oficial ya se capturó
+  dato: pronostico.entrar.motivos contiene ONCE-INCIERTO y alineaciones del fixture con 11 titulares
+  fichas: [SAD-6F-once-oficial]
+origen_burbuja:
+  descripcion: la burbuja trae origen inflada (ganó con 25 % o menos sin margen en uno de sus dos anteriores) o construida (10+ sin perder)
+  dato: la racha abierta de /burbujas con las cuotas sin margen de sus partidos
+  fichas: [SAD-1.7f-origen]
+partido_unico:
+  descripcion: partido único de llave, con prórroga o penales si termina empatado (no ida y vuelta)
+  dato: formato de la ronda (backend/eliminatoria.py, ronda del fixture)
+  fichas: [SAD-1.6-espina-hecho-eliminatoria, SAD-6E-2-partido-unico]
+pronostico_aparta_ciego:
+  descripcion: el 1X2 publicado en el parte elige otro resultado que el ciego sellado, o se aparta de sus lecturas
+  dato: ciego (ganaLocal, ganaVisita, elegido) del GET del parte contra pronostico.probabilidades
+  fichas: [CW-3b-no-acercar]
+riesgo_alto_dos_lados:
+  descripcion: las dos burbujas totales están en riesgo alto o muy alto, o en K-EXTREMO / K-CERCA-EXTREMO
+  dato: lecturaSad.reventonCalculado.a/b.riesgo.nivel y extremo
+  fichas: [SAD-1.7a-dos-burbujas]
+riesgo_reventon_bajo:
+  descripcion: el riesgo del reventón de algún lado es bajo
+  dato: lecturaSad.reventonCalculado.{lado}.riesgo.nivel = bajo
+  fichas: [SAD-1.7h-riesgo-bajo]
+rival_no_pierde:
+  descripcion: el rival del favorito trae un perfil DC «no pierde» de 60 % o más en su condición
+  dato: otrasFamilias.perfilDc.noPierde de /burbujas del rival
+  fichas: [SAD-6A-perfil-dc-motor]
+rival_otra_categoria:
+  descripcion: 'el rival es de otra categoría: liga de otra escala o fuera del padrón'
+  dato: liga de cada equipo contra extractor.ligas_vivo y escala de ligas
+  fichas: [SAD-6E-3-categoria]
+rival_sin_historia:
+  descripcion: un lado no tiene partidos en la base
+  dato: partidos del equipo en sad.db
+  fichas: [SAD-6E-4-sin-datos]
+rotacion_por_copa:
+  descripcion: 'un lado rota por otra competición: el once oficial deja en el banco o fuera a titulares fijos de la F1 y el equipo tiene otro partido de otra competición en los días vecinos'
+  dato: once oficial capturado (alineaciones) contra la tabla F1, y /equipos/{id}/calendario
+  fichas: [SAD-0.5-mismo-xi, SAD-0.5-rotacion-copa, SAD-0.5-rotacion-defensiva, SAD-1.6-espina-hecho-rotacion-copa, SAD-1.6-espina-hecho-rotacion-descanso, SAD-1.7b-rival-rota, SAD-5-ley3-rotacion-1x2]
+sede_prestada:
+  descripcion: el partido se juega en una sede que no es la del local
+  dato: sede (venue) del fixture contra la habitual del local
+  fichas: [SAD-3.5-sede-prestada]
+tarjeta_debil:
+  descripcion: la tarjeta de la espina de algún lado es débil
+  dato: lecturaSad.reventonCalculado.{a,b}.espinaTarjeta.fuerte = false
+  fichas: [SAD-1.6-p3-debil-skills]
+tarjeta_fuerte:
+  descripcion: la tarjeta de la espina de algún lado es fuerte (acierto de 50 % o más)
+  dato: lecturaSad.reventonCalculado.{a,b}.espinaTarjeta.fuerte = true (/burbujas)
+  fichas: [SAD-1.6-p1-tarjeta-fuerte, SAD-PRO-revertir-k]
+tde_se_rompe:
+  descripcion: el TDE da se_rompe al que persigue en alguna rama (declarado o por defecto)
+  dato: tde.{lado}.reasignacion.{siRecibePrimero,siLeEmpatan,siIguala}.desenlace o desenlaceDefecto = se_rompe
+  fichas: [SAD-3.5-goleada-rama]
+tramo3_favorito:
+  descripcion: el tramo de 3 goles o más del favorito es el más probable de su distribución de goles
+  dato: lecturaSad.golesAcotados (distribución del favorito)
+  fichas: [SAD-3.5-goleada-rama, SAD-3.5-goleada-tramo3]
+ventana_con_amistosos:
+  descripcion: la ventana de nivel o de forma de algún lado tiene amistosos
+  dato: ventanaNivel (composición) de /predicciones
+  fichas: [SAD-5-amistosos]
+ventana_con_copa:
+  descripcion: la ventana de nivel de algún lado incluye partidos de copa
+  dato: ventanaNivel (composición) de /predicciones
+  fichas: [SAD-R-copa-deprime]
