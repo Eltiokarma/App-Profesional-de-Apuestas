@@ -1,5 +1,7 @@
 # Teorema del Echado: historial
 
+Versión vigente: **v0.2.0 (15.12.2026)**, la reorganización en fichas (DEUDA 51). Entró a producción con el push a `main` del 14/12/2026 a las 22:17 de Lima; la corrida la carga del repo, sin zip.
+
 Este archivo no se carga en los partes ni en el veredicto. Guarda las versiones, lo
 retirado con su motivo, las fusiones, lo que la app mide distinto del texto y los
 candidatos. La historia larga del skill, con cada caso, sigue en

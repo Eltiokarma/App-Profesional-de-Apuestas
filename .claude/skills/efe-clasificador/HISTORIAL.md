@@ -1,5 +1,7 @@
 # Historial del EFE en fichas
 
+Versión vigente: **v2.0 (15.12.2026)**, la reorganización en fichas (DEUDA 51). Entró a producción con el push a `main` del 14/12/2026 a las 22:17 de Lima; la corrida la carga del repo, sin zip.
+
 Este archivo no se carga para analizar un partido. Guarda de dónde sale cada ficha, qué se
 retiró y por qué, y qué quedó pendiente fuera de esta carpeta. Los números entre paréntesis
 son las decisiones de `docs/revisiones/reorganizacion_skills_2026-12-15/DECISIONES_FABLE.md`.

@@ -1484,7 +1484,9 @@ def version_skill(skill: str) -> str:
     la que va en `aplicadaEn` cuando una lección entra. '' si no hay snapshot."""
     import os
     import re
-    ruta = os.path.join(_RAIZ, "docs", "skills", skill, "SKILL.md")
+    ruta = os.path.join(_RAIZ, ".claude", "skills", skill, "HISTORIAL.md")
+    if not os.path.exists(ruta):
+        ruta = os.path.join(_RAIZ, "docs", "skills", skill, "SKILL.md")
     # EN RAILWAY NO HAY docs/ (el .dockerignore lo deja fuera): la pantalla
     # salía «sin versión» y el botón de cerrar no aparecía (25/10/2026). Manda
     # el registro de versiones del código, que viaja con el backend.
@@ -1626,11 +1628,15 @@ class LeccionInvalida(ValueError):
 # cerrada, aunque cuatro versiones ya habían salido de esos dossiers).
 # Historial por skill, de la más vieja a la vigente: cada lección se cierra
 # en la PRIMERA versión cuyo corte es posterior a su partido (la que la leyó).
+# La reorganización en fichas (DEUDA 51, 15/12/2026) leyó las lecciones
+# pendientes hasta el 08/12 a través del estudio del punto 50
+# (docs/revisiones/estudio_lecciones_2026-12-09): su corte es el 09/12. Las
+# del 09/12 en adelante quedan para el dossier siguiente.
 CORTE_VERSION = {
-    "diagnostico-tactico": [("v1.4", "2026-10-21"), ("v1.5", "2026-10-25"), ("v1.6", "2026-10-26"), ("v1.7", "2026-11-01"), ("v1.8", "2026-11-10"), ("v1.9", "2026-11-17"), ("v1.10", "2026-11-24")],
-    "efe-clasificador": [("v1.6", "2026-10-21"), ("v1.7", "2026-10-25"), ("v1.8", "2026-10-28"), ("v1.9", "2026-11-01"), ("v1.10", "2026-11-10"), ("v1.11", "2026-11-17"), ("v1.12", "2026-11-24")],
-    "sad-analysis": [("v4.0", "2026-10-21"), ("v4.1", "2026-10-25"), ("v4.2", "2026-10-28"), ("v4.3", "2026-10-30"), ("v4.4", "2026-11-01"), ("v4.5", "2026-11-10"), ("v4.6", "2026-11-17"), ("v4.7", "2026-11-21"), ("v4.8", "2026-11-21")],
-    "teorema-del-echado": [("v0.1.22", "2026-10-22"), ("v0.1.23", "2026-10-25"), ("v0.1.24", "2026-10-26"), ("v0.1.25", "2026-11-01"), ("v0.1.26", "2026-11-10"), ("v0.1.27", "2026-11-17"), ("v0.1.28", "2026-11-24")],
+    "diagnostico-tactico": [("v1.4", "2026-10-21"), ("v1.5", "2026-10-25"), ("v1.6", "2026-10-26"), ("v1.7", "2026-11-01"), ("v1.8", "2026-11-10"), ("v1.9", "2026-11-17"), ("v1.10", "2026-11-24"), ("v2.0", "2026-12-09")],
+    "efe-clasificador": [("v1.6", "2026-10-21"), ("v1.7", "2026-10-25"), ("v1.8", "2026-10-28"), ("v1.9", "2026-11-01"), ("v1.10", "2026-11-10"), ("v1.11", "2026-11-17"), ("v1.12", "2026-11-24"), ("v2.0", "2026-12-09")],
+    "sad-analysis": [("v4.0", "2026-10-21"), ("v4.1", "2026-10-25"), ("v4.2", "2026-10-28"), ("v4.3", "2026-10-30"), ("v4.4", "2026-11-01"), ("v4.5", "2026-11-10"), ("v4.6", "2026-11-17"), ("v4.7", "2026-11-21"), ("v4.8", "2026-11-21"), ("v5.0", "2026-12-09")],
+    "teorema-del-echado": [("v0.1.22", "2026-10-22"), ("v0.1.23", "2026-10-25"), ("v0.1.24", "2026-10-26"), ("v0.1.25", "2026-11-01"), ("v0.1.26", "2026-11-10"), ("v0.1.27", "2026-11-17"), ("v0.1.28", "2026-11-24"), ("v0.2.0", "2026-12-09")],
 }
 
 

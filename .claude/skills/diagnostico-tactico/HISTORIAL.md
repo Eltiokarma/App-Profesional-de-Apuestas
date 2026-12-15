@@ -1,5 +1,7 @@
 # Historial · `diagnostico-tactico`
 
+Versión vigente: **v2.0 (15.12.2026)**, la reorganización en fichas (DEUDA 51). Entró a producción con el push a `main` del 14/12/2026 a las 22:17 de Lima; la corrida la carga del repo, sin zip.
+
 Este archivo no se carga para analizar un partido. Guarda las versiones del skill, los casos que fundaron cada regla, lo que se retiró con su motivo y cómo se pasó del texto largo a las fichas. Se lee al revisar el skill o al clasificar una lección.
 
 ## La reorganización en fichas (DEUDA 51, etapa 2, 15/12/2026)

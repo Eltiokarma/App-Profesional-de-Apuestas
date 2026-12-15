@@ -4249,7 +4249,12 @@ def main():
     _difieren = []
     for _sk in _lec_v.CORTE_VERSION:
         try:
-            _m = _re_v.search(r"\*\*v(\d+(?:\.\d+)+)", open(f"docs/skills/{_sk}/SKILL.md", encoding="utf-8").read(20000))
+            # desde la reorganización (DEUDA 51) el skill vive en .claude/skills y su
+            # versión en la primera línea de HISTORIAL.md; docs/skills es la copia vieja
+            _f = f".claude/skills/{_sk}/HISTORIAL.md"
+            import os as _os_v
+            _f = _f if _os_v.path.exists(_f) else f"docs/skills/{_sk}/SKILL.md"
+            _m = _re_v.search(r"\*\*v(\d+(?:\.\d+)+)", open(_f, encoding="utf-8").read(20000))
         except OSError:
             continue
         if _m and f"v{_m.group(1)}" != _lec_v.version_skill(_sk):

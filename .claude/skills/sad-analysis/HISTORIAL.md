@@ -1,5 +1,7 @@
 # sad-analysis · Historial
 
+Versión vigente: **v5.0 (15.12.2026)**, la reorganización en fichas (DEUDA 51). Entró a producción con el push a `main` del 14/12/2026 a las 22:17 de Lima; la corrida la carga del repo, sin zip.
+
 Este archivo no se carga en los partes. Guarda las versiones, los casos que
 fundaron las reglas, las mediciones y lo que se retiró con su motivo. Las notas
 completas de cada versión hasta la v4.8 siguen en

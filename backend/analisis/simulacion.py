@@ -183,6 +183,13 @@ SUBIDA_VERSION = {
     ("teorema-del-echado", "v0.1.28"): "2026-11-24 12:54:00",
     ("diagnostico-tactico", "v1.10"): "2026-11-24 12:54:00",
     ("efe-clasificador", "v1.12"): "2026-11-24 12:54:00",
+    # DEUDA 51: los skills pasan a fichas en el repo (.claude/skills/) y la
+    # corrida los carga de ahí; no hay zip. Entraron con el push a main del
+    # 14/12 a las 22:17 de Lima: lo depositado antes corrió con la anterior
+    ("teorema-del-echado", "v0.2.0"): "2026-12-15 03:18:00",
+    ("diagnostico-tactico", "v2.0"): "2026-12-15 03:18:00",
+    ("efe-clasificador", "v2.0"): "2026-12-15 03:18:00",
+    ("sad-analysis", "v5.0"): "2026-12-15 03:18:00",
 }
 
 # EL MEDIO: lo que la casa (sin margen) le da al elegido, en % [desde, hasta)

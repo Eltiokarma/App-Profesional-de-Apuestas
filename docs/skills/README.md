@@ -1,3 +1,8 @@
+> **Reemplazado el 15/12/2026 (DEUDA 51).** Los skills de análisis viven ahora en
+> `.claude/skills/<skill>/` (SKILL.md, reglas.yaml, calculos.md, HISTORIAL.md) y la
+> corrida los carga del repo, sin zip: TDE v0.2.0, DTP v2.0, EFE v2.0, sad v5.0 y
+> veredicto-sad. Esta carpeta queda como copia de las versiones en prosa anteriores.
+
 > **Actualizado el 24/11/2026.** La copia del repo está en **teorema-del-echado
 > v0.1.28**, **diagnostico-tactico v1.10**, **efe-clasificador v1.12** (rúbrica en
 > `references/rubrica-efe-v1.12.md`) y **efe-dashboard v1.15** (propuestas aprobadas
