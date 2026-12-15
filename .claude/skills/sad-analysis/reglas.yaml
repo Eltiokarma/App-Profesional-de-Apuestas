@@ -1135,7 +1135,7 @@ fichas:
   disparo: parte
   se_escribe_en: pronostico.marcador y lecturaSad.unXDos.texto
   verifica: recibo_posible
-  chequeo: matrizVsPronostico en el resumen del recibo (informativo); no hay aviso marcador-vs-1X2
+  chequeo: 'MARCADOR-CONTRA-1X2 (faltan, tipo dato); se apaga si lecturaSad.unXDos.texto nombra el marcador'
   ejemplo: 'Pereira–Tolima 1549852: 1-0 local con 57 % a la visita'
   contraejemplo: 'Willem II–PEC 1552216: a veces el acotado lee mejor'
   va_con: []
@@ -1456,7 +1456,7 @@ fichas:
   dato_disparo: /cuotas/{id} (doble oportunidad)
   se_escribe_en: 'prosa: lecturaSad.unXDos.texto'
   verifica: recibo_posible
-  chequeo: 'Propuesto: alerta calculada DC-TRAMPA con la cuota 1X o X2 del favorito sobre 1,05. Hoy no la calcula ningún código (diferencia para docs/DEUDA.md).'
+  chequeo: 'DC-TRAMPA (faltan, tipo dato, con el ciego sellado) si el 1X o X2 del favorito pasa 1,05 y la lectura no lo nombra'
   ejemplo: 'Real Madrid–Getafe: 1X = 1,07 (casos_referencia caso 1)'
   contraejemplo: null
   va_con: []
@@ -1513,7 +1513,7 @@ fichas:
   dato_disparo: golesAcotados.marcadorAcotado
   se_escribe_en: pronostico.marcador
   verifica: recibo_posible
-  chequeo: ninguno en el recibo; el veredicto mide intervalo y marcador (objetivo.golesAcotados)
+  chequeo: 'MARCADOR-FUERA-ACOTADO (faltan, tipo dato) si sale de los cuatro sin vía en el falsador; el veredicto mide intervalo y marcador (objetivo.golesAcotados)'
   ejemplo: 'Lecciones: «con ESCALA y ventana poco fiable el acotado no cubre al grande; salir hacia arriba fue correcto»'
   contraejemplo: «partido cerrado», «viene goleando» no lo sacan
   va_con: [SAD-6C-fuera-acotado]
@@ -2291,7 +2291,7 @@ fichas:
   dato_disparo: unXDos y cuota sin margen
   se_escribe_en: lecturaSad.unXDos.texto (el porque del 1X2)
   verifica: recibo_posible
-  chequeo: 'Propuesto: calcular DIV-MOTOR-MERCADO en el backend. Hoy no está en _ALERTAS_CALCULADAS y la declara el analista (diferencia para docs/DEUDA.md).'
+  chequeo: 'DIV-MOTOR-MERCADO (faltan, tipo dato, con el ciego sellado) si la separación es de 20+ y el parte no la declara'
   ejemplo: null
   contraejemplo: null
   va_con: []
@@ -2562,7 +2562,7 @@ fichas:
   disparo: siempre
   se_escribe_en: pronostico.descarte
   verifica: recibo_posible
-  chequeo: 'Propuesto: faltan si no hay pronostico.descarte, y COHERENCIA (Jev) si la frase excluye otro resultado que el calculado.'
+  chequeo: 'DESCARTE-SIN-FRASE (faltan, tipo dato, recibo_reglas.aviso_descarte); la COHERENCIA (Jev) con el resultado calculado sigue propuesta'
   ejemplo: '«la visita no gana: sin su 9 y con dos centrales nuevos no tiene vía contra el bloque bajo» (COWORK)'
   contraejemplo: 'Lecciones: «no hay un hecho que lo empuje» no excluye el empate; la tabla no es hecho para descartarlo'
   va_con: []
@@ -2606,7 +2606,7 @@ fichas:
   dato_disparo: golesAcotados frente a pronostico.marcador
   se_escribe_en: pronostico.falsador
   verifica: recibo_posible
-  chequeo: 'Propuesto: marcador fuera de los cuatro del acotado sin una vía en el falsador va a faltan.'
+  chequeo: 'MARCADOR-FUERA-ACOTADO (faltan, tipo dato, recibo_reglas.avisos_marcador); se apaga con una vía en el falsador o con la ventana nombrada si golesAcotados.porVentana'
   ejemplo: null
   contraejemplo: null
   va_con: [SAD-3.5-dentro-acotado]
@@ -2620,7 +2620,7 @@ fichas:
   disparo: siempre
   se_escribe_en: pronostico.falsador
   verifica: recibo_posible
-  chequeo: 'Propuesto: rechazar xG, remates o posesión en una cláusula (1X2).'
+  chequeo: 'FALSADOR-VOLUMEN-1X2 (faltan, tipo dato): xG, remates, tiros o posesión en una cláusula (1X2)'
   ejemplo: 'Aurora–Real Tomayapo: «si genera peligro en juego abierto» se cumplió'
   contraejemplo: 'Sporting–Viseu: medía xG y no sonó con el favorito perdiendo 1-2'
   va_con: []
@@ -2648,7 +2648,7 @@ fichas:
   disparo: siempre
   se_escribe_en: pronostico.falsador
   verifica: recibo_posible
-  chequeo: 'Propuesto: rechazar una cláusula con dos condiciones unidas por «y».'
+  chequeo: 'FALSADOR-A-Y-B (faltan, tipo dato): «y si», «y además», «y también», «y a la vez» en una cláusula'
   ejemplo: 'Xerez–Cádiz 1644386: el falsador atado con «y» no sonó'
   contraejemplo: null
   va_con: []
@@ -2690,7 +2690,7 @@ fichas:
   disparo: siempre
   se_escribe_en: pronostico.falsador
   verifica: recibo_posible
-  chequeo: 'Propuesto: cada cláusula lleva «(1X2)» o «(marcador)».'
+  chequeo: 'FALSADOR-SIN-ETIQUETA (faltan, tipo dato, recibo_reglas.avisos_falsador)'
   ejemplo: 'Aris–Panetolikos 1593353: «abre al 11''» era la rama del 3-0'
   contraejemplo: null
   va_con: []

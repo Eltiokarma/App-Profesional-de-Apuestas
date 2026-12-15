@@ -85,8 +85,8 @@ lee para COLAPSO EN CASCADA. D1 **pasa a la app en la etapa 3**, desde la formac
 dominante de `alineaciones`.
 
 **EFE-D3-tope** · Si D3 es ❌, el bloque D no pasa de 2,5 sobre 4, sean cuales sean D1, D2 y
-D4. Dónde vive: en ningún lado todavía; `parte.py` recibe `d3` y el sub-score D, pero no
-rechaza un D mayor de 2,5 con D3 ❌. El tope se revisa con el backtest.
+D4. Dónde vive: el recibo avisa EFE-D3-TOPE (tipo dato, `recibo_reglas.avisos_d3_tope`) con D
+mayor de 2,5 y D3 ❌; no lo rechaza ni lo recorta. El tope se revisa con el backtest.
 
 ## Bloque E
 

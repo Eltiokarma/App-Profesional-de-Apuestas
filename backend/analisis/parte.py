@@ -4420,6 +4420,13 @@ def guardar(payload: dict) -> dict:
             "comoSeArregla": "o la espina sigue al riesgo, o el `porque` dice «contra el riesgo "
                              f"{x['nivel']} porque…» y el ensayo lo cuenta con esas palabras",
         })
+    # LAS FICHAS QUE MÁS SE APLICAN MAL, VERIFICADAS (DEUDA 51, etapa 3): avisos
+    # tipo dato de backend/analisis/recibo_reglas.py; nunca tumban el depósito
+    try:
+        from backend.analisis import recibo_reglas as _rr
+        faltan.extend(_rr.al_depositar(parte, fx))
+    except Exception as e:  # noqa: BLE001 — un aviso nunca tumba el depósito; se dice en el log
+        print(f"[cowork] recibo_reglas: no se pudo verificar ({e})", flush=True)
     # la apertura congelada guarda su recibo, y uno posterior que lo corrige
     # antes del pitazo la reemplaza (1120)
     try:
@@ -4484,6 +4491,11 @@ def guardar(payload: dict) -> dict:
     # al depositar—, y el recibo solo traía cuántas alertas había). Con la lista
     # se corrige en el mismo depósito, sin otro GET.
     resumen["alertasAlLeer"] = _alertas_al_leer(parte["fixtureId"])
+    try:   # la nota de la F3 necesita la F3 que calcula la lectura (DEUDA 51, etapa 3)
+        from backend.analisis import recibo_reglas as _rr
+        faltan.extend(_rr.tras_leer(parte, fx, resumen["alertasAlLeer"]))
+    except Exception as e:  # noqa: BLE001 — un aviso nunca tumba el depósito; se dice en el log
+        print(f"[cowork] recibo_reglas (F3): no se pudo verificar ({e})", flush=True)
     resumen["desconfianza"] = _sellar_desconfianza(parte["fixtureId"])
     print(f"[cowork] parte {resumen['estado']}: {resumen['partido']} "
           f"({resumen['jugadores']['a']}+{resumen['jugadores']['b']} jugadores, "
