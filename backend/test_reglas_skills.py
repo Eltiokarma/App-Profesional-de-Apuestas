@@ -156,6 +156,16 @@ def main():
                 dueno[x.get("id")] = skill
         check("un id no se repite entre skills (la lección cita un id y tiene un solo dueño)",
               not repetidos, repetidos[:10])
+        # etapa 4: la corrida carga los skills del repo; el de la cuenta con el
+        # mismo nombre es la versión vieja y cargar los dos mezcla reglas.
+        viejos = []
+        corrida = os.path.join(RAIZ, ".claude", "skills", "corrida-sad")
+        for base, _, archivos in os.walk(corrida):
+            for a in archivos:
+                if a.endswith(".md"):
+                    txt = open(os.path.join(base, a), encoding="utf-8").read()
+                    viejos += [f"{a}: {m}" for m in re.findall(r"anthropic-skills:([\w-]+)", txt) if m in SKILLS]
+        check("la corrida no carga de la cuenta un skill que vive en el repo", not viejos, viejos[:10])
     print("\nTODO OK" if not fallos else f"\n{fallos} FALLAS")
     sys.exit(1 if fallos else 0)
 
