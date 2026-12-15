@@ -1,7 +1,7 @@
 {
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
-  "teorema-del-echado": "b4dbd3f1965f7dc97ca943834a8337b65199d80787bfc54f8609f8cfe8900bf2",
+  "teorema-del-echado": "855da65edd0d1ad3f225422f846ca93b38b965f789c80d051e1f1190304a3411",
   "diagnostico-tactico": "0a9a03cbba7064026f315e65f3005a43bd86633e9946e18767eb4133a19f1b63",
   "efe-clasificador": "f393ba05c025d695e9e3334cb9ab6d3cf1bfb6c3a6bd59a1cbc5ff72b00b061e",
   "sad-analysis": "ba0795fbe468c2184dce3100db322f337c036714f239f99e69698cc6dd27f545",
@@ -63,6 +63,17 @@
      "aplica_cuando": "Siempre que el bloque use la salida del motor, es decir, P1a y F2.",
      "disparo": "dato",
      "dato_disparo": "`p1a.sinDato`, `p1a.muPartido` y `f2` de `GET /analisis/cowork/tde/{id}`",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.P1a",
+       "tde.bloques.indicadores.F2",
+       "tde.bloques.sinDato.P1a",
+       "tde.bloques.sinDato.F2"
+      ],
+      "condicion": [
+       "sin_motor"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].sinDato (P1a/F2) + tde.bloques[].notas",
      "verifica": "dato",
      "ejemplo": "TDE-041/042: la captura traía «mu esperado» en lugar de μ_partido y el hueco se vio recién al ir a escribir el número.",
@@ -80,6 +91,15 @@
      "aplica_cuando": "Al leer la salida de Regresión al Nivel para puntuar P1a.",
      "disparo": "dato",
      "dato_disparo": "p1a.formaMirada (amistosos) y p1a.muPartido",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.P1a",
+       "tde.bloques.sinDato.P1a"
+      ],
+      "condicion": [
+       "fecha_1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas",
      "verifica": "dato",
      "chequeo": "`p1a.avisos` de `GET …/tde/{id}` avisa los amistosos de la forma; el recibo del parte no tiene aviso",
@@ -113,6 +133,12 @@
      "regla": "Cuando el parte registra que el motor y otra lectura se contradicen, el número se mueve hacia el motor o el conflicto se deja abierto con los dos datos nombrados, y nunca se elige uno en silencio. La salida del motor, y μ_partido en particular, no se publica en dos versiones. Vale para toda la cadena del SAD.",
      "aplica_cuando": "El parte declara un conflicto entre la salida del motor y otra lectura.",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "MOTOR-NO-ELIGE-IGUAL"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas",
      "verifica": "criterio",
      "ejemplo": "TDE-033/034: la contradicción quedó escrita y la matriz publicó igual al visitante; ganó el local.",
@@ -131,6 +157,11 @@
      "aplica_cuando": "El equipo no jugó ningún partido oficial del torneo analizado (fecha 1).",
      "disparo": "dato",
      "dato_disparo": "partidos oficiales previos del equipo en ese torneo y esa temporada (0 = fecha 1)",
+     "dispara": {
+      "condicion": [
+       "fecha_1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].sinDato {F1, F3, C3} + tde.bloques[].notas",
      "verifica": "dato",
      "ejemplo": "TDE-042, Manchester United en la fecha 1 de la Premier 2026-27: F1, F3, C3 y P1a sin dato.",
@@ -150,6 +181,11 @@
      "aplica_cuando": "Protocolo FECHA-1 activo y se quiere usar la temporada anterior.",
      "disparo": "dato",
      "dato_disparo": "cambio de categoría entre temporadas (ascenso o descenso)",
+     "dispara": {
+      "condicion": [
+       "fecha_1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].sinDato / notas",
      "verifica": "dato",
      "contraejemplo": "Un equipo recién ascendido no puede tomar su F3 de la temporada en la categoría de abajo.",
@@ -165,6 +201,11 @@
      "aplica_cuando": "Cambio de DT en los siete días previos al partido.",
      "disparo": "dato",
      "dato_disparo": "`cambio_dt_reciente` de `backend/analisis/tde.py` (`DT_CAMBIO_DIAS = 7`)",
+     "dispara": {
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].sinDato {F1, C2} + notas",
      "verifica": "dato",
      "chequeo": "`GET …/tde/{id}` trae el cambio de DT calculado y deja F1 sin dato; el recibo del parte no avisa",
@@ -197,6 +238,11 @@
      "aplica_cuando": "El parte se deposita sin el once oficial.",
      "disparo": "dato",
      "dato_disparo": "estado pendiente_xi del parte / once capturado",
+     "dispara": {
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "estado del parte (pendiente_xi) + modo rehacer",
      "verifica": "dato",
      "chequeo": "la app marca «XI NO CONFIRMADO» en `pendiente_xi` y DTP-REHACER al salir el once",
@@ -215,6 +261,11 @@
      "aplica_cuando": "El análisis se hace con el partido empezado o con el marcador conocido.",
      "disparo": "dato",
      "dato_disparo": "estado del fixture al depositar",
+     "dispara": {
+      "condicion": [
+       "partido_empezado"
+      ]
+     },
      "se_escribe_en": "veredicto.modoEvaluacion (PRE o COND)",
      "verifica": "dato",
      "ejemplo": "TDE-015/016: Nacional 1-2 Boston River, ventana 65-90 leída en COND.",
@@ -232,6 +283,16 @@
      "aplica_cuando": "Hay EFE o DTP del mismo partido en el parte.",
      "disparo": "dato",
      "dato_disparo": "dtp.bloques[] (checklistBloqueRival → c1Tde, restDefense.nivelFoco)",
+     "dispara": {
+      "alerta": [
+       "HERENCIA-DTP"
+      ],
+      "campo": [
+       "dtp.bloques",
+       "equipos.a.bloques",
+       "equipos.b.bloques"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores {C1, SOB2} (heredados)",
      "verifica": "recibo",
      "chequeo": "HERENCIA-DTP (tipo dato) compara C1 y SOB2 con el DTP; B5, F4 y D3 no se comprueban",
@@ -247,6 +308,12 @@
      "aplica_cuando": "Modo rehacer, cuando el once cambia el rest defense o la clase del bloque en el DTP.",
      "disparo": "dato",
      "dato_disparo": "once oficial capturado y DTP rehecho (modo rehacer)",
+     "dispara": {
+      "alerta": [
+       "HERENCIA-DTP",
+       "DTP-REHACER"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores {SOB2, C1}",
      "verifica": "recibo",
      "chequeo": "HERENCIA-DTP (tipo dato); al rehacer la app reescribe SOB2 y C1 con el DTP rehecho",
@@ -265,6 +332,11 @@
      "aplica_cuando": "El recibo trae TIPOLOGIA-VS-INDICES, en particular después de rehacer.",
      "disparo": "dato",
      "dato_disparo": "alerta TIPOLOGIA-VS-INDICES del recibo",
+     "dispara": {
+      "alerta": [
+       "TIPOLOGIA-VS-INDICES"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipologia o tde.bloques[].notas",
      "verifica": "recibo",
      "chequeo": "TIPOLOGIA-VS-INDICES (tipo dato)",
@@ -299,6 +371,12 @@
      "aplica_cuando": "Siempre que se puntúe P1a.",
      "disparo": "dato",
      "dato_disparo": "GET …/tde/{id} → p1a (μ_partido, margen, umbral 0.30)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.P1a",
+       "tde.bloques.sinDato.P1a"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.P1a",
      "verifica": "dato",
      "chequeo": "la app calcula P1a con μ_partido y umbral 0.30",
@@ -330,6 +408,16 @@
      "aplica_cuando": "Siempre que se puntúen SOB1, P1b o P1c.",
      "disparo": "dato",
      "dato_disparo": "tabla de posiciones y formato (TablaPosiciones / standings)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.SOB1",
+       "tde.bloques.indicadores.P1b",
+       "tde.bloques.indicadores.P1c",
+       "tde.bloques.sinDato.SOB1",
+       "tde.bloques.sinDato.P1b",
+       "tde.bloques.sinDato.P1c"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores {SOB1, P1b, P1c}",
      "verifica": "dato",
      "ejemplo": "TDE-020: se propuso subir SOB1 de 0 a 1 por dos previas, y la lectura declarada con la tabla era la correcta.",
@@ -346,6 +434,14 @@
      "aplica_cuando": "La competición, la altitud o el formato difieren de donde se midió el D3 del EFE.",
      "disparo": "dato",
      "dato_disparo": "competición del partido vs ligas del D3; altitud de la sede",
+     "dispara": {
+      "condicion": [
+       "copa_nacional",
+       "amistoso",
+       "eliminatoria",
+       "rival_internacional"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.P2 / sinDato.P2 + notas",
      "verifica": "recibo_posible",
      "ejemplo": "TDE-026: un D3 de cuatro partidos al nivel del mar se aplicó en Cusco.",
@@ -359,6 +455,11 @@
      "aplica_cuando": "El bloque del equipo no fue atacado en los antecedentes que se citan.",
      "disparo": "dato",
      "dato_disparo": "dtp.bloques[] checklistBloqueRival → c1Tde = 0.5 (no probado)",
+     "dispara": {
+      "condicion": [
+       "bloque_no_probado"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.C1 (heredado del DTP)",
      "verifica": "recibo",
      "chequeo": "HERENCIA-DTP (si el C1 declarado difiere del c1Tde)",
@@ -378,6 +479,11 @@
      "aplica_cuando": "G-BLOQUE desactivada en el EFE por bloque rival estructural.",
      "disparo": "dato",
      "dato_disparo": "alertas del EFE (G-BLOQUE) / c1Tde = 0 del rival",
+     "dispara": {
+      "condicion": [
+       "bloque_rival_estructural"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores {SOB1..3} + notas",
      "verifica": "recibo_posible",
      "va_con": [
@@ -392,6 +498,12 @@
      "aplica_cuando": "Siempre (F2), y en particular con un viaje, una altitud o un calor que el motor no ve.",
      "disparo": "dato",
      "dato_disparo": "GET /analisis/cowork/tde/{id} → f2",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.F2",
+       "tde.bloques.sinDato.F2"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.F2 + notas (caja)",
      "verifica": "dato",
      "chequeo": "el backend devuelve el IE `sinDato` si falta F2 (`faltan:tde.ie`, aviso)",
@@ -410,6 +522,11 @@
      "aplica_cuando": "F1 = 0 por rotación de tres o más titulares.",
      "disparo": "dato",
      "dato_disparo": "GET …/tde/{id} → f1 (rotación de los últimos onces)",
+     "dispara": {
+      "condicion": [
+       "rotacion_tres_o_mas"
+      ]
+     },
      "se_escribe_en": "prosa: tde.bloques[].notas",
      "verifica": "recibo_posible",
      "va_con": [
@@ -447,6 +564,15 @@
      "aplica_cuando": "Siempre que se puntúe C1.",
      "disparo": "dato",
      "dato_disparo": "clase del bloque rival en el DTP (herencia)",
+     "dispara": {
+      "alerta": [
+       "HERENCIA-DTP"
+      ],
+      "campo": [
+       "tde.bloques.indicadores.C1",
+       "tde.bloques.sinDato.C1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.C1 (el backend lo pisa con la herencia del DTP)",
      "verifica": "recibo",
      "chequeo": "HERENCIA-DTP (tipo dato): el backend pisa C1 con `c1Tde` del DTP y avisa la discrepancia",
@@ -477,6 +603,15 @@
      "aplica_cuando": "Siempre que se puntúe C3.",
      "disparo": "dato",
      "dato_disparo": "ventajas de un gol de la temporada (goles con minuto de fixture_eventos)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.C3",
+       "tde.bloques.sinDato.C3"
+      ],
+      "condicion": [
+       "fecha_1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.C3",
      "verifica": "dato",
      "ejemplo": "TDE-018: C3 bajó de 0,5 a 0 con la ventaja sostenida en TDE-015.",
@@ -507,6 +642,12 @@
      "aplica_cuando": "Siempre que se puntúe P1c.",
      "disparo": "dato",
      "dato_disparo": "posición en la tabla y tabla de promedios; cambio de DT",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.P1c",
+       "tde.bloques.sinDato.P1c"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.P1c",
      "verifica": "criterio",
      "ejemplo": "TDE-013: sexto en la Tabla Anual y en zona de descenso por promedios.",
@@ -523,6 +664,15 @@
      "aplica_cuando": "Siempre que se puntúe P2.",
      "disparo": "dato",
      "dato_disparo": "equipos.{lado}.d3 del parte (EFE)",
+     "dispara": {
+      "alerta": [
+       "COLAPSO-EN-CASCADA"
+      ],
+      "campo": [
+       "tde.bloques.indicadores.P2",
+       "tde.bloques.sinDato.P2"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.P2",
      "verifica": "recibo_posible",
      "va_con": [
@@ -580,6 +730,11 @@
      "aplica_cuando": "El equipo está obligado a ganar por la tabla o por el torneo y el backend le dio P1a mayor que 0.",
      "disparo": "parte",
      "dato_disparo": "`p1a.puedeBajar` de `GET …/tde/{id}` y el SOB1 del bloque",
+     "dispara": {
+      "condicion": [
+       "sob1_uno"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.P1a + tde.bloques[].notas con el hecho",
      "verifica": "criterio",
      "chequeo": "tde.py p1a_protector() (UMBRAL_PROTECTOR = 0.30)",
@@ -598,6 +753,11 @@
      "aplica_cuando": "P1a sin μ_partido del motor o con μ de nivel por defecto.",
      "disparo": "dato",
      "dato_disparo": "p1a.sinDato / p1a.nivelPorDefecto del GET",
+     "dispara": {
+      "condicion": [
+       "sin_motor"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].sinDato.P1a o notas",
      "verifica": "dato",
      "chequeo": "`ficha()` de `tde.py`: con nivel por defecto P1a pasa a `noCalculables`; la caja calculada falta",
@@ -616,6 +776,11 @@
      "aplica_cuando": "El margen de μ_partido está cerca de 0,30.",
      "disparo": "dato",
      "dato_disparo": "`p1a.margen` cerca de `p1a.umbral` (falta fijar la tolerancia)",
+     "dispara": {
+      "condicion": [
+       "margen_mu_bajo"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas",
      "verifica": "recibo_posible",
      "va_con": [
@@ -631,6 +796,11 @@
      "aplica_cuando": "El equipo de menor μ_partido (por más de 0,30) va o puede ir ganando.",
      "disparo": "dato",
      "dato_disparo": "μ_partido (margen > 0.30) + rama siMarcaPrimero del de menor μ",
+     "dispara": {
+      "condicion": [
+       "favorito_claro"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignacion.siMarcaPrimero.nota y tde.bloques[].vias[].detalle",
      "verifica": "recibo_posible",
      "ejemplo": "TDE-015: Boston River, con μ 0,84 contra 1,94, protegió desde el 65 un 2-1 que no esperaba.",
@@ -648,6 +818,11 @@
      "aplica_cuando": "Sale el once oficial (o el probable) y el arquero no es el habitual.",
      "disparo": "dato",
      "dato_disparo": "arquero titular del once oficial contra el arquero más usado en los onces previos",
+     "dispara": {
+      "condicion": [
+       "arquero_nuevo"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas",
      "verifica": "dato",
      "ejemplo": "TDE-031: Guaraní jugó con el capitán y arquero apartado cuatro días antes.",
@@ -666,6 +841,11 @@
      "aplica_cuando": "La alerta COLAPSO-EN-CASCADA está en el parte o P2 = 1.",
      "disparo": "dato",
      "dato_disparo": "D3 del EFE de los dos equipos",
+     "dispara": {
+      "alerta": [
+       "COLAPSO-EN-CASCADA"
+      ]
+     },
      "se_escribe_en": "alertas del parte (COLAPSO-EN-CASCADA)",
      "verifica": "recibo",
      "chequeo": "COLAPSO-EN-CASCADA (tipo dato, calculada desde equipos.{lado}.d3). El texto de la rúbrica la disparaba por «recibir el primer gol con probabilidad alta»: la diferencia queda anotada",
@@ -682,6 +862,12 @@
      "aplica_cuando": "Siempre que se puntúe S1.",
      "disparo": "dato",
      "dato_disparo": "GET /analisis/cowork/f1/{id}: sancionados, amarillasEnLaCompeticion, conteoParcial",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.S1",
+       "tde.bloques.sinDato.S1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.S1 o tde.bloques[].sinDato.S1",
      "verifica": "recibo_posible",
      "ejemplo": "Los Chankas–Cusco: el pivote llegaba con siete amarillas y una roja y vio la segunda amarilla en el 90+2.",
@@ -700,6 +886,12 @@
      "aplica_cuando": "Siempre que se puntúe S1.",
      "disparo": "dato",
      "dato_disparo": "faltas, amarillas y rojas de los titulares del once (en bruto en la base)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.S1",
+       "tde.bloques.sinDato.S1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.S1 + notas con los nombres",
      "verifica": "dato",
      "ejemplo": "TDE-034: S1 = 1 por tres rojas de Huracán; la cuarta fue de un delantero por conducta violenta.",
@@ -715,6 +907,12 @@
      "aplica_cuando": "Siempre que se puntúe S2.",
      "disparo": "dato",
      "dato_disparo": "cambios con minuto y perfil del que entra (en bruto)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.S2",
+       "tde.bloques.sinDato.S2"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.S2",
      "verifica": "criterio",
      "va_con": [],
@@ -741,6 +939,16 @@
      "aplica_cuando": "Siempre que se puntúe SOB1, en la base o en una rama.",
      "disparo": "dato",
      "dato_disparo": "posición y objetivo en la tabla",
+     "dispara": {
+      "campo": [
+       "tde.bloques.indicadores.SOB1",
+       "tde.bloques.sinDato.SOB1",
+       "tde.bloques.reasignacion.siMarcaPrimero.sob1",
+       "tde.bloques.reasignacion.siRecibePrimero.sob1",
+       "tde.bloques.reasignacion.siLeEmpatan.sob1",
+       "tde.bloques.reasignacion.siIguala.sob1"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.SOB1 y sob1 de cada rama",
      "verifica": "criterio",
      "ejemplo": "TDE-014: local obligado, con el objetivo de copa a siete puntos, SOB1 = 1.",
@@ -758,6 +966,15 @@
      "aplica_cuando": "Siempre que se puntúe SOB2.",
      "disparo": "dato",
      "dato_disparo": "restDefense del DTP del foco",
+     "dispara": {
+      "alerta": [
+       "HERENCIA-DTP"
+      ],
+      "campo": [
+       "tde.bloques.indicadores.SOB2",
+       "tde.bloques.sinDato.SOB2"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].indicadores.SOB2 (el backend lo pisa con la herencia)",
      "verifica": "recibo",
      "chequeo": "HERENCIA-DTP (tipo dato)",
@@ -785,6 +1002,15 @@
      "aplica_cuando": "Algún indicador del bloque está en `sinDato`, incluido el protocolo FECHA-1.",
      "disparo": "dato",
      "dato_disparo": "tde.bloques[].sinDato no vacio",
+     "dispara": {
+      "campo": [
+       "tde.bloques.sinDato"
+      ],
+      "condicion": [
+       "fecha_1",
+       "sin_motor"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas (prosa de la caja, hasta que exista el campo)",
      "verifica": "dato",
      "ejemplo": "TDE-031: la caja anticipó 5,54-6,42 y el motor devolvió 6,42.",
@@ -833,6 +1059,11 @@
      "aplica_cuando": "Siempre; con más fuerza si el IE calculado está entre 5 y 7.",
      "disparo": "dato",
      "dato_disparo": "calculado.ie (banda 5-7)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.ie"
+      ]
+     },
      "se_escribe_en": "prosa: tde.bloques[].notas",
      "verifica": "recibo_posible",
      "chequeo": "el backend adjunta `calibracion` y `notaNivel` a `calculado`; no avisa si la prosa no lo dice",
@@ -863,6 +1094,14 @@
      "aplica_cuando": "IE ≥ 5 e ISE ≥ 5.",
      "disparo": "dato",
      "dato_disparo": "calculado.ie, calculado.ise",
+     "dispara": {
+      "alerta": [
+       "TDE-DUAL-SIN-INDICES"
+      ],
+      "condicion": [
+       "tde_dual"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].disciplina43 + tde.bloques[].notas; calculado.riesgo.dual",
      "verifica": "recibo",
      "chequeo": "TIPOLOGIA-VS-INDICES (tipología ECHADA en dual) y TDE-DUAL-SIN-INDICES (la prosa invoca la dual sin indices ≥ 5); tipo dato",
@@ -895,6 +1134,14 @@
      "aplica_cuando": "P1a y SOB1 en 0,5 o menos en los dos bloques.",
      "disparo": "dato",
      "dato_disparo": "indicadores P1a y SOB1 de los dos bloques",
+     "dispara": {
+      "alerta": [
+       "TDE-RELEVANCIA-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "relevancia_baja"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas (o el documento tde)",
      "verifica": "recibo",
      "chequeo": "TDE-RELEVANCIA-SIN-DECLARAR (tipo dato, `relevancia_tde` con ≤ 0,5; el texto viejo decía = 0,5)",
@@ -928,6 +1175,11 @@
      "aplica_cuando": "S3 = 1.",
      "disparo": "parte",
      "dato_disparo": "indicadores.S3 = 1 (y P1a)",
+     "dispara": {
+      "condicion": [
+       "s3_uno"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología / ventana",
      "verifica": "recibo_posible",
      "contraejemplo": "Duda: la referencia mide el adelanto contra la ventana «del bloque dominante», mientras TDE-IE-VEN-tipo-primero prohíbe derivar la ventana de ese bloque; se conserva el texto hasta resolverlo.",
@@ -959,6 +1211,11 @@
      "regla": "La ventana de SOB sale del minuto en que el equipo empieza a necesitar el gol: con SOB1 = 1 desde el arranque es 75-90, y si la necesidad nace de un gol en contra es la ventana posterior a ese gol. Si las dos cláusulas se activan, se declaran y se puntúan las dos ventanas por separado; el régimen se declara aparte según TDE-D56-inicio-regimen.",
      "aplica_cuando": "Tipo modal SOB.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_sob"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].ventana y tde.bloques[].vias[].ventana",
      "verifica": "criterio",
      "ejemplo": "TDE-039: se activaron las dos cláusulas y el gol cayó al 46', fuera de ambas.",
@@ -975,6 +1232,11 @@
      "aplica_cuando": "SOB1 = 1.",
      "disparo": "dato",
      "dato_disparo": "indicadores.SOB1",
+     "dispara": {
+      "condicion": [
+       "sob1_uno"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].regimen.inicio + tde.bloques[].ventana",
      "verifica": "recibo_posible",
      "ejemplo": "TDE-047: se declaró un inicio hacia el 60 con SOB1 = 1; la exposición empezó en el 16 y duró 81 minutos.",
@@ -992,6 +1254,14 @@
      "aplica_cuando": "Tipo SOB con IE ≥ 5 e ISE ≥ 5.",
      "disparo": "dato",
      "dato_disparo": "calculado.ie, calculado.ise, tipología",
+     "dispara": {
+      "campo": [
+       "tde.bloques.regimen"
+      ],
+      "condicion": [
+       "tde_dual"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].regimen {inicio, duracion, nota}",
      "verifica": "recibo_posible",
      "ejemplo": "TDE-044: el régimen corrió del 14 al 45.",
@@ -1008,6 +1278,11 @@
      "aplica_cuando": "SOB1 = 1, en la base SOB o en la rama del obligado.",
      "disparo": "dato",
      "dato_disparo": "indicadores.SOB1 = 1",
+     "dispara": {
+      "condicion": [
+       "sob1_uno"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas y tde.bloques[].reasignación.<rama>.nota",
      "verifica": "criterio",
      "chequeo": "posible: SOB1 = 1 y la nota sin condición del sistema ni de la pelota",
@@ -1026,6 +1301,11 @@
      "regla": "En un cruce lo normal es que las dos vías estén en equipos distintos. Si el módulo asigna la misma vía a los dos, se revisa SOB1 antes de seguir, y si se sostiene se dice por qué.",
      "aplica_cuando": "Los dos bloques del TDE tienen la misma vía (dos SOB o dos echadas).",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "misma_via_dos_bloques"
+      ]
+     },
      "se_escribe_en": "tde.bloques[a|b].tipología",
      "verifica": "recibo_posible",
      "contraejemplo": "TDE-018: en un partido de seis puntos las dos SOB1 valían 1 y la asimetría no se cumplió con razón.",
@@ -1040,6 +1320,11 @@
      "regla": "Antes de cerrar la vía de sobreexposición se mira al rival: si puede ir ganando con P1a = 1 y un perfil administrador (S2 alto), su echada voluntaria cancela parte de la exposición propia. La interacción se declara con sus dos lecturas y sin coeficiente.",
      "aplica_cuando": "El rival puede ir ganando con P1a = 1 y S2 alto.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "favorito_claro"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].notas o reasignacion.siRecibePrimero.nota",
      "verifica": "criterio",
      "ejemplo": "TDE-016: ISE 10, expuesto 25 minutos, y no concedió porque Boston River administró.",
@@ -1069,6 +1354,11 @@
      "regla": "El DT decide replegar para administrar, o el visitante débil planea aguantar y salir de contra; la señal es un cambio defensivo explícito y la línea que baja 10 a 12 metros de golpe tras un cambio. Falla cuando el equipo no ensayó el repliegue, no cuando la decisión fue mala, y la contramedida es sostener un punto de referencia arriba.",
      "aplica_cuando": "Se asigna o se evalúa ECHADA-VOL.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_echada_vol"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología = ECHADA-VOL",
      "verifica": "recibo",
      "chequeo": "`rechazo_tipologia` (fuera de las seis) y TIPOLOGIA-VS-INDICES (tipo dato)",
@@ -1085,6 +1375,11 @@
      "regla": "Los volantes dejan de llegar a la segunda pelota y la línea retrocede por calendario, altura, calor o minutos acumulados; se ve entre el 60 y el 65, y la caída de duelos de segunda pelota la anuncia 8 a 10 minutos antes. El 60-65 es solo de FIS: aplicarlo a otros tipos produce el sesgo tardío, y una FIS con ventana antes del 45 está mal asignada y obliga a revisar SUP y PSI. La contramedida son cambios en el mediocampo.",
      "aplica_cuando": "Se asigna o se evalúa ECHADA-FIS, o se escribe una ventana 60-75 con otro tipo.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_echada_fis"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología = ECHADA-FIS",
      "verifica": "recibo",
      "chequeo": "`rechazo_tipologia` y TIPOLOGIA-VS-INDICES; posible: FIS con ventana antes del 45",
@@ -1101,6 +1396,12 @@
      "regla": "El rival aprende a saltar la primera línea con un pase y el equipo deja de presionar; la señal es el PPDA que sube sin caída física, o dos o tres pases interiores y la presión que se apaga. Meter piernas frescas no lo corrige: la contramedida es cambiar la referencia de presión al pase interior.",
      "aplica_cuando": "Se asigna o se evalúa ECHADA-SUP.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_echada_sup",
+       "s3_uno"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología = ECHADA-SUP",
      "verifica": "recibo",
      "chequeo": "`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)",
@@ -1116,6 +1417,11 @@
      "regla": "El favorito que va 1-0 juega para no perder, o el equipo se encoge tras recibir un gol o ante un público hostil; caen los pases hacia adelante en el tercio rival sin cambio de marcador ni de físico. Si el retroceso coincide con un gol o una jugada polémica es PSI, y si coincide con el reloj es FIS. La contramedida es una consigna concreta, no «aguantar».",
      "aplica_cuando": "Se asigna o se evalúa ECHADA-PSI.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_echada_psi"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología = ECHADA-PSI",
      "verifica": "recibo",
      "chequeo": "`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)",
@@ -1131,6 +1437,12 @@
      "regla": "Una roja, una lesión que obliga a rearmar o cambios defensivos que bajan el punto de referencia producen una echada instantánea que no admite discusión táctica, así que se evalúa el rearmado. La contramedida es sacrificar al hombre de la zona de menor peligro, no al más cansado.",
      "aplica_cuando": "Roja o rearme forzado; se asigna o se evalúa ECHADA-NUM.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_echada_num",
+       "roja_en_el_partido"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología = ECHADA-NUM / reasignación.siExpulsion",
      "verifica": "recibo",
      "chequeo": "`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)",
@@ -1145,6 +1457,11 @@
      "regla": "El equipo necesita el gol, sube los dos laterales, adelanta la línea y se queda sin volante de contención; domina y remata más mientras el rival empieza a contragolpear, con faltas tácticas propias en el círculo central. La contramedida es un pivote fijo por delante de los centrales.",
      "aplica_cuando": "Se asigna o se evalúa SOB.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_sob"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].tipología = SOB",
      "verifica": "recibo",
      "chequeo": "`rechazo_tipologia` y TIPOLOGIA-VS-INDICES (tipo dato)",
@@ -1162,6 +1479,12 @@
      "regla": "La línea de cuatro retrocede, los volantes no la siguen y se abre la franja entre líneas, con más de 18 a 20 metros sostenidos y el rival recibiendo de frente dos veces seguidas. Es la única variable con poder sobre el gol y se lee aparte; antes de asignar SOB se comprueba que el equipo no retrocedió, porque si retrocedió y quedó partido el tipo es FRACTURA. La contramedida es un pivote que baje con la línea.",
      "aplica_cuando": "Cierre con gol en el tramo, o lectura del mecanismo de fractura.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "gol_en_el_tramo_final",
+       "tipologia_sob"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].vias[].detalle; en el cierre, la lección del lado",
      "verifica": "criterio",
      "ejemplo": "TDE-002, 003 y 005: las tres fracturas terminaron en gol.",
@@ -1218,6 +1541,12 @@
      "aplica_cuando": "Partido único de copa con prórroga posible.",
      "disparo": "dato",
      "dato_disparo": "formato de la llave (backend/eliminatoria.py)",
+     "dispara": {
+      "condicion": [
+       "partido_unico_eliminatorio",
+       "partido_de_vuelta"
+      ]
+     },
      "se_escribe_en": "prosa: tde.bloques[].notas",
      "verifica": "recibo_posible",
      "ejemplo": "Real Ávila–Unionistas (copa).",
@@ -1250,6 +1579,11 @@
      "regla": "La condición de abandono de una rama nombra qué premisa de esa fila quedaría rota, no qué va a pasar en el partido. Una fila a caballo se cierra como normal, y apartarse de lo declarado se admite hacia más exposición, nunca hacia menos.",
      "aplica_cuando": "Al declarar en PRE y al cerrar un caso con giro.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.falsador"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].falsador / veredicto",
      "verifica": "criterio",
      "contraejemplo": "TDE-029/030: «si el visitante abre antes del 45» movió las dos premisas en direcciones opuestas.",
@@ -1315,6 +1649,11 @@
      "aplica_cuando": "Rama `siMarcaPrimero`, siempre en PRE.",
      "disparo": "dato",
      "dato_disparo": "margen de μ_partido (p1a.margen), SOB1 por tabla, superioridad numérica",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siMarcaPrimero {tipología, nota}",
      "verifica": "recibo_posible",
      "chequeo": "posible: con `p1a.margen` ≥ 0,30, SOB1 = 1 o superioridad numérica, avisar una rama de ventaja que administra sin motivo",
@@ -1333,6 +1672,11 @@
      "aplica_cuando": "Rama `siMarcaPrimero` de un equipo que no es favorito por 0,30 o más, ni obligado, ni juega con uno más.",
      "disparo": "dato",
      "dato_disparo": "p1a.margen, SOB1, P1b, F2",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siMarcaPrimero {tipología, nota}",
      "verifica": "criterio",
      "ejemplo": "Freiburg–Union siguió atacando con F2 = 1, y estaba bien escrito.",
@@ -1348,6 +1692,11 @@
      "regla": "«Sigue atacando» se comprueba por remates y llegadas al área; la posesión de la temporada y el modelo de juego no son motivo para escribirlo. El que cede la pelota y sigue llegando cumple, y el que la cede y deja de llegar administró, cosa que el cierre dice.",
      "aplica_cuando": "Una rama dice «sigue atacando», al escribirla y al cerrarla.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "rama_sigue_atacando"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota / leccion",
      "verifica": "criterio",
      "ejemplo": "Independiente Medellín–Fortaleza: con el 38 % de la pelota siguió llegando y amplió.",
@@ -1365,6 +1714,12 @@
      "aplica_cuando": "Hay DTP del mismo equipo en el parte.",
      "disparo": "dato",
      "dato_disparo": "dtp.bloques[].m3 y veredictoRamas del mismo equipo",
+     "dispara": {
+      "campo": [
+       "dtp.bloques.apertura.m3Fases",
+       "dtp.bloques.apertura.m2.veredictoRamas"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota",
      "verifica": "recibo_posible",
      "contraejemplo": "Chivas–León: la rama decía «no administra», el M3 pedía doble pivote, entró un defensor al 84 y concedió.",
@@ -1412,6 +1767,11 @@
      "regla": "«Perdió ventajas» solo sostiene ECHADA-PSI en la rama si esas ventajas coinciden en las cinco cosas del antecedente. C3 = 1 sigue siendo el piso del bloque C, pero no elige la tipología de la rama.",
      "aplica_cuando": "Una rama declara ECHADA-PSI.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tipologia_echada_psi"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignacion.<rama>.tipologia y nota",
      "verifica": "criterio",
      "contraejemplo": "Emelec–Leones: dos ventajas perdidas de local, y esta vez sostuvo y amplió.",
@@ -1427,6 +1787,11 @@
      "aplica_cuando": "Rama de ventaja del equipo de menor μ_partido.",
      "disparo": "dato",
      "dato_disparo": "p1a.favorito",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siMarcaPrimero.nota",
      "verifica": "criterio",
      "contraejemplo": "Stuttgart–Gladbach siguió atacando con una ventaja inesperada.",
@@ -1494,6 +1859,11 @@
      "aplica_cuando": "Segunda roja, o roja que iguala el número.",
      "disparo": "dato",
      "dato_disparo": "rojas de la ficha de eventos",
+     "dispara": {
+      "condicion": [
+       "segunda_roja"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siExpulsion.nota",
      "verifica": "dato",
      "chequeo": "el veredicto calcula la rama jugada por tramo (`rojaPrevia`)",
@@ -1529,6 +1899,11 @@
      "regla": "Con roja propia hasta el 45' y el partido empatado, `siExpulsion.propia` lleva su ventana desde la roja +15 y el régimen de inferioridad hasta el final, y dice que el ISE anulado no apaga la vía echada. La ventana del reloj se declara aparte y, con roja previa, no se cobra.",
      "aplica_cuando": "Rama `siExpulsion.propia`; aplica si la roja propia llega hasta el 45' con empate.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siExpulsion"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siExpulsion {nota, ventana}",
      "verifica": "criterio",
      "ejemplo": "Melgar–Comerciantes: roja al 4 con 0-0 y concesión al 86.",
@@ -1545,6 +1920,12 @@
      "aplica_cuando": "Partido único que puede ir a la prórroga.",
      "disparo": "dato",
      "dato_disparo": "formato de la llave / ronda (backend/eliminatoria.py)",
+     "dispara": {
+      "condicion": [
+       "partido_unico_eliminatorio",
+       "partido_de_vuelta"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignacion.{siExpulsion, siLeEmpatan}.ventana",
      "verifica": "recibo_posible",
      "ejemplo": "SS Reyes–Coria (copa).",
@@ -1559,6 +1940,16 @@
      "regla": "Toda rama que pasa a sobreexposición (`siRecibePrimero`, `siLeEmpatan` o `siIguala` empujando, y `siMarcaPrimero` del favorito que sigue atacando) declara `sob1`, `sob2` y, si cambia, `sob3`. El backend calcula su ISE de rama y la ventana de la rama se lee con ese número.",
      "aplica_cuando": "Una rama pasa a sobreexposición.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siRecibePrimero",
+       "tde.bloques.reasignacion.siLeEmpatan",
+       "tde.bloques.reasignacion.siIguala"
+      ],
+      "condicion": [
+       "rama_sigue_atacando"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.{sob1,sob2,sob3} → iseRama (backend)",
      "verifica": "recibo",
      "chequeo": "`faltan:tde.reasignacion.sob2` (aviso, no bloquea); `iseRama` lo calcula el backend",
@@ -1575,6 +1966,13 @@
      "regla": "El SOB2 de la rama del que persigue se puntúa contra ese régimen, y sin evidencia vale 0,5, nunca el 0 copiado del arranque.",
      "aplica_cuando": "Rama que persigue.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siRecibePrimero",
+       "tde.bloques.reasignacion.siLeEmpatan",
+       "tde.bloques.reasignacion.siIguala"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.sob2",
      "verifica": "recibo",
      "chequeo": "`faltan:tde.reasignacion.sob2`; HERENCIA-DTP con rama",
@@ -1592,6 +1990,15 @@
      "aplica_cuando": "Rama que persigue y el DTP trae el nivel persiguiendo.",
      "disparo": "dato",
      "dato_disparo": "dtp.bloques[].m2.restDefense.nivelFocoPersiguiendo / nivelRivalPersiguiendo",
+     "dispara": {
+      "alerta": [
+       "HERENCIA-DTP"
+      ],
+      "campo": [
+       "dtp.bloques.apertura.m2.restDefense.nivelFocoPersiguiendo",
+       "dtp.bloques.apertura.m2.restDefense.nivelRivalPersiguiendo"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.sob2 (heredado)",
      "verifica": "recibo",
      "chequeo": "HERENCIA-DTP con `rama` (tipo dato); la app aplica la herencia al depositar",
@@ -1609,6 +2016,16 @@
      "regla": "La rama que persigue y la base SOB nombran quién sostiene su `sob2`. El cierre anota el minuto en que esa pieza salió y lee el tramo con el seguro roto, salvo un relevo del mismo rol; no recalcula el ISE ni cambia el cobro.",
      "aplica_cuando": "Rama que persigue o base SOB.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siRecibePrimero",
+       "tde.bloques.reasignacion.siLeEmpatan",
+       "tde.bloques.reasignacion.siIguala"
+      ],
+      "condicion": [
+       "tipologia_sob"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignacion.<rama>.nota; lección del cierre",
      "verifica": "recibo_posible",
      "ejemplo": "ADO–Sparta: Mito salió al 56 y el gol llegó al 57.",
@@ -1623,6 +2040,16 @@
      "regla": "La pieza del seguro se nombra también en la rama de ventaja (con `sob2` de 0,5 o más, o «sigue atacando»), en `siLeEmpatan` y en `siExpulsion.rival`. Con el once oficial, si la hoja la pone en el banco, se nombra otra o se declara la rama sin pieza.",
      "aplica_cuando": "Rama de ventaja con `sob2` ≥ 0,5 o «sigue atacando», `siLeEmpatan` y `siExpulsion.rival`.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero.sob2",
+       "tde.bloques.reasignacion.siLeEmpatan",
+       "tde.bloques.reasignacion.siExpulsionRival"
+      ],
+      "condicion": [
+       "rama_sigue_atacando"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota",
      "verifica": "recibo_posible",
      "chequeo": "FUERA-EN-LA-HOJA (caso `noConvocado`) cubre nombres del TDE que no están en la hoja",
@@ -1639,6 +2066,19 @@
      "aplica_cuando": "Toda rama que nombra la pieza del seguro.",
      "disparo": "dato",
      "dato_disparo": "bancoProbable.{a|b} y amarillasEnLaCompeticion (f1/{id})",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siRecibePrimero",
+       "tde.bloques.reasignacion.siLeEmpatan",
+       "tde.bloques.reasignacion.siIguala",
+       "tde.bloques.reasignacion.siMarcaPrimero.sob2",
+       "tde.bloques.reasignacion.siExpulsionRival"
+      ],
+      "condicion": [
+       "tipologia_sob",
+       "rama_sigue_atacando"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota",
      "verifica": "recibo_posible",
      "ejemplo": "«seguro: el doble pivote X e Y (Y con amarilla); relevo del rol: Z, del banco de la hoja».",
@@ -1656,6 +2096,16 @@
      "regla": "Toda rama que pasa a sobreexposición (`siRecibePrimero`, y `siLeEmpatan` o `siIguala` empujando) declara su desenlace: `se_rompe` si concede otro antes de igualar y no remonta, `rescata` si iguala o vuelve adelante, o `abierto`. El defecto es `abierto` con cualquier ISE de rama. Es una lectura, no un número: no mueve el ISE ni el IE ni cambia cómo se cierra la rama.",
      "aplica_cuando": "Rama que persigue con `sob1` ≥ 0,5.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siRecibePrimero.sob1",
+       "tde.bloques.reasignacion.siLeEmpatan.sob1",
+       "tde.bloques.reasignacion.siIguala.sob1",
+       "tde.bloques.reasignacion.siRecibePrimero.desenlace",
+       "tde.bloques.reasignacion.siLeEmpatan.desenlace",
+       "tde.bloques.reasignacion.siIguala.desenlace"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.desenlace",
      "verifica": "recibo",
      "chequeo": "`faltan:tde.reasignacion.desenlace` (aviso, no bloquea); el backend pone `desenlaceDefecto: abierto`",
@@ -1673,6 +2123,13 @@
      "regla": "Para salir de `abierto` hacia cualquier lado, `porqueDesenlace` escribe un hecho del partido de hoy: un dato del once o del banco confirmado, el estado del bloque rival según el DTP, el volumen previsto por el motor o el DTP, o una roja rival. No valen la racha, la identidad, el perfil de la temporada ni un antecedente solo, aunque se parezca.",
      "aplica_cuando": "El desenlace es distinto de `abierto`.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siRecibePrimero.porqueDesenlace",
+       "tde.bloques.reasignacion.siLeEmpatan.porqueDesenlace",
+       "tde.bloques.reasignacion.siIguala.porqueDesenlace"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.porqueDesenlace",
      "verifica": "recibo",
      "chequeo": "`faltan:tde.reasignacion.desenlace` (`se_rompe` o `rescata` sin `porqueDesenlace`)",
@@ -1691,6 +2148,11 @@
      "aplica_cuando": "Rama que persigue con banco ofensivo en `bancoProbable`.",
      "disparo": "dato",
      "dato_disparo": "bancoProbable.{a|b}",
+     "dispara": {
+      "condicion": [
+       "banco_ofensivo_probable"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.porqueDesenlace",
      "verifica": "recibo_posible",
      "chequeo": "posible: una rama que nombra un banco de `bancoProbable` condicionado a los cambios y deja `abierto`",
@@ -1709,6 +2171,11 @@
      "aplica_cuando": "`porqueDesenlace` nombra una pieza o un sistema y sale el once oficial.",
      "disparo": "dato",
      "dato_disparo": "once oficial capturado",
+     "dispara": {
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.porqueDesenlace (rehacer)",
      "verifica": "recibo_posible",
      "chequeo": "al rehacer la app reescribe SOB2 y C1; recalcular el ISE de rama y avisar la pieza fuera del once está pendiente",
@@ -1725,6 +2192,11 @@
      "regla": "Que el rival haya declarado «sigue atacando» en su `siMarcaPrimero` no es un hecho para `rescata`: medido, el que persigue se rompió más en ese caso.",
      "aplica_cuando": "`porqueDesenlace = rescata` apoyado en que el rival no administra.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "desenlace_rescata"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.porqueDesenlace",
      "verifica": "recibo_posible",
      "contraejemplo": "Bayern–Dortmund y Flamengo–Galo lo leyeron al revés. El `comoSeArregla` del recibo todavía lo propone como hecho válido (decisión 36).",
@@ -1757,6 +2229,11 @@
      "aplica_cuando": "Rama `siMarcaPrimero`.",
      "disparo": "dato",
      "dato_disparo": "GET …/tde/{id} → referencias.ventajaPorMinuto (tasaNoPierde, tasaGana)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siMarcaPrimero.nota",
      "verifica": "recibo_posible",
      "ejemplo": "«desde el 31' no pierde nueve de cada diez, pero no gana uno de cada cuatro», leído y no copiado.",
@@ -1775,6 +2252,11 @@
      "aplica_cuando": "Rama `siMarcaPrimero`.",
      "disparo": "dato",
      "dato_disparo": "GET …/tde/{id} → referencias.ventajaPorFuerza.{a|b} (con cuota; sinCuota si no hay)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siMarcaPrimero.nota",
      "verifica": "recibo_posible",
      "contraejemplo": "Sin cuota, `ventajaPorFuerza` trae `sinCuota` y los lados en null, y la nota lo dice.",
@@ -1790,6 +2272,11 @@
      "regla": "ECHADA-VOL, «en su plan» y «sigue atacando» dicen por dónde llegaría el empate, y cuánto lo dicen las dos referencias. La nota no escribe «administra, así que no se lo empatan» ni «sigue atacando, así que amplía».",
      "aplica_cuando": "Rama `siMarcaPrimero`.",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.siMarcaPrimero.nota",
      "verifica": "criterio",
      "va_con": [
@@ -1805,6 +2292,13 @@
      "aplica_cuando": "Rama `siMarcaPrimero`, y también `siIguala` y `siLeEmpatan` (decisión 13), cuando hay DTP del rival en el parte.",
      "disparo": "dato",
      "dato_disparo": "dtp.bloques[].m2.viasGol del rival",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero",
+       "tde.bloques.reasignacion.siIguala",
+       "tde.bloques.reasignacion.siLeEmpatan"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignacion.{siMarcaPrimero, siIguala, siLeEmpatan}.nota",
      "verifica": "recibo_posible",
      "chequeo": "posible: comparar los intérpretes de `viasGol` del DTP rival con los nombres de la nota",
@@ -1823,6 +2317,15 @@
      "aplica_cuando": "Toda rama donde un banco puede entrar.",
      "disparo": "dato",
      "dato_disparo": "GET …/tde/{id} → bancoProbable.{a|b} (fuente probable|hoja)",
+     "dispara": {
+      "campo": [
+       "tde.bloques.reasignacion.siMarcaPrimero",
+       "tde.bloques.reasignacion.siRecibePrimero",
+       "tde.bloques.reasignacion.siLeEmpatan",
+       "tde.bloques.reasignacion.siIguala",
+       "tde.bloques.reasignacion.siExpulsion"
+      ]
+     },
      "se_escribe_en": "tde.bloques[].reasignación.<rama>.nota",
      "verifica": "recibo_posible",
      "chequeo": "FUERA-EN-LA-HOJA (casos `noConvocado` y `dtpBanco`); posible: comparar la lista con `bancoProbable`",
@@ -1841,6 +2344,12 @@
      "aplica_cuando": "Cierre de todo partido con goles o rojas.",
      "disparo": "dato",
      "dato_disparo": "goles y rojas con minuto",
+     "dispara": {
+      "condicion": [
+       "partido_con_goles",
+       "roja_en_el_partido"
+      ]
+     },
      "se_escribe_en": "veredicto objetivo.tde.ramaJugada / segundoGiro",
      "verifica": "dato",
      "chequeo": "el veredicto calcula la rama jugada por tramo (`ramaJugada`, `segundoGiro`)",
@@ -1902,6 +2411,11 @@
      "regla": "Si el resultado aparece durante la investigación, el caso es `post_resultado`, se declara en ese momento y sale de toda métrica. Sus hallazgos de rúbrica sí valen.",
      "aplica_cuando": "El analista vio el resultado durante la investigación.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "partido_empezado"
+      ]
+     },
      "se_escribe_en": "veredicto.poblacion = post_resultado",
      "verifica": "criterio",
      "va_con": [
@@ -1931,6 +2445,11 @@
      "aplica_cuando": "Análisis retrospectivo, como el modo reventones.",
      "disparo": "dato",
      "dato_disparo": "modo de la corrida = reventones / RETRO",
+     "dispara": {
+      "condicion": [
+       "modo_retro"
+      ]
+     },
      "se_escribe_en": "prosa: tde.bloques[].notas",
      "verifica": "criterio",
      "va_con": [
@@ -1944,6 +2463,11 @@
      "regla": "Los fallos se registran como fallos y una fila declarada nunca se reescribe; una corrección va aparte, al lado de lo declarado.",
      "aplica_cuando": "Cierre del caso.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "veredicto (no re-sella el pronostico declarado)",
      "verifica": "recibo",
      "chequeo": "el backend no pisa el pronóstico declarado al volver a depositar",
@@ -1959,6 +2483,11 @@
      "regla": "La sobreexposición se declara antes, igual que el IE. Explicar un gol tardío como sobreexposición después de verlo es hindsight con nombre nuevo.",
      "aplica_cuando": "Cierre con gol tardío que el ISE no declaraba.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "gol_en_el_tramo_final"
+      ]
+     },
      "se_escribe_en": "leccion del veredicto",
      "verifica": "criterio",
      "va_con": [
@@ -1987,6 +2516,11 @@
      "regla": "El perfil de posesión que se usa para F4, C1 o el régimen se declara condicional al marcador, o no se declara.",
      "aplica_cuando": "La lectura usa la posesión (F4, C1 o régimen).",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques.apertura.m2.posesion"
+      ]
+     },
      "se_escribe_en": "prosa: tde.bloques[].notas",
      "verifica": "criterio",
      "ejemplo": "TDE-045: se importó un 77 % de balón cedido y el equipo terminó con más pases que el visitante.",
@@ -2004,6 +2538,11 @@
      "aplica_cuando": "Cierre: el foco recibe el tercer gol, o recibe el segundo y el partido se abre.",
      "disparo": "dato",
      "dato_disparo": "goles y minutos del partido (eventos)",
+     "dispara": {
+      "condicion": [
+       "recibe_dos_o_mas"
+      ]
+     },
      "se_escribe_en": "veredicto objetivo.tde (clase `roto`, minuto)",
      "verifica": "dato",
      "chequeo": "`veredicto.py` marca `roto` con `recibidos >= 3` antes de la ventana (no cobrable); el texto anterior cortaba en el segundo gol (decisión 14)",
@@ -2036,6 +2575,11 @@
      "aplica_cuando": "Cierre de `siRecibePrimero`, o de `siIguala` o `siLeEmpatan` cuando vuelven a empujar.",
      "disparo": "dato",
      "dato_disparo": "goles y minutos del partido",
+     "dispara": {
+      "condicion": [
+       "rama_persigue_jugada"
+      ]
+     },
      "se_escribe_en": "veredicto objetivo.tde.salida",
      "verifica": "dato",
      "chequeo": "el veredicto calcula `salida` (concedio, marco, sinMasGoles, otra_via, otro_regimen)",
@@ -2055,6 +2599,11 @@
      "aplica_cuando": "Cierre de una rama que persigue.",
      "disparo": "dato",
      "dato_disparo": "goles y minutos",
+     "dispara": {
+      "condicion": [
+       "rama_persigue_jugada"
+      ]
+     },
      "se_escribe_en": "veredicto objetivo.tde.salida",
      "verifica": "dato",
      "ejemplo": "Manta–Cuenca concedió a los 33 minutos del gol, y la rama se cobró igual.",
@@ -2070,6 +2619,11 @@
      "aplica_cuando": "Cierre con un gol concedido dentro de una rama o de la ventana.",
      "disparo": "dato",
      "dato_disparo": "tipo de gol de la API (solo Penalty / Own Goal)",
+     "dispara": {
+      "condicion": [
+       "partido_con_goles"
+      ]
+     },
      "se_escribe_en": "lección del lado en el veredicto, con la fuente",
      "verifica": "dato",
      "chequeo": "el veredicto marca `otra_via` solo con penal o autogol (`_otra_via`); pelota parada y error individual, pendientes",
@@ -2086,6 +2640,11 @@
      "aplica_cuando": "Cierre con dos o más goles por el mismo mecanismo.",
      "disparo": "dato",
      "dato_disparo": "goles del partido por tramo",
+     "dispara": {
+      "condicion": [
+       "recibe_dos_o_mas"
+      ]
+     },
      "se_escribe_en": "leccion del veredicto",
      "verifica": "criterio",
      "ejemplo": "TDE-044: tres goles en veintitrés minutos.",
@@ -2112,6 +2671,11 @@
      "regla": "Para descartar la echada tienen que darse juntas tres señales: cero remates concedidos desde el borde del área entre el 60 y el 90, remates rivales de media distancia y sin rebote, y el rival con la pelota sin más córners en la última media hora. Si el IE declarado era alto y aparece la firma completa, el pronóstico falló aunque el resultado sea el esperado.",
      "aplica_cuando": "Cierre de un equipo con IE alto.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "ie_alto"
+      ]
+     },
      "se_escribe_en": "prosa: tde.bloques[].notas (hasta que exista el campo)",
      "verifica": "criterio",
      "ejemplo": "TDE-011: 67 minutos administrando un 1-0 sin remates desde el borde.",
@@ -2129,6 +2693,11 @@
      "aplica_cuando": "Cierre del partido.",
      "disparo": "dato",
      "dato_disparo": "partido terminado",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "veredicto: objetivo.tde (ramaJugada, minuto, salida, golEnVentana, anadido…)",
      "verifica": "dato",
      "chequeo": "el veredicto calcula `golEnVentana`, `ramaJugada`, `salida` y `anadido`",
