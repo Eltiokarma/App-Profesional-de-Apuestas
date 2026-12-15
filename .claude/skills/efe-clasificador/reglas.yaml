@@ -1,0 +1,2305 @@
+skill: efe-clasificador
+principios:
+- id: EFE-P-pre-ciego
+  texto: Todo el EFE se declara antes del pitazo y sin el resultado a la vista. Lo que se escribe después
+    va marcado como retrospectivo, con su selección, y no sirve para calibrar.
+  origen:
+  - EFE-P-pre-ciego
+- id: EFE-P-sin-dato
+  texto: Un indicador sin información se escribe «sin dato» y no se estima para rellenar. Sale del denominador
+    cuando la rúbrica lo permite y abre la caja de sensibilidad.
+  origen:
+  - EFE-P-sin-dato
+- id: EFE-P-contradicciones
+  texto: Si dos fuentes dicen cosas distintas, el parte escribe las dos y marca la contradicción, en lugar
+    de resolverla en silencio.
+  origen:
+  - EFE-P-contradicciones
+- id: EFE-P-no-sobreescribir
+  texto: 'Lo que ya se declaró no se reescribe después para que cuadre: la reconciliación se escribe aparte
+    y lo declarado queda a la vista.'
+  origen:
+  - EFE-P-no-sobreescribir
+- id: EFE-P-confianza-no-ganador
+  texto: El porcentaje del EFE dice cuánto creerle a la K de cada equipo, no quién gana. SIN FORMACIÓN
+    no quiere decir perder, y FORMADO no quiere decir ganar.
+  origen:
+  - EFE-P-confianza-no-ganador
+- id: EFE-P-amplia-rango
+  texto: Lo que la K no ve, como un emergente, un rival sorpresa, una línea nueva, la serie corta de un
+    DT o un arco sin rodaje, se documenta como incertidumbre. Amplía el rango del pronóstico y no mueve
+    su centro.
+  origen:
+  - EFE-P-amplia-rango
+- id: EFE-P-continuidad-no-via
+  texto: 'Las alertas de continuidad o de ausencia, como B6, la zona GK, GK-DOWNGRADE y EJE-DEBUTANTE,
+    amplían el rango, y la vía de gol del rival la fija el DTP con un hecho del partido o con errores
+    documentados. Las dos excepciones tienen su ficha: el recambio reconvertido y la F3 de la zona DEF
+    sí anuncian la vía del rival.'
+  origen:
+  - EFE-P-continuidad-no-via
+- id: EFE-P-condicion
+  texto: Toda serie, sea D3, C4 o E, se lee en la condición del partido, en su competición y en la escala
+    de hoy, y su nota dice sobre cuántos casos se apoya. Medida fuera de esa condición, amplía el rango.
+  origen:
+  - EFE-P-condicion
+- id: EFE-P-rol-temporada
+  texto: El rol de cada jugador sale de su participación en la temporada, como la mide `rolSugerido`,
+    y no del monto del fichaje, de la reputación ni de la última fecha.
+  origen:
+  - EFE-P-rol-temporada
+- id: EFE-P-once-manda
+  texto: Con el once oficial, todo lo que se declaró condicionado al once (B, F, B6, EJE-DEBUTANTE, D1,
+    H y la rama) se rehace sobre la hoja y su grid, y se confirma o se descarta en las dos direcciones.
+  origen:
+  - EFE-P-once-manda
+fichas:
+- id: EFE-A-banco-que-dirige
+  titulo: Se puntúa sobre el banco que dirige
+  regla: El bloque A y la alerta T.54 se puntúan sobre quien dirige el partido. Un DT anunciado que todavía
+    no está inscrito no debuta, y el que se oficializó en los siete días previos ya es el banco que dirige.
+  aplica_cuando: El DT cambió, fue anunciado o está suspendido en la semana del partido.
+  disparo: dato
+  dato_disparo: dt.desde < 7 días; DT de la hoja (DT-VS-BANCO)
+  se_escribe_en: equipos.{lado}.dt (nombre, desde); equipos.{lado}.dt.banco
+  verifica: recibo
+  chequeo: DT-VS-BANCO, DT-DISCREPANCIA, DT-SIN-DT (tipo dato)
+  ejemplo: 'Comerciantes Unidos: Biaggio asumió el 21/10, partido el 25/10, y el parte puntuó al cesado.'
+  contraejemplo: 'Corinthians: Seedorf anunciado y fuera del BID; dirigió el interino.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-A-banco-que-dirige
+- id: CW-4-dt-red-manda
+  titulo: Sobre el DT manda la prensa de esta semana
+  regla: Para saber quién dirige manda la prensa de esta semana, aunque la base lo marque como fiable.
+    El nombre se escribe con su fuente en la nota del bloque A, y no se discute con la base ni se promedia
+    con ella.
+  aplica_cuando: La prensa de la semana nombra al DT o trae una novedad del banco.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.dt; equipos.{lado}.notas.A (con la fuente)
+  verifica: recibo
+  chequeo: DT-DISCREPANCIA y DT-VS-BANCO, que pone la app
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - CW-4-dt-red-manda
+- id: CW-4-dt-base-fiable
+  titulo: Sin prensa, el DT de la base se toma diciéndolo
+  regla: 'Sin prensa y con la base marcada como fiable, se toma el DT de la base y se dice que sale de
+    ahí. Si la base trae `desdeConfirmar`, su fecha no puntúa antigüedad: la llegada se busca en la prensa
+    y, sin fuente, `desde` va vacío.'
+  aplica_cuando: No hay prensa de la semana sobre el DT.
+  disparo: dato
+  dato_disparo: dt.fiable y dt.desdeConfirmar de la base
+  se_escribe_en: equipos.{lado}.dt.desde; equipos.{lado}.notas.A
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - CW-4-dt-base-fiable
+- id: CW-4-dt-sin-establecer
+  titulo: 'DT sin establecer: el bloque A queda fuera'
+  regla: Si no se puede establecer quién dirige, `dt` se escribe «sin establecer», el bloque A queda fuera
+    y el caso va a pendientes. Ese parte entra en cuarentena.
+  aplica_cuando: Ni la prensa ni la base permiten saber quién dirige el partido.
+  disparo: dato
+  dato_disparo: dt ausente en la base y sin prensa de la semana
+  se_escribe_en: equipos.{lado}.dt; equipos.{lado}.excluidos.A; pendientes
+  verifica: recibo
+  chequeo: DT-SIN-DT
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - CW-4-dt-sin-establecer
+- id: EFEDASH-1-asuncion-efectiva
+  titulo: El DT cuenta desde su asunción efectiva
+  regla: 'La fecha del DT es la de su asunción efectiva: un interino al que después confirmaron cuenta
+    desde el primer día del interinato, no desde la confirmación. Por eso la promoción no reinicia A1
+    ni A2 y no lleva un código de alerta propio.'
+  aplica_cuando: El DT actual dirigió primero como interino y después lo confirmaron en el cargo.
+  disparo: dato
+  dato_disparo: entrenadores de la base (inicio del interinato y fecha de la confirmación)
+  se_escribe_en: equipos.{lado}.dt.desde; equipos.{lado}.bloques.A
+  verifica: dato
+  chequeo: A1 y A2 los calculará la app en la etapa 3 (calculos.md, EFE-A-indicadores)
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-AL-T54
+  cede_ante: []
+  origen:
+  - EFEDASH-1-asuncion-efectiva
+  - EFEDASH-2-interino-promovido
+- id: ENC-V-banco-dt
+  titulo: En el veredicto, el DT equivocado se corrige sin taparlo
+  regla: Si la hoja trae en el banco a otro DT y la prensa lo explica, se registra con `POST …/dt` en
+    `banco`. Si el DT del parte era el equivocado, se corrige y el parte entra en cuarentena, sin taparlo.
+  aplica_cuando: Al cerrar el partido, la hoja muestra en el banco a un DT distinto del que declaró el
+    parte.
+  disparo: dato
+  dato_disparo: DT de la hoja contra equipos.{lado}.dt
+  se_escribe_en: equipos.{lado}.dt.banco (POST …/dt); veredicto
+  verifica: recibo
+  chequeo: DT-VS-BANCO
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-A-banco-que-dirige
+  cede_ante: []
+  origen:
+  - ENC-V-banco-dt
+- id: EFE-AL-T54
+  titulo: 'T.54: DT de menos de seis meses, en los dos lados'
+  regla: Con un DT de menos de seis meses, las K previas son de otro equipo y se declara T.54, con un
+    descuento de 30 a 50 % en los módulos históricos, o T.54-B; nunca queda en blanco. Se revisa siempre
+    en los dos equipos, con la fecha de llegada escrita en `dt.desde`.
+  aplica_cuando: Al menos uno de los dos DT lleva menos de seis meses en el cargo.
+  disparo: dato
+  dato_disparo: dt.desde / meses (parte o base)
+  se_escribe_en: alertas[T.54|T.54-B]; equipos.{lado}.dt.desde
+  verifica: recibo
+  chequeo: T.54-SIN-DECLARAR (tipo dato; cuenta para EFE-EMPATE-TECNICO)
+  ejemplo: 'Angers–Lorient: los dos DT llegaron en junio y T.54 se declaró solo en Angers; salió 0-0.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-T54
+- id: EFE-AL-T54B
+  titulo: 'T.54-B: la herencia de un ciclo exitoso'
+  regla: 'T.54-B baja el descuento a 10-20 % si se cumplen cuatro condiciones: el DT anterior dirigió
+    18 meses o más o ganó dos títulos, el plantel conserva el 60 % de los titulares, el sistema no cambió
+    de raíz y el PPP no cayó más de 25 %. Con dos o tres condiciones va T.54 estándar, y con menos de
+    dos, T.54 pleno.'
+  aplica_cuando: Hay T.54 y el DT nuevo hereda el plantel de un ciclo exitoso.
+  disparo: dato
+  dato_disparo: duración del DT anterior, % titulares retenidos, PPP por DT
+  se_escribe_en: alertas[T.54-B]
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Estudiantes (Domínguez→Medina, feb 2026): plantel campeón con PPP ≥ 1,80 bajo un DT de un
+    mes.'
+  contraejemplo: null
+  va_con:
+  - EFE-AL-T54
+  cede_ante: []
+  origen:
+  - EFE-AL-T54B
+- id: EFE-AL-T54-heredado
+  titulo: T.54 descuenta todo lo heredado
+  regla: Con T.54, el D3, el C4 y toda lectura de colapso medidos bajo el DT anterior se escriben «sin
+    dato», no ❌.
+  aplica_cuando: Hay T.54 y la serie de un bloque viene del DT anterior.
+  disparo: dato
+  dato_disparo: dt.desde < 6 meses
+  se_escribe_en: notas.C/D; d3 «sin dato»
+  verifica: recibo_posible
+  chequeo: 'propuesto: con T.54 activo, aviso si `d3` es ❌ o la nota C lee un colapso sin decir «sin dato»'
+  ejemplo: 'Albion: el D3 de las ocho derrotas del DT saliente activó el tope del bloque D con una dupla
+    de 18 días.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-T54-heredado
+- id: EFE-AL-T54-corte
+  titulo: La serie se corta en la fecha del cambio de DT
+  regla: La serie se corta en la fecha del cambio de DT. Lo anterior se descuenta, y lo hecho bajo el
+    DT nuevo es la señal del equipo actual, que no se descuenta.
+  aplica_cuando: Hay T.54 y la lectura usa partidos de antes y de después del cambio.
+  disparo: dato
+  dato_disparo: dt.desde
+  se_escribe_en: notas A-E
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Santos Laguna: se descontaron también las cuatro victorias con Paiva, la única señal de ese
+    equipo.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-T54-corte
+- id: EFE-AL-T54-no-derrota
+  titulo: T.54 descuenta la serie, no el partido
+  regla: T.54 descuenta la serie, no el partido, así que no es una señal de derrota.
+  aplica_cuando: Hay T.54 y la lectura va a hablar del resultado.
+  disparo: dato
+  dato_disparo: T.54
+  se_escribe_en: 'prosa: lecturaSad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: Universitario, cuarto DT del año, ganó 4-1 de visita con su núcleo intacto.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-T54-no-derrota
+- id: EFE-AL-T54-interino-repite
+  titulo: Si el once se repite, lo heredado va a la caja
+  regla: Si el DT nuevo o el interino repite al menos 9 de los 11 titulares del anterior, el C4 y el D3
+    heredados siguen «sin dato» en el número. Aun así, van a la caja de sensibilidad como patrón del plantel.
+  aplica_cuando: Hay T.54 y el once del DT nuevo repite 9 de 11 titulares o más del anterior.
+  disparo: dato
+  dato_disparo: onces del DT anterior y del nuevo (base)
+  se_escribe_en: equipos.{lado}.sensibilidad
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Defensor Sporting: perdía ventajas con el cesado y las siguió perdiendo con el interino y
+    10 de 11.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-T54-interino-repite
+- id: EFE-AL-T54-serie-corta
+  titulo: La serie corta del DT nuevo amplía el rango
+  regla: Mientras el DT nuevo tenga menos partidos que la ventana de validación, de 6 a 8, su serie amplía
+    el rango en las dos direcciones y no fija la dirección. Desde la ventana en adelante, esa serie es
+    la señal del equipo.
+  aplica_cuando: Hay T.54 y el DT nuevo dirigió menos partidos que la ventana de validación.
+  disparo: dato
+  dato_disparo: partidos del DT nuevo (base)
+  se_escribe_en: 'prosa: sensibilidad, lecturaSad'
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Antwerp: cinco derrotas con el DT de agosto, cortadas con un 3-0.'
+  contraejemplo: 'Blooming: siete sin ganar con Paulucci (desde la ventana, señal).'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-T54-serie-corta
+- id: EFE-F4-t54-nivel-c
+  titulo: Con un DT de dos partidos, el XI de referencia es nivel C
+  regla: Con un DT de dos partidos o menos, interino o recién llegado, el XI de referencia es nivel C.
+    B6 y el bloque F van condicionados al once oficial aunque el calendario no sea exigente, y la previa
+    de rotación también es nivel C.
+  aplica_cuando: El DT que dirige dirigió dos partidos o menos.
+  disparo: dato
+  dato_disparo: dt.desde + partidos del DT en la base
+  se_escribe_en: notas.B; sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: con dt.desde de dos partidos o menos, aviso si B6 y la nota B no dicen «condicionado
+    al once»'
+  ejemplo: 'Estoril: interino de dos partidos; el B6 se puntuó sobre Robles y atajó Turk.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-t54-nivel-c
+- id: EFE-F4-d1-condicionado
+  titulo: Con D1 🔶 o un DT de dos partidos, todo lo táctico va condicionado
+  regla: Con D1 🔶 o un DT de dos partidos o menos, también D1, H, la zona de cada baja y la F3 por zona
+    van condicionados al once oficial, o se escriben en sus dos variantes.
+  aplica_cuando: D1 es 🔶 o el DT dirigió dos partidos o menos.
+  disparo: parte
+  dato_disparo: D1 declarado 🔶 en notas.D, o dt.desde con dos partidos o menos
+  se_escribe_en: notas.D; matchup.razon; sensibilidad
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-d1-condicionado
+- id: EFEDASH-0bis-categoria
+  titulo: 'La disciplina de categoría: cuatro preguntas antes de puntuar'
+  regla: Antes de puntuar, cada equipo responde cuatro preguntas. Si cambió de categoría en el último
+    año, van R-KT.2 y E-CUARENTENA; si sus últimos cinco o seis partidos son amistosos, va FECHA-1; si
+    el formato cambió entre la ventana y el partido, se declara y la confianza baja un nivel, y si se
+    juega a 2000 m o más o tras un viaje intercontinental, se declara como dato fuera del modelo.
+  aplica_cuando: Siempre, antes de puntuar a cada equipo.
+  disparo: dato
+  dato_disparo: ascenso, amistosos recientes, formato, sede
+  se_escribe_en: 'prosa: notas o pendientes, hasta que exista el campo'
+  verifica: dato
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-0bis-categoria
+  campo_nuevo: un campo por equipo con las cuatro respuestas de categoría (cambio de categoría, amistosos,
+    formato, altitud o viaje)
+- id: EFEDASH-0bis-fecha-1
+  titulo: 'FECHA-1: el equipo no jugó ningún partido oficial del torneo'
+  regla: Si el equipo todavía no jugó ningún partido oficial del torneo, E2 y E3 van con un proxy declarado
+    o «sin dato», E4 no aplica y F4 se apoya en un dato de nivel C. En ese caso la caja de sensibilidad
+    es obligatoria.
+  aplica_cuando: El equipo no jugó ningún partido oficial del torneo que se disputa.
+  disparo: dato
+  dato_disparo: partidos oficiales del torneo en la base
+  se_escribe_en: equipos.{lado}.bloques.E.sinDato; sensibilidad
+  verifica: dato
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFEDASH-0bis-categoria
+  cede_ante: []
+  origen:
+  - EFEDASH-0bis-fecha-1
+- id: EFE-AL-RKT2
+  titulo: 'R-KT.2: el recién ascendido tiene las K en cuarentena'
+  regla: Un equipo recién ascendido tiene todas sus K en cuarentena total, y R-KT.2 se declara en su propio
+    lado.
+  aplica_cuando: El equipo subió de categoría en la última temporada.
+  disparo: dato
+  dato_disparo: calendario._es_ascendido (primera temporada en la liga)
+  se_escribe_en: alertas[R-KT.2]; excluidos.C
+  verifica: recibo_posible
+  chequeo: cuenta para EFE-EMPATE-TECNICO si se declara
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFEDASH-2-E-cuarentena
+  - EFE-C-excluir
+  cede_ante: []
+  origen:
+  - EFE-AL-RKT2
+- id: EFEDASH-2-E-cuarentena
+  titulo: 'E-CUARENTENA: el ascendido publica dos porcentajes'
+  regla: 'Con R-KT.2 activo rige E-CUARENTENA: el E de un ascendido no se puntúa con los resultados de
+    la categoría anterior sin declararlo. El porcentaje se publica sobre 23 y también sobre 17, sin C
+    ni E, y esa segunda versión la calcula el backend.'
+  aplica_cuando: El equipo es recién ascendido y tiene R-KT.2 activo.
+  disparo: dato
+  dato_disparo: equipo ascendido (calendario._es_ascendido)
+  se_escribe_en: equipos.{lado}.notas.E; segundo porcentaje (campo nuevo)
+  verifica: dato
+  chequeo: calculos.md, EFEDASH-2-E-cuarentena
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-2-E-cuarentena
+  campo_nuevo: segundo porcentaje sin C ni E, sobre un máximo de 17
+- id: EFE-C-excluir
+  titulo: Sin datos de K, el bloque C sale del denominador
+  regla: Si no hay datos suficientes de K, el bloque C se excluye del denominador con «SIN DATOS K», y
+    el máximo pasa a 23.
+  aplica_cuando: No hay K suficientes para puntuar C. La corrida también lo excluye con R-KT.2, como pide
+    E-CUARENTENA.
+  disparo: dato
+  dato_disparo: K de la base; ascendido
+  se_escribe_en: equipos.{lado}.excluidos.C
+  verifica: recibo
+  chequeo: 'parte.py: un bloque excluido no suma al total ni al máximo'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-C-excluir
+- id: EFE-F1-jerarquia-fuentes
+  titulo: La jerarquía de fuentes de las bajas
+  regla: 'El estado de cada baja sale de cuatro niveles: el club, la prensa local, la prensa nacional
+    y el agregador. Una baja que solo sostiene un agregador va ⚠️ Duda, nunca ❌ Baja, y con dos fuentes
+    en contra manda la de más nivel y la contradicción se declara.'
+  aplica_cuando: Cada vez que el parte escribe una baja o una duda.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.fuera[].estado, motivo (con la fuente)
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Arrascaeta (Flamengo): «fractura» en la previa, entró al 64.'
+  contraejemplo: 'Livolant (Casa Pia): Sports Mole contra A Bola; acertó la local.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-jerarquia-fuentes
+- id: EFE-F1-fuentes-fecha
+  titulo: Las fuentes tienen fecha
+  regla: Dentro del mismo nivel manda la fuente más reciente. Una baja de más de siete días que la previa
+    de la víspera contradice va Duda, y una salida que el club no confirmó no saca al jugador de la F1;
+    sin parte de la semana, la caja dice «estado F1 con fuentes de más de 7 días».
+  aplica_cuando: La baja se apoya en una fuente vieja o en una salida que el club no confirmó.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.fuera; equipos.{lado}.sensibilidad
+  se_escribe_en: equipos.{lado}.fuera; equipos.{lado}.sensibilidad
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Aldosivi: una lesión de 8 días antes se declaró baja y atajó el titular.'
+  contraejemplo: 'Pumas–Tigres: L. Herrera «rescindido» según un agregador, estuvo en el banco.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-fuentes-fecha
+- id: EFE-F1-vuelta-agregador
+  titulo: La vuelta al once que solo dice un agregador es Duda
+  regla: Una entrada o una vuelta al once que solo anuncia un agregador, como el regreso de una lesión,
+    va ⚠️ Duda. Tampoco activa FACTOR-X como dato de la fecha.
+  aplica_cuando: La vuelta o la entrada de un jugador tiene una sola fuente, de nivel 4.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.factorX; equipos.{lado}.fuera
+  se_escribe_en: equipos.{lado}.factorX; equipos.{lado}.fuera
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Tottenham: FACTOR-X por la vuelta de Udogie según una previa de agregador; arrancó en el banco.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-vuelta-agregador
+- id: EFE-F1-api-nivel4
+  titulo: El estado de lesión de la API es nivel 4, y las bajas de la base pueden estar viejas
+  regla: 'El estado de lesión que trae la API, como `Missing Fixture` o «Questionable», vale lo que un
+    agregador, nivel 4: solo, da Duda. Las bajas de la base pueden estar viejas, y sobre ellas manda el
+    parte médico de esta semana.'
+  aplica_cuando: La baja viene solo de la API o de `jugador_bajas` de la base.
+  disparo: dato
+  dato_disparo: jugador_bajas de la base
+  se_escribe_en: equipos.{lado}.fuera[].estado
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si una fila de `fuera` en estado baja coincide con `jugador_bajas` y su motivo
+    no cita otra fuente'
+  ejemplo: 'Monza: Zeballos ❌ solo por el `Missing Fixture`, jugó desde el 69''.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-api-nivel4
+  - ENC-P-bajas-viejas
+- id: EFE-F1-roja-base
+  titulo: La roja de la misma competición que calcula la base es Baja con su rama
+  regla: La roja de la misma competición que la base calcula en `f1.sancionados` es nivel 1 y va ❌ Baja.
+    Si ninguna fuente de nivel 1 a 3 la confirma, la caja abre la rama «si juega», y la prosa del DTP
+    y de la matriz no se apoya en esa baja sin decir la rama.
+  aplica_cuando: La base marca a un jugador sancionado por una roja en esta competición.
+  disparo: dato
+  dato_disparo: f1.sancionados
+  se_escribe_en: equipos.{lado}.fuera (estado baja, motivo «sanción»); sensibilidad; nota de un bloque
+    A-E si juega
+  verifica: recibo
+  chequeo: SANCION-SIN-DECLARAR (tipo dato, en `faltan`; no bloquea)
+  ejemplo: 'Kortrijk: Ndjeungoue, de baja por una roja que ninguna prensa confirmaba, fue titular.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-roja-base
+- id: EFE-F1-amarillas
+  titulo: El ciclo de amarillas es Duda con su rama
+  regla: El ciclo de amarillas cumplido va ⚠️ Duda con su rama «si juega», no ❌ Baja, porque las sanciones
+    de la base pueden estar viejas y manda la hoja. La sanción de otra competición no saca al jugador,
+    y la de varias fechas la trae la prensa.
+  aplica_cuando: Un jugador cumplió el ciclo de amarillas o arrastra una sanción de otra competición.
+  disparo: dato
+  dato_disparo: f1.sancionados (amarillas); sancion_de_otra_competicion
+  se_escribe_en: equipos.{lado}.fuera[estado duda]; sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si un sancionado por amarillas de `f1.sancionados` va en `fuera` con estado
+    baja'
+  ejemplo: 'Sarmiento: la 5.ª amarilla de Contrera (en la v1.9 era nivel 1 y le ganaba a la previa).'
+  contraejemplo: null
+  va_con:
+  - EFE-F1-roja-base
+  cede_ante: []
+  origen:
+  - EFE-F1-amarillas
+- id: EFE-F1-convocatoria-prensa
+  titulo: La convocatoria que solo cita la prensa es nivel 2 o 3
+  regla: Una convocatoria que solo cita la prensa, sin la lista del club, es nivel 2 o 3. Por eso un ausente
+    de esa lista es Duda, no Baja.
+  aplica_cuando: La convocatoria la publicó la prensa y no el club.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.fuera[].estado
+  se_escribe_en: equipos.{lado}.fuera[].estado
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Medellín: Mantilla era baja y el arquero Chaux titular, y fue al revés.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-convocatoria-prensa
+- id: EFE-F1-redaccion
+  titulo: Qué redacción de la prensa es Duda y cuál es Baja
+  regla: Van Duda, con su rama «si juega», «se recupera de», «en recuperación», «no está descartado»,
+    «llega justo» y la baja de un parte de más de siete días sin noticia de la víspera. Va Baja solo «descartado»,
+    «no viaja» o «fuera de la convocatoria» de una fuente de nivel 1 a 3, y un convocado con sanción discutida
+    va ✅ con la rama «no habilitado».
+  aplica_cuando: Cada baja o duda que el parte escribe a partir de una redacción de prensa.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.fuera[].estado; sensibilidad
+  se_escribe_en: equipos.{lado}.fuera[].estado; sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si el motivo de una baja contiene «se recupera», «en recuperación», «no está
+    descartado» o «llega justo»'
+  ejemplo: 'Always Ready 1649148: «se recupera de una lesión» el día del partido, titular y gol.'
+  contraejemplo: 'Tolima 1549867: Sandoval, convocado con sanción discutida, dos goles.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-redaccion
+- id: CW-9-fuentes-peru
+  titulo: Las fuentes de referencia del fútbol peruano
+  regla: En un partido peruano, la prensa de referencia es futbolperuano.com, RPP, Ovación, Líbero, Depor
+    y El Comercio. Entran en la jerarquía de fuentes como prensa local o nacional y no reemplazan al comunicado
+    del club.
+  aplica_cuando: El partido es de una competición peruana o juega un club peruano.
+  disparo: dato
+  dato_disparo: competición peruana del padrón (Primera, Liga 2, Copa Bicentenario, Copa de la Liga) o
+    club peruano en cancha
+  se_escribe_en: equipos.{lado}.fuera[].motivo (con la fuente)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-F1-jerarquia-fuentes
+  cede_ante: []
+  origen:
+  - CW-9-fuentes-peru
+- id: EFE-F1-decisivo
+  titulo: Los decisivos de la base no faltan en la F1
+  regla: La tabla F1 parte de `GET …/f1/{id}`, y un titular habitual o un goleador que la base marca como
+    `decisivo` no puede faltar en ella. Un jugador sin fila no pesa en el IP.
+  aplica_cuando: Siempre que se arma la tabla F1.
+  disparo: dato
+  dato_disparo: f1.decisivo
+  se_escribe_en: equipos.{lado}.plantel
+  verifica: recibo
+  chequeo: F1-DECISIVO-FUERA (tipo dato, aviso)
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-decisivo
+- id: CW-4-f1-una-fila
+  titulo: Un jugador, una fila
+  regla: 'Cada jugador ocupa una sola fila: si la prensa lo nombra distinto, el nombre va en la fila de
+    la base, con su id. Los que la base marca `posibleMismoQue` no se suman dos veces, y los de `jueganEnOtroEquipo`
+    no entran.'
+  aplica_cuando: Siempre que se arma la tabla F1.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.plantel[{nombre, jugadorId}]
+  verifica: dato
+  chequeo: backend/identidad.py decide si dos nombres son la misma persona
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-F1-decisivo
+  cede_ante: []
+  origen:
+  - CW-4-f1-una-fila
+- id: EFE-F1-candidatos-puesto
+  titulo: La F1 lleva a los candidatos al puesto de cada baja o duda
+  regla: Por cada baja o duda, la tabla lleva a los candidatos al puesto en esa zona según su rol de la
+    temporada, aunque tengan pocos minutos, y no solo al que nombra la previa. El arquero suplente va
+    siempre.
+  aplica_cuando: El equipo tiene al menos una baja o una duda.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.plantel
+  se_escribe_en: equipos.{lado}.plantel
+  verifica: recibo_posible
+  chequeo: 'propuesto: por cada fila de `fuera`, al menos un jugador de la misma zona en `plantel`; el
+    arquero suplente siempre'
+  ejemplo: 'Táchira: V. Adamo, recambio sin fila, hizo el único gol.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-candidatos-puesto
+- id: EFE-F1-rotables-rama
+  titulo: Con la rama abierta, la F1 lleva a los rotables
+  regla: Con la rama «once alternativo» abierta, la tabla F1 lleva también a los rotables que esa rama
+    nombra.
+  aplica_cuando: La rama «once alternativo» está abierta.
+  disparo: dato
+  dato_disparo: calendario exigente
+  se_escribe_en: equipos.{lado}.plantel
+  verifica: recibo_posible
+  chequeo: 'propuesto: los nombres que la rama de la caja cita tienen fila en `plantel`'
+  ejemplo: 'Sporting: Pedro Lima hizo el 0-1 sin fila.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-rotables-rama
+- id: EFE-F1-nombrados-prosa
+  titulo: Todo jugador que nombra la prosa tiene fila
+  regla: Todo jugador que el EFE nombra en la prosa, en el bloque B, en la caja o en el matchup, tiene
+    su fila en la F1.
+  aplica_cuando: Siempre que la prosa del EFE nombra a un jugador.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.plantel
+  se_escribe_en: equipos.{lado}.plantel
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso por cada nombre de la prosa del EFE que no casa con ninguna fila de `plantel`'
+  ejemplo: '2 de Mayo: C. Saiz, usado como vulnerabilidad en EFE, DTP y matriz, sin fila.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-nombrados-prosa
+- id: EFE-F1-banco-probable
+  titulo: El estado «banco probable» en la F1
+  regla: La tabla admite el estado «banco probable» para el titular habitual que rota, para la Duda que
+    puede ir al banco y para el que vuelve de una lesión. Es un estado de la fila, no un número.
+  aplica_cuando: Un titular rota, una duda puede ir al banco o un jugador vuelve de una lesión.
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas.B, hasta que exista el estado
+  se_escribe_en: 'prosa: notas.B, hasta que exista el estado'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-banco-probable
+  campo_nuevo: estado «banco probable» en la fila de `plantel` (hoy `plantel` no lleva estado y `fuera`
+    admite solo baja, duda o descanso)
+- id: EFE-F-sin-xi
+  titulo: Bloque F sin XI confirmado
+  regla: 'Sin el once confirmado, el bloque F no se puntúa ni se rellena con el plantel: queda congelado
+    con sus dos ramas, que calcula la app.'
+  aplica_cuando: Todavía no hay once oficial.
+  disparo: dato
+  dato_disparo: once oficial capturado
+  se_escribe_en: bloque F (calculado por la app)
+  verifica: recibo
+  chequeo: 'parte.py: F congelado; F3 provisional por rama A'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F-sin-xi
+- id: EFE-F-xi-referencia
+  titulo: El XI de referencia y la F1 sin estado
+  regla: 'Sin once, se carga como «XI-REFERENCIA (fecha X)» el último once real y la tabla F1 de 14 a
+    16 jugadores con posición, zona, rol y partidos, sin estado ni motivo. También se carga lo público
+    que no depende del once: lesiones largas, sanciones y convocados a la selección.'
+  aplica_cuando: Todavía no hay once oficial.
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: equipos.{lado}.plantel; equipos.{lado}.fuera
+  verifica: recibo
+  chequeo: 'FUERA-EN-LA-HOJA; baja sin fila (rechazo: «esta baja no está en la tabla F1»)'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F-xi-referencia
+- id: EFE-F-congelado
+  titulo: La marca de XI no confirmado
+  regla: 'Sin once confirmado, el entregable lleva arriba la marca «XI NO CONFIRMADO: bloque F congelado».'
+  aplica_cuando: Todavía no hay once oficial.
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: estado del bloque F (campo nuevo, lo marca la app)
+  verifica: recibo
+  chequeo: la app conoce el estado del bloque F (congelado sin once); falta mostrarlo en el parte
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F-congelado
+  campo_nuevo: estado del bloque F, congelado o cerrado, que la app ya conoce y el parte no muestra
+- id: EFEDASH-0bis-once-nivel-c
+  titulo: El once probable es nivel C
+  regla: El once probable es un dato de nivel C por muchas fuentes que coincidan, porque cuatro previas
+    iguales suelen ser una sola copiada. B1, B5 y el bloque F heredan ese nivel, y antes del once se declara
+    que la confirmación está pendiente.
+  aplica_cuando: No hay once oficial y el análisis se apoya en el once probable de la prensa.
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: 'prosa: sensibilidad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-F4-once-api-nivel-b
+  cede_ante: []
+  origen:
+  - EFEDASH-0bis-once-nivel-c
+- id: EFE-F4-once-api-nivel-b
+  titulo: El once de la API antes del pitazo es nivel B
+  regla: El once que trae la API antes del pitazo es un dato de nivel B, y en él manda el último grid.
+  aplica_cuando: La alineación de la API se capturó antes del pitazo.
+  disparo: dato
+  dato_disparo: alineación capturada
+  se_escribe_en: no aplica (jerarquía)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFEDASH-0bis-once-nivel-c
+  cede_ante: []
+  origen:
+  - EFE-F4-once-api-nivel-b
+- id: EFE-F1-once-titulares-fila
+  titulo: Una fila por titular, sin umbral; el 3 es del recómputo
+  regla: Con el once oficial a la vista, cada titular sin fila se agrega antes de depositar, aunque sea
+    uno solo. Las filas `delOnceOficial` se copian de `GET …/f1/{id}`.
+  aplica_cuando: El once oficial está a la vista al depositar el parte.
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: equipos.{lado}.plantel
+  verifica: recibo
+  chequeo: ONCE-SIN-FILA-F1 (tipo dato, mete el parte en el rehacer)
+  ejemplo: 'Kazajistán 1528968: Chesnokov, sin fila, hizo el gol.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-once-titulares-fila
+- id: EFE-F1-orden-rehacer
+  titulo: Con el once oficial, el rehacer empieza por la F1 y sigue un orden fijo
+  regla: 'Con el once oficial, el rehacer sigue un orden fijo: la F1 con los once titulares, las bajas
+    de la hoja (quien está en la hoja deja de ser baja), B6 sobre el arquero de la hoja, EJE-DEBUTANTE
+    sobre la línea entera del grid, B y F y, al final, D1 y H. La fila `delOnceOficial` que suma la app
+    se usa, y no se borra ni se rehace.'
+  aplica_cuando: El once oficial se capturó antes del pitazo.
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: toda la parte EFE del parte
+  verifica: recibo
+  chequeo: FUERA-EN-LA-HOJA, ONCE-SIN-FILA-F1, EFE-RECOMPUTO-PENDIENTE (tipo dato; REHACER_POR)
+  ejemplo: 'Real Sociedad, Newell''s, Huracán, Brujas, Táchira: la baja estaba en la hoja.'
+  contraejemplo: null
+  va_con:
+  - EFE-F1-recomputo
+  - EFE-F1-once-titulares-fila
+  cede_ante: []
+  origen:
+  - EFE-F1-orden-rehacer
+- id: EFE-F1-recomputo
+  titulo: Con el once, B y F se recomputan siempre
+  regla: 'Con el once oficial, B y F se recomputan siempre: lo condicionado se levanta en las dos direcciones
+    y se reescribe toda la prosa de bajas (nota B, dato estructural, F3, caja y ensayo). La app lo exige
+    desde tres titulares fijos que no arrancan, un titular declarado fuera que la hoja pone en el once
+    o un arquero titular que no arranca. Hecho el recómputo, la nota B dice «recomputado con el once»,
+    y sin recomputar no se escribe.'
+  aplica_cuando: El once oficial está capturado.
+  disparo: dato
+  dato_disparo: once oficial vs F1 (TF fuera, arquero)
+  se_escribe_en: equipos.{lado}.bloques.B, notas.B («recomputado con el once»); prosa de bajas
+  verifica: recibo
+  chequeo: EFE-RECOMPUTO-PENDIENTE (tipo dato; se calla solo si la nota B lo dice Y los puntajes A–E cambiaron,
+    `efe_antes_once_json`); escaneo.py lo vuelve incidencia
+  ejemplo: 'Libertad: cuatro rotados y el pivote al banco, y el 64 % quedó igual.'
+  contraejemplo: 'Montenegro 1528979: un sancionado que jugó y la nota siguió con «faltan cinco».'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-recomputo
+- id: EFE-F1-once-tardio
+  titulo: El once que llega tarde se declara sin verificar
+  regla: 'Si el once llega a menos de 20 minutos del pitazo, el parte escribe «once tardío: F1 sin verificar»
+    y, en la alerta del eje, «once tardío, sin verificar». El IP y la F de la tabla vieja se leen como
+    de otro equipo.'
+  aplica_cuando: El once se capturó a menos de 20 minutos del pitazo.
+  disparo: dato
+  dato_disparo: hora de captura del once vs pitazo
+  se_escribe_en: 'prosa: notas (parte); alertas[EJE-DEBUTANTE].detalle'
+  verifica: recibo_posible
+  chequeo: parte.py reconoce «once tardío» en _CONDICIONAL_RESUELTA
+  ejemplo: 'Fortaleza: el once a 6 minutos, el lateral sin fila hizo el autogol.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-once-tardio
+- id: EFE-F1-hoja-incompleta
+  titulo: La hoja incompleta no cierra el F ni arma una zona crítica
+  regla: Una hoja con menos de 11 titulares no se lee como zona crítica. La app no cierra el bloque F
+    si casa menos de 7 nombres del once y resuelve las alertas condicionales solo con 11 titulares; la
+    rúbrica pedía los 11 también para cerrar el F, y esa diferencia queda pendiente.
+  aplica_cuando: La hoja del partido trae menos de 11 titulares.
+  disparo: dato
+  dato_disparo: alineaciones del fixture (titulares)
+  se_escribe_en: bloque F (calculado)
+  verifica: recibo
+  chequeo: 'parte.py: el once casa con < 7 (MINIMO_CASADOS) → conConflicto; alertas_condicionales exige
+    ≥ 11 titulares'
+  ejemplo: 'Racing Montevideo: S. Da Silva entró como baja por una ficha de 10 y convirtió el penal.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-hoja-incompleta
+- id: EFE-F1-tf-sin-parte
+  titulo: El titular fijo que falta sin parte va a la caja
+  regla: El titular fijo que no figura en la hoja y no tenía parte previo se declara en la caja de sensibilidad
+    como «TF fuera sin parte», en lugar de ignorarlo.
+  aplica_cuando: Un titular fijo falta en la hoja sin ninguna noticia previa.
+  disparo: dato
+  dato_disparo: hoja vs F1
+  se_escribe_en: equipos.{lado}.sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el once, aviso si un titular fijo sin fila en `fuera` falta en la hoja y la
+    caja no lo nombra'
+  ejemplo: 'Levante: el central 9/9 desapareció sin noticia.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F1-tf-sin-parte
+- id: EFE-F1-grid
+  titulo: Con el once, la zona y la línea salen del grid
+  regla: Con el once oficial, la zona y la línea de cada jugador se leen del grid de la alineación, no
+    de la posición que trae la plantilla.
+  aplica_cuando: Hay once oficial con grid.
+  disparo: dato
+  dato_disparo: grid de la alineación
+  se_escribe_en: equipos.{lado}.plantel[].zona
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Caracas: el EFE llamó «eje central» a dos defensas que jugaron de laterales y el 0-1 entró
+    por la espalda de uno.'
+  contraejemplo: null
+  va_con:
+  - EFE-F2b-zona-rol
+  cede_ante: []
+  origen:
+  - EFE-F1-grid
+- id: EFE-B5-por-lo-que-entra
+  titulo: B5 se puntúa por lo que entra
+  regla: B5 lo baja la falta de un suplente con impacto documentado, no la cantidad de lesionados. Sin
+    evidencia de impacto en ningún sentido, B5 es «sin dato», ni ❌ ni 🔶, y el 🔶 exige nombrar a un suplente
+    de impacto.
+  aplica_cuando: Siempre que se puntúa B5.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.bloques.B.sinDato ["B5"]; notas.B
+  verifica: recibo_posible
+  chequeo: 'propuesto: B5 🔶 sin un nombre de `bancoProbable` en la nota B se rechaza o pasa a `sinDato`'
+  ejemplo: 'Pereira: B5 bajo por no encontrar nada, y los dos que entraron al descanso hicieron el empate.'
+  contraejemplo: 'São Paulo: puntuó bajo por las bajas y Lucas Moura entró y cambió el partido.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-por-lo-que-entra
+- id: EFE-B5-por-rol
+  titulo: B5 nombra el banco por rol, desde `bancoProbable`
+  regla: B5 nombra el banco por rol, quién entra y para qué, tomado de `bancoProbable`; antes del once
+    es «probable», y de esa lista toman el banco el DTP, el TDE y la palanca del reloj de la matriz, no
+    de los dos nombres más conocidos. Con el once, el banco es la hoja, sin ningún titular, y el titular
+    habitual que quedó en el banco va primero.
+  aplica_cuando: Siempre que se puntúa B5 o la matriz nombra la palanca del reloj.
+  disparo: dato
+  dato_disparo: bancoProbable (fuente probable | hoja)
+  se_escribe_en: equipos.{lado}.notas.B; dtp.bancoOfensivo; ramas del TDE; matriz.{lado}.ganar.reloj
+  verifica: recibo
+  chequeo: VIAS-SIN-BANCO (tipo dato)
+  ejemplo: 'Independiente: el que decidió, Tempone, no estaba en la palanca.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-por-rol
+  - EFEDASH-6-palanca-banco
+- id: EFE-B5-F4-separados
+  titulo: La dependencia se mide en F4 y el banco en B5
+  regla: La dependencia del XI tipo se mide con los rotados de inicio, en F4. El banco que entra con el
+    partido en marcha es B5, y las dos cosas no se mezclan.
+  aplica_cuando: Hay rotación de inicio o un banco que decidió partidos.
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas.B; bloque F (F4, calculado)
+  se_escribe_en: notas.B; bloque F (F4, calculado)
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Dortmund: Beier y Bellingham, suplentes, decidieron.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-F4-separados
+- id: EFE-B5-dt-nuevo-rota
+  titulo: El DT nuevo que manda titulares al banco da profundidad
+  regla: Cuando un DT nuevo manda titulares del XI tipo al banco, B5 lo lee como profundidad, no como
+    pérdida.
+  aplica_cuando: Un DT nuevo, con T.54, rota titulares del XI tipo al banco.
+  disparo: dato
+  dato_disparo: dt.desde < 6 meses + titularesHabitualesEnElBanco
+  se_escribe_en: notas.B
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'La Calera: Ferreyra y Oyarzo, del XI tipo, arrancaron en el banco y entraron para dos goles
+    y una asistencia.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-dt-nuevo-rota
+- id: EFE-B5-un-partido
+  titulo: Un solo partido de banco decisivo no fija B5 alto
+  regla: El banco que decide se nombra, pero un solo partido de banco decisivo no fija un B5 alto. Una
+    rotación que no cae es profundidad, que se mide en F4, y no dependencia.
+  aplica_cuando: El B5 se apoya en uno o pocos partidos.
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas.B
+  se_escribe_en: notas.B
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Freiburg: dos goles y una asistencia de suplentes.'
+  contraejemplo: 'Beveren: un solo partido de banco decisivo.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-un-partido
+- id: EFE-B5-banco-corto
+  titulo: «Banco corto» solo con la tabla mirada entera
+  regla: «Banco corto» se escribe solo si en la tabla no queda ningún titular habitual, ninguna Duda y
+    ningún suplente con impacto documentado que pueda entrar.
+  aplica_cuando: El parte va a escribir «banco corto».
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas.B
+  se_escribe_en: notas.B
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si la nota B dice «banco corto» y `plantel` trae un titular habitual, una
+    duda o un suplente de impacto'
+  ejemplo: 'Heerenveen: Meerveld, del XI de referencia, arrancó suplente e hizo tres con «banco corto»
+    escrito.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-banco-corto
+- id: EFE-B5-condicionado
+  titulo: B5 va condicionado cuando el porcentaje lo está
+  regla: Si el porcentaje va «condicionado al once», B5 también va condicionado. Con el once, B5 se relee
+    sobre la hoja y nombra a todos los que pueden entrar, no solo a los goleadores conocidos.
+  aplica_cuando: La rama «once alternativo» está abierta o ya hay once oficial.
+  disparo: dato
+  dato_disparo: calendario exigente / once oficial
+  se_escribe_en: notas.B
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Boston River 1649058: el banco de impacto de la temporada fue titular.'
+  contraejemplo: 'Real Potosí 1649149: con el once nombró solo a los goleadores.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B5-condicionado
+- id: EFE-B5-no-compensa-F3
+  titulo: Un B5 ✅ no compensa un F3 rojo en una pareja de la misma línea
+  regla: Un B5 ✅ no compensa un F3 rojo cuando la rotación toca una pareja de la misma línea, porque la
+    profundidad por puesto no reemplaza los minutos jugados juntos.
+  aplica_cuando: Hay F3 rojo y la rotación toca una pareja de la misma línea.
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas.B, sensibilidad
+  se_escribe_en: 'prosa: notas.B, sensibilidad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Fluminense: la rotación tocó la pareja del medio y el once alternativo perdió el segundo tiempo.'
+  contraejemplo: null
+  va_con:
+  - EFE-AL-EJE-DEBUTANTE
+  cede_ante: []
+  origen:
+  - EFE-B5-no-compensa-F3
+- id: EFE-B6-rehace-con-once
+  titulo: B6 se rehace con el once, y sin él abre la caja
+  regla: B6 se rehace con el once oficial, igual que el bloque F. Sin once, si hay más de un arquero posible,
+    B6 abre la caja de sensibilidad en lugar de darse por sabido.
+  aplica_cuando: Hay once oficial, o hay más de un arquero que puede atajar.
+  disparo: dato
+  dato_disparo: once oficial; arquero_suplente de arquero.py
+  se_escribe_en: equipos.{lado}.bloques.B.nota; equipos.{lado}.sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el once, aviso si la nota B nombra a un arquero distinto del de la hoja; sin
+    once y con arqueros alternados, aviso si la caja no lo trae'
+  ejemplo: Lille atajó con Gill, debutante en el club.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B6-rehace-con-once
+- id: EFE-B6-arco-sin-dueno
+  titulo: 'Arco sin dueño: tres escenarios, y «otro» con nombre'
+  regla: 'Con dos o más arqueros que se alternan sin motivo publicado, la caja abre tres escenarios: titular
+    A, titular B y otro. El escenario «otro» se escribe con nombre: todos los arqueros convocables, cada
+    uno con su fila F1, sin apostar por uno.'
+  aplica_cuando: Dos o más arqueros se alternan en los últimos onces sin un motivo publicado.
+  disparo: dato
+  dato_disparo: titularidades de arqueros en los últimos onces
+  se_escribe_en: equipos.{lado}.sensibilidad; equipos.{lado}.plantel (filas GK)
+  verifica: recibo_posible
+  chequeo: 'propuesto: con arqueros alternados en los últimos onces, la caja nombra a todos los arqueros
+    convocables con su fila'
+  ejemplo: 'AVS 1647579, Torreense y Marítimo, en copa: atajó un tercer arquero que la caja no nombraba.'
+  contraejemplo: 'Leones del Norte: dudó entre dos y atajó un tercero con 7 atajadas.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B6-arco-sin-dueno
+- id: EFE-B6-rotacion-no-vulnerable
+  titulo: La rotación de arqueros sola no es vulnerabilidad
+  regla: 'La rotación de arqueros, por sí sola, no es vulnerabilidad: la vulnerabilidad pide una frecuencia
+    de errores observada, que es GK-FALLA-ACTIVA.'
+  aplica_cuando: El arco se alterna entre dos o más arqueros.
+  disparo: parte
+  dato_disparo: lo que el parte declara en sensibilidad, dtp
+  se_escribe_en: 'prosa: sensibilidad, dtp'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Barracas–Estudiantes de Río Cuarto: el «cuarto arquero de la temporada» hizo 10 atajadas.'
+  contraejemplo: null
+  va_con: []
+  cede_ante:
+  - EFE-AL-GK-FALLA-ACTIVA
+  origen:
+  - EFE-B6-rotacion-no-vulnerable
+- id: EFE-B6-rodaje-categoria
+  titulo: El rodaje del arquero se mide en su categoría
+  regla: El rodaje del arquero se mide en su categoría, con la carrera en la división y las titularidades
+    recientes, no con los minutos de esta temporada. La app lo aproxima con al menos una titularidad en
+    la temporada (`gk_cubierta`), y la rúbrica pide 15 partidos en la categoría o titularidades en los
+    últimos 12 meses; la diferencia queda pendiente de medir.
+  aplica_cuando: Va a atajar un arquero distinto del titular habitual.
+  disparo: dato
+  dato_disparo: titularidades del arquero (f1/{id})
+  se_escribe_en: notas.B
+  verifica: dato
+  chequeo: 'bloque_f.gk_cubierta (proxy: ≥ 1 titularidad en la temporada)'
+  ejemplo: 'Mönchengladbach: Batz, 90 minutos en la temporada y recorrido en la Bundesliga, dejó el arco
+    en cero.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B6-rodaje-categoria
+- id: EFE-B6-lesion-corta
+  titulo: El suplente que entra por una lesión corta se declara
+  regla: El suplente que ataja por una lesión corta del titular no activa GK-DOWNGRADE, pero el riesgo
+    del arco se escribe en la nota B y en la caja. Baja al DTP como vía a vigilar, y es vía firme solo
+    con GK-FALLA-ACTIVA o con errores documentados.
+  aplica_cuando: El arquero titular queda fuera por una lesión corta.
+  disparo: dato
+  dato_disparo: arquero de la hoja ≠ habitual
+  se_escribe_en: 'prosa: notas.B, sensibilidad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Aldosivi: el suplente que entró por el desgarro cometió el error del 2-1.'
+  contraejemplo: null
+  va_con: []
+  cede_ante:
+  - EFE-B6-suplente-vigilar
+  - EFE-B6-continuidad-no-via
+  origen:
+  - EFE-B6-lesion-corta
+- id: EFE-B6-suplente-vigilar
+  titulo: El suplente sin rodaje es vía a vigilar, no vía firme
+  regla: B6 sin fuente es «sin dato», y la base cuenta como fuente; con el once, B6 se puntúa sobre el
+    arquero de la hoja. El arquero sin rodaje en la categoría y sin titularidades recientes se declara
+    al DTP como vía a vigilar, y es vía firme solo con GK-FALLA-ACTIVA o con errores documentados.
+  aplica_cuando: Va a atajar un arquero sin rodaje en la categoría.
+  disparo: dato
+  dato_disparo: arquero de la hoja + titularidades
+  se_escribe_en: 'prosa: notas.B; dtp (vía a vigilar)'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Independiente Rivadavia: tercer error con gol en seis partidos (vía firme).'
+  contraejemplo: 'Once Caldas, Rizespor, Roma: suplentes sin rodaje que no fueron vía.'
+  va_con:
+  - EFE-AL-GK-FALLA-ACTIVA
+  - EFE-B6-rodaje-categoria
+  cede_ante: []
+  origen:
+  - EFE-B6-suplente-vigilar
+- id: EFE-B6-continuidad-no-via
+  titulo: 'B6, la zona GK y GK-DOWNGRADE miden continuidad: el arco no es gatillo de gol en «Para perder»'
+  regla: 'B6 🔶, la zona GK en rojo que arma el ×1,5 de F2c y GK-DOWNGRADE miden continuidad o ausencia:
+    amplían el rango, abren la caja y no son gatillo de gol en «para perder» de la matriz. La vía «pelota
+    sucia contra el arquero» baja al DTP y a la matriz solo con GK-FALLA-ACTIVA o errores documentados,
+    y B6 se puntúa con los minutos del arquero de la hoja en la competición, no con su nombre.'
+  aplica_cuando: B6 es 🔶, la zona GK está en rojo o hay GK-DOWNGRADE.
+  disparo: parte
+  dato_disparo: lo que el parte declara en sensibilidad; dtp; matriz.perder.gatillo
+  se_escribe_en: sensibilidad; dtp; matriz.perder.gatillo
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si `matriz.perder.gatillo` nombra al arquero sin GK-FALLA-ACTIVA declarada'
+  ejemplo: 'Turquía 1528982: Özer hizo siete atajadas contra 3,43 de xG; Chequia 1528985 e Inglaterra
+    1528984, el arco leído como gatillo en «para perder».'
+  contraejemplo: 'Moldavia 1528987: el parte decía Kozhukhar y la base tenía a Celeadnic 4 de 4.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-B6-continuidad-no-via
+  - EFEDASH-6-arco-no-gatillo
+- id: EFE-B6-downgrade-auto
+  titulo: B6 ❌ activa GK-DOWNGRADE
+  regla: Si B6 es ❌ porque el downgrade del arco está confirmado, se emite GK-DOWNGRADE aunque el IP global
+    no lo pida.
+  aplica_cuando: B6 es ❌.
+  disparo: parte
+  dato_disparo: lo que el parte declara en alertas[GK-DOWNGRADE]
+  se_escribe_en: alertas[GK-DOWNGRADE]
+  verifica: recibo_posible
+  chequeo: 'propuesto: requiere el sub-score de B6 en el parte; con B6 ❌, aviso si falta GK-DOWNGRADE'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-AL-GK-DOWNGRADE
+  cede_ante: []
+  origen:
+  - EFE-B6-downgrade-auto
+- id: EFE-C4-condicion
+  titulo: C4 por condición; dos pérdidas de ventaja seguidas son patrón
+  regla: Con una asimetría clara entre local y visita, C4 se declara por condición. Dos pérdidas de ventaja
+    seguidas pasan C4 de «ocasionales» a patrón.
+  aplica_cuando: Hay asimetría entre local y visita, o el equipo perdió ventajas hace poco.
+  disparo: dato
+  dato_disparo: resultados por condición y goles con minuto (base)
+  se_escribe_en: notas.C
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Mainz: 3, 4 y 3 goles recibidos en casa, cero victorias de local.'
+  contraejemplo: 'Toluca: empatado a los 6 y 10 minutos de ponerse arriba, dos partidos seguidos.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-C4-condicion
+- id: EFE-C4-nota-casos
+  titulo: La nota de C4 dice sus casos y su condición
+  regla: 'La nota de C4 dice sobre cuántos casos se apoya y en qué condición: DT, tamaño de la ventaja,
+    línea o sistema, competición y localía. Si hoy cambia alguna, C4 amplía el rango y no fija la dirección,
+    y la competición sola no aísla el colapso.'
+  aplica_cuando: C4 es 🔶 o ❌.
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas.C
+  se_escribe_en: notas.C
+  verifica: recibo_posible
+  chequeo: 'propuesto: con C4 🔶 o ❌, aviso si la nota C no trae un número de casos'
+  ejemplo: 'Feyenoord 1552226: con el DT de hoy el patrón se sostuvo.'
+  contraejemplo: 'Mushuc Runa 1639837: ventaja de otro tamaño, el C4 no fijaba dirección.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-C4-nota-casos
+- id: EFE-D3-niveles
+  titulo: Qué mide cada nivel de D3
+  regla: 'D3 ✅ quiere decir que el equipo recupera: remonta o vuelve a ponerse arriba. 🔶 reacciona sin
+    sostener, porque empata y no remonta o pierde la ventaja, y ❌ no recupera; ❌ no mide «no reaccionar»
+    ni el cuidado de una ventaja propia, y ningún nivel predice goleada.'
+  aplica_cuando: Siempre que se puntúa D3.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.d3; notas.D
+  verifica: recibo
+  chequeo: parte.py d3_valor (rechazo si el valor no se reconoce)
+  ejemplo: UTC reaccionó con volumen y no recuperó (❌ no es «no reaccionar»).
+  contraejemplo: 'Chico sostuvo el 1-0: cuidar una ventaja propia no es D3 ❌.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-D3-niveles
+- id: EFE-D3-contexto
+  titulo: El D3 de otra condición o escala baja una franja o es sin dato
+  regla: 'D3 se escribe con su contexto: condición, competición y escala del rival. Medido en una sola
+    condición, en la otra se lee una franja más abajo (✅ pasa a 🔶 y 🔶 a «sin dato»), y medido en otra
+    competición o escala va «sin dato» para esta fecha.'
+  aplica_cuando: La serie del D3 no es de la condición, la competición o la escala de hoy.
+  disparo: dato
+  dato_disparo: condición L/V, competición y base del rival (escala.py)
+  se_escribe_en: equipos.{lado}.d3; notas.D
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si la serie de D3 en la nota no es de la condición de hoy y `d3` no bajó
+    una franja'
+  ejemplo: 'Delfín: ✅ por dos remontadas de local, perdió 0-4 de visita sin reaccionar.'
+  contraejemplo: 'Leipzig: «tras cada derrota gana el siguiente en casa», leído por sede, se confirmó.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-D3-contexto
+- id: EFE-D3-serie-condicion
+  titulo: El D3 sale de la serie de la condición del partido
+  regla: Con al menos tres partidos en la condición de hoy, local o visita, el D3 sale de esa serie. Si
+    la nota mezcla las dos condiciones, escribe las dos caras.
+  aplica_cuando: El equipo tiene tres partidos o más en la condición de hoy.
+  disparo: dato
+  dato_disparo: partidos por condición (base)
+  se_escribe_en: notas.D
+  verifica: dato
+  chequeo: null
+  ejemplo: 'GAE: 🔶 de toda la liga con 0 victorias de visita en 5; de visita quedó 0-3 al 41''.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-D3-serie-condicion
+- id: EFE-D3-numerica
+  titulo: Un partido con un jugador de más o de menos no sostiene un D3
+  regla: Un partido con superioridad o inferioridad numérica de más de 20 minutos no sostiene un D3, y
+    la nota lo escribe aparte.
+  aplica_cuando: La serie del D3 incluye un partido con una roja de más de 20 minutos.
+  disparo: dato
+  dato_disparo: eventos de tarjeta roja con minuto (base)
+  se_escribe_en: notas.D
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Barcelona SC: un 0-4 con uno más desde el 70''.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-D3-numerica
+- id: EFE-D3-nota-casos
+  titulo: La nota del D3 dice cuántos casos y qué cara
+  regla: 'La nota del D3 dice sobre cuántos casos se apoya y en qué cara: remontar estando abajo o sostener
+    la ventaja. Un D3 de un caso se escribe «(1 caso)» y amplía el rango, y con T.54 y menos casos que
+    la ventana de 6 a 8 la nota lo dice y la caja puede escribir la otra cara.'
+  aplica_cuando: Siempre que se puntúa D3.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: notas.D
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si la nota D no dice el número de casos del D3'
+  ejemplo: 'Bahía: su 🔶 de «pierde ventajas» se repitió.'
+  contraejemplo: 'Estudiantes: 🔶 por ventajas perdidas y remontó un 0-3 con diez.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-D3-nota-casos
+- id: EFE-E-calendario
+  titulo: El E puntúa resultados y se lee con su calendario
+  regla: 'El bloque E puntúa resultados, no juego: si las derrotas del E3 fueron contra los de arriba,
+    la nota lo dice. Un E en 0 no anticipa la producción, y un E medido en otra escala va con una reserva
+    explícita.'
+  aplica_cuando: Siempre que se lee el bloque E.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: notas.E
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'RAAL La Louvière: E en 0 contra Brujas, Standard y STVV, ganó 3-0 al de su franja.'
+  contraejemplo: 'Viking: el E de la Eliteserien no se traslada a la Champions.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-E-calendario
+- id: EFE-E-sin-ganar
+  titulo: La racha de tres partidos de liga sin ganar se dice
+  regla: E3 cuenta derrotas y su número no se toca, pero una racha de tres o más partidos de liga sin
+    ganar se dice en la lectura del E. El E dice qué se juega el equipo, no si compite.
+  aplica_cuando: El equipo lleva tres partidos de liga o más sin ganar.
+  disparo: dato
+  dato_disparo: resultados de liga (base)
+  se_escribe_en: notas.E
+  verifica: recibo_posible
+  chequeo: 'propuesto: con tres partidos de liga o más sin ganar en la base, aviso si la nota E no lo
+    dice'
+  ejemplo: 'Colo Colo: E3 ✅ con tres fechas de liga sin ganar, y empató de visita.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-E-sin-ganar
+- id: EFE-E-condicion
+  titulo: El E se lee en la condición del partido
+  regla: Con al menos tres partidos en la condición de hoy, la lectura del E dice qué partidos lo sostienen,
+    sin cambiar el número. Si se mezclan las dos condiciones, se escriben las dos caras.
+  aplica_cuando: El equipo tiene tres partidos o más en la condición de hoy.
+  disparo: dato
+  dato_disparo: resultados por condición
+  se_escribe_en: notas.E
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Genoa: el E en 0 mezcló tres victorias de local con todo perdido fuera.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-E-condicion
+- id: EFE-F2a-cualitativo
+  titulo: El criterio cualitativo puede anular al IP
+  regla: 'El criterio cualitativo lee así las ausencias: uno o dos titulares habituales fuera, o un titular
+    fijo en duda, es 🟡; varios titulares fijos, el jugador más influyente o ausencias en tres líneas o
+    más es 🔴. Ese criterio puede anular al IP cuando las ausencias se concentran en una zona, y ese caso
+    es la F3 por zona.'
+  aplica_cuando: Las ausencias se concentran en una zona o tocan al jugador más influyente.
+  disparo: parte
+  dato_disparo: lo que el parte declara en notas (parte), sensibilidad
+  se_escribe_en: 'prosa: notas (parte), sensibilidad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F2a-cualitativo
+- id: EFE-F2b-recambio
+  titulo: 'Quién entra: de oficio o reconvertido'
+  regla: Cada ausencia de una zona en 🟡 o 🔴 declara su recambio, «de oficio» o «reconvertido». Con un
+    recambio de oficio 🟠 o mayor, o un arquero de nivel probado, la zona se describe «cubierta», y con
+    un reconvertido la zona es vía de gol del rival y baja al DTP.
+  aplica_cuando: Una zona queda en ámbar o en rojo.
+  disparo: dato
+  dato_disparo: reduccionNivel por zona (calculado)
+  se_escribe_en: 'prosa: sensibilidad / notas; dtp'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con una zona en ámbar o rojo, aviso si la nota no dice «de oficio» o «reconvertido»'
+  ejemplo: 'Tigres: lateral de rotación metido de central, el gol salió por ahí.'
+  contraejemplo: 'Deportivo Cali: DEF −37,5 % con recambio de oficio, 0,62 xG en contra.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F2b-recambio
+- id: EFE-F2b-zona-rol
+  titulo: La zona del ausente sale de su rol en el sistema
+  regla: 'La zona del ausente sale de su rol en el sistema, leído del grid: un carrilero de una línea
+    de cinco es DEF, y uno de línea de cuatro con rol de volante es MID. La reducción DEF anuncia la vía
+    del rival, como el penal, la pelota parada o el segundo palo, o el volumen concedido, y lo que baja
+    al DTP es la vía.'
+  aplica_cuando: El ausente tiene una posición ambigua, o la zona DEF queda reducida.
+  disparo: dato
+  dato_disparo: grid del último once
+  se_escribe_en: equipos.{lado}.plantel[].zona; dtp
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Lecce–Juventus: la reducción del medio (43,8 %) se armó con carrileros y el eje que jugó hizo
+    los dos goles.'
+  contraejemplo: null
+  va_con:
+  - EFE-F1-grid
+  - EFE-F3-anuncia-zona
+  cede_ante: []
+  origen:
+  - EFE-F2b-zona-rol
+- id: EFE-F3-genera
+  titulo: La F3 se lee por la zona que pierde y por la que genera
+  regla: La F3 se lee por la zona que pierde y por la zona que genera, no como si faltara el equipo entero.
+    Si el generador juega en otra zona, la nota lo dice.
+  aplica_cuando: La alerta F3 está activa.
+  disparo: dato
+  dato_disparo: alerta F3
+  se_escribe_en: 'prosa: nota de la F3 (notas del parte / sensibilidad)'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Como: la zona ATK en rojo no bajó la producción porque el generador jugaba en MID.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-genera
+- id: EFE-F3-mid-eje
+  titulo: «MID reducido, eje entero»
+  regla: Una reducción del medio armada con ausencias de banda o de rotación se escribe «MID reducido,
+    eje entero», y no se lee como un medio roto.
+  aplica_cuando: Hay F3 por MID y ninguna ausencia toca el eje.
+  disparo: dato
+  dato_disparo: zona MID roja + roles de los ausentes
+  se_escribe_en: 'prosa: nota de la F3'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con F3 por MID armada sin ausencias del eje, aviso si la nota no dice «eje entero»'
+  ejemplo: Juventus en Lecce.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-mid-eje
+- id: EFE-F3-anuncia-zona
+  titulo: Qué anuncia la F3 según la zona
+  regla: La nota de la F3 dice qué anuncia según la zona. ATK anuncia menos peligro propio (volumen, dónde
+    se remata o conversión), y MID, esterilidad propia o conversión, no que el rival domine; DEF anuncia
+    la vía del rival o el volumen concedido, y como el gol depende sobre todo del arquero, con B6 ✅ la
+    nota lo nombra como sostén.
+  aplica_cuando: La alerta F3 está activa.
+  disparo: dato
+  dato_disparo: alerta F3 con su zona
+  se_escribe_en: 'prosa: nota de la F3'
+  verifica: recibo_posible
+  chequeo: 'propuesto: la nota de la F3 nombra la zona y lo que anuncia (volumen, conversión, vía o volumen
+    concedido)'
+  ejemplo: 'Villarreal: MID en rojo, 0,92 xG en 14 tiros.'
+  contraejemplo: 'Betis: 23 remates sin Cucho, la degradación no cortó el volumen.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-anuncia-zona
+- id: EFE-F3-cubierta-oficio
+  titulo: 'F3 de ATK o MID con recambio con rodaje: «cubierta de oficio»'
+  regla: La F3 de ATK o MID anuncia algo solo si la zona está en 🔴 y el recambio no tiene minutos en esa
+    casilla esta temporada. Con un recambio con rodaje, la nota dice «cubierta de oficio» y la F3 queda
+    como confianza en la K.
+  aplica_cuando: Hay F3 por ATK o por MID.
+  disparo: dato
+  dato_disparo: titularidades del recambio en esa línea del grid
+  se_escribe_en: 'prosa: nota de la F3'
+  verifica: dato
+  chequeo: null
+  ejemplo: Bayern, Inter, Gil Vicente.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-cubierta-oficio
+- id: EFE-F3-segunda-linea
+  titulo: F3 cubierta por la segunda línea o por el banco
+  regla: La F3 de ATK o MID también queda como confianza en la K cuando la vía del equipo es la segunda
+    línea, porque el generador o el goleador juega en otra zona, o cuando el banco por rol de esa casilla
+    es ✅. La nota dice «cubierta por la segunda línea» o «por el banco», no promete «volumen intacto»
+    y no vale para DEF.
+  aplica_cuando: Hay F3 por ATK o MID y el generador juega en otra zona, o B5 es ✅ pieza por pieza.
+  disparo: parte
+  dato_disparo: lo que el parte declara en nota de la F3
+  se_escribe_en: 'prosa: nota de la F3'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Corinthians 1492450: 16 remates y 4-0.'
+  contraejemplo: 'Como 1550200: cayó a 0,62 de xG con la segunda línea marcando.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-segunda-linea
+  - EFEDASH-4-F3
+- id: EFE-F3-quien-cubre
+  titulo: Toda zona en rojo dice quién la cubre
+  regla: 'Toda zona en rojo dice quién la cubre: de oficio, reconvertido o del filial. Con un recambio
+    de oficio que tiene minutos en la temporada se escribe «degradada, cubierta de oficio», y eso amplía
+    el rango sin bajar el centro.'
+  aplica_cuando: Una zona queda en rojo.
+  disparo: dato
+  dato_disparo: zona roja + titularidades del recambio
+  se_escribe_en: 'prosa: nota de la F3; sensibilidad'
+  verifica: recibo_posible
+  chequeo: 'propuesto: la nota de la F3 nombra quién cubre la zona roja'
+  ejemplo: 'Aurora: H. Vaca, delantero por delantero, marcó.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-quien-cubre
+- id: EFE-F3-rol-del-dia
+  titulo: El peso del ausente es su rol de hoy en la competición
+  regla: 'El peso del ausente se lee con su rol de hoy en la competición del partido, no con el nominal:
+    un titular que ya no ataja o no arranca en este torneo no deja hueco. Con el once oficial, los roles
+    se releen antes de disparar la F3.'
+  aplica_cuando: El rol del ausente en esta competición no es el de la temporada.
+  disparo: dato
+  dato_disparo: titularidades por competición
+  se_escribe_en: equipos.{lado}.plantel[].rol
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Bélgica 1528958: Courtois.'
+  contraejemplo: 'Atlético-MG 1492455: roles del alternativo, F3 falsa.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-rol-del-dia
+- id: EFE-F3-otra-base
+  titulo: Contra un rival de otra base o SIN FORMACIÓN, la F3 es confianza en la K
+  regla: Si el rival es de otra base o está SIN FORMACIÓN, la F3 se escribe como confianza en la K y no
+    como dirección del partido. Los cortes de zona no cambian por eso.
+  aplica_cuando: Hay F3 y el rival es de otra base (ESCALA-LIGAS) o está SIN FORMACIÓN.
+  disparo: dato
+  dato_disparo: ESCALA-LIGAS; clasificación del rival
+  se_escribe_en: 'prosa: nota de la F3'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con ESCALA-LIGAS o rival SIN FORMACIÓN, aviso si la nota de la F3 no dice «confianza
+    en la K»'
+  ejemplo: Deportivo La Coruña ante un sexta.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F3-otra-base
+- id: EFE-F4-rotacion-elegida
+  titulo: La F3 de una rotación elegida va a F4
+  regla: La F3 que arma una rotación elegida por el DT va a F4 y no infla la F3. En el parte, el rotado
+    por decisión se marca «descanso», que la app no suma al IP, y la rama nombra la dosificación en vivo.
+  aplica_cuando: La zona roja de la F3 se arma con titulares rotados por decisión del DT.
+  disparo: dato
+  dato_disparo: rotados (f4) que arman la zona roja
+  se_escribe_en: 'prosa: nota de la F3'
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si la F3 se arma con jugadores que la hoja deja en el banco por decisión
+    y no van como «descanso»'
+  ejemplo: 'Atlético Tucumán: el once rotado se puso 2-0.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-rotacion-elegida
+- id: EFE-F4-rama-calendario
+  titulo: 'Calendario exigente: rama «once alternativo» y porcentaje condicionado'
+  regla: 'Con una eliminatoria de copa o continental a cinco días o menos, o con el tercer partido en
+    ocho días, la caja abre la rama «once alternativo»: quién rotaría según el patrón del DT y cómo quedan
+    B y la reducción por zona. El porcentaje se declara «condicionado al once oficial», también después
+    del once, y sin calendario exigente la rama no se abre por defecto.'
+  aplica_cuando: Hay una eliminatoria a cinco días o menos, o es el tercer partido en ocho días.
+  disparo: dato
+  dato_disparo: calendario del equipo (backend/calendario.py)
+  se_escribe_en: equipos.{lado}.sensibilidad (rama); prosa «condicionado al once oficial»
+  verifica: recibo_posible
+  chequeo: 'propuesto: con eliminatoria a cinco días o tercer partido en ocho (calendario.py), aviso si
+    la caja no abre la rama'
+  ejemplo: 'Stuttgart: 5.º partido en 14 días, seis cambios.'
+  contraejemplo: Palmeiras repitió el once con la semifinal a 4 días.
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-rama-calendario
+- id: EFE-F4-rama-dos-lados-copa
+  titulo: En copa con liga a cinco días, la rama va a los dos equipos
+  regla: En una copa con un partido de liga a cinco días o menos, la rama «once alternativo» se escribe
+    para los dos equipos, no solo para el favorito.
+  aplica_cuando: El partido es de copa y alguno de los dos juega liga a cinco días o menos.
+  disparo: dato
+  dato_disparo: competición + calendario de los dos
+  se_escribe_en: equipos.a/b.sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: en copa con liga a cinco días o menos, aviso si la rama falta en uno de los dos
+    equipos'
+  ejemplo: 'Numancia: cinco titulares nuevos y un arquero debutante con la rama aplicada solo al favorito.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-rama-dos-lados-copa
+- id: EFE-F4-rama-tres-cosas
+  titulo: La rama dice quién rota, con qué sistema y quién vuelve
+  regla: 'La rama dice tres cosas: quién rota, con qué sistema (si el DT ya usó otro, D1 va 🔶) y quién
+    queda en el banco para volver. Los titulares del banco son la vuelta del once fijo si el marcador
+    no se abre.'
+  aplica_cuando: La rama «once alternativo» está abierta.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.sensibilidad
+  se_escribe_en: equipos.{lado}.sensibilidad
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Inter: Chivu deshizo la rotación al descanso.'
+  contraejemplo: Atlético de Madrid rotó en los cambios del 67' y el 76', no en el once.
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-rama-tres-cosas
+- id: EFE-F4-rama-por-hecho
+  titulo: La rama también se abre por un hecho
+  regla: 'La rama también se abre por un hecho: una rotación anunciada, un DT que rota por costumbre o
+    un equipo sin nada en juego, que incluye al clasificado o eliminado en la última fecha con una fase
+    final o una copa por delante. Nunca se abre por sospecha.'
+  aplica_cuando: Hay una rotación anunciada, un DT que rota por costumbre o un equipo sin nada en juego.
+  disparo: dato
+  dato_disparo: tabla/clasificación (nada en juego); onces previos (costumbre)
+  se_escribe_en: equipos.{lado}.sensibilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el equipo clasificado o eliminado en la tabla, aviso si la caja no abre la
+    rama'
+  ejemplo: 'Bucaramanga 1549865: clasificado, salió sin cuatro fijos.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-rama-por-hecho
+- id: EFE-F4-contraargumento
+  titulo: Un contraargumento no cierra la rama
+  regla: 'Un contraargumento no cierra la rama: entra en la caja con su peso. «Viajó el plantel completo»
+    es un dato de nivel C.'
+  aplica_cuando: La rama está abierta y aparece un argumento en contra.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.sensibilidad
+  se_escribe_en: equipos.{lado}.sensibilidad
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Always Ready 1649146: la gala de otra eliminatoria no era antecedente; rotó.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-contraargumento
+- id: EFE-F4-rotables-lineas
+  titulo: La rama carga a los rotables de todas las líneas
+  regla: La rama carga a los rotables de todas las líneas que el calendario toca, no solo a los de arriba.
+  aplica_cuando: La rama «once alternativo» está abierta.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.sensibilidad; equipos.{lado}.plantel
+  se_escribe_en: equipos.{lado}.sensibilidad; equipos.{lado}.plantel
+  verifica: recibo_posible
+  chequeo: 'propuesto: los rotables de la rama cubren cada línea que el calendario toca'
+  ejemplo: 'The Strongest: Terrazas, lateral juvenil, sin fila.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-rotables-lineas
+- id: EFE-F4-h-no-verificado
+  titulo: El H que acertó con otro sistema queda sin verificar
+  regla: Si el H acertó el resultado pero el equipo jugó con otro sistema, el veredicto lo deja como «mecanismo
+    no verificado».
+  aplica_cuando: Al cerrar el partido, el sistema que jugó el equipo no es el del H.
+  disparo: dato
+  dato_disparo: formación de la hoja vs perfil.sistema
+  se_escribe_en: veredicto (lección)
+  verifica: recibo_posible
+  chequeo: 'propuesto: en el veredicto, aviso si la formación de la hoja no es `perfil.sistema` y la lección
+    valida el H'
+  ejemplo: Alavés, Panetolikos, Defensor.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F4-h-no-verificado
+- id: EFE-F5-factor-x
+  titulo: 'F5: el jugador emergente'
+  regla: 'F5 busca a los jugadores que podrían decidir y no están en la K: fichajes recientes, regresos
+    de una lesión larga, juveniles o suplentes con su primera oportunidad y jugadores con buen rendimiento
+    en otro contexto. Con al menos un emergente de impacto documentado se activa FACTOR-X, y F5, que no
+    modifica el IP ni el score, obliga a documentarlo.'
+  aplica_cuando: Siempre que se arma el bloque F.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.factorX[{nombre, contexto}]
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-AL-FACTOR-X
+  - EFE-F5-barrido
+  cede_ante: []
+  origen:
+  - EFE-F5-factor-x
+- id: EFE-F5-barrido
+  titulo: 'El barrido fijo de F5: cinco listas'
+  regla: 'F5 recorre siempre cinco listas: los regresos de lesión larga de la convocatoria, las altas
+    de la semana y, al cerrar el once, todo titular sin registro o fuera de la F1. En copa internacional
+    se suma la habilitación en la lista de buena fe del torneo, y la quinta es el suplente con impacto
+    documentado desde el banco, factor X por derecho propio.'
+  aplica_cuando: Siempre que se arma el bloque F.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.factorX
+  verifica: recibo_posible
+  chequeo: ONCE-SIN-FILA-F1 cubre la lista 3
+  ejemplo: 'Boca: Battaglia declarado, Ayrton Costa no, los dos titulares 90''.'
+  contraejemplo: 'Estudiantes: FACTOR-X a un refuerzo que CONMEBOL no había habilitado.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-F5-barrido
+- id: EFE-AL-FACTOR-X
+  titulo: FACTOR-X amplía el rango
+  regla: 'Si F5 encontró al menos un emergente con impacto documentado y es titular o está convocado,
+    se emite FACTOR-X. Las K no se ajustan: el rango del pronóstico se amplía de ±5 % a ±10 %, así que
+    sube la incertidumbre y no cambia la predicción.'
+  aplica_cuando: F5 encontró un emergente con impacto documentado que es titular o está convocado.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.factorX; alertas[FACTOR-X]; lecturaSad.unXDos.rangoAmpliado
+  se_escribe_en: equipos.{lado}.factorX; alertas[FACTOR-X]; lecturaSad.unXDos.rangoAmpliado
+  verifica: recibo_posible
+  chequeo: 'propuesto: con `factorX` no vacío, aviso si `rangoAmpliado` es falso'
+  ejemplo: 'Junior–Bucaramanga: Sarmiento, fichaje sin goles, marcó el 1-0 de tiro libre.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-FACTOR-X
+- id: EFEDASH-1-GOLEADOR-AL-BANCO
+  titulo: GOLEADOR-AL-BANCO
+  regla: Si el máximo goleador del equipo está disponible y no arranca en el once, se emite GOLEADOR-AL-BANCO.
+    Amplía el rango del pronóstico y no mueve su centro.
+  aplica_cuando: El máximo goleador de la temporada está disponible y fuera del once.
+  disparo: dato
+  dato_disparo: goles de la temporada + once oficial
+  se_escribe_en: alertas[GOLEADOR-AL-BANCO]
+  verifica: dato
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-AL-FACTOR-X
+  - EFEDASH-5-lectura
+  cede_ante: []
+  origen:
+  - EFEDASH-1-GOLEADOR-AL-BANCO
+- id: EFE-AL-GK-DOWNGRADE
+  titulo: GK-DOWNGRADE
+  regla: Se emite si el arquero titular fijo de la temporada anterior salió del club o está fuera tres
+    meses o más, si su reemplazo tiene menos de 15 partidos como titular en la categoría o viene de una
+    división inferior, y si hay evidencia de degradación defensiva, que un solo partido no da. Las K defensivas
+    quedan en cuarentena parcial hasta que el arquero nuevo juegue 8 partidos.
+  aplica_cuando: 'El arquero titular de la temporada anterior se fue del club o lleva tres meses o más
+    afuera. La dirección del cambio se decide con criterios objetivos: monto, liga de origen, internacionalidades
+    y vallas invictas.'
+  disparo: dato
+  dato_disparo: arquero habitual vs arquero de los últimos onces; GC por partido
+  se_escribe_en: alertas[GK-DOWNGRADE]
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Bucaramanga 2026: Quintana → Vásquez.'
+  contraejemplo: 'Un reemplazo de nivel igual o superior que no tiene minutos en la liga no dispara GK-DOWNGRADE;
+    el dato ARQUERO-NUEVO lo deja a la vista. Feyenoord: GK-DOWNGRADE apoyado en un 5-1, y Ernst fue la
+    figura con nueve atajadas.'
+  va_con:
+  - EFE-B6-continuidad-no-via
+  - EFE-B6-downgrade-auto
+  cede_ante: []
+  origen:
+  - EFE-AL-GK-DOWNGRADE
+  - EFEDASH-1-B6-direccion
+  campo_nuevo: 'dato ARQUERO-NUEVO: reemplazo de nivel igual o superior sin minutos en la liga'
+- id: EFE-AL-GK-FALLA-ACTIVA
+  titulo: GK-FALLA-ACTIVA
+  regla: Si el arquero titular de la fecha tiene dos o más errores que terminaron en gol en sus últimos
+    cinco partidos, documentados en crónica, se emite GK-FALLA-ACTIVA, declarativa y sin peso, y baja
+    al DTP como vía de gol del rival. Sin crónica no se emite.
+  aplica_cuando: El arquero de la fecha cometió dos o más errores con gol en sus últimos cinco partidos.
+  disparo: parte
+  dato_disparo: lo que el parte declara en alertas[GK-FALLA-ACTIVA]
+  se_escribe_en: alertas[GK-FALLA-ACTIVA]
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Athletico Paranaense: arquero reinstalado, implicado en los dos goles.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-GK-FALLA-ACTIVA
+- id: EFE-AL-EJE-DEBUTANTE
+  titulo: EJE-DEBUTANTE
+  regla: 'Se emite con dos o más titulares de la misma línea (pareja central, doble pivote o línea de
+    fondo) que no compartieron más de un partido como titulares en la competición; las posiciones salen
+    del grid. Es declarativa y sin peso: amplía el rango y el volumen concedido y baja al DTP como línea
+    a vigilar, pero la vía de gol la fija el DTP con un hecho del partido.'
+  aplica_cuando: Dos titulares o más de una misma línea compartieron como mucho un partido de titulares
+    en la competición.
+  disparo: dato
+  dato_disparo: parejasNuevas (dtp_cowork, hoy sobre el XI de referencia)
+  se_escribe_en: alertas[EJE-DEBUTANTE]
+  verifica: dato
+  chequeo: ALERTA-CONDICIONAL-AL-ONCE (tipo dato) si quedó condicional con el once
+  ejemplo: 'Mainz: parejas que habían arrancado juntas una vez, los dos penales.'
+  contraejemplo: null
+  va_con:
+  - EFE-AL-EJE-condicional
+  - EFE-AL-EJE-anuncia
+  cede_ante: []
+  origen:
+  - EFE-AL-EJE-DEBUTANTE
+  - EFEDASH-1-F6
+  campo_nuevo: 'origen de la alerta: `calculado` (desde parejasNuevas) o `declarado`'
+- id: EFE-AL-EJE-condicional
+  titulo: Sin once, EJE-DEBUTANTE va condicional sobre la línea
+  regla: 'Sin once oficial, EJE-DEBUTANTE va siempre condicional sobre la línea, no sobre una pareja:
+    «si la línea de fondo no repite 3 de 4», «si el doble pivote no es X–Y ni otro con partidos juntos».
+    Con el once se declara o se descarta con el grid, sobre la línea que salió.'
+  aplica_cuando: No hay once oficial y una línea puede salir con jugadores que no jugaron juntos.
+  disparo: dato
+  dato_disparo: once oficial
+  se_escribe_en: alertas[EJE-DEBUTANTE].detalle
+  verifica: recibo
+  chequeo: ALERTA-CONDICIONAL-AL-ONCE (tipo dato; mete el parte en el rehacer)
+  ejemplo: 'Progreso 1650502: la pareja nombrada no repitió y la zaga que salió era igual de nueva.'
+  contraejemplo: 'Tottenham 1557476: no se descarta por la línea que no salió.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-EJE-condicional
+- id: EFE-AL-EJE-grid
+  titulo: Con el once, EJE-DEBUTANTE se mira en la línea entera del grid
+  regla: Con el once, el chequeo de EJE-DEBUTANTE va sobre la línea entera del grid, la línea de fondo
+    y el doble pivote, no sobre la pareja que nombró la apertura.
+  aplica_cuando: El once oficial está capturado.
+  disparo: dato
+  dato_disparo: grid del once oficial
+  se_escribe_en: alertas[EJE-DEBUTANTE]
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Brujas: el recambio de Potts fue Tsawa y la alerta quedó sobre la pareja equivocada.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-EJE-grid
+- id: EFE-AL-EJE-anuncia
+  titulo: Qué anuncia EJE-DEBUTANTE y qué no
+  regla: EJE-DEBUTANTE anuncia volumen concedido, como remates en el área y xG en contra, no el carril
+    ni la jugada del gol; EJE-DEBUTANTE tampoco es gatillo de gol en «para perder» y va a la caja como
+    rango. Si el rival no ataca la línea, por un bloque bajo propio, un rival que cede la pelota o una
+    roja temprana, la alerta no se puso a prueba, y escribirla como «la zaga concede» en el descarte,
+    la cadena o la matriz es leerla como vía.
+  aplica_cuando: EJE-DEBUTANTE está activa, en el parte o en el veredicto.
+  disparo: parte
+  dato_disparo: lo que el parte declara en dtp, matriz.{lado}.perder.gatillo, cadena; veredicto
+  se_escribe_en: 'prosa: dtp, matriz.{lado}.perder.gatillo, cadena; veredicto'
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Racing Santander 1570459: 3,73 de xG en contra; los goles, por un centro y una segunda jugada.'
+  contraejemplo: 'Anderlecht 1558680: el rival no atacó la línea; no se confirma ni se refuta.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-EJE-anuncia
+  - EFEDASH-6-eje-no-gatillo
+- id: EFE-AL-G-ASCENDIDO
+  titulo: G-ASCENDIDO
+  regla: Si el rival de hoy es recién ascendido, R-KT.2 le aplica a él, y el H2H no tiene una línea base
+    fiable en esa categoría.
+  aplica_cuando: El rival de hoy subió de categoría en la última temporada.
+  disparo: dato
+  dato_disparo: calendario._es_ascendido
+  se_escribe_en: alertas[G-ASCENDIDO]
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el rival ascendido según calendario._es_ascendido, aviso si falta G-ASCENDIDO'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-G-ASCENDIDO
+- id: EFE-AL-G-SORPRESA
+  titulo: G-SORPRESA amplía el rango
+  regla: 'Si el rival rinde por encima de su expectativa, se verifica si ese rendimiento es sostenible.
+    Se lee como FACTOR-X: amplía el rango y no mueve el 1X2 de la fecha.'
+  aplica_cuando: El rival de hoy lleva la etiqueta EQUIPO SORPRESA.
+  disparo: dato
+  dato_disparo: gap §5 del motor (calendario)
+  se_escribe_en: alertas[G-SORPRESA]; lecturaSad.unXDos.rangoAmpliado
+  verifica: recibo_posible
+  chequeo: 'propuesto: con la etiqueta EQUIPO SORPRESA del rival, aviso si falta G-SORPRESA o `rangoAmpliado`'
+  ejemplo: 'Lazio, Sport Huancayo, Bodø, River: el sorpresa se sostuvo.'
+  contraejemplo: 'Torque, Mónaco, Betis: regresó.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-G-SORPRESA
+- id: EFE-AL-G-BLOQUE
+  titulo: 'G-BLOQUE: la vida útil del bloque bajo'
+  regla: 'Si el rival juega con bloque bajo, con cinco defensores o un planteo ultradefensivo documentado,
+    y el equipo lo supera en posesión y calidad, se emite G-BLOQUE: la vida táctica del bloque es de 55
+    a 65 minutos. Un 0-0 al descanso no invalida la ventaja, y para el tramo de 60 a 80 minutos se mira
+    B5.'
+  aplica_cuando: El rival juega en bloque bajo contra un equipo superior.
+  disparo: dato
+  dato_disparo: etiqueta BLOQUE BAJO (formación dominante); posesión
+  se_escribe_en: alertas[G-BLOQUE]
+  verifica: recibo_posible
+  chequeo: 'propuesto: con la etiqueta BLOQUE BAJO del rival, aviso si falta G-BLOQUE o su descarte'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFEDASH-1-H2c-bloque
+  cede_ante: []
+  origen:
+  - EFE-AL-G-BLOQUE
+- id: EFEDASH-1-H2c-bloque
+  titulo: H2c y G-BLOQUE piden saber antes qué bloque es
+  regla: 'H2c y G-BLOQUE piden saber antes qué bloque es: improvisado, con una vida de 55 a 65 minutos,
+    o estructural, de 80 a 90. En la corrida esa clasificación la hace el DTP en `checklistBloqueRival`,
+    y G-BLOQUE se emite solo con bloque improvisado.'
+  aplica_cuando: El rival de hoy juega en bloque bajo.
+  disparo: parte
+  dato_disparo: lo que el parte declara en matchup.h2c; dtp.checklistBloqueRival
+  se_escribe_en: matchup.h2c; dtp.checklistBloqueRival
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-AL-G-BLOQUE
+  - EFEDASH-4-bloque-no-probado
+  cede_ante: []
+  origen:
+  - EFEDASH-1-H2c-bloque
+- id: EFEDASH-4-bloque-no-probado
+  titulo: BLOQUE NO PROBADO
+  regla: Si el bloque sale estructural pero nunca sostuvo un resultado contra un rival obligado a atacar,
+    se mantiene la vida de 80 a 90 minutos y la alerta de degradación no se suprime.
+  aplica_cuando: El bloque rival es estructural y nunca se probó contra un rival obligado a atacar.
+  disparo: parte
+  dato_disparo: lo que el parte declara en dtp.checklistBloqueRival (p6)
+  se_escribe_en: dtp.checklistBloqueRival (p6)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-4-bloque-no-probado
+- id: EFE-AL-COLAPSO-cuando
+  titulo: COLAPSO EN CASCADA se evalúa solo si el D3 ❌ recibe primero
+  regla: En el veredicto, COLAPSO EN CASCADA se evalúa solo si el equipo con D3 ❌ recibe primero. Si abre
+    él o el rival no lo pone a prueba, queda «no testeada», y si el que abre se queda con diez, se desactiva.
+  aplica_cuando: Al cerrar un partido con COLAPSO EN CASCADA activa.
+  disparo: dato
+  dato_disparo: primer gol y rojas con minuto
+  se_escribe_en: veredicto
+  verifica: dato
+  chequeo: null
+  ejemplo: 'Charleroi, Chico: no testeada.'
+  contraejemplo: 'ADT: uno más desde el minuto siguiente, desactivada.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-AL-COLAPSO-cuando
+- id: EFE-G3-diagnostico
+  titulo: 'G3: el diagnóstico del calendario'
+  regla: El bloque G cierra con un párrafo breve que dice si el tramo de cuatro partidos es favorable,
+    neutro o adverso, si algún partido trae un contexto emocional que lo distorsione y si el calendario
+    sugiere una ventana para sumar o una racha negativa.
+  aplica_cuando: Siempre, al cerrar el bloque G.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: 'prosa: ensayo o notas, hasta que exista el campo'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-G3-diagnostico
+  campo_nuevo: párrafo G3 por equipo (hoy no tiene campo en el parte)
+- id: EFE-G-modificador
+  titulo: El H2H puede estar distorsionado por el rival
+  regla: Si el rival de hoy es ⚔️ CLÁSICO, 🆕 RECIÉN ASCENDIDO o 🔥 EQUIPO SORPRESA, el parte anota que
+    las K del H2H pueden estar distorsionadas y por qué.
+  aplica_cuando: El rival de hoy lleva la etiqueta CLÁSICO, RECIÉN ASCENDIDO o EQUIPO SORPRESA.
+  disparo: dato
+  dato_disparo: etiquetas de calendario.py
+  se_escribe_en: 'prosa: lecturaSad / notas'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con la etiqueta CLÁSICO, ASCENDIDO o SORPRESA del rival, aviso si la prosa no menciona
+    el H2H'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-G-modificador
+- id: EFEDASH-1-tramo-trampa
+  titulo: TRAMO TRAMPA en el calendario
+  regla: El mapa del bloque G lleva la fecha de cada partido, y la etiqueta 🪤 TRAMO TRAMPA cuando vienen
+    dos o más rivales seguidos de expectativa muy inferior.
+  aplica_cuando: Vienen dos o más rivales seguidos de expectativa muy inferior.
+  disparo: dato
+  dato_disparo: calendario + nivel de los rivales
+  se_escribe_en: etiqueta de calendario (campo nuevo)
+  verifica: dato
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-1-tramo-trampa
+  campo_nuevo: etiqueta TRAMO TRAMPA en el calendario del equipo (`calendario.py` no la calcula)
+- id: EFEDASH-N-copa-confianza
+  titulo: En copa, la confianza baja un nivel más
+  regla: En copa, un equipo 🔴 puede llegar a semifinales, así que la confianza del EFE baja un nivel adicional.
+  aplica_cuando: El partido es de copa.
+  disparo: dato
+  dato_disparo: competición (copa)
+  se_escribe_en: 'prosa: lecturaSad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-N-copa-confianza
+- id: EFE-H1-perfil
+  titulo: 'H1: el perfil táctico de cada equipo'
+  regla: 'El bloque H, que no suma al score, escribe el perfil táctico de cada equipo: sistema base, estilo,
+    fortaleza y vulnerabilidad principal.'
+  aplica_cuando: Siempre, en los dos equipos.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: equipos.{lado}.perfil{sistema, estilo, fortaleza, vulnerabilidad}
+  verifica: recibo_posible
+  chequeo: 'M1-VS-ULTIMO-ONCE (DTP: el sistema contra el último once)'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-H1-perfil
+- id: EFE-H2-indicadores
+  titulo: 'H2: los tres indicadores del matchup'
+  regla: H2a pregunta si el ataque explota la vulnerabilidad del rival; H2b, si hay asimetría de calidad
+    en dos zonas o más, y H2c, si el planteo del rival tiene una vida útil de 60 a 65 minutos o menos
+    contra este equipo. Cada uno se marca 🟢, 🟡 o 🔴.
+  aplica_cuando: Siempre que se escribe el matchup.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: matchup.h2a, h2b, h2c (verde/ambar/rojo/na)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-H2-indicadores
+- id: EFE-H-caja-rama
+  titulo: El supuesto con declaración del DT pasa al H como rama
+  regla: Un supuesto de la caja que tiene detrás una declaración pública del DT, como «cambio a línea
+    de cinco» o «juega con dos 9», pasa al H como rama («si juega con línea de cinco…») y no queda como
+    nota.
+  aplica_cuando: El DT declaró en público un cambio de sistema o de plan.
+  disparo: parte
+  dato_disparo: lo que el parte declara en matchup.razon (rama)
+  se_escribe_en: matchup.razon (rama)
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Nacional–Braga: «el interino cambia a línea de cinco» fue exactamente el partido y el H no
+    la usó.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-H-caja-rama
+- id: EFE-H-zona-critica
+  titulo: La zona que se vuelve crítica baja la confianza antes del 1X2
+  regla: Si la sensibilidad apunta a una zona que se vuelve crítica, DEF o GK, con una base real (una
+    duda de verdad y sin recambio de oficio), la confianza del EFE baja un escalón antes del 1X2, igual
+    que con la F3.
+  aplica_cuando: Hay una duda real en DEF o en el arco y no hay recambio de oficio.
+  disparo: parte
+  dato_disparo: lo que el parte declara en lecturaSad.unXDos; sensibilidad
+  se_escribe_en: lecturaSad.unXDos; sensibilidad
+  verifica: criterio
+  chequeo: null
+  ejemplo: 'Barcelona–Real Madrid: «si Espart no llega, la zona DEF se vuelve crítica»; pasó al 30''.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-H-zona-critica
+- id: EFE-H-modificador
+  titulo: El matchup puede mover los goles del equipo
+  regla: Con un matchup FAVORABLE, el equipo podría rendir en goles por encima de lo que dicen sus K,
+    y con uno DESFAVORABLE, por debajo. El parte documenta la razón táctica concreta.
+  aplica_cuando: El diagnóstico del matchup es FAVORABLE o DESFAVORABLE.
+  disparo: parte
+  dato_disparo: lo que el parte declara en matchup.razon; lecturaSad
+  se_escribe_en: matchup.razon; lecturaSad
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-H-modificador
+- id: EFE-PUNT-misma-base
+  titulo: La brecha solo se lee en la misma base; si no, empate técnico
+  regla: La diferencia de porcentaje se lee solo si los dos equipos están en la misma base, misma liga
+    o categoría, y sin R-KT.2 ni T.54 en ningún lado. Si no, se declara «empate técnico de formación»
+    y la brecha no ordena el partido; la app lo avisa desde una brecha de 5 puntos y cuenta T.54-B como
+    T.54, dos precisiones que la rúbrica no traía.
+  aplica_cuando: Se comparan los porcentajes de los dos equipos.
+  disparo: dato
+  dato_disparo: ESCALA-LIGAS, R-KT.2, T.54 (y dt.desde)
+  se_escribe_en: 'prosa: «empate técnico de formación» en lecturaSad/ensayo'
+  verifica: recibo
+  chequeo: EFE-EMPATE-TECNICO (tipo dato; aviso en `faltan` si la frase falta)
+  ejemplo: 'Coventry–Fulham con R-KT.2 y T.54: la brecha falló.'
+  contraejemplo: 'Lille–Lens: ganó el más formado con T.54 en el otro lado (6 contra 22).'
+  va_con:
+  - EFE-PUNT-brecha-ordena
+  cede_ante: []
+  origen:
+  - EFE-PUNT-misma-base
+- id: EFE-PUNT-brecha-ordena
+  titulo: En la misma base, la brecha ordena al ganador probable
+  regla: En la misma base, la brecha ordena al ganador más probable, no el dominio, y no descarta el empate.
+  aplica_cuando: Los dos equipos están en la misma base, sin T.54 ni R-KT.2.
+  disparo: dato
+  dato_disparo: sin EFE-EMPATE-TECNICO
+  se_escribe_en: 'prosa: lecturaSad'
+  verifica: criterio
+  chequeo: null
+  ejemplo: Levante–Atlético, Barcelona–Alavés.
+  contraejemplo: 'Metropolitanos–Portuguesa: 0-0 con 31 puntos de brecha.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-PUNT-brecha-ordena
+- id: ENC-V-empate-tecnico
+  titulo: El empate técnico cumplido no deja lección
+  regla: El veredicto no escribe una lección por un EFE-EMPATE-TECNICO «declarado y cumplido». Sí la escribe
+    si el caso lo contradice con un hecho o si el EFE se apartó de la alerta.
+  aplica_cuando: Al cerrar un partido con EFE-EMPATE-TECNICO declarado.
+  disparo: dato
+  dato_disparo: alerta EFE-EMPATE-TECNICO en el parte cerrado
+  se_escribe_en: veredicto (lecciones)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - EFE-PUNT-misma-base
+  cede_ante: []
+  origen:
+  - ENC-V-empate-tecnico
+- id: EFE-DN-parrafo
+  titulo: El diagnóstico narrativo
+  regla: El EFE cierra con un párrafo que dice los dos o tres factores que explican el score, la paradoja
+    si la hay, la implicación práctica más importante y cómo F, F4, G y H cambian la lectura del partido
+    inmediato.
+  aplica_cuando: Siempre, al cerrar el EFE.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: lecturaSad.datoEstructural, paradoja; documentos.ensayo
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-DN-parrafo
+- id: EFE-CAJA-sensibilidad
+  titulo: 'La caja de sensibilidad: cada supuesto con su efecto y los dos extremos'
+  regla: Cada dato que falta o que depende del once va a la caja de sensibilidad como un supuesto con
+    su efecto, por ejemplo «si X no llega, la zona DEF se vuelve crítica». Junto al porcentaje de la app,
+    que saca el sin dato del denominador, van los dos extremos que calcula el backend; si cruzan el 40
+    % o el 70 %, el diagnóstico dice que la clasificación depende de un dato que no se tiene.
+  aplica_cuando: Hay algún sin dato, una duda o una rama abierta.
+  disparo: parte
+  dato_disparo: lo que el parte declara en equipos.{lado}.sensibilidad[{supuesto, efecto}]
+  se_escribe_en: equipos.{lado}.sensibilidad[{supuesto, efecto}]
+  verifica: criterio
+  chequeo: los extremos los dará el backend en la etapa 3 (calculos.md, EFEDASH-2bis-extremos)
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFE-CAJA-sensibilidad
+- id: EFEDASH-5-lectura
+  titulo: Lo que el EFE entrega a la lectura integrada
+  regla: 'La lectura integrada del partido es de sad-analysis, y el EFE le entrega lo suyo con la misma
+    regla: FACTOR-X, EJE-DEBUTANTE o GOLEADOR-AL-BANCO amplían el rango del 1X2 y no mueven el centro.
+    El contexto va con su fuente citada, el dato estructural se nombra y, si la tabla y el contexto se
+    contradicen, se escribe la paradoja.'
+  aplica_cuando: Siempre que el EFE alimenta `lecturaSad`.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: lecturaSad (unXDos.rangoAmpliado, contextoEmocional, datoEstructural, paradoja)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-5-lectura
+- id: EFEDASH-6-matriz
+  titulo: 'La matriz: tres escenarios por equipo'
+  regla: La matriz lleva tres escenarios por equipo. «Para ganar» dice la táctica, la pelota parada, el
+    reloj, la base y la probabilidad; «para empatar», la táctica, el campo, el dato y la probabilidad,
+    y «para perder», el gatillo, el error sistémico, el factor psicológico, la goleada y la probabilidad.
+  aplica_cuando: Siempre en la corrida, donde el encargo la vuelve obligatoria.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: matriz.{a|b}.ganar/empatar/perder
+  verifica: recibo
+  chequeo: matrizVsPronostico (aviso si se aparta > 5 puntos del 1X2)
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-6-matriz
+- id: EFEDASH-6-goleada
+  titulo: La goleada se nombra como rama
+  regla: Cuando un gol temprano del rival puede obligar al inferior a perseguir, la goleada se nombra
+    como rama («si recibe antes del 30' y se abre…»). Un récord de racha, como FAMILIA-RECORD o K-EXTREMO,
+    no es argumento para rebajar ese riesgo.
+  aplica_cuando: Se escribe el escenario «para perder» del equipo inferior.
+  disparo: parte
+  dato_disparo: lo que el parte declara en matriz.{lado}.perder.goleada
+  se_escribe_en: matriz.{lado}.perder.goleada
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-6-goleada
+- id: EFEDASH-6-principios
+  titulo: Los principios contra el sesgo en la matriz
+  regla: La matriz cruza el EFE (D3, B5, B6, F2, EJE-DEBUTANTE y H) con tácticas concretas. Antes de aplicar
+    un mecanismo escribe cuándo funciona y cuándo falla, cita evidencia real y, en la síntesis, nombra
+    un caso que confirma y uno que contradice.
+  aplica_cuando: Siempre que se escribe la matriz.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: matriz.confirma, matriz.contradice
+  verifica: recibo_posible
+  chequeo: 'propuesto: aviso si `matriz.confirma` o `matriz.contradice` vienen vacíos'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-6-principios
+- id: EFEDASH-6-sesgos
+  titulo: Dos sesgos que la matriz corrige
+  regla: En la matriz, T.54 puede invertirse cuando el DT anterior rendía por debajo del plantel. El D3
+    se lee como una distribución que oscila, no como un rasgo fijo.
+  aplica_cuando: Siempre que se escribe la matriz con T.54 o con un D3 declarado.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: matriz
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-6-sesgos
+- id: EFEDASH-6-disciplina-33
+  titulo: Las tres fuentes a la vista
+  regla: El mercado, el motor y la matriz se publican juntos. El motor va con su `unXDos` tal cual, nunca
+    con un Poisson armado sobre μ; sin motor se escribe «sin dato», y las contradicciones entre las tres
+    fuentes se documentan.
+  aplica_cuando: Siempre que se escribe el pronóstico.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: pronostico.motor, matriz, mercado
+  verifica: recibo
+  chequeo: 'recibo de sad-analysis: las tres fuentes en `pronostico` (motor, matriz y mercado)'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-6-disciplina-33
+- id: EFEDASH-candidatos
+  titulo: Los candidatos no se aplican en el parte
+  regla: Los candidatos del EFE, como H2a DOMINANTE, D3-DEGRADADO, FAVORITO-RELAJADO o la asimetría de
+    relevancia, no se aplican en el parte ni se emiten como alertas. Viven en `candidatos.yaml`, y el
+    veredicto les suma o les resta casos al cerrar cada partido.
+  aplica_cuando: Al cerrar cada partido en el veredicto.
+  disparo: siempre
+  dato_disparo: null
+  se_escribe_en: veredicto (casos de cada candidato)
+  verifica: criterio
+  chequeo: null
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - EFEDASH-candidatos
+  campo_nuevo: registro de casos por candidato en el veredicto (hoy no hay campo)

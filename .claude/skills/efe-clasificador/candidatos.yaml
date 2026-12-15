@@ -1,0 +1,122 @@
+# Candidatos abiertos del EFE. No son regla: el parte no los aplica ni los emite como alerta.
+# Este archivo no se carga en los partes; lo lee el veredicto, que les suma o les resta casos
+# al cerrar cada partido (decisión 20, ficha EFEDASH-candidatos).
+skill: efe-clasificador
+candidatos:
+  - id: EFE-CAND-via-ambar
+    texto: >-
+      La baja de un titular fijo cuyo recambio no tiene minutos en esa casilla puede ser la vía
+      del rival aunque la zona quede en ámbar.
+    casos: Lens y AEK, dos a favor. Pasa a regla con el tercero.
+    origen: [EFE-F3-candidatos]
+  - id: EFE-CAND-f3-del-ausente
+    texto: La F3 del ausente es lo que ese jugador hacía, no solo el volumen de su zona.
+    casos: Cienciano, sin Souza, no perdió volumen y sí la pelota parada (8 córners sin gol). Un caso.
+    origen: [EFE-F3-candidatos]
+  - id: EFE-CAND-sistema-serie-corta
+    texto: >-
+      El sistema va condicionado al once siempre que toda la serie del DT sea más corta que la
+      ventana de validación, no solo con un DT de dos partidos o menos.
+    casos: Genk. Un caso.
+    origen: [EFE-F4-candidato-genk]
+  - id: EFE-CAND-brecha-confianza-efectiva
+    texto: >-
+      La brecha entre los dos porcentajes se lee con la confianza efectiva: con F3 en el lado
+      que la lidera, la brecha ordena menos.
+    casos: >-
+      Cuatro a favor (Recoleta–Ameliano, Genoa–Juventus, Santa Clara y otro de la propuesta del
+      08/11) y dos en contra (PSG, Independiente del Valle).
+    medicion: A6, junto con el empate técnico.
+    origen: [EFE-PUNT-candidatos]
+  - id: EFE-CAND-empate-tecnico-con-y-sin
+    texto: >-
+      Medir el acierto del elegido en los partidos con EFE-EMPATE-TECNICO y sin él, porque así
+      escrita la alerta se cumple siempre.
+    casos: 27 de 27 «se cumple» en la semana del 10 al 16/11; Leeds 1557470.
+    medicion: A6.
+    origen: [EFE-PUNT-candidatos]
+  - id: EFE-CAND-dt-suspendido
+    texto: >-
+      Un DT suspendido, con el modelo intacto, no mueve la clasificación, y se declara con
+      `dt.banco`.
+    casos: Universidad de Chile (Gago suspendido y Coloccini en el banco). Un caso.
+    origen: [EFE-AL-T54-candidatos]
+  - id: EFE-CAND-fecha-dt-hoja-sin-dt
+    texto: >-
+      Si la hoja no trae DT y los datos de entrenadores están viejos, la fecha del DT sale de la
+      prensa del cambio.
+    casos: Once Caldas. Un caso.
+    origen: [EFE-AL-T54-candidatos]
+  - id: EFE-CAND-eje-vuelve
+    texto: El eje que vuelve por un cambio del DT durante el partido.
+    casos: León–Chivas y Anderlecht.
+    origen: [EFE-AL-EJE-candidatos]
+  - id: EFE-CAND-eje-cara-defensiva
+    texto: EJE-DEBUTANTE mide el riesgo defensivo, no la cara ofensiva de la línea.
+    casos: Atlético Tucumán, donde el debutante decidió en el área rival. Un caso.
+    origen: [EFE-AL-EJE-candidatos]
+  - id: EFE-CAND-eje-hasta-primer-cambio
+    texto: EJE-DEBUTANTE pesa hasta el primer cambio del DT.
+    casos: Newcastle 1557475, Austria 1528996 y Málaga 1570458.
+    origen: [EFE-AL-EJE-candidatos]
+  - id: EFE-CAND-sorpresa-con-f3
+    texto: G-SORPRESA pesa más cuando coincide con un F3 rojo o con carga de copa.
+    casos: Mónaco y Torque, dos casos.
+    origen: [EFE-AL-G-SORPRESA-candidato]
+  - id: EFE-CAND-colapso-agravante
+    texto: >-
+      Con COLAPSO EN CASCADA activo y un agravante, como R-KT.2 de visita o un F3 rojo en DEF, la
+      ruptura del partido es posible.
+    casos: >-
+      Cinco: Marítimo, Manchester United, Udinese, San Marino 1528981 y Angers 1552825. Falta el
+      denominador.
+    medicion: A7.
+    origen: [EFE-AL-COLAPSO-candidatos]
+  - id: EFE-CAND-d3-degradado
+    texto: >-
+      Un D3 🔶 sostenido sobre menos de ocho partidos y medido en otro contexto se trata como ❌ a
+      efectos de COLAPSO EN CASCADA.
+    casos: Fenerbahçe, Cagliari y AVS 1647579.
+    medicion: A7.
+    origen: [EFE-AL-COLAPSO-candidatos, EFEDASH-candidatos]
+  - id: EFE-CAND-c4-dos-colapsos
+    texto: C4 ❌ con dos colapsos con ventaja de dos goles o más y el mismo DT.
+    casos: Marseille 1552822 y Toluca.
+    origen: [changelog v1.12]
+  - id: EFE-CAND-b5-un-partido
+    texto: El umbral del B5 🔶 por un solo partido de banco decisivo.
+    casos: Albion (dos casos) y Le Mans 1552822.
+    medicion: A8.
+    origen: [EFE-B5-un-partido, changelog v1.11 y v1.12]
+  - id: EFE-CAND-gk-suplente-con-rodaje
+    texto: >-
+      Bajar el ×1,5 de F2c o no activar GK-DOWNGRADE cuando el suplente tiene titularidades
+      recientes.
+    casos: >-
+      Nueve en contra de la vía y uno a favor (Mijas, arco alternado); Fortuna 1552227 y
+      Monterrey 1551043, y en contra con reserva Sparta 1552230.
+    medicion: Toca un número calibrado; pide backtest.
+    origen: [changelog v1.11 y v1.12]
+  - id: EFE-CAND-f3-con-h
+    texto: La F3 se lee con el H cuando el rival no tiene profundidad.
+    casos: Andorra 1545615 y Eslovenia 1545654.
+    origen: [changelog v1.11]
+  - id: EFE-CAND-g-bloque-banco
+    texto: G-BLOQUE describe la vida útil del bloque rival, pero no garantiza que el banco del favorito genere.
+    casos: Académico Viseu. Un caso.
+    origen: [changelog v1.10]
+  - id: EFE-CAND-h2a-dominante
+    texto: >-
+      Que H2a 🟢 dispare MATCHUP FAVORABLE por sí solo cuando el mecanismo es de pelota parada.
+    casos: Salió de un caso contaminado y ajustado al resultado; no entra salvo casos ciegos nuevos.
+    origen: [EFEDASH-candidatos]
+  - id: EFE-CAND-favorito-relajado
+    texto: El favorito que se relaja en un TRAMO TRAMPA. Hoy vive como contexto de la etiqueta, sin coeficiente.
+    casos: Sin casos contados.
+    origen: [EFEDASH-candidatos]
+  - id: EFE-CAND-asimetria-relevancia
+    texto: >-
+      Un módulo propio que mida cuánto vale el partido para cada equipo por separado; hoy está
+      repartido entre P1b y P3 del TDE y la etiqueta de calendario.
+    casos: Sin casos contados.
+    origen: [EFEDASH-candidatos]
