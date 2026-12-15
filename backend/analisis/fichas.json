@@ -4,8 +4,8 @@
   "teorema-del-echado": "855da65edd0d1ad3f225422f846ca93b38b965f789c80d051e1f1190304a3411",
   "diagnostico-tactico": "0a9a03cbba7064026f315e65f3005a43bd86633e9946e18767eb4133a19f1b63",
   "efe-clasificador": "adb7d8e282c2011e60896e6cb8ff4ad5c91efa4e6a6791fb8c3244baf5eed88c",
-  "sad-analysis": "ba0795fbe468c2184dce3100db322f337c036714f239f99e69698cc6dd27f545",
-  "veredicto-sad": "df53e189a9c61aa2f774469aeea664b96827183859f610a5aa07bbbf5b852ca4"
+  "sad-analysis": "30ff2e69ad6395b6965a2f6116b0b213337279c2b091d2ac764099046fc0a83f",
+  "veredicto-sad": "dc4fb7aa04568b7daa43fb65c0a431181a60362ba20a4df98b44bde420176463"
  },
  "skills": {
   "teorema-del-echado": {
@@ -7276,6 +7276,11 @@
      "regla": "El ciego es la lectura propia y no un borrador: no se acerca a lo que se cree que dirá la casa. Si después de ver la cuota el pronóstico publicado se aparta del ciego, la lectura del 1X2 dice qué lo movió.",
      "aplica_cuando": "el pronóstico publicado se aparta del ciego",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "pronostico_aparta_ciego"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: si pronostico.lecturas se aparta del ciego, el porque del 1X2 nombra qué lo movió.",
@@ -7291,6 +7296,11 @@
      "regla": "Si K calla, la Regresión al Nivel hereda el peso de la lectura, y un gap de 0,8 o más pesa como una K en techo.",
      "aplica_cuando": "SAD-1F-k-calla da «calla»",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.moduloOperativo"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo",
      "verifica": "criterio",
      "va_con": [
@@ -7306,6 +7316,11 @@
      "aplica_cuando": "el equipo juega un partido continental 3 a 5 días antes o después",
      "disparo": "dato",
      "dato_disparo": "calendario del equipo (/equipos/{id}/calendario)",
+     "dispara": {
+      "condicion": [
+       "continental_cerca"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo",
      "verifica": "dato",
      "va_con": [
@@ -7319,6 +7334,12 @@
      "regla": "La Ley 9 prohíbe usar el nombre o la reputación para apagar un gatillo, pero no prohíbe leer el riesgo calibrado del reventón, que ya incluye el nivel del rival.",
      "aplica_cuando": "se usa el nivel del rival en la línea del reventón",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.reventonCalculado.a.rival",
+       "lecturaSad.reventonCalculado.b.rival"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [
@@ -7347,6 +7368,15 @@
      "aplica_cuando": "siempre, por equipo, antes del paso 1",
      "disparo": "dato",
      "dato_disparo": "tabla F1 (/analisis/cowork/f1/{id}) y once oficial",
+     "dispara": {
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ],
+      "condicion": [
+       "con_f1"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: faltan si un lado no trae escenario de Ley 4 cuando la F1 tiene bajas.",
@@ -7366,6 +7396,19 @@
      "aplica_cuando": "el XI de hoy no es el que armó las K",
      "disparo": "dato",
      "dato_disparo": "once oficial / F1 frente a los onces de la racha",
+     "dispara": {
+      "alerta": [
+       "EFE-RECOMPUTO-PENDIENTE",
+       "DTP-REHACER"
+      ],
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ],
+      "condicion": [
+       "rotacion_por_copa"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "criterio",
      "ejemplo": "Newcastle–City (07/03/2026): se esperó el estallido sin el XI que lo acumuló",
@@ -7381,6 +7424,11 @@
      "aplica_cuando": "el equipo rota por otra competición",
      "disparo": "dato",
      "dato_disparo": "once oficial / rotación confirmada",
+     "dispara": {
+      "condicion": [
+       "rotacion_por_copa"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [
@@ -7395,6 +7443,12 @@
      "aplica_cuando": "hay bajas declaradas en un lado",
      "disparo": "dato",
      "dato_disparo": "bajas de la F1 / `fuera` del parte con su zona",
+     "dispara": {
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.unXDos.texto y pronostico.marcador",
      "verifica": "criterio",
      "ejemplo": "Köln–Schalke (24.10.2026): +8 al local por el ataque diezmado de Schalke y salió 0-0 contra un bloque probado",
@@ -7411,6 +7465,15 @@
      "aplica_cuando": "la rotación o las bajas son solo de una zona",
      "disparo": "dato",
      "dato_disparo": "once oficial por zona",
+     "dispara": {
+      "campo": [
+       "equipos.a.fuera.zona",
+       "equipos.b.fuera.zona"
+      ],
+      "condicion": [
+       "rotacion_por_copa"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "criterio",
      "ejemplo": "Newcastle–City: City rotó la defensa y su k_goles_visita_anotado no se depreció",
@@ -7426,6 +7489,11 @@
      "aplica_cuando": "las dos k_goles apuntan distinto",
      "disparo": "dato",
      "dato_disparo": "/constantes del equipo",
+     "dispara": {
+      "condicion": [
+       "divergencia_k_goles"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con /constantes, marcar cuándo las dos k_goles apuntan distinto y pedir que la lectura lo nombre.",
@@ -7439,6 +7507,11 @@
      "aplica_cuando": "evaluación de cada constante, por equipo, contra su historial propio",
      "disparo": "dato",
      "dato_disparo": "/constantes y /burbujas (historia anterior)",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "va_con": [
@@ -7455,6 +7528,11 @@
      "aplica_cuando": "evaluación de cada constante, por equipo, contra su historial propio",
      "disparo": "dato",
      "dato_disparo": "/constantes y /burbujas (historia anterior)",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "va_con": [
@@ -7471,6 +7549,11 @@
      "aplica_cuando": "evaluación de cada constante, por equipo, contra su historial propio",
      "disparo": "dato",
      "dato_disparo": "/constantes y /burbujas (historia anterior)",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "va_con": [
@@ -7487,6 +7570,11 @@
      "aplica_cuando": "evaluación de cada constante, por equipo, contra su historial propio",
      "disparo": "dato",
      "dato_disparo": "/constantes y /burbujas (historia anterior)",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "ejemplo": "Bologna–Verona (08/03/2026): 2 desaceleraciones de k_general minimizadas como «refuerza el 1-0»",
@@ -7504,6 +7592,11 @@
      "aplica_cuando": "evaluación de cada constante, por equipo, contra su historial propio",
      "disparo": "dato",
      "dato_disparo": "/constantes y /burbujas (historia anterior)",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "ejemplo": "Bologna–Verona: la convergencia se exigió como «múltiples K en techo» y era «múltiples señales»",
@@ -7521,6 +7614,11 @@
      "aplica_cuando": "evaluación de cada constante, por equipo, contra su historial propio",
      "disparo": "dato",
      "dato_disparo": "/constantes y /burbujas (historia anterior)",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "va_con": [
@@ -7537,6 +7635,11 @@
      "aplica_cuando": "hay 2+ ciclos previos comparables",
      "disparo": "dato",
      "dato_disparo": "/constantes (ciclos)",
+     "dispara": {
+      "condicion": [
+       "k_ciclos_previos"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo (la lectura K)",
      "verifica": "dato",
      "ejemplo": "Bologna–Verona: tres subidas → estallido identificado y no activado",
@@ -7551,6 +7654,11 @@
      "aplica_cuando": "k_goles_recibido estalló en el partido anterior",
      "disparo": "dato",
      "dato_disparo": "/constantes",
+     "dispara": {
+      "condicion": [
+       "estallido_k_recibido"
+      ]
+     },
      "se_escribe_en": "prosa: pronostico.marcador",
      "verifica": "dato",
      "ejemplo": "Bologna–Verona: k_goles_local_recibido de 47,8 a 0, registrado y no contado",
@@ -7563,6 +7671,11 @@
      "regla": "Predecir hacia dónde va una constante no es predecir el resultado del partido.",
      "aplica_cuando": "se pasa de la lectura de una K al resultado",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.reventon"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [
@@ -7576,6 +7689,11 @@
      "regla": "Las K de goles y las K de rendimiento de un mismo equipo no se leen como si fueran independientes.",
      "aplica_cuando": "se combinan K de goles y de rendimiento",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.reventon"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [],
@@ -7588,6 +7706,11 @@
      "aplica_cuando": "un equipo ganó 2+ seguidos al rival de hoy",
      "disparo": "dato",
      "dato_disparo": "H2H de la base",
+     "dispara": {
+      "condicion": [
+       "h2h_racha"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "dato",
      "ejemplo": "Real Madrid–Getafe (02/03/2026): 8 victorias seguidas y perdió 0-1 (casos_referencia caso 1)",
@@ -7601,6 +7724,11 @@
      "aplica_cuando": "siempre, por equipo",
      "disparo": "dato",
      "dato_disparo": "gatillos 1B",
+     "dispara": {
+      "condicion": [
+       "con_constantes"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo («K habla/calla»)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: si el backend marca un gatillo activo, la lectura no puede decir «K calla».",
@@ -7641,6 +7769,12 @@
      "aplica_cuando": "la activación de SAD-1.5-activacion se cumple",
      "disparo": "dato",
      "dato_disparo": "calendario y K",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "continental_cerca"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [
@@ -7655,6 +7789,12 @@
      "aplica_cuando": "se quiere leer la trayectoria hacia un partido futuro",
      "disparo": "dato",
      "dato_disparo": "/equipos/{id}/calendario y K",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "continental_cerca"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.reventon",
      "verifica": "dato",
      "va_con": [],
@@ -7681,6 +7821,11 @@
      "aplica_cuando": "espinaTarjeta fuerte (≥ 50 %)",
      "disparo": "dato",
      "dato_disparo": "espinaTarjeta.fuerte de /burbujas",
+     "dispara": {
+      "condicion": [
+       "tarjeta_fuerte"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "faltan lecturaSad.espina.{lado} (contra la tarjeta fuerte sin «contra la tarjeta porque…»), sin código, no bloquea",
@@ -7699,6 +7844,11 @@
      "regla": "Con un hecho de ESTE partido, la espina es lectura propia y el porque dice «contra la tarjeta porque <el hecho>».",
      "aplica_cuando": "hay un hecho de la lista que contradice la tarjeta",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "faltan lecturaSad.espina.{lado} (busca «contra la tarjeta»)",
@@ -7714,6 +7864,11 @@
      "aplica_cuando": "espinaTarjeta débil",
      "disparo": "dato",
      "dato_disparo": "espinaTarjeta.fuerte = false",
+     "dispara": {
+      "condicion": [
+       "tarjeta_debil"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Contradecir la débil con los skills acertó en Carabobo, Galatasaray, Pachuca, Nice, Monza",
@@ -7730,6 +7885,11 @@
      "aplica_cuando": "guía condicion y espinaTarjeta débil",
      "disparo": "dato",
      "dato_disparo": "espinaTarjeta de la condición, débil",
+     "dispara": {
+      "condicion": [
+       "guia_condicion_debil"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con guía condicion y tarjeta débil, rechazar el porque que cita la tarjeta como apoyo.",
@@ -7743,6 +7903,11 @@
      "regla": "Sin tarjeta fuerte, sin hecho y sin lectura de los skills, la espina sigue al 1X2 declarado: positiva para el elegido, negativa para el otro y cero en los dos si el elegido es el empate. El porque dice «sin lectura propia: sigue al 1X2», y contra riesgo alto o muy alto del lado elegido rige SAD-1.6i-pronostico-no-sigue.",
      "aplica_cuando": "no hay lectura propia",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "guia_pronostico"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.guia = pronostico",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con guía pronostico, la lectura tiene que coincidir con el elegido del 1X2.",
@@ -7759,6 +7924,11 @@
      "aplica_cuando": "la espina contradice el riesgo calculado",
      "disparo": "dato",
      "dato_disparo": "riesgo de /burbujas frente a la espina",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "ESPINA-VS-RIESGO (alerta dato, y faltan lecturaSad.espina.{lado}); no bloquea",
@@ -7771,6 +7941,11 @@
      "regla": "La espina cero necesita un hecho de ESTE partido de la lista cerrada (SAD-1.6-espina-hecho-dc-alineados, -eliminatoria, -marcador-empate); la frecuencia con que el equipo corta empatando no alcanza.",
      "aplica_cuando": "la espina de un lado dice cero",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "espina_cero"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: una espina cero sin un hecho de la lista de cero en el porque va a faltan.",
@@ -7788,6 +7963,11 @@
      "aplica_cuando": "los perfiles DC de los dos equipos, en su condición, apuntan al empate. Ámbito: cero.",
      "disparo": "dato",
      "dato_disparo": "perfilDc por condición de /burbujas de los dos",
+     "dispara": {
+      "condicion": [
+       "dc_alineados"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "dato",
      "va_con": [
@@ -7802,6 +7982,12 @@
      "aplica_cuando": "partido de llave o partido único donde el empate a los 90 tiene premio para uno. Ámbito: cero.",
      "disparo": "dato",
      "dato_disparo": "ronda e ida (backend/eliminatoria.py)",
+     "dispara": {
+      "condicion": [
+       "eliminatoria",
+       "partido_unico"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "dato",
      "ejemplo": "Numancia–Oviedo 1644364, SS Reyes–Coria 1644377 (6-E)",
@@ -7816,6 +8002,11 @@
      "regla": "Los dos lados con el empate como marcador declarado y un hecho del partido escrito son hecho para cero.",
      "aplica_cuando": "los dos lados declaran el empate como marcador y el parte escribe un hecho del partido. Ámbito: cero.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "marcador_empate"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: comprobar que el marcador declarado es empate en los dos lados.",
@@ -7829,6 +8020,16 @@
      "aplica_cuando": "cambio de DT reciente con el once titular recuperado. Ámbito: contra la tarjeta.",
      "disparo": "dato",
      "dato_disparo": "dt del parte / T.54 y once",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Nacional: ganó un DT nuevo invicto con el once de vuelta",
@@ -7843,6 +8044,16 @@
      "aplica_cuando": "el once de hoy tiene bajas estructurales. Ámbito: contra la tarjeta.",
      "disparo": "dato",
      "dato_disparo": "F1 / once oficial",
+     "dispara": {
+      "alerta": [
+       "EFE-RECOMPUTO-PENDIENTE",
+       "F1-DECISIVO-FUERA"
+      ],
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [
@@ -7857,6 +8068,11 @@
      "aplica_cuando": "rotación por otra competición confirmada por el club o por una fuente de nivel A. Ámbito: contra la tarjeta.",
      "disparo": "dato",
      "dato_disparo": "once oficial / fuente nivel A",
+     "dispara": {
+      "condicion": [
+       "rotacion_por_copa"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "contraejemplo": "Tigre–Tucumán: una rotación de una sola cadena de prensa no es hecho",
@@ -7871,6 +8087,11 @@
      "regla": "Un rival que el TDE ve cerrando es un hecho de ESTE partido para contradecir la tarjeta.",
      "aplica_cuando": "el TDE del parte ve al rival cerrando. Ámbito: contra la tarjeta.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [
@@ -7885,6 +8106,11 @@
      "aplica_cuando": "la espina dice «sigue» con K-EXTREMO o K-CERCA-EXTREMO, o con riesgo alto o muy alto. Ámbito: extremo y riesgo.",
      "disparo": "dato",
      "dato_disparo": "rival.aFavor / rival.favorito del riesgo de /burbujas",
+     "dispara": {
+      "condicion": [
+       "nivel_a_favor"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "dato",
      "ejemplo": "Casa Pia 1575531: un rival 1,43 de nivel arriba; PSG 1552801, Brugge 1558670",
@@ -7899,6 +8125,12 @@
      "aplica_cuando": "la espina dice «sigue» con K-EXTREMO o K-CERCA-EXTREMO, o con riesgo alto o muy alto. Ámbito: extremo y riesgo.",
      "disparo": "dato",
      "dato_disparo": "once oficial / fuente nivel A",
+     "dispara": {
+      "campo": [
+       "equipos.a.fuera",
+       "equipos.b.fuera"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Sporting Cristal 1549534: Alianza sin Pavez ni Antoni; Galatasaray–Stuttgart 1635669: sin Stiller",
@@ -7913,6 +8145,12 @@
      "aplica_cuando": "la espina dice «sigue» contra riesgo alto o muy alto. Ámbito: solo riesgo; en el extremo no vale.",
      "disparo": "dato",
      "dato_disparo": "once oficial / calendario",
+     "dispara": {
+      "condicion": [
+       "rotacion_por_copa",
+       "calendario_exigente"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [],
@@ -7924,6 +8162,18 @@
      "regla": "La frecuencia propia del equipo (de local, de visita, de empates; también «un rival que empata la mitad») no es un hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Gremio «0 de 15 de visita», Portuguesa, Cerro Largo; con los dos al 25 %+ de empates salió 17,7 % contra 28,7 % de la cuota (n 175)",
@@ -7936,6 +8186,18 @@
      "regla": "Contra la tarjeta va un hecho, no un perfil: la diferencia de EFE, la altura o el perfil de visita no lo son.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Perdieron Independiente Petrolero, Pasto y Chicó contradiciendo la tarjeta con un perfil",
@@ -7949,6 +8211,18 @@
      "regla": "Un perfil DC de un solo lado no es hecho; contra el riesgo alto tampoco los de los dos lados (para cero sí).",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [
@@ -7962,6 +8236,18 @@
      "regla": "Una rotación que no confirmó el club ni una fuente de nivel A no es hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Tigre–Tucumán: una sola cadena de prensa",
@@ -7974,6 +8260,18 @@
      "regla": "La brecha del EFE con T.54, R-KT.2 o ESCALA-LIGAS no es hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Palestino, City",
@@ -7988,6 +8286,18 @@
      "regla": "El historial directo en la sede no es hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Aucas: «nueve visitas sin ganar»",
@@ -8000,6 +8310,18 @@
      "regla": "Dos burbujas negativas enfrentadas no son hecho, ni para cero ni para el empate.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Remo–Botafogo 1492437: cero falló y el 1X2 quedó 35/35 sin elegido",
@@ -8012,6 +8334,18 @@
      "regla": "Un cambio de banco sin tarjeta no es hecho, en ninguna dirección.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Espanyol 1570442, con el interino como posible reacción",
@@ -8025,6 +8359,18 @@
      "regla": "«El arranque de una burbuja» leído del motor y del once no es hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Metropolitanos 1646923, Santos 1492438",
@@ -8037,6 +8383,18 @@
      "regla": "Una sequía del débil leída como vía cerrada no es hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Zulte Waregem 1558670",
@@ -8051,6 +8409,18 @@
      "regla": "La prudencia no es hecho para cero: la espina cero como refugio de la duda acierta lo mismo que la frecuencia. El extremo se trata en SAD-1.6g-extremo-sin-hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Parma 1550173, Comerciantes 1549530, Feyenoord 1552207, Oriente 1645527",
@@ -8065,6 +8435,18 @@
      "regla": "El perfil del club, el objetivo en la tabla o un rival eliminado son contexto, no un hecho para «sigue» en el extremo ni contra el riesgo.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "UTC Cajamarca 1549531: «descendido sin objetivo» es perfil; Caracas–Puerto Cabello 1646933: «obligado contra eliminado» falló",
@@ -8079,6 +8461,18 @@
      "regla": "Una baja del rival sin confirmar en el once ni por fuente de nivel A no es hecho.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Udinese 1550173: bajas sin comprobar en el once",
@@ -8091,6 +8485,18 @@
      "regla": "El calendario de otra competición sin rotación confirmada no es hecho contra el riesgo.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "contraejemplo": "Lecciones: «cansancio sin rotación» como corte del elegido falló",
@@ -8103,6 +8509,18 @@
      "regla": "Un promedio de temporada o el volumen del DTP no son hecho contra el riesgo.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [],
@@ -8114,6 +8532,18 @@
      "regla": "Las bajas propias sin rotación no son hecho contra el riesgo.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [],
@@ -8125,6 +8555,18 @@
      "regla": "Con racha de un partido y riesgo alto o muy alto, la tarjeta fuerte no es un hecho para «sigue».",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Cali–Tolima 1549867: «sigue» con la tarjeta fuerte y se cortó empatando",
@@ -8139,6 +8581,18 @@
      "regla": "Un extremo INFLADA (hecho con amistosos) se nombra y pesa poco la racha, pero no es razón para ir contra la tarjeta ni contra el riesgo.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Unionistas 1644371 en la copa; Atlético Baleares 1644343",
@@ -8153,6 +8607,18 @@
      "regla": "El resultado de otro partido (o los fallos propios previos) no es un hecho de ESTE: no hay dependencia entre partidos.",
      "aplica_cuando": "se usa como razón contra la tarjeta, el riesgo, el extremo o para «cero»",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo",
+       "riesgo_reventon_alto",
+       "espina_cero",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Tras 3 fallos seguidos la base da 51 % al favorito; nuestros partes del 28/10 al 09/11, 12 de 28",
@@ -8165,6 +8631,12 @@
      "regla": "Si el porqué dice que la racha se corta, la espina no lee que sigue, y al revés.",
      "aplica_cuando": "siempre",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.espina.a.porque",
+       "lecturaSad.espina.b.porque"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto (Jev): la dirección del porque contra la lectura declarada.",
@@ -8178,6 +8650,11 @@
      "regla": "Contradecir la tarjeta pide un hecho de ESTE partido (SAD-1.6-espina-hecho-*); nada de la lista SAD-1.6-nohecho-* sirve.",
      "aplica_cuando": "la espina va contra la tarjeta",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "faltan lecturaSad.espina.{lado} (contra tarjeta fuerte sin porqué); no verifica que el hecho sea de la lista",
@@ -8195,6 +8672,11 @@
      "aplica_cuando": "la racha abierta es de un solo partido",
      "disparo": "dato",
      "dato_disparo": "largo de la burbuja actual",
+     "dispara": {
+      "condicion": [
+       "burbuja_un_partido"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "va_con": [
@@ -8209,6 +8691,15 @@
      "aplica_cuando": "T.54 o ESCALA-LIGAS/R-KT.2 en el lado",
      "disparo": "dato",
      "dato_disparo": "T.54-SIN-DECLARAR / ESCALA-LIGAS calculadas",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "R-KT.2",
+       "T.54-SIN-DECLARAR",
+       "ESCALA-LIGAS"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.guia",
      "verifica": "recibo_posible",
      "chequeo": "T.54-SIN-DECLARAR y ESCALA-LIGAS (alertas dato); la guía no se cruza",
@@ -8224,6 +8715,12 @@
      "aplica_cuando": "alerta K-(CERCA-)EXTREMO-CONDICION",
      "disparo": "dato",
      "dato_disparo": "alertas K-EXTREMO-CONDICION / K-CERCA-EXTREMO-CONDICION",
+     "dispara": {
+      "alerta": [
+       "K-EXTREMO-CONDICION",
+       "K-CERCA-EXTREMO-CONDICION"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.guia",
      "verifica": "recibo_posible",
      "chequeo": "K-EXTREMO-CONDICION / K-CERCA-EXTREMO-CONDICION (alertas dato); la guía no se cruza",
@@ -8239,6 +8736,11 @@
      "aplica_cuando": "dos tarjetas débiles concuerdan",
      "disparo": "dato",
      "dato_disparo": "espinaTarjeta de los dos lados",
+     "dispara": {
+      "condicion": [
+       "dos_tarjetas_debiles"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "criterio",
      "ejemplo": "Atlético-MG–Cruzeiro 1492430 y América–Tijuana 1550952: iban al local y fallaron",
@@ -8253,6 +8755,13 @@
      "aplica_cuando": "alerta K-EXTREMO o K-CERCA-EXTREMO en la burbuja que guía",
      "disparo": "dato",
      "dato_disparo": "alertas K-EXTREMO / K-CERCA-EXTREMO",
+     "dispara": {
+      "alerta": [
+       "K-EXTREMO",
+       "K-CERCA-EXTREMO",
+       "ESPINA-SIGUE-EN-EXTREMO"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "ESPINA-SIGUE-EN-EXTREMO (alerta dato + faltan; se apaga si el porque nombra el extremo)",
@@ -8271,6 +8780,12 @@
      "aplica_cuando": "extremo sin hecho nombrado",
      "disparo": "dato",
      "dato_disparo": "alertas de extremo + espinaTarjeta + nivel de riesgo",
+     "dispara": {
+      "alerta": [
+       "K-EXTREMO",
+       "K-CERCA-EXTREMO"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con extremo y sin hecho nombrado, rechazar la espina cero por prudencia. Hoy el comoSeArregla de ESPINA-SIGUE-EN-EXTREMO repite la versión vieja («cero o al corte»); lo corrige el PR de la decisión 36.",
@@ -8285,6 +8800,14 @@
      "aplica_cuando": "el hecho del extremo o el hecho contra el riesgo alto dependía del once probable y salió el oficial",
      "disparo": "dato",
      "dato_disparo": "once oficial (hoja capturada)",
+     "dispara": {
+      "alerta": [
+       "ALERTA-CONDICIONAL-AL-ONCE"
+      ],
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con el once oficial capturado, volver a pedir el porque de la espina que dependía del probable. ALERTA-CONDICIONAL-AL-ONCE cubre solo las alertas declaradas.",
@@ -8298,6 +8821,11 @@
      "regla": "Si un lado lee positiva, el marcador no lo da perdiendo, y al revés; con marcador de empate la espina no lee positiva en uno y negativa en el otro sin decirlo.",
      "aplica_cuando": "siempre",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina y pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: cruzar la espina de cada lado con el ganador del marcador declarado.",
@@ -8311,6 +8839,11 @@
      "regla": "El marcador declarado lo gana el elegido del 1X2; si no, la lectura dice cuál de los dos manda y por qué.",
      "aplica_cuando": "siempre",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador y lecturaSad.unXDos.texto",
      "verifica": "recibo_posible",
      "chequeo": "matrizVsPronostico en el resumen del recibo (informativo); no hay aviso marcador-vs-1X2",
@@ -8325,6 +8858,12 @@
      "regla": "La apertura de cadena_dtp dice lo mismo que el 1X2 y la espina del parte; si el parte frena la carga por una alerta, la cadena no la carga, y un récord no se escribe «por N+1.º partido».",
      "aplica_cuando": "siempre que hay cadena",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "cadena.a.pronostico",
+       "cadena.b.pronostico"
+      ]
+     },
      "se_escribe_en": "cadena.{a,b}.pronostico",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto (Jev): la apertura de la cadena contra el 1X2 y la espina del parte.",
@@ -8339,6 +8878,14 @@
      "aplica_cuando": "riesgo alto o muy alto en la burbuja que guía, sea cual sea el largo de la racha",
      "disparo": "dato",
      "dato_disparo": "riesgo.nivel de /burbujas",
+     "dispara": {
+      "alerta": [
+       "ESPINA-VS-RIESGO"
+      ],
+      "condicion": [
+       "riesgo_reventon_alto"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "ESPINA-VS-RIESGO (alerta dato + faltan; se apaga con «contra el riesgo … porque»); no verifica la lista",
@@ -8354,6 +8901,11 @@
      "aplica_cuando": "guía pronostico y riesgo alto/muy alto del lado elegido",
      "disparo": "dato",
      "dato_disparo": "riesgo + elegido del 1X2",
+     "dispara": {
+      "condicion": [
+       "guia_pronostico"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con guía pronostico y riesgo alto del elegido, rechazar la espina «sigue» sin la frase del porque.",
@@ -8367,6 +8919,14 @@
      "aplica_cuando": "burbuja de un partido con riesgo alto o muy alto",
      "disparo": "dato",
      "dato_disparo": "largo de la racha + riesgo",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "condicion": [
+       "burbuja_un_partido"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
      "verifica": "recibo",
      "chequeo": "DESCONFIAR motivo BURBUJA-DE-UN-PARTIDO (alerta dato); las dos salidas en el porque no se verifican",
@@ -8384,6 +8944,11 @@
      "regla": "En una lectura propia la espina puede ir contra el 1X2: se dice en la lectura del 1X2 y no se acomoda; se mide sola.",
      "aplica_cuando": "espina propia contraria al elegido",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "espina_contra_elegido"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: si la espina propia va contra el elegido, la lectura del 1X2 tiene que nombrarla.",
@@ -8411,6 +8976,14 @@
      "aplica_cuando": "riesgo alto o muy alto en una burbuja",
      "disparo": "dato",
      "dato_disparo": "riesgo.nivel de /burbujas",
+     "dispara": {
+      "alerta": [
+       "1X2-CARGA-CONTRA-RIESGO"
+      ],
+      "condicion": [
+       "riesgo_reventon_alto"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo",
      "chequeo": "1X2-CARGA-CONTRA-RIESGO (alerta dato, desconfianza.alerta_carga)",
@@ -8428,6 +9001,14 @@
      "aplica_cuando": "riesgo alto o muy alto y el elegido es el lado de la racha",
      "disparo": "dato",
      "dato_disparo": "riesgo + cuota sin margen + elegido",
+     "dispara": {
+      "alerta": [
+       "1X2-CARGA-CONTRA-RIESGO"
+      ],
+      "condicion": [
+       "riesgo_reventon_alto"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo",
      "chequeo": "1X2-CARGA-CONTRA-RIESGO (alerta dato); el nombre del riesgo en el porque no se verifica",
@@ -8443,6 +9024,11 @@
      "aplica_cuando": "las dos burbujas totales en riesgo alto/muy alto o extremo",
      "disparo": "dato",
      "dato_disparo": "riesgo y alertas de extremo de los dos lados",
+     "dispara": {
+      "condicion": [
+       "riesgo_alto_dos_lados"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con riesgo alto o extremo en las dos totales, el porque del 1X2 nombra el empate.",
@@ -8458,6 +9044,11 @@
      "aplica_cuando": "el rival rota por otra competición",
      "disparo": "dato",
      "dato_disparo": "once oficial del rival / rotación confirmada",
+     "dispara": {
+      "condicion": [
+       "rotacion_por_copa"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "criterio",
      "ejemplo": "São Paulo–Vasco, Torque",
@@ -8473,6 +9064,11 @@
      "aplica_cuando": "alerta ESCALA-LIGAS",
      "disparo": "dato",
      "dato_disparo": "ESCALA-LIGAS calculada",
+     "dispara": {
+      "alerta": [
+       "ESCALA-LIGAS"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "recibo_posible",
      "chequeo": "ESCALA-LIGAS (alerta dato)",
@@ -8487,6 +9083,11 @@
      "aplica_cuando": "alerta FAMILIA-RECORD",
      "disparo": "dato",
      "dato_disparo": "FAMILIA-RECORD calculada",
+     "dispara": {
+      "alerta": [
+       "FAMILIA-RECORD"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "recibo",
      "chequeo": "FAMILIA-RECORD (alerta dato)",
@@ -8501,6 +9102,15 @@
      "aplica_cuando": "alerta K-EXTREMO / K-CERCA-EXTREMO",
      "disparo": "dato",
      "dato_disparo": "alertas de extremo",
+     "dispara": {
+      "alerta": [
+       "K-EXTREMO",
+       "K-CERCA-EXTREMO"
+      ],
+      "condicion": [
+       "k_extremo"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "recibo",
      "chequeo": "K-EXTREMO, K-CERCA-EXTREMO (alertas dato) y 1X2-CARGA-CONTRA-RIESGO (dato)",
@@ -8517,6 +9127,11 @@
      "aplica_cuando": "la app trae origen inflada o construida",
      "disparo": "dato",
      "dato_disparo": "origen de /burbujas (inflada: ganó con ≤ 25 % sin margen en uno de sus dos anteriores; construida: 10+ sin perder)",
+     "dispara": {
+      "condicion": [
+       "origen_burbuja"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon y lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "dato",
      "ejemplo": "«viene de ganar con 18 % al Bayern: burbuja inflada»",
@@ -8530,6 +9145,11 @@
      "aplica_cuando": "alerta DESCONFIAR en la tira",
      "disparo": "dato",
      "dato_disparo": "DESCONFIAR (desconfianza.alerta_tira)",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2) y lecturaSad.espina del elegido",
      "verifica": "recibo",
      "chequeo": "DESCONFIAR (alerta dato, sellada); que se nombre en el porque no se verifica",
@@ -8546,6 +9166,11 @@
      "aplica_cuando": "riesgo bajo",
      "disparo": "dato",
      "dato_disparo": "riesgo.nivel = bajo",
+     "dispara": {
+      "condicion": [
+       "riesgo_reventon_bajo"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar «sin señal de reventón» o «seguro» en la línea de un riesgo bajo.",
@@ -8560,6 +9185,11 @@
      "aplica_cuando": "siempre (separacionLiga presente)",
      "disparo": "dato",
      "dato_disparo": "separacionLiga de /burbujas",
+     "dispara": {
+      "condicion": [
+       "con_separacion_liga"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: la línea del reventón nombra la separación de la liga cuando la app la trae.",
@@ -8574,6 +9204,12 @@
      "aplica_cuando": "se leen otrasFamilias",
      "disparo": "dato",
      "dato_disparo": "otrasFamilias de /burbujas",
+     "dispara": {
+      "campo": [
+       "lecturaSad.reventonCalculado.a.otrasFamilias",
+       "lecturaSad.reventonCalculado.b.otrasFamilias"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [
@@ -8589,6 +9225,12 @@
      "aplica_cuando": "se lee el largo de la racha",
      "disparo": "dato",
      "dato_disparo": "largo y márgenes de la burbuja",
+     "dispara": {
+      "campo": [
+       "lecturaSad.reventonCalculado.a.actual",
+       "lecturaSad.reventonCalculado.b.actual"
+      ]
+     },
      "se_escribe_en": "lecturaSad.reventon",
      "verifica": "criterio",
      "va_con": [],
@@ -8628,6 +9270,11 @@
      "aplica_cuando": "cuota 1X/X2 del favorito > 1,05",
      "disparo": "dato",
      "dato_disparo": "/cuotas/{id} (doble oportunidad)",
+     "dispara": {
+      "condicion": [
+       "dc_trampa"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.unXDos.texto",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: alerta calculada DC-TRAMPA con la cuota 1X o X2 del favorito sobre 1,05. Hoy no la calcula ningún código (diferencia para docs/DEUDA.md).",
@@ -8643,6 +9290,11 @@
      "aplica_cuando": "1X > cuota del 1",
      "disparo": "dato",
      "dato_disparo": "/cuotas/{id}",
+     "dispara": {
+      "condicion": [
+       "cuota_inconsistente"
+      ]
+     },
      "se_escribe_en": "prosa: pronostico.mercado",
      "verifica": "recibo",
      "chequeo": "GET /cuotas/{id} excluye de la media la casa con la doble oportunidad inconsistente (incidencia 68); lo que queda lo dice el analista.",
@@ -8680,6 +9332,11 @@
      "aplica_cuando": "hay golesAcotados",
      "disparo": "dato",
      "dato_disparo": "golesAcotados.marcadorAcotado",
+     "dispara": {
+      "campo": [
+       "lecturaSad.golesAcotados.marcadorAcotado"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "ninguno en el recibo; el veredicto mide intervalo y marcador (objetivo.golesAcotados)",
@@ -8722,6 +9379,11 @@
      "aplica_cuando": "golesAcotados.sinDato",
      "disparo": "dato",
      "dato_disparo": "golesAcotados.sinDato",
+     "dispara": {
+      "campo": [
+       "lecturaSad.golesAcotados.sinDato"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con golesAcotados.sinDato, rechazar un porcentaje en la celda declarada.",
@@ -8734,6 +9396,11 @@
      "regla": "Que un equipo «empata 1-1 seguido» no es razón para el 1-1: el marcador no se repite más de lo que da el azar.",
      "aplica_cuando": "el marcador se apoya en marcadores recientes",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "criterio",
      "va_con": [],
@@ -8745,6 +9412,11 @@
      "regla": "Un rótulo («los que menos marcan», «partido cerrado») no achica la banda de goles de los promedios.",
      "aplica_cuando": "el marcador se apoya en un rótulo",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "criterio",
      "ejemplo": "Delfín–Manta: 6 goles",
@@ -8757,6 +9429,11 @@
      "regla": "Una racha de goles en contra no convierte el gol del rival en certeza.",
      "aplica_cuando": "racha de goles recibidos",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "criterio",
      "ejemplo": "Everton–Chelsea",
@@ -8770,6 +9447,11 @@
      "aplica_cuando": "dos marcadores con probabilidad casi igual",
      "disparo": "dato",
      "dato_disparo": "golesAcotados",
+     "dispara": {
+      "condicion": [
+       "celdas_empatadas"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: si las dos celdas más probables del acotado están a menos de 2 puntos, el marcador nombra las dos.",
@@ -8783,6 +9465,11 @@
      "aplica_cuando": "siempre",
      "disparo": "dato",
      "dato_disparo": "/equipos/{id}/stats (xG a favor y en contra)",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "dato",
      "ejemplo": "Central Córdoba–Vélez: 0-1 por «Vélez genera poco» contra un local que concede 1,81; fue 0-5",
@@ -8797,6 +9484,11 @@
      "aplica_cuando": "se usa xG para el marcador",
      "disparo": "dato",
      "dato_disparo": "/stats por condición",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "dato",
      "ejemplo": "Paris FC 1552811: los 2,19 de xG ante Monaco no sostenían el segundo gol",
@@ -8809,6 +9501,16 @@
      "regla": "Cuando el propio parte escribió la goleada en otro lado (TDE se_rompe, la matriz, un rival que concede el doble), la celda de goleada se nombra como rama sin sacar el marcador declarado del acotado, y el falsador la cubre.",
      "aplica_cuando": "TDE da se_rompe al que persigue, la matriz escribe goleada o el rival concede el doble",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "matriz.a.perder.goleada",
+       "matriz.b.perder.goleada"
+      ],
+      "condicion": [
+       "tramo3_favorito",
+       "tde_se_rompe"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador y pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: si el TDE dice se_rompe o la matriz escribe goleada, el falsador tiene que tener una cláusula de goleada.",
@@ -8826,6 +9528,11 @@
      "aplica_cuando": "el tramo 3+ del favorito es el más probable",
      "disparo": "dato",
      "dato_disparo": "distribución de goles del favorito (golesAcotados)",
+     "dispara": {
+      "condicion": [
+       "tramo3_favorito"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con el tramo 3+ del favorito como el más probable, el marcador nombra la rama de goleada.",
@@ -8842,6 +9549,11 @@
      "aplica_cuando": "rival de margen corto y favorito de margen corto",
      "disparo": "dato",
      "dato_disparo": "tarjeta de /burbujas (perfil del rival) y forma del favorito",
+     "dispara": {
+      "condicion": [
+       "margen_apretado"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "dato",
      "chequeo": "La alerta HANDICAP-APRETADO está pedida y no existe: hoy el analista lee la tarjeta (diferencia para docs/DEUDA.md).",
@@ -8856,6 +9568,12 @@
      "aplica_cuando": "liga sudamericana, Libertadores, Sudamericana o Liga MX con favorito grande",
      "disparo": "dato",
      "dato_disparo": "liga del fixture",
+     "dispara": {
+      "condicion": [
+       "liga_sudamericana",
+       "liga_mx"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: en esas competiciones, un marcador de dos o más goles al favorito sin hecho escrito va a faltan.",
@@ -8871,6 +9589,11 @@
      "aplica_cuando": "FAMILIA-RECORD de goles",
      "disparo": "dato",
      "dato_disparo": "FAMILIA-RECORD",
+     "dispara": {
+      "alerta": [
+       "FAMILIA-RECORD"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con FAMILIA-RECORD de goles, el marcador nombra la otra celda si depende del récord.",
@@ -8885,6 +9608,11 @@
      "aplica_cuando": "el partido se juega en sede prestada",
      "disparo": "dato",
      "dato_disparo": "sede del fixture",
+     "dispara": {
+      "condicion": [
+       "sede_prestada"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "dato",
      "ejemplo": "São Paulo–Corinthians 1492448",
@@ -8897,6 +9625,11 @@
      "regla": "El gol del débil no se da de cortesía sin volumen que lo sostenga ni se niega por una sequía: sale de lo que genera contra lo que concede el otro.",
      "aplica_cuando": "el marcador da o niega un gol al débil",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "criterio",
      "ejemplo": "Cienciano 1549529: Grau sin remates al arco; Cruzeiro 1492430: F3 ATK en rojo",
@@ -8910,6 +9643,11 @@
      "regla": "Los penales son varianza: van al falsador como vía y no sostienen el marcador declarado.",
      "aplica_cuando": "el marcador se apoyaría en penales",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.marcador"
+      ]
+     },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "criterio",
      "ejemplo": "Rennes 5-2 1552806 con tres; Junior 3-2 1549850 con dos",
@@ -8934,6 +9672,13 @@
      "regla": "Los factores de no-victoria se reflejan en proporción en los escenarios de la matriz, y con factores para el favorito la no-victoria no puede quedar como escenario terciario. Con mercado, el número del 1X2 lo fija la regla del favorito (SAD-6B-favorito-mercado), no esta ficha.",
      "aplica_cuando": "el favorito tiene factores de no-victoria y se escribe la matriz",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.matriz",
+       "matriz.a",
+       "matriz.b"
+      ]
+     },
      "se_escribe_en": "matriz.{a,b} (probabilidad de cada escenario)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con factores del favorito, la no-victoria de la matriz no queda tercera.",
@@ -8946,6 +9691,12 @@
      "regla": "Sin mercado a la vista, también en el ciego antes del sello, el underdog va en 5 % o más con dos factores, en 10 % o más con tres y en 15 % o más con cuatro. Con mercado esos pisos no rigen como porcentaje, pero el underdog nunca va en 0 % con un gatillo activo.",
      "aplica_cuando": "el underdog tiene factores activos; los pisos en porcentaje, solo sin mercado a la vista",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.lecturas",
+       "pronostico.probabilidades"
+      ]
+     },
      "se_escribe_en": "pronostico.lecturas (ciego: ganaLocal y ganaVisita)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: el underdog nunca va en 0 % con un gatillo activo.",
@@ -8959,6 +9710,11 @@
      "regla": "Si el favorito «puede no ganar» y el underdog «puede mejorar», las dos señales se suman en la misma dirección y no se leen por separado.",
      "aplica_cuando": "las dos señales a la vez",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.probabilidades"
+      ]
+     },
      "se_escribe_en": "pronostico.probabilidades",
      "verifica": "criterio",
      "va_con": [],
@@ -8971,6 +9727,14 @@
      "aplica_cuando": "|gap| ≥ 0,8 o se usa el gap en la lectura",
      "disparo": "dato",
      "dato_disparo": "gap de /predicciones",
+     "dispara": {
+      "campo": [
+       "lecturaSad.datoEstructural"
+      ],
+      "condicion": [
+       "gap_alto"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "dato",
      "va_con": [],
@@ -8983,6 +9747,11 @@
      "aplica_cuando": "se lee la regresión",
      "disparo": "dato",
      "dato_disparo": "gap y gapAjustado de /predicciones",
+     "dispara": {
+      "campo": [
+       "lecturaSad.datoEstructural"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: el dato estructural cita gap y gapAjustado con su signo.",
@@ -9007,6 +9776,11 @@
      "aplica_cuando": "siempre",
      "disparo": "dato",
      "dato_disparo": "unXDos de /predicciones",
+     "dispara": {
+      "campo": [
+       "pronostico.motor"
+      ]
+     },
      "se_escribe_en": "pronostico.motor",
      "verifica": "recibo",
      "chequeo": "pronosticoVsMotor en el resumen del recibo (aviso con fiabilidadMu baja; en copa nacional no avisa)",
@@ -9020,6 +9794,11 @@
      "aplica_cuando": "el margen |μ_local − μ_visita| es menor que 0,30",
      "disparo": "dato",
      "dato_disparo": "μ de /predicciones",
+     "dispara": {
+      "condicion": [
+       "margen_mu_bajo"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con margen bajo y motor y mercado del mismo lado, rechazar el empate como pick.",
@@ -9035,6 +9814,14 @@
      "aplica_cuando": "ESCALA-LIGAS o fiabilidadMu baja",
      "disparo": "dato",
      "dato_disparo": "fiabilidadMu de /predicciones / ESCALA-LIGAS",
+     "dispara": {
+      "alerta": [
+       "ESCALA-LIGAS"
+      ],
+      "condicion": [
+       "fiabilidad_mu_baja"
+      ]
+     },
      "se_escribe_en": "pronostico.motor y lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo",
      "chequeo": "pronosticoVsMotor (aviso con fiabilidadMu baja) y ESCALA-LIGAS (dato)",
@@ -9049,6 +9836,11 @@
      "aplica_cuando": "liga sudamericana",
      "disparo": "dato",
      "dato_disparo": "liga del fixture",
+     "dispara": {
+      "condicion": [
+       "liga_sudamericana"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar una μ distinta de la del motor en pronostico.motor.",
@@ -9063,6 +9855,11 @@
      "aplica_cuando": "liga argentina",
      "disparo": "dato",
      "dato_disparo": "liga del fixture",
+     "dispara": {
+      "condicion": [
+       "liga_argentina"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "criterio",
      "va_con": [],
@@ -9075,6 +9872,11 @@
      "aplica_cuando": "la ventana de nivel o de forma tiene amistosos",
      "disparo": "dato",
      "dato_disparo": "ventanaNivel (composición) de /predicciones",
+     "dispara": {
+      "condicion": [
+       "ventana_con_amistosos"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "dato",
      "ejemplo": "Gladbach",
@@ -9088,6 +9890,11 @@
      "aplica_cuando": "se cita el gap",
      "disparo": "dato",
      "dato_disparo": "tendencia de /predicciones",
+     "dispara": {
+      "campo": [
+       "lecturaSad.datoEstructural"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: la tendencia citada coincide con la etiqueta de /predicciones.",
@@ -9101,6 +9908,12 @@
      "aplica_cuando": "historia corta",
      "disparo": "dato",
      "dato_disparo": "partidos del equipo en la base",
+     "dispara": {
+      "condicion": [
+       "historia_corta",
+       "sin_motor"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "dato",
      "va_con": [],
@@ -9113,6 +9926,11 @@
      "aplica_cuando": "racha contra rivales débiles",
      "disparo": "dato",
      "dato_disparo": "gapAjustado",
+     "dispara": {
+      "condicion": [
+       "gap_ajustado_distinto"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "dato",
      "va_con": [],
@@ -9125,6 +9943,11 @@
      "aplica_cuando": "la ventana tiene partidos de copa con rotación",
      "disparo": "dato",
      "dato_disparo": "composición de la ventana",
+     "dispara": {
+      "condicion": [
+       "ventana_con_copa"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "dato",
      "va_con": [],
@@ -9137,6 +9960,11 @@
      "aplica_cuando": "se lee la forma reciente",
      "disparo": "dato",
      "dato_disparo": "los 5 partidos de la ventana",
+     "dispara": {
+      "campo": [
+       "lecturaSad.datoEstructural"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.datoEstructural",
      "verifica": "dato",
      "va_con": [],
@@ -9148,6 +9976,11 @@
      "regla": "No se usa «a mayor gap, más corrección» (H2) ni «el sub-rendimiento corrige más rápido» (H3): están medidas como falsas.",
      "aplica_cuando": "se argumenta la velocidad de la regresión",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.datoEstructural"
+      ]
+     },
      "se_escribe_en": "prosa",
      "verifica": "criterio",
      "va_con": [],
@@ -9171,6 +10004,12 @@
      "aplica_cuando": "hay rival grande o copa próxima",
      "disparo": "dato",
      "dato_disparo": "/equipos/{id}/calendario",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "continental_cerca"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad.moduloOperativo",
      "verifica": "criterio",
      "ejemplo": "Bologna–Verona: Europa League en 4 días, se eligió «alimentación» sin mirar el gatillo activo",
@@ -9184,6 +10023,11 @@
      "aplica_cuando": "Ley 3 activa y rotación confirmada",
      "disparo": "dato",
      "dato_disparo": "calendario + once oficial",
+     "dispara": {
+      "condicion": [
+       "rotacion_por_copa"
+      ]
+     },
      "se_escribe_en": "pronostico.lecturas y lecturaSad.unXDos.texto",
      "verifica": "criterio",
      "ejemplo": "Estudiantes L.P. con once mixto: 42 % y perdió en casa",
@@ -9223,6 +10067,12 @@
      "regla": "Una K clara no se revierte con leyes complementarias en la LECTURA; el número del 1X2 sigue a las tres fuentes.",
      "aplica_cuando": "K habla con claridad",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "tarjeta_fuerte",
+       "k_extremo"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina",
      "verifica": "criterio",
      "va_con": [
@@ -9249,6 +10099,11 @@
      "aplica_cuando": "siempre que hay cuota",
      "disparo": "dato",
      "dato_disparo": "vsMercado del GET del parte",
+     "dispara": {
+      "condicion": [
+       "con_cuota"
+      ]
+     },
      "se_escribe_en": "prosa: ensayo y lecturaSad.unXDos.texto",
      "verifica": "criterio",
      "va_con": [
@@ -9278,6 +10133,13 @@
      "aplica_cuando": "se escribe la matriz",
      "disparo": "dato",
      "dato_disparo": "bancoProbable de la F1",
+     "dispara": {
+      "campo": [
+       "pronostico.matriz",
+       "matriz.a",
+       "matriz.b"
+      ]
+     },
      "se_escribe_en": "matriz.{a,b}",
      "verifica": "recibo_posible",
      "chequeo": "VIAS-SIN-BANCO mira el DTP, no la matriz",
@@ -9290,6 +10152,14 @@
      "regla": "Cuando dos señales propias van contra el 1X2, el número se mueve o se publican los dos con su origen; escribir la contradicción en prosa y dejar el número anclado es resolverla en silencio.",
      "aplica_cuando": "dos señales propias contradicen el elegido",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "COHERENCIA-1X2"
+      ],
+      "condicion": [
+       "espina_contra_elegido"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo",
      "chequeo": "COHERENCIA-1X2 (Jev, sellada, dato): la lectura del 1X2 contra el reparto declarado",
@@ -9306,6 +10176,11 @@
      "aplica_cuando": "rival con perfilDc «no pierde» ≥ 60 % en su condición",
      "disparo": "dato",
      "dato_disparo": "perfilDc de la tarjeta de /burbujas + presencia de cuota",
+     "dispara": {
+      "condicion": [
+       "rival_no_pierde"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "dato",
      "chequeo": "La alerta RIVAL-RESISTE está pedida y no existe: hoy el analista lee el perfil en la tarjeta (diferencia para docs/DEUDA.md).",
@@ -9318,6 +10193,11 @@
      "regla": "Un descuento propio contra el mercado pide un dato de este partido confirmado después de la última captura de cuotas. Las bajas publicadas antes de esa captura no lo son, y la rotación por copa sirve para apartarse del motor, no del mercado.",
      "aplica_cuando": "el 1X2 queda bajo el mercado en un lado",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "aparta_del_mercado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: un lado bajo el mercado sin cifra ni dato nombrado en el porque va a faltan.",
@@ -9334,6 +10214,11 @@
      "aplica_cuando": "hay delta apertura → cierre",
      "disparo": "dato",
      "dato_disparo": "/cuotas/{id}/historial",
+     "dispara": {
+      "condicion": [
+       "delta_cuota"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con el historial de cuotas, marcar el 1X2 que se aparta en contra del delta.",
@@ -9348,6 +10233,11 @@
      "aplica_cuando": "hay delta",
      "disparo": "dato",
      "dato_disparo": "/cuotas/{id}/historial",
+     "dispara": {
+      "condicion": [
+       "delta_cuota"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar «+N por el delta» en el porque del 1X2.",
@@ -9362,6 +10252,11 @@
      "aplica_cuando": "el delta cambia al favorito del mercado",
      "disparo": "dato",
      "dato_disparo": "/cuotas/{id}/historial",
+     "dispara": {
+      "condicion": [
+       "delta_cambia_favorito"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: si el delta cambió al favorito, el porque dice «delta sin causa» o nombra la noticia.",
@@ -9377,6 +10272,11 @@
      "aplica_cuando": "favorito del mercado < 50 % y motor del otro lado",
      "disparo": "dato",
      "dato_disparo": "unXDos y cuota sin margen",
+     "dispara": {
+      "condicion": [
+       "motor_mercado_lados_distintos"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con favorito del mercado bajo 50 % y motor del otro lado, la lectura nombra los dos elegidos.",
@@ -9392,6 +10292,15 @@
      "aplica_cuando": "alerta EFE-EMPATE-TECNICO, ESCALA-LIGAS o T.54",
      "disparo": "dato",
      "dato_disparo": "alertas calculadas",
+     "dispara": {
+      "alerta": [
+       "EFE-EMPATE-TECNICO",
+       "ESCALA-LIGAS",
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo",
      "chequeo": "EFE-EMPATE-TECNICO (faltan + dato; se apaga con «empate técnico de formación»), ESCALA-LIGAS y T.54-SIN-DECLARAR (dato)",
@@ -9406,6 +10315,14 @@
      "aplica_cuando": "|mercado − motor| ≥ 20 sobre el favorito",
      "disparo": "dato",
      "dato_disparo": "unXDos y cuota sin margen",
+     "dispara": {
+      "alerta": [
+       "DIV-MOTOR-MERCADO"
+      ],
+      "condicion": [
+       "div_motor_mercado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: calcular DIV-MOTOR-MERCADO en el backend. Hoy no está en _ALERTAS_CALCULADAS y la declara el analista (diferencia para docs/DEUDA.md).",
@@ -9431,6 +10348,18 @@
      "aplica_cuando": "alguna de esas alertas del EFE",
      "disparo": "dato",
      "dato_disparo": "alertas del EFE",
+     "dispara": {
+      "alerta": [
+       "FACTOR-X",
+       "EJE-DEBUTANTE",
+       "G-SORPRESA"
+      ],
+      "campo": [
+       "equipos.a.factorX",
+       "equipos.b.factorX",
+       "lecturaSad.unXDos.rangoAmpliado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.rangoAmpliado",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con esas alertas del EFE, exigir lecturaSad.unXDos.rangoAmpliado.",
@@ -9444,6 +10373,11 @@
      "aplica_cuando": "perfilDc local «no pierde» ≥ 2/3 y visita «no gana» ≥ 2/3",
      "disparo": "dato",
      "dato_disparo": "perfilDc de /burbujas de los dos",
+     "dispara": {
+      "condicion": [
+       "dc_alineados"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "dato",
      "ejemplo": "Fortaleza–Cali 76/77 empate; Palestino–Colo Colo 70/57 empate",
@@ -9458,6 +10392,11 @@
      "aplica_cuando": "un solo lado con perfil DC extremo",
      "disparo": "dato",
      "dato_disparo": "perfilDc",
+     "dispara": {
+      "condicion": [
+       "dc_extremo_un_lado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "criterio",
      "ejemplo": "Coritiba: el rival no ganaba de visita 0 de 15 y ganó; Vélez ganó 0-5",
@@ -9471,6 +10410,11 @@
      "aplica_cuando": "perfiles DC alineados",
      "disparo": "dato",
      "dato_disparo": "perfilDc de los dos",
+     "dispara": {
+      "condicion": [
+       "dc_alineados"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2) y pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con perfiles alineados y el local elegido, el marcador nombra la celda del empate.",
@@ -9485,6 +10429,11 @@
      "aplica_cuando": "los perfiles DC de los dos equipos están alineados",
      "disparo": "dato",
      "dato_disparo": "perfilDc + cuota",
+     "dispara": {
+      "condicion": [
+       "dc_alineados"
+      ]
+     },
      "se_escribe_en": "pronostico.lecturas",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con perfiles alineados, la lectura de la visita no queda bajo el mercado por ellos.",
@@ -9500,6 +10449,16 @@
      "aplica_cuando": "T.54 en el lado del perfil",
      "disparo": "dato",
      "dato_disparo": "T.54 / antigüedad del DT",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con T.54 del lado, el 1X2 no se aparta del mercado citando el perfil.",
@@ -9516,6 +10475,12 @@
      "aplica_cuando": "se cita una burbuja DC",
      "disparo": "dato",
      "dato_disparo": "otrasFamilias de /burbujas",
+     "dispara": {
+      "campo": [
+       "lecturaSad.reventonCalculado.a.otrasFamilias",
+       "lecturaSad.reventonCalculado.b.otrasFamilias"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "dato",
      "ejemplo": "Universitario: 10 sin perder de local, máximo previo 19, 20 burbujas previas",
@@ -9528,6 +10493,12 @@
      "regla": "Un perfil DC se cita con sus dos mitades (no pierde · no gana), aunque no mueva el número; citar solo la que confirma es elegir el dato.",
      "aplica_cuando": "se cita un perfil DC",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "dc_alineados",
+       "dc_extremo_un_lado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: un perfil DC citado trae las dos mitades (no pierde y no gana).",
@@ -9541,6 +10512,11 @@
      "regla": "Los dos perfiles no son dos fuentes independientes de la espina y del 1X2: se nombran una vez, como el hecho del partido.",
      "aplica_cuando": "perfiles DC alineados usados en espina y 1X2",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "dc_alineados"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "criterio",
      "va_con": [],
@@ -9553,6 +10529,11 @@
      "aplica_cuando": "mercado ≥ 50 % al favorito y pick al mismo lado",
      "disparo": "dato",
      "dato_disparo": "cuota sin margen + elegido",
+     "dispara": {
+      "condicion": [
+       "favorito_50"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: favorito bajo el mercado sin «−N puntos al favorito por <dato>» va a faltan.",
@@ -9569,6 +10550,11 @@
      "aplica_cuando": "siempre",
      "disparo": "dato",
      "dato_disparo": "cuota sin margen",
+     "dispara": {
+      "condicion": [
+       "con_cuota"
+      ]
+     },
      "se_escribe_en": "pronostico.probabilidades",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: lectura del favorito distinta del mercado sin cifra ni dato va a faltan.",
@@ -9583,6 +10569,11 @@
      "regla": "El motor más bajo, con o sin DIV-MOTOR-MERCADO, ESCALA-LIGAS o ventana con amistosos, no es dato para bajar al favorito del mercado.",
      "aplica_cuando": "se baja al favorito del mercado",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "favorito_bajo_mercado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar el motor como único dato de una baja del favorito.",
@@ -9597,6 +10588,11 @@
      "regla": "Una frecuencia de la condición con menos de 10 partidos no es dato para mover al favorito.",
      "aplica_cuando": "se mueve el favorito por una frecuencia",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "favorito_bajo_mercado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "criterio",
      "ejemplo": "Elversberg–Mainz 1575211: +7,5 por «3 de 3 de visita», y no ganó",
@@ -9610,6 +10606,11 @@
      "aplica_cuando": "se baja al favorito por bajas o rotación",
      "disparo": "dato",
      "dato_disparo": "hora de publicación de la baja frente a la última captura de cuotas",
+     "dispara": {
+      "condicion": [
+       "favorito_bajo_mercado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: comparar la hora de la baja con la última captura de cuotas.",
@@ -9623,6 +10624,11 @@
      "regla": "El riesgo del reventón y la espina contra el favorito no son dato para bajarlo del mercado.",
      "aplica_cuando": "se baja al favorito por riesgo o espina",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "favorito_bajo_mercado"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar el riesgo o la espina como único dato de una baja del favorito.",
@@ -9637,6 +10643,11 @@
      "regla": "No se sube sobre el mercado por la tabla de la cohorte, y el 1X2 no se estira con un factor (temperatura, «+N al favorito», empate a la frecuencia), ni hacia arriba ni hacia abajo. El número se corrige solo con la regla del favorito y con las dos lecturas.",
      "aplica_cuando": "se ajusta el número por la calibración de la cohorte",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "cohorte"
+      ]
+     },
      "se_escribe_en": "pronostico.probabilidades",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar «+N» o un factor de la cohorte en el porque del 1X2.",
@@ -9650,6 +10661,11 @@
      "regla": "El banco del rival que nombra el falsador frena la subida del elegido sobre el mercado; no lo baja.",
      "aplica_cuando": "el falsador nombra el banco del rival",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "con_banco_probable"
+      ]
+     },
      "se_escribe_en": "pronostico.probabilidades",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con el banco del rival en el falsador, el elegido no queda sobre el mercado.",
@@ -9679,6 +10695,11 @@
      "aplica_cuando": "alerta DESCONFIAR",
      "disparo": "dato",
      "dato_disparo": "DESCONFIAR",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2)",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con DESCONFIAR, la lectura del 1X2 incluye «el otro lado no gana».",
@@ -9708,6 +10729,11 @@
      "aplica_cuando": "marcador declarado fuera del acotado",
      "disparo": "dato",
      "dato_disparo": "golesAcotados frente a pronostico.marcador",
+     "dispara": {
+      "condicion": [
+       "marcador_fuera_acotado"
+      ]
+     },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: marcador fuera de los cuatro del acotado sin una vía en el falsador va a faltan.",
@@ -9763,6 +10789,11 @@
      "regla": "El falsador toma todas las vías del DTP, incluidos el penal y el banco, más la vulnerabilidad propia que el parte declaró, y cubre la rama de goleada si la lectura la nombra.",
      "aplica_cuando": "siempre",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.falsador"
+      ]
+     },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: cada vía del DTP aparece en alguna cláusula.",
@@ -9776,6 +10807,11 @@
      "regla": "Ninguna cláusula corta el reloj antes de la palanca que el propio parte escribió (banco del favorito, cambio de régimen del TDE).",
      "aplica_cuando": "el parte escribe una palanca con minuto",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques.apertura.m3Fases"
+      ]
+     },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: ninguna cláusula pone un minuto anterior a la palanca escrita.",
@@ -9802,6 +10838,11 @@
      "regla": "Una cláusula «(1X2)» nombra la vía por la que el rival se queda con el resultado (empata o gana), no un gol suyo; un gol del débil que deja al elegido ganando o remontable, o «marca primero», va como «(marcador)».",
      "aplica_cuando": "cláusula marcada (1X2)",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.falsador"
+      ]
+     },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: una cláusula (1X2) que solo pide un gol del rival va a faltan.",
@@ -9816,6 +10857,11 @@
      "regla": "El falsador no niega una vía que el DTP del mismo parte escribió (banco, transición, pelota parada): la toma y nunca la declara falsa.",
      "aplica_cuando": "el DTP escribe vías",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "dtp.bloques.apertura.m2"
+      ]
+     },
      "se_escribe_en": "pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto (Jev): una cláusula que declara falsa una vía del DTP.",
@@ -9830,6 +10876,11 @@
      "aplica_cuando": "el falsador nombra el banco del rival",
      "disparo": "dato",
      "dato_disparo": "bancoProbable (fuente probable u hoja)",
+     "dispara": {
+      "condicion": [
+       "con_banco_probable"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto (el porque del 1X2) y pronostico.falsador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: el banco del rival del falsador aparece también en el porque del 1X2.",
@@ -9868,6 +10919,11 @@
      "aplica_cuando": "siempre",
      "disparo": "dato",
      "dato_disparo": "/ligas/{ligaId}/standings (fase= en torneos cortos)",
+     "dispara": {
+      "campo": [
+       "lecturaSad.contextoEmocional"
+      ]
+     },
      "se_escribe_en": "lecturaSad.contextoEmocional",
      "verifica": "dato",
      "ejemplo": "Universitario–Sport Boys 1549535: Sport Boys peleaba la Sudamericana",
@@ -9894,6 +10950,11 @@
      "regla": "Si la tabla y el contexto se contradicen, se escribe la paradoja del partido; si no, el campo queda vacío.",
      "aplica_cuando": "contradicción entre tabla y contexto",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "lecturaSad.paradoja"
+      ]
+     },
      "se_escribe_en": "lecturaSad.paradoja",
      "verifica": "criterio",
      "va_con": [],
@@ -9921,6 +10982,11 @@
      "aplica_cuando": "copa nacional",
      "disparo": "dato",
      "dato_disparo": "escala.copas_nacionales",
+     "dispara": {
+      "condicion": [
+       "copa_nacional"
+      ]
+     },
      "se_escribe_en": "prosa: lectura del parte",
      "verifica": "dato",
      "va_con": [],
@@ -9933,6 +10999,11 @@
      "aplica_cuando": "copa nacional",
      "disparo": "dato",
      "dato_disparo": "escala.copas_nacionales",
+     "dispara": {
+      "condicion": [
+       "copa_nacional"
+      ]
+     },
      "se_escribe_en": "pronostico.probabilidades",
      "verifica": "recibo",
      "chequeo": "pronosticoVsMotor no avisa en copa nacional (copaNacional)",
@@ -9947,6 +11018,11 @@
      "aplica_cuando": "partido único con prórroga o penales",
      "disparo": "dato",
      "dato_disparo": "formato de la ronda",
+     "dispara": {
+      "condicion": [
+       "partido_unico"
+      ]
+     },
      "se_escribe_en": "pronostico.lecturas y lecturaSad.espina",
      "verifica": "dato",
      "ejemplo": "Numancia–Oviedo 1644364; SS Reyes–Coria 1644377: el 1-1 leía mejor",
@@ -9962,6 +11038,14 @@
      "aplica_cuando": "rival de otra categoría",
      "disparo": "dato",
      "dato_disparo": "ESCALA-LIGAS / fuera del padrón",
+     "dispara": {
+      "alerta": [
+       "ESCALA-LIGAS"
+      ],
+      "condicion": [
+       "rival_otra_categoria"
+      ]
+     },
      "se_escribe_en": "lecturaSad.espina",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: contra otra categoría, rechazar la guía condicion.",
@@ -9977,6 +11061,11 @@
      "aplica_cuando": "rival sin datos",
      "disparo": "dato",
      "dato_disparo": "historia del rival en la base",
+     "dispara": {
+      "condicion": [
+       "rival_sin_historia"
+      ]
+     },
      "se_escribe_en": "pronostico.marcador",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con el rival sin historia, rechazar «pocos goles» como razón del marcador.",
@@ -10014,6 +11103,11 @@
      "regla": "«Dudo» o «noEntraria» llevan un motivo de la lista cerrada (ONCE-INCIERTO, NADA-EN-JUEGO, LECTURA-CONTRA-EL-NUMERO, FALTAN-DATOS, CONTEXTO-RARO, OTRO) y el hecho de ESTE partido en el porque.",
      "aplica_cuando": "decision dudo o noEntraria",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.entrar.motivos"
+      ]
+     },
      "se_escribe_en": "pronostico.entrar.motivos y .porque",
      "verifica": "recibo",
      "chequeo": "rechazos pronostico.entrar.motivos (motivo fuera de lista) y faltan (sin motivo o porqué)",
@@ -10026,6 +11120,11 @@
      "regla": "El riesgo de la burbuja, DESCONFIAR, F3 o el extremo no se repiten como motivo: el juicio es lo que el número y las alertas no dicen; si no se ve nada así, es entraria.",
      "aplica_cuando": "decision dudo o noEntraria",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.entrar.motivos"
+      ]
+     },
      "se_escribe_en": "pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar un porque de entrar que solo nombra el riesgo, DESCONFIAR, F3 o el extremo.",
@@ -10051,6 +11150,11 @@
      "aplica_cuando": "motivo ONCE-INCIERTO y salió el once oficial",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "condicion": [
+       "once_incierto_con_oficial"
+      ]
+     },
      "se_escribe_en": "pronostico.entrar",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con ONCE-INCIERTO y el once oficial capturado, pedir de nuevo pronostico.entrar.",
@@ -10065,6 +11169,18 @@
      "regla": "Lo medido que no es motivo: ninguno de los elementos SAD-PRO-nomotivo-* se escribe como razón para desconfiar del favorito ni para mover el 1X2, la espina, la carga o el marcador. Lo que avisa es el perfil largo del rival (SAD-6A-perfil-dc-motor) y la forma de goleo (SAD-3.5-margen-apretado).",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar como único motivo uno de los elementos SAD-PRO-nomotivo-*.",
@@ -10080,6 +11196,18 @@
      "regla": "La racha sin perder del favorito en su récord no es motivo.",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazarla como único motivo en el porque.",
@@ -10095,6 +11223,18 @@
      "regla": "La forma reciente del favorito por debajo de lo que dice la casa no es motivo.",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazarla como único motivo en el porque.",
@@ -10110,6 +11250,18 @@
      "regla": "DIV-MOTOR-MERCADO no es motivo contra el favorito de 70 %+ (se sigue declarando).",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: con el favorito en 70 % o más, rechazar DIV-MOTOR-MERCADO como motivo.",
@@ -10125,6 +11277,18 @@
      "regla": "F3 en el elegido, que llega con bajas, no es motivo.",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazar F3 del elegido como motivo.",
@@ -10140,6 +11304,18 @@
      "regla": "Venir empatando o de burbujas cortas no es motivo.",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazarlo como único motivo en el porque.",
@@ -10155,6 +11331,18 @@
      "regla": "El primer partido tras la fecha FIFA no es motivo.",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazarlo como único motivo en el porque.",
@@ -10170,6 +11358,18 @@
      "regla": "Las burbujas abiertas del rival, una racha sin perder de tres o más partidos o una racha en su récord, no son motivo.",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazarlas como único motivo en el porque.",
@@ -10185,6 +11385,18 @@
      "regla": "La burbuja de goleadas del rival, cinco o más partidos sin perder por dos o más goles, no es motivo; lo que vale es su perfil de margen (SAD-3.5-margen-apretado).",
      "aplica_cuando": "se usa como razón para desconfiar del favorito o mover el 1X2, la espina, la carga o el marcador",
      "disparo": "parte",
+     "dispara": {
+      "alerta": [
+       "DESCONFIAR"
+      ],
+      "campo": [
+       "pronostico.entrar.motivos"
+      ],
+      "condicion": [
+       "favorito_bajo_mercado",
+       "espina_contra_tarjeta"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos.texto, lecturaSad.espina y pronostico.entrar.porque",
      "verifica": "recibo_posible",
      "chequeo": "Propuesto: rechazarla como único motivo en el porque.",
@@ -10200,6 +11412,13 @@
      "regla": "En el veredicto, por lado, se dice si la palanca para ganar o el gatillo del que perdió, tal como los escribió la matriz, fueron lo que pasó: si, parcial o no, con una frase en que. No es acierto ni entra en ninguna tasa: es la materia de la autopsia.",
      "aplica_cuando": "veredicto de un partido con matriz",
      "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.matriz",
+       "matriz.a",
+       "matriz.b"
+      ]
+     },
      "se_escribe_en": "veredicto porLado.<lado>.escenario {aparecio, que}",
      "verifica": "criterio",
      "va_con": [
@@ -10214,6 +11433,12 @@
      "aplica_cuando": "veredicto con burbujas porExplicar en objetivo.otrasFamilias",
      "disparo": "dato",
      "dato_disparo": "objetivo.otrasFamilias del GET del veredicto",
+     "dispara": {
+      "campo": [
+       "veredicto.objetivo.otrasFamilias.a.cortadas.porExplicar",
+       "veredicto.objetivo.otrasFamilias.b.cortadas.porExplicar"
+      ]
+     },
      "se_escribe_en": "veredicto porLado.<lado>.cortes",
      "verifica": "recibo",
      "chequeo": "El POST rechaza un mecanismo fuera de reventones.MECANISMOS.",
@@ -10515,6 +11740,11 @@
      "aplica_cuando": "El parte trae EFE-EMPATE-TECNICO. Va lección si el de mayor EFE ganó por lo que la brecha decía, contra el motivo de la alerta, o si se declaró una ventaja de formación con la alerta sonando.",
      "disparo": "dato",
      "dato_disparo": "alerta EFE-EMPATE-TECNICO en el parte",
+     "dispara": {
+      "alerta": [
+       "EFE-EMPATE-TECNICO"
+      ]
+     },
      "se_escribe_en": "prosa: porLado.<lado>.otrasLecciones",
      "verifica": "criterio",
      "ejemplo": "Medición A6: la alerta sonó en 514 de 740 partidos y el de mayor EFE ganó lo mismo con ella que sin ella (49 % contra 50 %); esas lecciones fueron 138 de 568 en la tanda del 10/11/2026.",
@@ -10631,6 +11861,11 @@
      "aplica_cuando": "Al abrir un parte de un equipo con partes anteriores, y al citar en un veredicto la lección abierta que el parte aplicó o descartó.",
      "disparo": "dato",
      "dato_disparo": "antecedentes del equipo (GET …/antecedentes/{id})",
+     "dispara": {
+      "condicion": [
+       "con_antecedentes"
+      ]
+     },
      "se_escribe_en": "prosa: notas",
      "verifica": "criterio",
      "ejemplo": "Un parte que cita el DT, el sistema y el bloque de su parte anterior con el fixtureId, y verifica solo las bajas y la rotación desde esa fecha.",
