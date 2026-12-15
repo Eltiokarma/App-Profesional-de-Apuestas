@@ -1,0 +1,5599 @@
+[
+ {
+  "id": "DTP-P-capas",
+  "origen": "SKILL.md:10-22",
+  "titulo": "El DTP es la capa de juego: no usa K ni clasifica estabilidad",
+  "tipo": "principio",
+  "regla": "El DTP responde cómo se juega y se decide ESTE partido con lo que se ve en cancha (sistemas, perfiles, duelos, fases, contexto). No usa constantes K ni clasifica estabilidad: eso es del EFE y de sad-analysis.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa: todo el bloque `dtp`",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-MEC-efecto"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 740,
+  "chars_ficha": 446,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "Choca con DTP-MEC-efecto (SKILL.md:312), que manda «degradar las K defensivas»: un principio sin K y una regla que mueve K.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-cadena",
+  "origen": "SKILL.md:26-42",
+  "titulo": "La cadena rodante: cada DTP abre cerrando el anterior",
+  "tipo": "principio",
+  "regla": "Todo DTP es un documento pre-partido que abre cerrando el partido anterior del mismo foco: CIERRE (M4+M5) + APERTURA (M1+M2+M3+M6). El cierre valida lo declarado antes; el pasado no se reescribe.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "dtp.bloques[].cierre + dtp.bloques[].apertura",
+  "verifica": "recibo",
+  "chequeo_recibo": "la app guarda la apertura en `cadena_dtp` y la devuelve como `aperturaPrevia` (no es aviso)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAD-validar",
+   "DTP-CAD-sin-anterior"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 557,
+  "chars_ficha": 473,
+  "lecciones": null,
+  "duplicada_en": [
+   "docs/COWORK.md:74",
+   "docs/COWORK.md:1341-1347",
+   "CLAUDE.md (DTP por Cowork)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-hecho-interpretacion",
+  "origen": "SKILL.md:381",
+  "titulo": "Hecho observable contra interpretación",
+  "tipo": "principio",
+  "regla": "Se separa lo observado de lo interpretado; la interpretación se etiqueta como tal y lleva su nivel de confianza.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa: en cada módulo",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 109,
+  "chars_ficha": 291,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-varianza",
+  "origen": "SKILL.md:382",
+  "titulo": "Respeto a la varianza: mecanismos, no causas",
+  "tipo": "principio",
+  "regla": "Un partido tiene pocos eventos decisivos: el DTP describe mecanismos, no decreta causas.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa: M4/M5",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 124,
+  "chars_ficha": 264,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-anti-hindsight",
+  "origen": "SKILL.md:383",
+  "titulo": "Anti-hindsight estricto en el cierre",
+  "tipo": "principio",
+  "regla": "El cierre se reconstruye solo con lo reportado; si el DTP previo falló, se registra como fallo.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m5.contraste.fallos",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 127,
+  "chars_ficha": 277,
+  "lecciones": null,
+  "duplicada_en": [
+   "docs/COWORK.md:1342-1343"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-no-fabricar",
+  "origen": "SKILL.md:384",
+  "titulo": "No fabricar mecánica de gol",
+  "tipo": "principio",
+  "regla": "Si las fuentes solo dan autor y asistente, se dice lo que hay y se marca lo que falta; la jugada no se deduce.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m4Goles[].disparador/secuencia (vacíos)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M4-sin-fuente",
+   "DTP-MEC-sin-mecanica"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 121,
+  "chars_ficha": 363,
+  "lecciones": null,
+  "duplicada_en": [
+   "docs/COWORK.md:1430-1431"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-clasificar-antes",
+  "origen": "SKILL.md:385,158",
+  "titulo": "Clasificar antes de alarmar",
+  "tipo": "principio",
+  "regla": "Ninguna alerta de vida útil, degradación o colapso se emite sin haber corrido antes el checklist que le corresponde; cuando una alerta falla, se revisa primero si la clasificación existía.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "apertura.m2.checklistBloqueRival",
+  "verifica": "recibo",
+  "chequeo_recibo": "clasificar_bloque (dtp_cowork.py) no da vida útil con el checklist sin responder",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CHK-recuento"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 349,
+  "chars_ficha": 397,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-contaminacion",
+  "origen": "SKILL.md:386",
+  "titulo": "Declarar la contaminación cuando ocurre",
+  "tipo": "principio",
+  "regla": "Si el resultado aparece durante la investigación, se dice antes de escribir el primer módulo, no al cerrar.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa: nota del parte (población del caso)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 341,
+  "chars_ficha": 308,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-via-no-certeza",
+  "origen": "SKILL.md:94,96,239,241 · frase repetida en M2 (arquero, presión alta) y M3 (rearme): «es vía, no certeza»",
+  "titulo": "Una vía declara frecuencia, no predicción",
+  "tipo": "principio",
+  "regla": "Una vía de gol constata que un mecanismo tiene frecuencia y merece casillero; no predice que va a ocurrir. Se escribe igual aunque haya casos en que no se cumplió.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa: viasGol y M3",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 343,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "No está escrita como principio: se repite en cuatro reglas. Se propone subirla al frente.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-P-sin-numero-nuevo",
+  "origen": "SKILL.md:239,241,336 · frase repetida en M3 (rearme) y M5 (contra lo concedido)",
+  "titulo": "Sin umbral nuevo sin con qué calibrarlo",
+  "tipo": "principio",
+  "regla": "Donde el skill no da un número (ventana del rearme, banda de «parejo», magnitud de la posesión), no se inventa uno: lo lee el cierre con los números a la vista.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 324,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "Dispersa en tres reglas; se propone como principio.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-FLUJO-investigar",
+  "origen": "SKILL.md:54",
+  "titulo": "Investigar en la web antes de escribir",
+  "tipo": "metodo",
+  "regla": "Para los dos equipos: XI confirmado o probable, sistema, bajas, minutos compartidos de las líneas clave y contexto (amistoso, rotación, descanso, estímulo).",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 248,
+  "chars_ficha": 176,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-FLUJO-consultas",
+  "origen": "SKILL.md:61",
+  "titulo": "Cómo buscar",
+  "tipo": "metodo",
+  "regla": "Consultas en español, con año y nombres entre comillas, secuenciales y por tipo de dato; `fetch_sports_data` solo para EPL, LaLiga y Serie A.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 276,
+  "chars_ficha": 161,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "`fetch_sports_data` es una herramienta de la app de Claude; en la corrida de Claude Code puede no existir.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-FLUJO-orden",
+  "origen": "SKILL.md:55-59",
+  "titulo": "Orden de trabajo",
+  "tipo": "metodo",
+  "regla": "CIERRE del anterior (M4+M5) → APERTURA M1 → M2 → M3 → M6 → Método de Responsables → entrega.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 245,
+  "chars_ficha": 112,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-que-senala",
+  "origen": "SKILL.md:69,79",
+  "titulo": "Leer el XI como declaración de intenciones",
+  "tipo": "metodo",
+  "regla": "Interpretar, no describir: ¿plan conservador u ofensivo?, ¿busca la pelota o la cede?",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "m1.senalXi",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 161,
+  "chars_ficha": 105,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-choque-sistemas",
+  "origen": "SKILL.md:88,90",
+  "titulo": "Sistema contra sistema",
+  "tipo": "metodo",
+  "regla": "Cruzar los dos perfiles: qué produce el choque de esquemas.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "m2.choqueSistemas",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 132,
+  "chars_ficha": 79,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-lista",
+  "origen": "SKILL.md:122-127,129-133",
+  "titulo": "Lista de salida de `viasGol` (11 renglones)",
+  "tipo": "metodo",
+  "regla": "Antes de depositar, las vías de cada lado se recorren con los 11 renglones; cada renglón nombra zona o intérprete, o dice «no aplica» con la razón.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.foco / m2.viasGol.rival",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-renglon1",
+   "DTP-M2-viasGol-renglon2-origen",
+   "DTP-M2-viasGol-renglon3",
+   "DTP-M2-viasGol-renglon4",
+   "DTP-M2-viasGol-renglon5",
+   "DTP-M2-viasGol-renglon6",
+   "DTP-M2-viasGol-renglon7",
+   "DTP-M2-viasGol-renglon8",
+   "DTP-M2-viasGol-renglon9",
+   "DTP-M2-viasGol-renglon10-fuente",
+   "DTP-M1-via-expulsion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 846,
+  "chars_ficha": 167,
+  "lecciones": [
+   {
+    "grupo": "lista de salida de viasGol",
+    "alcance": "regla",
+    "sostuvo": 4,
+    "mal_aplicada": 8,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "lista de salida viasGol",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1448-1451 (todavía «cuatro líneas obligatorias», texto de la v1.4)",
+   "teorema-del-echado SKILL.md:459-467 (la vía del empate copia viasGol renglón por renglón)"
+  ],
+  "duda": "La lista es método (no agrega reglas); en el parte `viasGol` es una lista de texto libre: un campo por renglón la haría verificable.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M3-matriz",
+  "origen": "SKILL.md:243,424",
+  "titulo": "Matriz clásica a pedido",
+  "tipo": "metodo",
+  "regla": "Si el usuario lo pide, el M3 se expande a la Matriz clásica (ganar / empatar / no perder); el M3 es la Matriz de Escenarios en modo prospectivo.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "matriz (otro skill)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 154,
+  "chars_ficha": 164,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-chequeo-mecanismo",
+  "origen": "SKILL.md:331",
+  "titulo": "Paso del cierre: chequeo de MECANISMO-ABIERTO",
+  "tipo": "metodo",
+  "regla": "En el cierre se pregunta si hubo dos goles del mismo mecanismo; si sí, se declara con su régimen; uno heredado `persiguiendo` que no se puso a prueba se anota así.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.mecanismoAbierto",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-MEC-activacion",
+   "DTP-MEC-regimen"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 120,
+  "chars_ficha": 183,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-bloque",
+  "origen": "SKILL.md:345-347",
+  "titulo": "Candidatos abiertos (no regla)",
+  "tipo": "metodo",
+  "regla": "Los candidatos no son regla ni mueven números: el cierre suma el caso nuevo en su línea sin abrir el historial; un candidato sube a regla en una revisión con su umbral de casos acreditables, y la copa enseña pero no acredita.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa: bloque «Candidatos abiertos» del skill (fuera del parte)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": "Candidatos abiertos (no regla)",
+  "chars_hoy": 302,
+  "chars_ficha": 245,
+  "lecciones": [
+   {
+    "grupo": "candidato",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 0,
+    "regla_fallo": 2
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "En la forma nueva los candidatos van al historial; el cierre necesita un sitio para sumar casos (hoy edita el skill a mano).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-SAL-dashboard",
+  "origen": "SKILL.md:390-401",
+  "titulo": "Salida A: dashboard JSX",
+  "tipo": "metodo",
+  "regla": "React de un archivo con pizarra de goles, mapa de duelos, checklist visible, plan por fases y cierre/apertura; validar con @babel/parser.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "fuera del parte",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 675,
+  "chars_ficha": 157,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "Rutas `/mnt/user-data/outputs` y `present_files` son del entorno de claude.ai; en la app la pizarra la dibuja `DtpPizarra`. ¿Se retira?",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-SAL-reporte",
+  "origen": "SKILL.md:403-406",
+  "titulo": "Salida B: reporte escrito",
+  "tipo": "metodo",
+  "regla": "Orden CIERRE → APERTURA con los módulos como secciones; con el visualizer, ASCII-safe y ES5.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "dtp (documento en prosa)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 224,
+  "chars_ficha": 112,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-REG-registro",
+  "origen": "SKILL.md:410-416",
+  "titulo": "Registro de la cadena",
+  "tipo": "metodo",
+  "regla": "Al cerrar cada partido se añade la fila (pronóstico clave, qué pasó, acierto/fallo, lección); los casos RETRO o contaminados fijan rúbrica pero no acreditan.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "cadena.{a,b}.pronostico + veredicto (la app lleva la cadena)",
+  "verifica": "recibo",
+  "chequeo_recibo": "cadena_dtp y veredicto.py (población `ciega`/`por_resultado`) lo llevan en la app",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 500,
+  "chars_ficha": 177,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "La tabla manual duplica lo que la app guarda en `cadena_dtp` y en el veredicto.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-INT-matriz-timeline",
+  "origen": "SKILL.md:425,428",
+  "titulo": "Integración con timeline y cierre de la entrega",
+  "tipo": "metodo",
+  "regla": "El timeline aporta lo institucional; al cerrar la entrega se ofrece el siguiente paso (pizarra, matriz, timeline o tramo final).",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 245,
+  "chars_ficha": 148,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "En la corrida automática no hay a quién ofrecer el siguiente paso.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-INT-idioma",
+  "origen": "SKILL.md:426",
+  "titulo": "Idioma de la entrega",
+  "tipo": "metodo",
+  "regla": "Español para fútbol latinoamericano y español, inglés para Premier; si el usuario escribe en español, manda su idioma.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": "prosa",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 173,
+  "chars_ficha": 138,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "CLAUDE.md fija todo en español: la regla del inglés para la Premier sobra en la app.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAD-sin-anterior",
+  "origen": "SKILL.md:45",
+  "titulo": "Sin partido anterior en la cadena",
+  "tipo": "ficha",
+  "regla": "Si no hay partido anterior en la serie, se omite el CIERRE y se anota «Sin partido anterior en la cadena».",
+  "aplica_cuando": "No existe apertura previa del mismo foco",
+  "disparo": "dato",
+  "dato_disparo": "insumos del DTP: `aperturaPrevia` vacía",
+  "se_escribe_en": "cierre.sinAnterior",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-P-cadena"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 109,
+  "chars_ficha": 347,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAD-validar",
+  "origen": "SKILL.md:46",
+  "titulo": "Validar honestamente la apertura previa",
+  "tipo": "ficha",
+  "regla": "Con un DTP previo, se recuperan su M2 y su M3 y se validan contra lo que pasó; no se reescribe el pasado.",
+  "aplica_cuando": "Existe `aperturaPrevia` (o `cierreContra`)",
+  "disparo": "dato",
+  "dato_disparo": "insumos del DTP: `aperturaPrevia` / `cierreContra`",
+  "se_escribe_en": "cierre.m5.contraste",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-P-anti-hindsight"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 129,
+  "chars_ficha": 355,
+  "lecciones": null,
+  "duplicada_en": [
+   "docs/COWORK.md:1341-1347"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAD-anterior",
+  "origen": "SKILL.md:47",
+  "titulo": "Qué es «partido anterior»",
+  "tipo": "calculo",
+  "regla": "Es el último partido del mismo equipo foco, sin importar la competición.",
+  "aplica_cuando": "Siempre que hay cierre",
+  "disparo": "dato",
+  "dato_disparo": "insumos: `partidoAnterior`",
+  "se_escribe_en": "insumos (no se escribe)",
+  "verifica": "dato",
+  "chequeo_recibo": "lo calcula dtp_cowork (`partidoAnterior`, `cierreContra`)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 90,
+  "chars_ficha": 132,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M6-amistoso",
+  "origen": "SKILL.md:48,359",
+  "titulo": "Amistoso: confianza baja y nivel de dato C",
+  "tipo": "ficha",
+  "regla": "En un amistoso se baja la confianza (estímulos asimétricos). Si el partido que se cierra fue amistoso, el cierre se hace igual pero se declara nivel de dato C y sus conclusiones no se transfieren.",
+  "aplica_cuando": "El partido de hoy o el que se cierra es amistoso",
+  "disparo": "dato",
+  "dato_disparo": "competición del fixture (amistoso)",
+  "se_escribe_en": "m6.competitivo = false; prosa del cierre: «nivel C»",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 253,
+  "chars_ficha": 457,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "Dos reglas fundidas (cadena v1.1 y M6). El parte no tiene campo de nivel de dato del cierre.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-sistema-del-grid",
+  "origen": "SKILL.md:71-73",
+  "titulo": "El sistema y los carriles salen del grid del once",
+  "tipo": "ficha",
+  "regla": "El sistema es la formación de la ficha y el rol de cada titular sale de su fila del grid y la banda de su casilla: del once oficial de ESTE partido si ya está capturado, y si no, del último once oficial. Apartarse se escribe con su fuente (anuncio del DT, previa del club); una coordenada que se cita tiene que existir en la ficha.",
+  "aplica_cuando": "Siempre; con el once oficial capturado antes del depósito manda su grid sobre el último once y sobre el rol habitual",
+  "disparo": "dato",
+  "dato_disparo": "once oficial de hoy (`grid`) o `partidoAnterior.xi` de los insumos",
+  "se_escribe_en": "m1.sistema; m1.senalXi (motivo para apartarse)",
+  "verifica": "recibo",
+  "chequeo_recibo": "M1-VS-ULTIMO-ONCE (`faltan`, aviso sin rechazo; ya compara también con el once de hoy y con `ultimoOnceDeLiga`)",
+  "ejemplo": "Los Chankas–Cusco: once capturado 17:32 con cuatro atrás y apertura de 17:40 con línea de cinco.",
+  "contraejemplo": "Si la API corrige la formación después del pitazo es once tardío, no fallo del M1.",
+  "va_con": [
+   "DTP-M1-dos-variantes",
+   "DTP-M1-referencia-competicion",
+   "DTP-M2-rehacer"
+  ],
+  "cede_ante": [
+   "DTP-M1-dos-variantes"
+  ],
+  "ancla": null,
+  "chars_hoy": 1800,
+  "chars_ficha": 930,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1395-1397"
+  ],
+  "duda": "Capas v1.6 (último once), v1.7 (once oficial de hoy) y v1.8 (copiar de la ficha). El texto dice «aviso contra el once oficial pendiente de la app», pero `avisos_v16` ya mira el once de hoy (`cuadra_hoy`) solo para callar el aviso, no para darlo; la coordenada inexistente sigue pendiente.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-sistema-del-grid-v1.6",
+  "origen": "SKILL.md:71",
+  "titulo": "Capa v1.6 de «sistema del grid»: último once oficial con su grid; dos excepciones",
+  "tipo": "historial",
+  "regla": "Capa v1.6 fundida en DTP-M1-sistema-del-grid; queda con sus casos en el historial.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-sistema-del-grid"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-sistema-del-grid-v1.7",
+  "origen": "SKILL.md:72",
+  "titulo": "Capa v1.7 de «sistema del grid»: el once oficial de ESTE partido manda si ya está",
+  "tipo": "historial",
+  "regla": "Capa v1.7 fundida en DTP-M1-sistema-del-grid; queda con sus casos en el historial.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-sistema-del-grid"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-sistema-del-grid-v1.8",
+  "origen": "SKILL.md:73",
+  "titulo": "Capa v1.8 de «sistema del grid»: con el once a la vista, el sistema se copia de la ficha; coordenada existente",
+  "tipo": "historial",
+  "regla": "Capa v1.8 fundida en DTP-M1-sistema-del-grid; queda con sus casos en el historial.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-sistema-del-grid"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-dos-variantes",
+  "origen": "SKILL.md:71,73,74",
+  "titulo": "Sistema y forma sin balón en dos variantes",
+  "tipo": "ficha",
+  "regla": "El sistema y la forma sin balón se escriben en dos variantes cuando el de referencia no es confiable; un sistema nacido de una expulsión temprana no fija el siguiente: manda el anterior a la roja.",
+  "aplica_cuando": "Sistema nacido de una roja temprana; el EFE trae otra línea en su caja de sensibilidad; la señal del once anuncia regresos en una línea; rotación anunciada; sin grid (rol contado por puestos) hasta que el grid llegue",
+  "disparo": "dato",
+  "dato_disparo": "rojas del partido anterior, caja de sensibilidad del EFE del mismo parte, `sinCarriles`, rotación anunciada",
+  "se_escribe_en": "m1.sistema / m1.formaSinBalon (prosa: dos variantes)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Pumas–Tigres: el 5-4-1 de jugar con diez desde el 2' no fijó el siguiente.",
+  "contraejemplo": "Nacional–Braga: la línea de cinco del interino venía de la caja de sensibilidad del EFE.",
+  "va_con": [
+   "DTP-M1-sistema-del-grid",
+   "DTP-M6-rotacion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1257,
+  "chars_ficha": 848,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Junta excepciones dispersas en tres viñetas (v1.5, v1.6, v1.8). El parte no tiene campo de variante.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-referencia-competicion",
+  "origen": "SKILL.md:74",
+  "titulo": "El último once de otra competición, rotado, no fija la referencia",
+  "tipo": "ficha",
+  "regla": "Cuando el último partido fue de otra competición y rotado, el M1 se apoya en el último once de la misma competición (de liga: `ultimoOnceDeLiga`).",
+  "aplica_cuando": "El último partido es de copa u otra competición con rotación",
+  "disparo": "dato",
+  "dato_disparo": "insumos del DTP: `ultimoOnceDeLiga`",
+  "se_escribe_en": "m1.xiReferencia / m1.sistema",
+  "verifica": "dato",
+  "chequeo_recibo": "M1-VS-ULTIMO-ONCE no avisa si cuadra con `ultimoOnceDeLiga`",
+  "ejemplo": "Mainz: el xiReferencia tomó arquero y dos medios del once de copa.",
+  "contraejemplo": "Una copa internacional entre dos de liga: el último de la misma competición está pendiente de la app.",
+  "va_con": [
+   "DTP-M1-sistema-del-grid"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 306,
+  "chars_ficha": 616,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-roles-reasignados",
+  "origen": "SKILL.md:75",
+  "titulo": "Roles reasignados: la grieta",
+  "tipo": "ficha",
+  "regla": "Un jugador fuera de su puesto natural se nombra como rol reasignado: suele ser la grieta del equipo.",
+  "aplica_cuando": "Un titular juega fuera de su puesto natural",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m1.rolesReasignados",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-via-expulsion",
+   "DTP-M1-reconvertido-ataca",
+   "DTP-M2-mismatch-reconvertido"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 196,
+  "chars_ficha": 400,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Comparar el puesto natural con la fila del grid lo podría marcar la app (`rolesVsGrid` sigue en sombra según el historial).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-via-expulsion",
+  "origen": "SKILL.md:75-77",
+  "titulo": "Vía de expulsión: de los dos lados y con toda la línea del duelo",
+  "tipo": "ficha",
+  "regla": "Se escribe como vía de expulsión, de los dos lados, a toda pieza que defiende el duelo contra el velocista rival (el reasignado y el propio que corre hacia atrás) y a cada pieza de `m2.piezas` que sostiene el seguro o la línea, cada una con sus amarillas en la competición, su roja reciente o su vuelta de suspensión (de la tabla F1).",
+  "aplica_cuando": "Hay un reasignado o una pieza del seguro o de la línea que defiende un duelo de velocidad; o una pieza con amarillas, roja reciente o que vuelve de suspensión",
+  "disparo": "dato",
+  "dato_disparo": "F1 `amarillasEnLaCompeticion` (backend/sanciones.py); rojas y suspensiones",
+  "se_escribe_en": "m2.viasGol (renglón 11) + m1.rolesReasignados",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (las tarjetas en los insumos del DTP están pendientes de la app)",
+  "ejemplo": "Aucas–Barcelona SC: central adelantado amonestado al 40', segunda amarilla al 70'.",
+  "contraejemplo": "Monterrey: se nombró a Chávez (al borde del ciclo) y la roja fue del central Salcedo.",
+  "va_con": [
+   "DTP-M2-rama-uno-menos",
+   "DTP-M2-piezas",
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1428,
+  "chars_ficha": 978,
+  "lecciones": [
+   {
+    "grupo": "M1/M2",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 3,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "viasGol renglón 11",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Fusiona tres capas (v1.6 reasignado, v1.7 piezas del seguro, v1.8 dos lados y toda la línea). La consecuencia en el veredicto vive aparte (DTP-M2-rama-uno-menos).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-via-expulsion-v1.6",
+  "origen": "SKILL.md:75",
+  "titulo": "Capa v1.6 de la vía de expulsión: el reasignado que persigue al velocista",
+  "tipo": "historial",
+  "regla": "Capa v1.6 fundida en DTP-M1-via-expulsion.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-via-expulsion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-via-expulsion-v1.7",
+  "origen": "SKILL.md:76",
+  "titulo": "Capa v1.7 de la vía de expulsión: las amarillas de toda pieza del seguro",
+  "tipo": "historial",
+  "regla": "Capa v1.7 fundida en DTP-M1-via-expulsion.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-via-expulsion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-via-expulsion-v1.8",
+  "origen": "SKILL.md:77",
+  "titulo": "Capa v1.8 de la vía de expulsión: de los dos lados y con toda la línea; vuelta de suspensión",
+  "tipo": "historial",
+  "regla": "Capa v1.8 fundida en DTP-M1-via-expulsion.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-via-expulsion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-reconvertido-ataca",
+  "origen": "SKILL.md:78",
+  "titulo": "El reconvertido también ataca",
+  "tipo": "ficha",
+  "regla": "El rol reasignado se escribe con sus dos caras: la vulnerabilidad en el M1 y, si su puesto de hoy lo lleva al área, su llegada en las `viasGol` del foco, con zona.",
+  "aplica_cuando": "Lateral que pasa, volante de lateral o central de lateral que sube",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m1.rolesReasignados + m2.viasGol.foco (renglón 6)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Leones del Norte: Luque, volante de lateral, hizo los dos goles.",
+  "contraejemplo": "Contra el reconvertido rival, el mismatch es vía a verificar (DTP-M2-mismatch-reconvertido).",
+  "va_con": [
+   "DTP-M2-viasGol-renglon6",
+   "DTP-M2-mismatch-reconvertido"
+  ],
+  "cede_ante": [],
+  "ancla": "El reconvertido también ataca",
+  "chars_hoy": 726,
+  "chars_ficha": 643,
+  "lecciones": [
+   {
+    "grupo": "lista de salida renglón 6",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-vulnerabilidad",
+  "origen": "SKILL.md:80",
+  "titulo": "La vulnerabilidad que el XI introduce",
+  "tipo": "ficha",
+  "regla": "Todo plan abre un flanco: se nombra la vulnerabilidad que el propio XI introduce.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m1.vulnerabilidad",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 85,
+  "chars_ficha": 262,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [
+   "sad-analysis SKILL.md:448 (el falsador toma la vulnerabilidad propia)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-forma-sin-balon",
+  "origen": "SKILL.md:81",
+  "titulo": "Forma sin balón por estado de marcador",
+  "tipo": "ficha",
+  "regla": "Se escribe cómo se reordena el dibujo al defender, y se declara por estado de marcador, como la posesión.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m1.formaSinBalon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Real Potosí replegó con el 1-0 en El Alto y presionó alto en casa ante el líder.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-POS-ramas"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 268,
+  "chars_ficha": 396,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "`formaSinBalon` es un texto único: las ramas no tienen campo.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-minutos-compartidos",
+  "origen": "SKILL.md:82",
+  "titulo": "Minutos compartidos de una línea",
+  "tipo": "ficha",
+  "regla": "Se dice si dos titulares de la misma línea nunca jugaron juntos; si el EFE activó `EJE-DEBUTANTE`, se hereda sin re-investigar.",
+  "aplica_cuando": "Hay parejas de la misma línea sin minutos juntos",
+  "disparo": "dato",
+  "dato_disparo": "insumos del DTP: parejas que nunca arrancaron juntas; EFE `EJE-DEBUTANTE`",
+  "se_escribe_en": "m1.minutosCompartidos",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (la app ya entrega las parejas nuevas)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-INT-efe"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 165,
+  "chars_ficha": 378,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [
+   "efe-dashboard SKILL.md (EJE-DEBUTANTE)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-xi-referencia",
+  "origen": "SKILL.md:83",
+  "titulo": "XI de referencia obligatorio: lista de 11",
+  "tipo": "ficha",
+  "regla": "Cada bloque lleva su `xiReferencia` como lista de 11 nombres; sin previa que lo dé, va el último once oficial y se dice así en `senalXi`.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m1.xiReferencia; m1.senalXi",
+  "verifica": "recibo",
+  "chequeo_recibo": "rechazo al depositar (`rechazos`, xiReferencia vacío o en prosa) + DTP-SIN-REFERENCIA (tipo dato)",
+  "ejemplo": "Chapecoense (incidencia 525): sin lista no saltó DTP-REHACER.",
+  "contraejemplo": "Sin ningún once en ninguna fuente se acepta «sin dato» con el motivo (incidencia 813, Laredo).",
+  "va_con": [
+   "DTP-M2-dos-capas",
+   "DTP-M2-rehacer"
+  ],
+  "cede_ante": [
+   "DTP-M2-rehacer"
+  ],
+  "ancla": null,
+  "chars_hoy": 434,
+  "chars_ficha": 547,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1385-1386",
+   "docs/COWORK.md:1561-1565"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M1-once-probable-nivelC",
+  "origen": "SKILL.md:84",
+  "titulo": "El once probable es nivel C aunque converjan fuentes",
+  "tipo": "ficha",
+  "regla": "El once probable es nivel de dato C aunque varias previas coincidan: la convergencia entre redacciones es copia, no observación independiente. Si se cierra antes del once oficial, se declara la ventana de confirmación pendiente y se ofrece rehacer el mapa de duelos.",
+  "aplica_cuando": "El DTP se deposita sin once oficial",
+  "disparo": "dato",
+  "dato_disparo": "estado `pendiente_xi` del parte / sin once oficial capturado",
+  "se_escribe_en": "m1.senalXi (prosa); duelosCarril[].condicional",
+  "verifica": "dato",
+  "chequeo_recibo": "DTP-REHACER al llegar el once",
+  "ejemplo": "Alianza Lima–Universitario: cuatro previas dieron el mismo once y jugó un titular que ninguna nombró.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-dos-capas",
+   "DTP-M2-rehacer"
+  ],
+  "cede_ante": [],
+  "ancla": "la convergencia entre redacciones es copia, no observación independiente",
+  "chars_hoy": 154,
+  "chars_ficha": 680,
+  "lecciones": [
+   {
+    "grupo": "M1",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 11,
+    "mal_aplicada": 35,
+    "regla_fallo": 5
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-carriles",
+  "origen": "SKILL.md:91",
+  "titulo": "Los dos carriles de cada equipo, con ida y vuelta",
+  "tipo": "ficha",
+  "regla": "Cada equipo escribe sus dos carriles de banda, haya o no mismatch, y cada duelo en las dos direcciones: lo que gana el que ataca por ahí y lo que expone si pierde la pelota, resuelto por el rest defense de ese lado. Un carril «parejo» también lleva su vuelta y el seguro que la cubre.",
+  "aplica_cuando": "Siempre (sin grid, por línea o «sin dato»)",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.duelosCarril[].mismatch / .vuelta",
+  "verifica": "recibo",
+  "chequeo_recibo": "avisos_carril (`faltan`, sin código, sin rechazo): menos de dos carriles de banda o mismatch sin `vuelta`",
+  "ejemplo": "Sporting–LASK: el gol llegó por el carril que no se escribió.",
+  "contraejemplo": "Peñarol: una vuelta escrita que nunca se atacó es dato, no fallo.",
+  "va_con": [
+   "DTP-M2-rest-defense"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 940,
+  "chars_ficha": 687,
+  "lecciones": [
+   {
+    "grupo": "duelos por carril",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1384-1388",
+   "docs/COWORK.md:1434-1437",
+   "docs/COWORK.md:1425-1428 (sin carriles: solo vive en COWORK)"
+  ],
+  "duda": "Fusiona v1.4 (dos direcciones) y v1.5 (los dos carriles). La regla de `sinCarriles` (carril «sin dato», nunca deducido de la posición) vive solo en COWORK.md.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-mismatch-reconvertido",
+  "origen": "SKILL.md:92",
+  "titulo": "El mismatch contra un reconvertido o una línea nueva es vía a verificar",
+  "tipo": "ficha",
+  "regla": "Un mismatch contra un reconvertido, un lateral suplente o una línea nueva sostiene un FAVORABLE solo si la vía que lo ataca está nombrada (quién, por dónde, qué remate); con la vía nombrada la rama sube, sin ella va como vía a verificar y la rama no sube.",
+  "aplica_cuando": "El rival alinea un reconvertido, un lateral suplente o una línea nueva",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.duelosCarril[].mismatch + m2.veredictoRamas.*.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Napoli–Lazio: FAVORABLE apoyado en el 2 contra 1 sobre el reconvertido; 0,92 contra 2,44 de xG.",
+  "contraejemplo": "Talleres: la vuelta escrita contra el central reconvertido fue el 0-1.",
+  "va_con": [
+   "DTP-M2-favorable-quien-remata",
+   "DTP-M1-reconvertido-ataca"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 663,
+  "chars_ficha": 795,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-dos-capas",
+  "origen": "SKILL.md:134",
+  "titulo": "Dos capas cuando el once es nivel C",
+  "tipo": "ficha",
+  "regla": "Con el once en nivel C, el M2 separa la capa estructural (carril, zona, mecanismo), que vale igual, de los duelos con nombre propio, marcados condicionales al once. Si suena DTP-REHACER y no se rehace antes del pitazo, el cierre lee la capa de nombres como apertura caída, no como fallo del mecanismo.",
+  "aplica_cuando": "El DTP se escribe sin once oficial",
+  "disparo": "dato",
+  "dato_disparo": "sin once oficial; alerta DTP-REHACER",
+  "se_escribe_en": "m2.duelosCarril[].condicional",
+  "verifica": "recibo",
+  "chequeo_recibo": "DTP-REHACER (tipo dato, con `momento`)",
+  "ejemplo": "Rayo: el mapa acertó el carril aun con el XI rotado en tres nombres.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-once-probable-nivelC",
+   "DTP-M5-rehacer-tardio"
+  ],
+  "cede_ante": [
+   "DTP-M5-rehacer-tardio"
+  ],
+  "ancla": null,
+  "chars_hoy": 505,
+  "chars_ficha": 647,
+  "lecciones": [
+   {
+    "grupo": "dos capas cuando el once es nivel C",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1438-1447"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-piezas",
+  "origen": "SKILL.md:135",
+  "titulo": "Las piezas del M2",
+  "tipo": "ficha",
+  "regla": "El M2 declara en `m2.piezas` los jugadores de los que depende la capa de nombres, propios y rivales (duelos con nombre, contenedor del seguro, ejecutor de penales), cada uno con lado y rol. Si una pieza arranca en el banco, la capa de nombres cae aunque no se alcance el corte de ausentes.",
+  "aplica_cuando": "Siempre que la apertura nombra jugadores",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.piezas[{nombre, lado, rol}]",
+  "verifica": "recibo",
+  "chequeo_recibo": "DTP-REHACER (pieza en el banco, tipo dato) + avisos_piezas_fuera (`faltan`: pieza que el parte da en `fuera`)",
+  "ejemplo": "Tottenham (incidencia 525): Solanke arrancó en el banco.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-rehacer",
+   "DTP-M6-rotacion",
+   "DTP-M1-via-expulsion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 374,
+  "chars_ficha": 642,
+  "lecciones": [
+   {
+    "grupo": "piezas",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1382-1385"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-rest-defense",
+  "origen": "SKILL.md:136",
+  "titulo": "Rest defense de cada equipo, también persiguiendo",
+  "tipo": "ficha",
+  "regla": "Se declara el seguro tras la pérdida de cada equipo (fijo · depende · sin) con la pieza que lo sostiene, y también persiguiendo, medido con los centrales arriba y no con el dibujo de partida. Viaja directo al TDE y no se re-estima allá.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.restDefense.{foco, rival, nivelFoco, nivelRival, nivelFocoPersiguiendo, nivelRivalPersiguiendo}",
+  "verifica": "recibo",
+  "chequeo_recibo": "HERENCIA-DTP (tipo dato, en el TDE) si el TDE declara otro valor",
+  "ejemplo": "Rayo–Elche: con Ciss único contenedor, el seguro persiguiendo no era el de partida.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-INT-tde",
+   "DTP-M2-carriles"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 283,
+  "chars_ficha": 653,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "teorema-del-echado SKILL.md:410, 482",
+   "docs/COWORK.md:1415-1424"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon1",
+  "origen": "SKILL.md:94,97",
+  "titulo": "Renglón 1: lo aéreo, por centro y por pelota parada",
+  "tipo": "ficha",
+  "regla": "La vía aérea se declara por centro en juego abierto y por pelota parada, con todos los que atacan el área, centrales incluidos; el centro se nombra por su zona de origen y su altura (raso o aéreo).",
+  "aplica_cuando": "Siempre (de los dos lados)",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.foco / .rival",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Pumas–Tigres: la vía de los centros se cumplió, pero raso desde la izquierda.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 728,
+  "chars_ficha": 525,
+  "lecciones": [
+   {
+    "grupo": "viasGol renglón 1",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "vías de gol del foco",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Fusiona las líneas (1) y (2) de la v1.4 y la (3) de la v1.6.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon2-origen",
+  "origen": "SKILL.md:120,121",
+  "titulo": "Renglón 2: la pelota parada por zona y por origen",
+  "tipo": "ficha",
+  "regla": "La pelota parada se nombra por zona e incluye al lanzador de tiro libre directo, la segunda jugada tras el despeje y su origen además del rematador: córner en corto, lateral al área y el tiro libre directo de quien no es el lanzador habitual.",
+  "aplica_cuando": "Siempre (de los dos lados)",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.foco / .rival",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Banfield–Tucumán: el tiro libre directo de L. Gómez, que no era el lanzador habitual.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-renglon2-materia"
+  ],
+  "cede_ante": [
+   "DTP-M2-viasGol-renglon2-materia"
+  ],
+  "ancla": null,
+  "chars_hoy": 423,
+  "chars_ficha": 576,
+  "lecciones": [
+   {
+    "grupo": "viasGol renglón 2",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 2,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon2-materia",
+  "origen": "SKILL.md:109-111",
+  "titulo": "Renglón 2: la pelota parada necesita materia del cruce",
+  "tipo": "ficha",
+  "regla": "La vía de pelota parada lleva los córners esperados del cruce: los que saca uno y los que concede el rival en su condición de hoy, no el promedio propio. Con pocos va condicional (no descartada); el que cede la pelota o el que ataca un bloque que cierra la llevan condicional por defecto, y se relee en cada rama de posesión. No se rebaja por la reputación del arquero sin dato.",
+  "aplica_cuando": "Siempre que hay vía de pelota parada",
+  "disparo": "dato",
+  "dato_disparo": "córners que saca cada equipo (`/equipos/{id}/stats`, avanzadas.corners con n); los concedidos, pendientes",
+  "se_escribe_en": "m2.viasGol (renglón 2, «condicional» en el texto)",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (córners concedidos por condición en los insumos: pendiente de la app)",
+  "ejemplo": "Oriente: la vía principal de córner tuvo 0 córners en 90 minutos.",
+  "contraejemplo": "Letonia–Armenia: condicional por 4,5 de media y sacó 13 contra un rival que ataca con centros.",
+  "va_con": [
+   "DTP-POS-ramas",
+   "DTP-M2-viasGol-renglon2-origen"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 2206,
+  "chars_ficha": 856,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Tres capas (v1.7 materia, v1.8 el que cede, v1.9 cruce y rama) fundidas.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon3",
+  "origen": "SKILL.md:121",
+  "titulo": "Renglón 3: la transición de los dos, también la del favorito",
+  "tipo": "ficha",
+  "regla": "La transición se escribe de los dos lados: el que domina recupera alto y medio, y su contra se escribe aunque sea el que ataca.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.foco / .rival",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 158,
+  "chars_ficha": 338,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon4",
+  "origen": "SKILL.md:95",
+  "titulo": "Renglón 4: el error en la salida bajo presión",
+  "tipo": "ficha",
+  "regla": "Se escribe para el rival cuando sale jugando desde atrás (sobre todo con línea de tres, pareja nueva o pivote sin rodaje) y el que lo enfrenta presiona alto o tras pérdida; se nombra el rol que recibe bajo presión. Puede ser vía de gol o de expulsión y no cambia la clase del bloque.",
+  "aplica_cuando": "El rival sale jugando desde atrás y el otro presiona alto o tras pérdida",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.rival (renglón 4)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Real Potosí–Bolívar: estaba en M1 como vulnerabilidad y no como vía; el 1-0 salió de ahí.",
+  "contraejemplo": "Alverca: el mal pase en la salida de tres terminó en roja al 6', no en gol.",
+  "va_con": [
+   "DTP-M2-viasGol-renglon4-presion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 720,
+  "chars_ficha": 742,
+  "lecciones": [
+   {
+    "grupo": "viasGol renglón 4",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "vías de gol del rival",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon4-presion",
+  "origen": "SKILL.md:96",
+  "titulo": "La presión alta, con su vuelta",
+  "tipo": "ficha",
+  "regla": "Una vía o un veredicto que se apoya en presionar alto escribe su vuelta: qué pasa si la salida rival la supera, qué seguro queda detrás de la línea que salta, y la presión del rival sobre la salida propia, que es la misma vía en espejo.",
+  "aplica_cuando": "Una vía o un veredicto se apoya en la presión alta o en el error de la salida rival",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol + m2.veredictoRamas.*.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "España–Inglaterra: el FAVORABLE contaba con el error inglés; Inglaterra presionó y concedió la salida española.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-renglon4"
+  ],
+  "cede_ante": [],
+  "ancla": "La presión alta, con su vuelta",
+  "chars_hoy": 586,
+  "chars_ficha": 648,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon5",
+  "origen": "SKILL.md:121",
+  "titulo": "Renglón 5: el balón largo a la espalda",
+  "tipo": "ficha",
+  "regla": "Del que defiende, contra la línea alta del rival, con el central que queda mano a mano.",
+  "aplica_cuando": "El rival juega con línea alta",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol (renglón 5)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 158,
+  "chars_ficha": 296,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon6",
+  "origen": "SKILL.md:97,107,128",
+  "titulo": "Renglón 6: lado débil y segunda línea",
+  "tipo": "ficha",
+  "regla": "Se escribe quién llega al segundo palo desde el lado débil y quién lo defiende, y la llegada de segunda línea del interior o del pivote (también el propio y también en pelota parada). Figurar en otro renglón no saca a nadie de este: el centrador, el asistidor o el de media distancia van también acá como llegada, con su zona.",
+  "aplica_cuando": "Siempre; la segunda línea, cuando el rival deja espacio entre medios y centrales",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol (renglón 6)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Juventus: Cabal, nombrado como centrador, hizo el 3-0.",
+  "contraejemplo": "Nacional–Liverpool: en un espejo 3-4-1-2 el segundo palo lo cubre el carrilero del lado débil.",
+  "va_con": [
+   "DTP-M1-reconvertido-ataca",
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": "Figurar en otro renglón no saca a nadie de este",
+  "chars_hoy": 1332,
+  "chars_ficha": 793,
+  "lecciones": [
+   {
+    "grupo": "lista de salida renglón 6",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Junta v1.6 (lado débil y segunda línea), la frase del pivote propio de la v1.7 y la v1.10.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon7",
+  "origen": "SKILL.md:106-108",
+  "titulo": "Renglón 7: la media distancia con todos sus rematadores",
+  "tipo": "ficha",
+  "regla": "Cuando uno de los dos ataca un bloque replegado (o un bloque estructural que no concede transiciones, o uno bajo o de cinco que cede), la media distancia va en las vías de los dos lados y en la rama persiguiendo, con todos los rematadores de afuera del once. Contra un bloque que presiona alto y deja el frontal, va en las del rival.",
+  "aplica_cuando": "Hay un bloque replegado, estructural sin transiciones o que presiona alto dejando el frontal",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol (renglón 7)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Torino–Lecce: el que cedía remató 5 de 6 de afuera y empató así.",
+  "contraejemplo": "Kasımpaşa: el 1-0 fue de un titular que la línea no nombraba.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1136,
+  "chars_ficha": 747,
+  "lecciones": [
+   {
+    "grupo": "viasGol renglón 7",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Tres capas (v1.6, v1.7, v1.8) fundidas; la v1.6 decía «entre las vías del rival», la v1.8 «en los dos lados».",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon8",
+  "origen": "SKILL.md:121",
+  "titulo": "Renglón 8: la pelota sucia del área",
+  "tipo": "ficha",
+  "regla": "Se escribe quién llega al rebote y contra qué arquero, a favor y en contra.",
+  "aplica_cuando": "Obligatoria cuando el arquero rival es suplente o viene de un error",
+  "disparo": "dato",
+  "dato_disparo": "arquero rival suplente (once) o con error reciente",
+  "se_escribe_en": "m2.viasGol (renglón 8)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 158,
+  "chars_ficha": 319,
+  "lecciones": [
+   {
+    "grupo": "renglón 8",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-arquero",
+  "origen": "SKILL.md:94",
+  "titulo": "La vía del arquero con errores",
+  "tipo": "ficha",
+  "regla": "Cuando un arquero acumula ≥ 2 intervenciones fallidas con gol en el torneo en curso, entra en las vías de gol del rival con el mismo estatus que un centro al segundo palo. Un arquero suplente o nuevo no la activa por serlo.",
+  "aplica_cuando": "El arquero suma ≥ 2 intervenciones fallidas con gol en el torneo en curso",
+  "disparo": "dato",
+  "dato_disparo": "errores del arquero con gol en el torneo (hoy no está en los insumos)",
+  "se_escribe_en": "m2.viasGol.rival",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno",
+  "ejemplo": "Alianza Lima–Universitario: mala salida del arquero al 90+7, declarada antes.",
+  "contraejemplo": "Atlético: un suplente no es vía por serlo (B6 y ARQUERO-NUEVO miden otra cosa).",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": "intervenciones fallidas con gol en el torneo en curso",
+  "chars_hoy": 228,
+  "chars_ficha": 618,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [
+   "teorema-del-echado SKILL.md:367 (GK-FALLA-ACTIVA, candidato cruzado)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon9",
+  "origen": "SKILL.md:94,112-116,119,120",
+  "titulo": "Renglón 9: el banco ofensivo, de los dos lados y en todas las ramas",
+  "tipo": "ficha",
+  "regla": "El banco ofensivo es vía de los dos lados y en todas las ramas, no solo persiguiendo. Se escribe por rol y con todos los atacantes frescos (delanteros, extremos, mediapuntas, el volante que llega y el lateral o carrilero fresco que llega; persiguiendo, el defensor que entra a cargar el área), primero el titular habitual rotado. La lista es `bancoProbable` de los insumos (la hoja con el once), tomada sin re-investigar.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.foco / .rival (renglón 9)",
+  "verifica": "recibo",
+  "chequeo_recibo": "VIAS-SIN-BANCO (tipo dato): las vías del foco no nombran a nadie de `bancoProbable`",
+  "ejemplo": "Cambuur: el 4-0 llegó del banco con 3-0, escrito solo «si persigue».",
+  "contraejemplo": "Base que no cubre el renglón: el arquero suplente no es banco ofensivo (lo dice el TDE).",
+  "va_con": [
+   "DTP-M2-banco-no-en-xi",
+   "DTP-M2-banco-sin-minuto",
+   "DTP-INT-efe"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 2614,
+  "chars_ficha": 897,
+  "lecciones": [
+   {
+    "grupo": "viasGol renglón 9",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "banco ofensivo en todas las ramas",
+    "alcance": "regla",
+    "sostuvo": 3,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "banco ofensivo entero y por rol",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "banco ofensivo",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "banco de la hoja por rol",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "vía 9",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [
+   "teorema-del-echado SKILL.md:474",
+   "sad-analysis SKILL.md:448",
+   "docs/COWORK.md:785"
+  ],
+  "duda": "Seis capas (v1.4 «del que persigue», v1.5, v1.7, v1.8, v1.9). El texto dice que el aviso cuando un lado no nombra a nadie está «pendiente de la app», pero VIAS-SIN-BANCO existe desde el 17/11 (solo mira el foco). El TDE llama a esto `bancoOfensivo` del DTP, un campo que el parte no tiene.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-banco-no-en-xi",
+  "origen": "SKILL.md:117",
+  "titulo": "Ningún nombre a la vez en el XI y en el banco",
+  "tipo": "ficha",
+  "regla": "Ningún jugador va a la vez en el XI de referencia y en el banco; con el once oficial, el banco es la hoja.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m1.xiReferencia + m2.viasGol",
+  "verifica": "recibo",
+  "chequeo_recibo": "FUERA-EN-LA-HOJA caso `dtpBanco` (tipo dato)",
+  "ejemplo": "Cruz Azul: Ibáñez, nombrado banco, fue titular y marcó.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-renglon9"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 327,
+  "chars_ficha": 391,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-banco-sin-minuto",
+  "origen": "SKILL.md:118",
+  "titulo": "El banco va sin minuto fijo",
+  "tipo": "ficha",
+  "regla": "El M3 dice cuándo es probable que entre cada suplente, pero las vías no lo condicionan a ese minuto.",
+  "aplica_cuando": "Siempre que se nombra banco",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol + m3Fases[].palancas",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Utrecht: Alarcón, escrito «para la última media hora», entró al 37'.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-renglon9"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 254,
+  "chars_ficha": 403,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon10-fuente",
+  "origen": "SKILL.md:94,98,105,120,121",
+  "titulo": "Renglón 10: el ejecutor de penales sale de la base, en las dos direcciones",
+  "tipo": "ficha",
+  "regla": "El ejecutor de penales se nombra en las dos direcciones desde `penales` de los insumos (quién tiró en la temporada, convertidos y errados), según la hoja del día; «por jerarquía» no es fuente. Si el arquero rival atajó penales, se anota al lado.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol.foco / .rival (renglón 10)",
+  "verifica": "recibo",
+  "chequeo_recibo": "DTP-PENAL-SIN-EJECUTOR (`faltan`, sin rechazo)",
+  "ejemplo": "Always Ready–Real Oruro: «Bravo por jerarquía» y lo tiró el central.",
+  "contraejemplo": "Monterrey–Chivas: Rangel había atajado penales y atajó el de Ocampos.",
+  "va_con": [
+   "DTP-M2-viasGol-renglon10-lista"
+  ],
+  "cede_ante": [
+   "DTP-M2-viasGol-renglon10-lista"
+  ],
+  "ancla": null,
+  "chars_hoy": 1502,
+  "chars_ficha": 650,
+  "lecciones": [
+   {
+    "grupo": "renglón 10",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "ejecutor de penales",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Contradicción: la v1.5 (l. 120) dice «solo queda vacío si el equipo no tiró ningún penal en el año, dicho así», y la v1.7-v1.8 (l. 103-104) dicen «sin penales va el lanzador de pelota parada» y «nunca vacía». El recibo sigue aceptando «sin ejecutor» cuando no hay penales en la base (incidencia 802).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-renglon10-lista",
+  "origen": "SKILL.md:99-104",
+  "titulo": "Renglón 10: la lista de penales y su orden",
+  "tipo": "ficha",
+  "regla": "El ejecutor es una lista de dos nombres en orden, condicionada a quién esté en cancha: si el de la base no es titular o puede salir antes, va primero el titular que lo sigue. Con la base corta (0 o 1 penal) entran también el 9 titular (con dos delanteros, los dos) y el lanzador de pelota parada, con el orden no fijado; sin penales, el lanzador de pelota parada sin fuente. Se suma un tercer nombre «si entra» y quién patea tras un errado; nunca vacía.",
+  "aplica_cuando": "Siempre",
+  "disparo": "dato",
+  "dato_disparo": "`penales` de los insumos: muestra (convertidos + errados) y si sigue en la plantilla; once oficial",
+  "se_escribe_en": "m2.viasGol (renglón 10)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": "ninguno (último errado y primer nombre en el banco: pendiente de la app)",
+  "ejemplo": "Once Caldas: Dayro Moreno en el banco y pateó Barrios, titular.",
+  "contraejemplo": "AZ: Meerdink erró al 59' y convirtió al 90+1 (el mismo patea tras el errado).",
+  "va_con": [
+   "DTP-M2-viasGol-renglon10-fuente",
+   "DTP-CAND-penales-segundo"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 2709,
+  "chars_ficha": 845,
+  "lecciones": [
+   {
+    "grupo": "renglón 10",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "ejecutor de penales",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Cuatro capas (v1.7, v1.8, v1.9) fundidas.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-forma",
+  "origen": "SKILL.md:121",
+  "titulo": "Cada vía nombra zona o intérprete",
+  "tipo": "ficha",
+  "regla": "Una vía que solo dice la categoría («pelota parada», «media distancia») no cuenta como vía en el cierre: cada vía nombra zona o intérprete.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.viasGol",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 158,
+  "chars_ficha": 339,
+  "lecciones": [
+   {
+    "grupo": "viasGol",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 27,
+    "mal_aplicada": 14,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-capa-v1.4",
+  "origen": "SKILL.md:94",
+  "titulo": "Capa v1.4 de las líneas obligatorias de `viasGol`",
+  "tipo": "historial",
+  "regla": "Las líneas obligatorias de la v1.4 quedan repartidas por renglón; el texto por capas va al historial.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-capa-v1.5",
+  "origen": "SKILL.md:120",
+  "titulo": "Capa v1.5 de las líneas obligatorias de `viasGol`",
+  "tipo": "historial",
+  "regla": "Las líneas obligatorias de la v1.5 quedan repartidas por renglón; el texto por capas va al historial.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-viasGol-capa-v1.8",
+  "origen": "SKILL.md:121",
+  "titulo": "Capa v1.8 de las líneas obligatorias de `viasGol`",
+  "tipo": "historial",
+  "regla": "Las líneas obligatorias de la v1.8 quedan repartidas por renglón; el texto por capas va al historial.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-lista"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-veredicto-ramas",
+  "origen": "SKILL.md:137,138",
+  "titulo": "Dos veredictos, uno por rama",
+  "tipo": "ficha",
+  "regla": "El M2 escribe un veredicto (FAVORABLE · NEUTRO · DESFAVORABLE) para igualado o arriba y otro para persiguiendo, cada uno con su razón táctica y la vía del foco en esa rama. El `veredicto` de siempre es el de la rama más probable, y el cierre juzga el de la rama que se jugó.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.{igualadoOArriba, persiguiendo}; m2.veredicto; m2.razon",
+  "verifica": "recibo",
+  "chequeo_recibo": "M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO",
+  "ejemplo": "Barcelona–Real Madrid: se escribió solo el de igualado y el partido se jugó en la otra rama.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-rama-cita-renglones",
+   "DTP-M5-rama-jugada"
+  ],
+  "cede_ante": [
+   "DTP-M2-rama-sin-via",
+   "DTP-M2-favorable-quien-remata",
+   "DTP-M2-mismatch-reconvertido"
+  ],
+  "ancla": null,
+  "chars_hoy": 542,
+  "chars_ficha": 654,
+  "lecciones": [
+   {
+    "grupo": "veredicto por rama",
+    "alcance": "regla",
+    "sostuvo": 15,
+    "mal_aplicada": 1,
+    "regla_fallo": 3
+   },
+   {
+    "grupo": "veredicto de la rama persiguiendo",
+    "alcance": "regla",
+    "sostuvo": 4,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "veredicto de la rama igualadoOArriba",
+    "alcance": "regla",
+    "sostuvo": 3,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "veredicto de la rama",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "veredicto de rama",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 2
+   },
+   {
+    "grupo": "veredicto persiguiendo",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1389-1393"
+  ],
+  "duda": "La posesión tiene tres ramas (igualado, arriba, persiguiendo) y el veredicto dos.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-ceder-no-es-senal",
+  "origen": "SKILL.md:138,139",
+  "titulo": "Quién tiene la pelota no decide el veredicto",
+  "tipo": "ficha",
+  "regla": "Que el rival ceda la pelota no es señal a favor del foco (puede ser su plan), que el foco ceda no es señal en contra, y tenerla no sostiene un FAVORABLE: la rama se juzga por las vías contra el bloque y el seguro.",
+  "aplica_cuando": "Un veredicto se apoya en quién tendrá la pelota",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Toulouse–Troyes: leyeron a favor que el rival cediera y fue lo contrario.",
+  "contraejemplo": "Telstar cedió el 65 % y generó 2,49 de xG.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 872,
+  "chars_ficha": 564,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Dos capas espejo (v1.6 y v1.8).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-rama-cita-renglones",
+  "origen": "SKILL.md:140,141,144",
+  "titulo": "La razón de cada rama nombra todas sus vías, por renglón",
+  "tipo": "ficha",
+  "regla": "El veredicto de cada rama nombra todas las vías que la rama tiene, tomadas de la lista del propio M2 (banco, media distancia, transición si el rival sigue atacando, pelota parada), citando los renglones de `viasGol` que usa. Una rama que no cita ninguno, o solo pelota parada y centros cuando la lista tiene más, se revisa antes de depositar.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": "ninguno (aviso pendiente de la app)",
+  "ejemplo": "Göztepe: «su vía sería la pelota parada» y lo dio vuelta con dos delanteros del banco que el M2 tenía.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-lista",
+   "DTP-M2-rama-sin-via"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1742,
+  "chars_ficha": 712,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Dos capas (v1.7 vía entera, v1.8 cita por renglón).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-rama-sin-via",
+  "origen": "SKILL.md:142",
+  "titulo": "Sin vía contra el bloque, la rama es DESFAVORABLE",
+  "tipo": "ficha",
+  "regla": "Si después de nombrar todas sus vías la rama no tiene vía contra el bloque del rival, el veredicto es DESFAVORABLE, no NEUTRO.",
+  "aplica_cuando": "La rama no tiene vía contra el bloque rival",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.veredicto",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "GO Ahead: 1 remate al arco en 83 minutos persiguiendo.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-via-sobrevive-cambios"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 286,
+  "chars_ficha": 451,
+  "lecciones": [
+   {
+    "grupo": "veredicto de rama",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 2
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-favorable-quien-remata",
+  "origen": "SKILL.md:143,334",
+  "titulo": "El FAVORABLE apoyado en una zona dice quién remata",
+  "tipo": "ficha",
+  "regla": "Un FAVORABLE que se apoya en la superioridad en una zona escribe quién remata dentro del área y desde dónde le llega la pelota; sin eso, la rama es NEUTRO.",
+  "aplica_cuando": "Un FAVORABLE se apoya en superioridad en una zona",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "U. de Chile–U. Católica: 7 de 11 remates de afuera y 0 al arco.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M5-volumen-en-area",
+   "DTP-M2-mismatch-reconvertido"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 645,
+  "chars_ficha": 522,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "La misma regla vive en el M5 (l. 334) del lado del cierre.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-via-sobrevive-cambios",
+  "origen": "SKILL.md:145",
+  "titulo": "La vía persiguiendo tiene que sobrevivir a los cambios",
+  "tipo": "ficha",
+  "regla": "En la rama persiguiendo se cruzan las vías con el M3: si las piezas que las sostienen son las que el DT de hoy suele cambiar primero, o están amonestadas, la razón dice qué vía queda después de los cambios y qué suplente la hereda; si no queda ninguna, la rama es DESFAVORABLE. Sin minuto fijo y sin umbral.",
+  "aplica_cuando": "Rama persiguiendo cuyas vías dependen de piezas que suelen salir o están amonestadas",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.persiguiendo.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": "ninguno (minuto habitual de salida: pendiente de la app)",
+  "ejemplo": "Huachipato: Altez salió al 45' y Briceño al 59', un remate al arco en 67 minutos persiguiendo.",
+  "contraejemplo": "Palestino (acierto): la vía principal se apagó al 63' y el parte lo decía.",
+  "va_con": [
+   "DTP-M3-rearme",
+   "DTP-M2-rama-sin-via"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 743,
+  "chars_ficha": 829,
+  "lecciones": [
+   {
+    "grupo": "La vía persiguiendo tiene que sobrevivir",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "veredicto de la rama persiguiendo / M3 6",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-cuanto-concede",
+  "origen": "SKILL.md:147,335",
+  "titulo": "El veredicto dice cuánto concede mientras espera",
+  "tipo": "ficha",
+  "regla": "Con cualquier etiqueta, el veredicto que se apoya en el nivel, la contra o la transición escribe cuánto volumen le deja al otro mientras llega la vía que lo sostiene, con su zona; como dirección con razón, no como número prestado.",
+  "aplica_cuando": "El veredicto se apoya en el nivel, la contra o la transición",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Vasco–Internacional: FAVORABLE por la transición, 0,52 de xG contra 1,40.",
+  "contraejemplo": "IdV–Macará: NEUTRO apoyado en la contra, 0,63 contra 2,28.",
+  "va_con": [
+   "DTP-M5-referencia-volumen"
+  ],
+  "cede_ante": [],
+  "ancla": "dice cuánto concede mientras espera",
+  "chars_hoy": 948,
+  "chars_ficha": 644,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Repetida en el M5 (l. 335); la v1.7 la pedía solo al DESFAVORABLE.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-condicion-contrario",
+  "origen": "SKILL.md:137,138,146,148",
+  "titulo": "El veredicto con condición escribe su contrario",
+  "tipo": "ficha",
+  "regla": "Una rama que se apoya en algo que tiene que hacer el rival (abrirse, volcarse, salir, caerse, correr la contra) se escribe como condición y lleva dos líneas, la de la condición y la de su contrario, cada una con su veredicto. Si la condición no depende del foco, la rama vale lo de la línea menos favorable hasta que el cierre diga cuál se jugó.",
+  "aplica_cuando": "La razón de una rama se apoya en una conducta del rival",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon (NUEVO: línea contraria)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Libertad–Guayaquil City: «cerrar y correr», cerró y no corrió.",
+  "contraejemplo": "Candidato: con la condición sostenida por el propio parte, mandaría la condición (Köln–Bayern).",
+  "va_con": [
+   "DTP-CAND-condicion-sostenida"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1444,
+  "chars_ficha": 804,
+  "lecciones": [
+   {
+    "grupo": "veredicto con condición escribe su contr",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Fusiona la condición de la v1.5 (l. 137), la línea «si no se cumple» de la v1.6, «la contra del rival» de la v1.7 (l. 146) y la v1.8. El candidato de la l. 355 la contradice en un caso.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-rama-uno-menos",
+  "origen": "SKILL.md:77,150",
+  "titulo": "Con vía de expulsión nombrada, la rama más probable también con uno menos",
+  "tipo": "ficha",
+  "regla": "Cuando el M2 nombra una vía de expulsión, el veredicto de la rama más probable escribe también su línea con uno menos.",
+  "aplica_cuando": "Hay vía de expulsión nombrada (DTP-M1-via-expulsion)",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon (NUEVO: siExpulsion)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Cuenca: el FAVORABLE se apoyaba en la contra, la primera vía que se cae con diez.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-via-expulsion",
+   "DTP-M5-rama-diferencia-numerica"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 836,
+  "chars_ficha": 550,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "teorema-del-echado (`siExpulsion`, v0.1.23)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-rehacer",
+  "origen": "SKILL.md:84,152,153",
+  "titulo": "Al rehacer, todo lo que nombra piezas",
+  "tipo": "ficha",
+  "regla": "En el modo `rehacer`, con el once oficial, se reescriben M1, M2 (duelos, vías y la razón de las dos ramas), M3 (palancas), M6, la referencia de posesión y `m2.piezas`; una pieza que no está en la hoja se saca y la vía que dependía de ella se reescribe con quien la hereda.",
+  "aplica_cuando": "Llega el once oficial y suena DTP-REHACER (o el modo `rehacer`)",
+  "disparo": "dato",
+  "dato_disparo": "once oficial; alerta DTP-REHACER",
+  "se_escribe_en": "todo `dtp.bloques[]` re-depositado",
+  "verifica": "recibo",
+  "chequeo_recibo": "DTP-REHACER (tipo dato)",
+  "ejemplo": "Kalamata: el doble pivote del seguro «fijo» con un jugador fuera de la hoja.",
+  "contraejemplo": "Llaneros: rehecho, el veredicto siguió nombrando la espalda de un suplente.",
+  "va_con": [
+   "DTP-M2-piezas",
+   "DTP-M1-xi-referencia",
+   "DTP-M2-dos-capas"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1096,
+  "chars_ficha": 767,
+  "lecciones": [
+   {
+    "grupo": "rehacer con el once oficial",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "Al rehacer",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "al rehacer",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "rehacer con el once",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "rehacer",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1556-1560",
+   "corrida-sad (modo rehacer)"
+  ],
+  "duda": "Dos capas (v1.7 el veredicto, v1.8 todo lo que nombra piezas).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M2-espejo-favorable",
+  "origen": "SKILL.md:154",
+  "titulo": "Dos FAVORABLE en espejo se contradicen",
+  "tipo": "ficha",
+  "regla": "Si los dos bloques del mismo partido dan FAVORABLE a su foco en la misma rama, se contradicen y se revisan antes de depositar.",
+  "aplica_cuando": "Los dos bloques dan FAVORABLE en la misma rama",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas (de los dos bloques)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": "ninguno (aviso pendiente de la app)",
+  "ejemplo": "Gladbach–Paderborn: 0,98 contra 1,04 de xG.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 329,
+  "chars_ficha": 411,
+  "lecciones": [
+   {
+    "grupo": "M2",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 235,
+    "mal_aplicada": 141,
+    "regla_fallo": 27
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-tabla",
+  "origen": "SKILL.md:156,160-167",
+  "titulo": "Las seis preguntas del checklist del bloque",
+  "tipo": "calculo",
+  "regla": "Antes de dar minutos de vida útil se responden seis preguntas sobre el bloque rival: (1) meses con el modelo (<3 · ≥6); (2) minutos de esa línea de fondo (<300 · ≥800); (3) centrales de oficio o improvisados; (4) capacidad de refresco; (5) repliegue como plan o reacción; (6) si sostuvo una ventaja o un empate contra un obligado en sede y competición comparables, con caso concreto.",
+  "aplica_cuando": "Siempre (bloque rival)",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.checklistBloqueRival.{p1..p6, casoP6, notas}",
+  "verifica": "recibo",
+  "chequeo_recibo": "rechazos (valor fuera de la lista se guarda «sin dato»)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1089,
+  "chars_ficha": 443,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "regla",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "checklist",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "checklist de clasificación del bloque",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1401-1414"
+  ],
+  "duda": "P1 y P2 tienen umbrales numéricos que la app podría calcular (minutos de la línea). COWORK.md formula la 6 como «¿sostuvo un resultado estando empatado o abajo…?», distinto del skill.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-recuento",
+  "origen": "SKILL.md:158,169-173",
+  "titulo": "Recuento, clase y vida útil",
+  "tipo": "calculo",
+  "regla": "Tres o más respuestas improvisadas en p1-p5 → improvisado, 55-65 minutos; tres o más estructurales → estructural, 80-90. La 6 es llave aparte: estructural con la 6 en «no» o sin caso es «estructural no probado» (80-90, la alerta de degradación sí se emite, C1 del TDE 0,5). Sin tres de un lado → ambiguo, se publican las dos lecturas.",
+  "aplica_cuando": "Siempre que se responde el checklist",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "lo calcula el backend: dtp.claseBloqueRival",
+  "verifica": "recibo",
+  "chequeo_recibo": "clasificar_bloque en dtp_cowork.py (calculado; el parte no escribe la clase)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-INT-tde",
+   "DTP-P-clasificar-antes"
+  ],
+  "cede_ante": [
+   "DTP-CHK-p6-linea",
+   "DTP-CHK-p6-sede",
+   "DTP-CHK-p6-numerica"
+  ],
+  "ancla": null,
+  "chars_hoy": 800,
+  "chars_ficha": 394,
+  "lecciones": [
+   {
+    "grupo": "checklist de bloque",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "clase del bloque rival",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1401-1408",
+   "teorema-del-echado (C1)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p1-modelo",
+  "origen": "SKILL.md:174,196",
+  "titulo": "La 1 mide el modelo; la 2, la línea concreta",
+  "tipo": "ficha",
+  "regla": "La pregunta 1 mide el modelo defensivo, no al DT ni el dibujo: un interino que no toca el modelo no la reinicia, y un cambio de dibujo con el mismo modelo tampoco. La 2 mide la línea de fondo concreta.",
+  "aplica_cuando": "Cambio de DT o de dibujo",
+  "disparo": "dato",
+  "dato_disparo": "cambio de DT en la base; formación distinta",
+  "se_escribe_en": "m2.checklistBloqueRival.p1 / p2",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Rio Ave–Famalicão: 4-2-3-1 heredado por el interino; el bloque sostuvo 42 minutos.",
+  "contraejemplo": "Hull City: dibujo nuevo (3-4-2-1) con modelo de una temporada.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 578,
+  "chars_ficha": 564,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p5-plan",
+  "origen": "SKILL.md:175,176",
+  "titulo": "La 5 se responde con el DT de hoy",
+  "tipo": "ficha",
+  "regla": "Plan o reacción sale de lo que hizo el DT que dirige hoy, con `n`: un repliegue anunciado por el DT es plan, y uno que ya eligió con el marcador igualado también, aunque no lo anuncie. La obligación de tabla no es evidencia para la 5.",
+  "aplica_cuando": "Siempre (pregunta 5)",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.checklistBloqueRival.p5 + notas",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Cercle: «reacción al 1-0» y era el segundo partido seguido de Caixinha cediendo la pelota.",
+  "contraejemplo": "Wanderers: «obligado a ir», plantó una línea de cinco y sostuvo 59 minutos de visita.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": "La 5 se responde con el DT de hoy",
+  "chars_hoy": 780,
+  "chars_ficha": 616,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Dos capas (v1.6 y v1.10).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p4-cambios",
+  "origen": "SKILL.md:177",
+  "titulo": "La 4 se responde con lo que el DT cambió",
+  "tipo": "ficha",
+  "regla": "La capacidad de refresco se mide por los cambios reales de los últimos partidos y en qué líneas, no por el conteo de lesionados.",
+  "aplica_cuando": "Siempre (pregunta 4)",
+  "disparo": "dato",
+  "dato_disparo": "cambios de los últimos partidos (eventos de la ficha)",
+  "se_escribe_en": "m2.checklistBloqueRival.p4",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Alianza Valledupar: clasificado improvisado por las bajas y su DT hizo cinco cambios con recambio en todas las líneas.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 276,
+  "chars_ficha": 452,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1457-1458"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-vida-util-techo",
+  "origen": "SKILL.md:178",
+  "titulo": "La vida útil del improvisado es techo, no piso",
+  "tipo": "ficha",
+  "regla": "Los 55-65 minutos del improvisado son un techo: si el rival ataca la debilidad desde el arranque, se rompe antes.",
+  "aplica_cuando": "Bloque improvisado",
+  "disparo": "dato",
+  "dato_disparo": "clase calculada = improvisado",
+  "se_escribe_en": "prosa: m2.razon / m3Fases",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Parma se rompió al 4'.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 183,
+  "chars_ficha": 344,
+  "lecciones": [
+   {
+    "grupo": "checklist de bloque",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-caso-cierre",
+  "origen": "SKILL.md:179,180,188",
+  "titulo": "El cierre escribe el caso de la 6",
+  "tipo": "ficha",
+  "regla": "Cuando el partido puso al bloque del foco a sostener contra un obligado, el cierre escribe un solo caso en `cierre.casoBloque` (sostuvo, caso, uno más/menos, tipo, arquero, línea, sede, competición), armado con la ficha a la vista, y la apertura siguiente de ese bloque lo lee de la cadena.",
+  "aplica_cuando": "El partido que se cierra puso al bloque a sostener contra un obligado",
+  "disparo": "dato",
+  "dato_disparo": "marcador por minuto y obligación del rival (hoy la app solo completa sede y competición)",
+  "se_escribe_en": "cierre.casoBloque",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (caso precalculado pendiente; sede y competición ya se completan: `sedeCalculada`)",
+  "ejemplo": "Cohorte c3: en unos quince cierres el propio partido fue «el caso que le faltaba a la 6».",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CHK-p6-numerica",
+   "DTP-CHK-p6-tipo",
+   "DTP-CHK-p6-arquero",
+   "DTP-CHK-p6-linea",
+   "DTP-CHK-p6-sede"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1273,
+  "chars_ficha": 768,
+  "lecciones": [
+   {
+    "grupo": "pregunta 6",
+    "alcance": "regla",
+    "sostuvo": 3,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "pregunta 6 del checklist",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1459-1460"
+  ],
+  "duda": "Tres capas (v1.4, v1.5, v1.7 «con la ficha a la vista»). `tipo` y `sostuvoArquero` quedan como juicio.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-numerica",
+  "origen": "SKILL.md:181",
+  "titulo": "Con uno más no prueba; con uno menos cuenta",
+  "tipo": "ficha",
+  "regla": "La igualdad numérica es parte del caso: sostener con uno menos cuenta, con uno más no prueba el bloque.",
+  "aplica_cuando": "El caso tuvo diferencia numérica",
+  "disparo": "dato",
+  "dato_disparo": "rojas del partido",
+  "se_escribe_en": "cierre.casoBloque.conUnoMas / conUnoMenos",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Arouca sostuvo un 1-0 del 25' al 90' con uno más desde el 6'.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 200,
+  "chars_ficha": 400,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-tipo",
+  "origen": "SKILL.md:182",
+  "titulo": "Tipo del caso: ventaja, empate que sirve o 0-0",
+  "tipo": "ficha",
+  "regla": "Un 0-0 cuenta como caso solo si el empate le servía al que defendía (`empate_que_sirve`); si solo le servía no perder es `cero_cero`, caso parcial que no promueve solo a estructural.",
+  "aplica_cuando": "El caso es un empate",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.casoBloque.tipo",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Palmeiras–Fluminense: empate que servía.",
+  "contraejemplo": "Coventry–Fulham: `cero_cero`, parcial.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 399,
+  "chars_ficha": 468,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "El recuento calculado no distingue `cero_cero`: con p6 «sí» y `casoP6` lleno, sale estructural probado.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-arquero",
+  "origen": "SKILL.md:183",
+  "titulo": "Sostuvo el bloque o el arquero",
+  "tipo": "ficha",
+  "regla": "El caso dice si sostuvo el bloque o el arquero, con el volumen concedido en el tramo; con penal atajado o atajadas decisivas, se anota y no prueba el bloque.",
+  "aplica_cuando": "Siempre que hay caso",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.casoBloque.sostuvoArquero",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Muslera ante Estudiantes.",
+  "contraejemplo": "Palmeiras sostuvo con el rival en 0,24 de xG.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 296,
+  "chars_ficha": 429,
+  "lecciones": [
+   {
+    "grupo": "pregunta 6 del checklist",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-linea",
+  "origen": "SKILL.md:184,187",
+  "titulo": "El caso viaja con la línea que lo sostuvo",
+  "tipo": "ficha",
+  "regla": "Antes de responder la 6 del lado estructural se compara `casoBloque.linea` con el `xiReferencia` o el once oficial: si cambió la pareja central o la mitad de la línea, la 6 es «no» o «sin dato».",
+  "aplica_cuando": "La 6 se responde «sí» con un caso de la cadena",
+  "disparo": "dato",
+  "dato_disparo": "`casosBloque[].linea` contra el once",
+  "se_escribe_en": "m2.checklistBloqueRival.p6",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": "ninguno (aviso pendiente de la app)",
+  "ejemplo": "Manchester City: probado con Dias–Guéhi, jugó Dias–Khusanov y concedió al 11'.",
+  "contraejemplo": "Coventry: «con reserva» con otra pareja y el bloque sostuvo; no mueve la regla.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1045,
+  "chars_ficha": 584,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque rival",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 1,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "La (g) de la v1.7 repite la (d) de la v1.5 «que se incumplía».",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-reciente",
+  "origen": "SKILL.md:185",
+  "titulo": "Manda el caso comparable más reciente",
+  "tipo": "ficha",
+  "regla": "Si la cadena trae casos de los dos signos, decide la 6 el último en sede y competición comparables.",
+  "aplica_cuando": "La cadena trae casos de los dos signos",
+  "disparo": "dato",
+  "dato_disparo": "`casosBloque` con fecha",
+  "se_escribe_en": "m2.checklistBloqueRival.p6",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Arsenal: el caso de liga ante Forest no se transfirió a la Champions.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 252,
+  "chars_ficha": 389,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-sede",
+  "origen": "SKILL.md:186",
+  "titulo": "La sede y la competición viajan con el caso",
+  "tipo": "ficha",
+  "regla": "Un caso de la otra sede o de otra competición no responde la 6.",
+  "aplica_cuando": "La 6 se responde «sí»",
+  "disparo": "dato",
+  "dato_disparo": "`casosBloque[].sede/competicion` y la sede de hoy",
+  "se_escribe_en": "cierre.casoBloque.sede/competicion; m2.checklistBloqueRival.casoP6",
+  "verifica": "recibo",
+  "chequeo_recibo": "P6-OTRA-SEDE (`faltan`, sin rechazo)",
+  "ejemplo": "Leones del Norte–Libertad: probado con un 4-0 de local y de visita concedió tres.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 509,
+  "chars_ficha": 394,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-p6-sostener-no-arranque",
+  "origen": "SKILL.md:189",
+  "titulo": "La 6 mide sostener un resultado, no aguantar el arranque",
+  "tipo": "ficha",
+  "regla": "La clase describe al bloque protegiendo un resultado contra un obligado; una concesión temprana con el marcador igualado no la refuta ni la confirma y el cierre la anota como no puesta a prueba. El riesgo del arranque se lee en las vías.",
+  "aplica_cuando": "En el cierre, el bloque concedió con el marcador igualado",
+  "disparo": "dato",
+  "dato_disparo": "minuto del gol y marcador previo",
+  "se_escribe_en": "cierre.m5.preguntaChecklistFallida (vacía) + prosa: «no puesta a prueba»",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Trinidense: estructural y probado, concedió tres en 13 minutos desde el 0-0.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 756,
+  "chars_ficha": 618,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-improvisado-no-atacado",
+  "origen": "SKILL.md:190",
+  "titulo": "Un improvisado que no fue atacado no puso a prueba la vida útil",
+  "tipo": "ficha",
+  "regla": "Si el improvisado no concede porque tiene la pelota o cae por pelota parada, el cierre lo anota como no puesto a prueba, no como fallo de la clase.",
+  "aplica_cuando": "En el cierre, bloque improvisado no atacado o caído por pelota parada",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "prosa del cierre (m5)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Fulham en Coventry.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 254,
+  "chars_ficha": 439,
+  "lecciones": [
+   {
+    "grupo": "checklist del bloque",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 54,
+    "mal_aplicada": 6,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CHK-origen-p6",
+  "origen": "SKILL.md:192-194,198",
+  "titulo": "De dónde salen la pregunta 6 y la trampa del dibujo",
+  "tipo": "historial",
+  "regla": "Casos de referencia (CD Moquegua: cinco de cinco y concedió tres; Hull City: falso positivo del dibujo). El corolario —un precedente sin presión no vale, y nombrar el partido que sí la tuvo convierte la clase en evidencia— ya está en la fila 6.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CHK-tabla",
+   "DTP-CHK-p1-modelo"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1377,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-nunca-suelto",
+  "origen": "SKILL.md:202,204,224-228",
+  "titulo": "Nunca un porcentaje de posesión suelto",
+  "tipo": "ficha",
+  "regla": "El perfil de balón es una constante de la interacción, no del equipo: ningún porcentaje se importa sin declarar contra quién, con qué marcador, en qué sede y competición. Un porcentaje suelto está prohibido, y también uno único con el contexto al lado.",
+  "aplica_cuando": "Siempre que se escribe posesión",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.posesion.*.{valor, contraQuien, marcador, sede}",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "«Cedió el 77 % yendo empatado o arriba ante un rival que también quería la pelota».",
+  "contraejemplo": "«Cede el 77 %».",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1060,
+  "chars_ficha": 589,
+  "lecciones": [
+   {
+    "grupo": "regla del estado de marcador",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 12,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "posesión",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1429-1430"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-ramas",
+  "origen": "SKILL.md:204,213,220",
+  "titulo": "Posesión y conducta por rama de marcador; «arriba» siempre aparte",
+  "tipo": "ficha",
+  "regla": "Posesión, forma sin balón, seguro de atrás y plan de transición se declaran por rama, cada una con la pieza que la sostiene; la posesión va en tres: igualado, arriba y persiguiendo, con «arriba» siempre aparte. Sin una referencia de ese equipo ganando, «arriba» es menos pelota que en igualado.",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.posesion.{igualadoOArriba, persiguiendo} (NUEVO: arriba; hasta entonces en la razón de la rama)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "U. Católica–U. de Chile: 55-60 % escrito, arriba desde el 4', 30 %.",
+  "contraejemplo": "Suecia–Bosnia (candidato espejo): con el favorito 3-0 arriba, el que persigue tuvo 58 %.",
+  "va_con": [
+   "DTP-M1-forma-sin-balon",
+   "DTP-POS-referencia"
+  ],
+  "cede_ante": [],
+  "ancla": "se escribe siempre aparte",
+  "chars_hoy": 1282,
+  "chars_ficha": 799,
+  "lecciones": [
+   {
+    "grupo": "regla del estado de marcador",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 12,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "posesión",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 1,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Tres capas (v1.5, v1.8, v1.9). La v1.8 condicionaba «arriba» a que el foco pudiera ponerse arriba temprano: condición borrada en la v1.9 (ver DTP-POS-arriba-condicion).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-referencia",
+  "origen": "SKILL.md:206-207,215,337",
+  "titulo": "La referencia sale de un rival del mismo perfil y la misma cuenta",
+  "tipo": "ficha",
+  "regla": "La referencia de posesión (y de volumen) de cada rama sale de partidos contra un rival del mismo perfil de balón que el de hoy, con la misma cuenta de jugadores y en la misma sede; nunca de un solo partido ni de una racha, ni de un partido de copa contra un rival de otra categoría.",
+  "aplica_cuando": "Se da un número de posesión o de volumen",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.posesion.*.contraQuien",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (referencias calculadas en los insumos: pendiente de la app)",
+  "ejemplo": "Fiorentina: 37 % importado de San Siro contra el Inter; contra una Atalanta rotada, 60 %.",
+  "contraejemplo": "PEC Zwolle: 72 % ante el FC Oss en copa, 34 % hoy.",
+  "va_con": [
+   "DTP-POS-perfil-rival",
+   "DTP-POS-sin-referencia"
+  ],
+  "cede_ante": [
+   "DTP-POS-sin-referencia"
+  ],
+  "ancla": null,
+  "chars_hoy": 1523,
+  "chars_ficha": 731,
+  "lecciones": [
+   {
+    "grupo": "regla del estado de marcador",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 12,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "La referencia de volumen (M5, l. 337) es la misma regla aplicada al xG.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-perfil-rival",
+  "origen": "SKILL.md:214,216,221",
+  "titulo": "El perfil de balón del rival es el de su condición de hoy y dice de dónde sale",
+  "tipo": "ficha",
+  "regla": "El perfil de balón del rival es su posesión en la sede de hoy en la competición y con el objetivo de hoy, y dice de dónde sale: la sede, el DT con que se midió y `n`. Con DT nuevo sin partidos, solo la dirección. No son perfil una tasa de resultados, el volumen de la otra sede, una etiqueta («de visita cede», «un bloque de cinco cede»), el promedio de temporada, un solo partido ni lo medido con el DT anterior.",
+  "aplica_cuando": "Siempre que la rama usa el perfil del rival",
+  "disparo": "dato",
+  "dato_disparo": "posesión del rival por sede y DT (hoy no está en los insumos)",
+  "se_escribe_en": "m2.posesion.*.contraQuien (NUEVO: perfil con sede, DT y n)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "OFI–Atromitos: el 54 % de temporada de Atromitos, que de visita cedió (37 %).",
+  "contraejemplo": "Sport Boys–UTC: «el descendido cede», y sin objetivo no cedió.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1341,
+  "chars_ficha": 851,
+  "lecciones": [
+   {
+    "grupo": "regla del estado de marcador",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 12,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Tres capas (v1.7, v1.8, v1.9).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-sin-referencia",
+  "origen": "SKILL.md:208,210,217",
+  "titulo": "Sin referencia, la dirección con su razón, nunca vacía",
+  "tipo": "ficha",
+  "regla": "Sin una referencia válida, la rama declara solo la dirección («más pelota que el rival» o «menos») con su razón, nunca un número prestado y nunca vacía; la magnitud no se calibra.",
+  "aplica_cuando": "No hay referencia del mismo perfil, sede y DT",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.posesion.*.valor",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Telstar y Utrecht dejaron una rama «sin dato».",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 662,
+  "chars_ficha": 463,
+  "lecciones": [
+   {
+    "grupo": "regla del estado de marcador",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 1,
+    "mal_aplicada": 12,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-organizador",
+  "origen": "SKILL.md:209",
+  "titulo": "La ausencia del organizador va en la rama de salir jugando",
+  "tipo": "ficha",
+  "regla": "La ausencia del pivote organizador se escribe en la rama en que el equipo tiene que salir jugando.",
+  "aplica_cuando": "Falta el organizador",
+  "disparo": "dato",
+  "dato_disparo": "baja del organizador (once / fuera)",
+  "se_escribe_en": "m2.posesion (rama)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Stuttgart: ganando desde el 14' cedió el 63 % y salió de contra.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 237,
+  "chars_ficha": 378,
+  "lecciones": [
+   {
+    "grupo": "regla del estado de marcador",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 1,
+    "mal_aplicada": 12,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-origen",
+  "origen": "SKILL.md:230",
+  "titulo": "Caso de referencia de la posesión condicional",
+  "tipo": "historial",
+  "regla": "CD Moquegua, F7 Clausura 2026: modelado cediendo el 77 % y terminó con más pases que el visitante.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-POS-nunca-suelto"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 501,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-POS-arriba-condicion",
+  "origen": "SKILL.md:208 · references/HISTORIAL.md:206-208",
+  "titulo": "«Arriba» aparte solo si el foco puede ponerse arriba temprano",
+  "tipo": "retirar",
+  "regla": "Texto de la v1.8: «cuando el foco no es favorito, o puede ponerse arriba temprano, la posesión de la rama se escribe en dos».",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-POS-ramas"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": "Borrada en la v1.9 por decisión del usuario: «arriba» va siempre aparte."
+ },
+ {
+  "id": "DTP-M3-tramos",
+  "origen": "SKILL.md:234-238,242",
+  "titulo": "Plan por fases con palancas concretas",
+  "tipo": "ficha",
+  "regla": "El M3 es un plan en tres tramos (0-25', 25-65', 65-80'+), cada uno con palancas concretas y no genéricas («circular vertical en 2-3 toques», no «jugar mejor»).",
+  "aplica_cuando": "Siempre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "m3Fases[{tramo, plan, palancas}]",
+  "verifica": "recibo",
+  "chequeo_recibo": "DTP-INCOMPLETO si falta; tramos fuera de la lista se descartan al normalizar",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [
+   "DTP-M2-banco-sin-minuto"
+  ],
+  "ancla": null,
+  "chars_hoy": 656,
+  "chars_ficha": 355,
+  "lecciones": [
+   {
+    "grupo": "M3",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 46,
+    "mal_aplicada": 48,
+    "regla_fallo": 2
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Una lección pide escribir la palanca del banco por rama y no por reloj: el M3 es por tramo, el banco «sin minuto fijo» (DTP-M2-banco-sin-minuto).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M3-rearme",
+  "origen": "SKILL.md:238-241",
+  "titulo": "El costo de rearmar la línea o el seguro",
+  "tipo": "ficha",
+  "regla": "Un cambio que rearma la línea de fondo o el seguro abre un tramo en que se concede: el M3 dice quién entra, cómo se reordena y quién queda atrás o de seguro después de los cambios, y eso entra como vía del rival en ese tramo, incluida la pelota parada inmediata con las marcas reasignadas. Si el cambio toca al lateral y al de delante de la misma banda, se escribe como costo de ese carril. Es vía, no certeza, y sin ventana de minutos.",
+  "aplica_cuando": "Un cambio obligado o planificado de la línea de fondo (lesión, doble cambio atrás), la roja de un defensor, o el cambio del contenedor del seguro o de los dos del doble pivote; en cualquier tramo y en todas las ramas (persiguiendo, cuidando o administrando una ventaja)",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m3Fases[].plan / palancas (NUEVO: quién queda atrás por rama)",
+  "verifica": "criterio",
+  "chequeo_recibo": "ninguno (lista de rearmes en los insumos del cierre: pendiente de la app)",
+  "ejemplo": "Villarreal–Espanyol: doble cambio al 59' y gol de tiro libre al 60'.",
+  "contraejemplo": "Argentinos rearmó al 29' sin conceder; Bahía cambió el contenedor al 46' sin conceder.",
+  "va_con": [
+   "DTP-M2-via-sobrevive-cambios",
+   "DTP-M5-rearme"
+  ],
+  "cede_ante": [],
+  "ancla": "El rearme del doble pivote o del contenedor cuenta como el de la línea",
+  "chars_hoy": 3292,
+  "chars_ficha": 1140,
+  "lecciones": [
+   {
+    "grupo": "M3",
+    "alcance": "regla",
+    "sostuvo": 46,
+    "mal_aplicada": 48,
+    "regla_fallo": 2
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Fusión de cuatro capas (v1.6 en el 65-80', v1.7 en cualquier tramo y con la roja, v1.8 todas las ramas y costo del carril, v1.10 doble pivote y contenedor). El ancla de la v1.10 tiene que quedar literal en la ficha.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M3-rearme-v1.6",
+  "origen": "SKILL.md:238",
+  "titulo": "Capa v1.6 del rearme: en el 65-80', cambio obligado que rearma la defensa",
+  "tipo": "historial",
+  "regla": "Capa v1.6 fundida en DTP-M3-rearme, con sus casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M3-rearme"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M3-rearme-v1.7",
+  "origen": "SKILL.md:239",
+  "titulo": "Capa v1.7 del rearme: en cualquier tramo, con la roja de un defensor y la pelota parada inmediata",
+  "tipo": "historial",
+  "regla": "Capa v1.7 fundida en DTP-M3-rearme, con sus casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M3-rearme"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M3-rearme-v1.8",
+  "origen": "SKILL.md:240",
+  "titulo": "Capa v1.8 del rearme: quién queda atrás en todas las ramas y el costo del carril",
+  "tipo": "historial",
+  "regla": "Capa v1.8 fundida en DTP-M3-rearme, con sus casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M3-rearme"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M3-rearme-v1.10",
+  "origen": "SKILL.md:241",
+  "titulo": "Capa v1.10 del rearme: el doble pivote o el contenedor cuentan como la línea",
+  "tipo": "historial",
+  "regla": "Capa v1.10 fundida en DTP-M3-rearme, con sus casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M3-rearme"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-autopsia",
+  "origen": "SKILL.md:247-261",
+  "titulo": "Autopsia de cada gol del partido anterior",
+  "tipo": "ficha",
+  "regla": "Cada gol del partido anterior se escribe como disparador → secuencia → definición, con su categoría y su vía, y con el Método de Responsables, distinguiendo siempre mérito de error.",
+  "aplica_cuando": "Hay partido anterior con goles",
+  "disparo": "dato",
+  "dato_disparo": "goles del partido anterior en los insumos",
+  "se_escribe_en": "cierre.m4Goles[{gol, minuto, via, disparador, secuencia, definicion, responsablesMerito, responsablesError, absolucion}]",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (los goles, minuto y autor los trae la app)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-RESP-metodo",
+   "DTP-M4-categoria"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 494,
+  "chars_ficha": 552,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "regla",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "autopsia de goles",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-categoria",
+  "origen": "SKILL.md:263-277",
+  "titulo": "La categoría del gol, de una lista cerrada",
+  "tipo": "ficha",
+  "regla": "Cada gol lleva una categoría principal de la lista cerrada (pelota parada, penal, transición alta/media/baja, salida, ataque elaborado, directo, remate de media distancia, pelota sucia, sin fuente), y las marcas «desvío» y «banco» cuando corresponden.",
+  "aplica_cuando": "Cada gol del cierre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "NUEVO: cierre.m4Goles[].categoria y marcas (hoy solo `via`)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "La contra tras un córner rival es transición baja.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1124,
+  "chars_ficha": 541,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "regla",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "La tabla de categorías es una lista cerrada que iría a una referencia (o a un enum del contrato).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-sin-fuente",
+  "origen": "SKILL.md:278,280",
+  "titulo": "«Sin fuente» es una categoría, no un hueco",
+  "tipo": "ficha",
+  "regla": "Si ninguna página abierta nombra el disparador o la secuencia, la categoría es «sin fuente», con lo que sí se sepa, y la vía queda vacía; la jugada nunca se deduce de la asistencia, del tipo de la ficha ni del puesto del autor.",
+  "aplica_cuando": "Ninguna fuente abierta nombra la jugada",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m4Goles[].via = \"\" (NUEVO: categoria «sin fuente»)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Un central que marca no es «pelota parada» sin fuente.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-P-no-fabricar",
+   "DTP-M4-fuentes"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 443,
+  "chars_ficha": 599,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1430-1431"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-disparador-decide",
+  "origen": "SKILL.md:279",
+  "titulo": "La categoría la decide el disparador",
+  "tipo": "ficha",
+  "regla": "La categoría del gol la decide el disparador, no la definición.",
+  "aplica_cuando": "Cada gol",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "NUEVO: cierre.m4Goles[].categoria",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "El gol de Havertz es «error en la salida» aunque terminó en un centro.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 179,
+  "chars_ficha": 330,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-via-derivada",
+  "origen": "SKILL.md:256,280",
+  "titulo": "La vía se deriva de la familia de la categoría",
+  "tipo": "calculo",
+  "regla": "La vía (pelota parada · transición · juego abierto) se deriva de la familia de la categoría; «sin fuente» deja la vía vacía.",
+  "aplica_cuando": "Cada gol",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m4Goles[].via",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (derivarla en la app: pendiente)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 188,
+  "chars_ficha": 184,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "La familia «penal» no tiene vía en el enum (`pelota_parada|transicion|juego_abierto`).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-reclasificar",
+  "origen": "SKILL.md:282,299,316",
+  "titulo": "Reclasificar cuando aparece la crónica",
+  "tipo": "ficha",
+  "regla": "Si la crónica aparece después del cierre, el gol (y el MECANISMO-ABIERTO `sin mecánica`) se reclasifica; un partido de menos de 48 horas se escribe «sin fuente · a reintentar» y el cierre siguiente del mismo equipo la vuelve a buscar.",
+  "aplica_cuando": "Gol «sin fuente» de un partido anterior",
+  "disparo": "dato",
+  "dato_disparo": "goles «sin fuente» en la cadena del equipo",
+  "se_escribe_en": "cierre.m4Goles (del cierre siguiente)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-MEC-sin-mecanica"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 410,
+  "chars_ficha": 498,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Dispersa en tres lugares (M4 5, protocolo de fuentes y MECANISMO-ABIERTO). El parte no tiene marca «a reintentar».",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-fuentes",
+  "origen": "SKILL.md:284,299",
+  "titulo": "Protocolo de fuentes de la crónica",
+  "tipo": "ficha",
+  "regla": "Antes de escribir «sin fuente», el cierre abre al menos dos páginas de la lista de su liga y cita la URL abierta en la nota del gol; el resumen del buscador no es fuente.",
+  "aplica_cuando": "Se va a escribir «sin fuente» en un gol",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m4Goles[].disparador (URL citada)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "En el estudio el resumen del buscador inventó la jugada dos veces.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M4-fuentes-tabla"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 495,
+  "chars_ficha": 499,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M4-fuentes-tabla",
+  "origen": "SKILL.md:286-299",
+  "titulo": "Tabla de fuentes por liga (fechada el 10/11/2026)",
+  "tipo": "calculo",
+  "regla": "Por liga, idioma de búsqueda, páginas a probar primero y de reserva, y la consulta que funcionó; se rehace con cada revisión.",
+  "aplica_cuando": "Al buscar la crónica de un gol",
+  "disparo": "dato",
+  "dato_disparo": "liga del partido",
+  "se_escribe_en": "referencia (no se escribe)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1188,
+  "chars_ficha": 185,
+  "lecciones": [
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Es una referencia fechada: va a un archivo aparte, no a una ficha.",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-activacion",
+  "origen": "SKILL.md:301-305,318",
+  "titulo": "Activación de MECANISMO-ABIERTO",
+  "tipo": "ficha",
+  "regla": "Se activa con ≥ 2 goles recibidos que comparten un mecanismo identificable (centro y cabezazo, rechace de córner, pase interior, transición por el mismo carril) en el mismo partido o en partidos consecutivos, en ≤ 15 minutos o sin corrección entre ellos.",
+  "aplica_cuando": "≥ 2 goles recibidos con mecanismo común en el mismo partido o consecutivos",
+  "disparo": "dato",
+  "dato_disparo": "insumos: `partidoAnterior.mecanismoAbiertoCandidato` (corte grueso: dos o más goles recibidos)",
+  "se_escribe_en": "cierre.mecanismoAbierto.{activo, mecanismo}",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (pares a ≤ 15', corrección y asistidores: pendiente de la app)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-MEC-contar",
+   "DTP-MEC-nombrar"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 683,
+  "chars_ficha": 582,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "regla",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M4",
+    "alcance": "regla",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [
+   "teorema-del-echado SKILL.md:485 (candidato intra-partido, ya cubierto)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-nombrar",
+  "origen": "SKILL.md:281,308,314",
+  "titulo": "El mecanismo se nombra con precisión, por zona o rol",
+  "tipo": "ficha",
+  "regla": "El mecanismo se nombra con precisión y por la zona o el rol, no por el intérprete ni por la categoría («envío al segundo palo con marca zonal y sin hombre al rechace», no «pelota parada»).",
+  "aplica_cuando": "Mecanismo activo",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.mecanismoAbierto.mecanismo",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Porto concedió por el mismo carril con otro lateral.",
+  "contraejemplo": "Una lección: se nombró por reloj y marcador («descuento tardío») y se repitió por tercera vez.",
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 603,
+  "chars_ficha": 555,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "regla",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-linea-repite",
+  "origen": "SKILL.md:309,314",
+  "titulo": "Cuándo viaja: pareja con ≥ 80 % de intérpretes, zona mientras el rol se repita",
+  "tipo": "ficha",
+  "regla": "Un mecanismo de pareja (los dos centrales, el doble pivote) viaja si la línea repite ≥ 80 % de sus intérpretes; uno de carril o zona sigue abierto aunque cambie el intérprete, mientras el rol se repita. Con DT nuevo o la mitad de la línea cambiada, no viaja.",
+  "aplica_cuando": "Mecanismo activo y hay partido siguiente",
+  "disparo": "dato",
+  "dato_disparo": "once siguiente contra la línea implicada; cambio de DT",
+  "se_escribe_en": "cierre.mecanismoAbierto.lineaRepite",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 344,
+  "chars_ficha": 531,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-correccion",
+  "origen": "SKILL.md:310,321",
+  "titulo": "La corrección en vivo y qué cuenta como corrección",
+  "tipo": "ficha",
+  "regla": "Se verifica si hubo corrección entre el primer gol y el segundo: cuenta el cambio de un jugador de la línea o la banda donde nacieron los goles, o un cambio de sistema; un cambio de otra zona se anota y no corta la frecuencia. Dos concesiones del mismo tipo separadas por más de 15 minutos sin ajuste son un fallo de lectura del banco.",
+  "aplica_cuando": "Mecanismo con dos goles en el mismo partido",
+  "disparo": "dato",
+  "dato_disparo": "cambios del partido (eventos de la ficha)",
+  "se_escribe_en": "cierre.mecanismoAbierto.correccionEnVivo",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Villarroel: los cambios del 55-56 fueron ofensivos y no cortaron la frecuencia.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 477,
+  "chars_ficha": 667,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-contar",
+  "origen": "SKILL.md:320",
+  "titulo": "La frecuencia se cuenta; la jugada la nombra el analista",
+  "tipo": "calculo",
+  "regla": "Se cuentan los pares de goles en contra a ≤ 15 minutos, si hubo corrección entre ellos y quién asistió cada gol (un mismo asistidor es pista de zona); la mecánica sigue siendo juicio y sin crónica no se fabrica.",
+  "aplica_cuando": "Hay dos o más goles en contra",
+  "disparo": "dato",
+  "dato_disparo": "eventos de la ficha (minuto, autor, asistente, cambios)",
+  "se_escribe_en": "cierre.mecanismoAbierto",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (hoy `mecanismoAbiertoCandidato` con corte grueso)",
+  "ejemplo": "Idrissi asistió los dos goles en Tigres.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1055,
+  "chars_ficha": 271,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-efecto",
+  "origen": "SKILL.md:312,318",
+  "titulo": "Efecto: vía declarada del próximo rival",
+  "tipo": "ficha",
+  "regla": "Un mecanismo con mecánica nombrada entra al M2 del próximo rival como vía declarada, en la lista principal; no es coeficiente. El texto manda además degradar las K defensivas del equipo para el partido siguiente.",
+  "aplica_cuando": "Mecanismo activo con mecánica que viaja",
+  "disparo": "dato",
+  "dato_disparo": "`mecanismoAbierto` en la cadena del rival",
+  "se_escribe_en": "m2.viasGol.rival (del partido siguiente)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Alavés–Málaga: el pase interior entre medios y centrales volvió a dar el gol con otro intérprete.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [
+   "DTP-MEC-sin-mecanica",
+   "DTP-MEC-regimen",
+   "DTP-MEC-reserva",
+   "DTP-MEC-linea-repite"
+  ],
+  "ancla": null,
+  "chars_hoy": 449,
+  "chars_ficha": 547,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "«Degradar las K defensivas» contradice el principio de que el DTP no usa K, y ninguna capa del sistema lo aplica; ¿se retira esa mitad?",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-sin-mecanica",
+  "origen": "SKILL.md:316,321",
+  "titulo": "MECANISMO-ABIERTO · sin mecánica",
+  "tipo": "ficha",
+  "regla": "Cuando se cumple la frecuencia y ninguna fuente nombra la jugada, se declara `sin mecánica`: entra al M2 del próximo rival como vía a verificar, nivel de dato C, sin degradar K. Visto en dos partidos seguidos, entra a las vías del rival en la rama en que se dio.",
+  "aplica_cuando": "Frecuencia cumplida sin fuente de la jugada",
+  "disparo": "dato",
+  "dato_disparo": "frecuencia (pares ≤ 15') + goles «sin fuente»",
+  "se_escribe_en": "cierre.mecanismoAbierto.sinMecanica = true",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Westerlo: tres goles en seis minutos y cuatro en 14, dos partidos seguidos.",
+  "contraejemplo": "Querétaro heredó uno que no se repitió y quedó «a verificar», que es lo correcto.",
+  "va_con": [
+   "DTP-M4-reclasificar"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 486,
+  "chars_ficha": 685,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "regla",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1460-1462"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-regimen",
+  "origen": "SKILL.md:318,331",
+  "titulo": "El de transición viaja condicional al régimen",
+  "tipo": "ficha",
+  "regla": "Un mecanismo de transición o de pérdida con el equipo volcado viaja con régimen `persiguiendo`: va en la rama persiguiendo del M2 siguiente y se juzga solo si el equipo tuvo que perseguir; si no, el cierre lo anota como no puesto a prueba.",
+  "aplica_cuando": "Mecanismo de transición o de pérdida con el equipo volcado",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.mecanismoAbierto.regimen",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Tigres–León: el de pivote único no se arrastró porque León replegó.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 373,
+  "chars_ficha": 560,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-reserva",
+  "origen": "SKILL.md:321",
+  "titulo": "La reserva del par",
+  "tipo": "ficha",
+  "regla": "El mecanismo declarado lleva su reserva escrita (`con diez`, `autogol/penal`, `resuelto`) y entra al M2 del próximo rival como vía a verificar con esa reserva, sin descartarlo ni sumarle peso.",
+  "aplica_cuando": "Par de goles con diez, por autogol o penal, o ya resuelto",
+  "disparo": "dato",
+  "dato_disparo": "rojas, autogoles, penales del par",
+  "se_escribe_en": "cierre.mecanismoAbierto.mecanismo (NUEVO: reserva)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Charleroi: dos goles en dos minutos con 4-0.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 259,
+  "chars_ficha": 481,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-umbrales",
+  "origen": "SKILL.md:318,321",
+  "titulo": "Umbrales del MECANISMO-ABIERTO",
+  "tipo": "calculo",
+  "regla": "≥ 2 goles en ≤ 15 minutos o sin corrección entre ellos, y ≥ 80 % de intérpretes para los de pareja; no cambian.",
+  "aplica_cuando": "Siempre",
+  "disparo": "dato",
+  "dato_disparo": "eventos de la ficha",
+  "se_escribe_en": "lo puede calcular la app",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 512,
+  "chars_ficha": 171,
+  "lecciones": [
+   {
+    "grupo": "MECANISMO-ABIERTO",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 62,
+    "mal_aplicada": 3,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-MEC-origen",
+  "origen": "SKILL.md:303,323",
+  "titulo": "Origen y caso de referencia del MECANISMO-ABIERTO",
+  "tipo": "historial",
+  "regla": "Trasladado desde el EFE (v1.1); caso Manchester United en el MKM Stadium.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-MEC-activacion"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 428,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-plan",
+  "origen": "SKILL.md:327",
+  "titulo": "¿Funcionó el plan y hasta qué minuto?",
+  "tipo": "ficha",
+  "regla": "El cierre dice si funcionó el plan del M3 pronosticado y hasta qué minuto, con honestidad.",
+  "aplica_cuando": "Hay apertura previa",
+  "disparo": "dato",
+  "dato_disparo": "`aperturaPrevia`",
+  "se_escribe_en": "cierre.m5.planFuncionoHastaMin",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 74,
+  "chars_ficha": 296,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-peligro",
+  "origen": "SKILL.md:328",
+  "titulo": "De dónde salió el peligro real",
+  "tipo": "ficha",
+  "regla": "Se separa juego abierto, balón parado y transición para decir de dónde salió el peligro real.",
+  "aplica_cuando": "Siempre en el cierre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m5.peligroReal",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 91,
+  "chars_ficha": 284,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-cronologia",
+  "origen": "SKILL.md:329",
+  "titulo": "Cronología del giro",
+  "tipo": "ficha",
+  "regla": "Se dice cuándo y por qué cambió el partido.",
+  "aplica_cuando": "Siempre en el cierre",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m5.cronologiaGiro",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 63,
+  "chars_ficha": 226,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-contraste",
+  "origen": "SKILL.md:330",
+  "titulo": "Contraste con el pronóstico y lección",
+  "tipo": "ficha",
+  "regla": "Se escribe qué acertó y qué no del pronóstico previo y qué lección entra al M6/M3 del siguiente.",
+  "aplica_cuando": "Hay apertura previa",
+  "disparo": "dato",
+  "dato_disparo": "`aperturaPrevia`",
+  "se_escribe_en": "cierre.m5.contraste.{aciertos, fallos}",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 105,
+  "chars_ficha": 310,
+  "lecciones": [
+   {
+    "grupo": "cierre",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-rama-jugada",
+  "origen": "SKILL.md:332",
+  "titulo": "Se juzga el veredicto de la rama jugada",
+  "tipo": "ficha",
+  "regla": "El cierre dice en qué rama del estado de marcador se jugó y juzga el veredicto de esa rama.",
+  "aplica_cuando": "Hay apertura previa con dos ramas",
+  "disparo": "dato",
+  "dato_disparo": "`dtp.porBloque[].ramaJugada` (la calcula la app)",
+  "se_escribe_en": "veredicto: dtp.porBloque[].ramaJugada",
+  "verifica": "dato",
+  "chequeo_recibo": "ramaJugada calculada en el veredicto",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-veredicto-ramas"
+  ],
+  "cede_ante": [
+   "DTP-M5-rama-diferencia-numerica"
+  ],
+  "ancla": null,
+  "chars_hoy": 291,
+  "chars_ficha": 350,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-volumen-conversion",
+  "origen": "SKILL.md:333,335",
+  "titulo": "Volumen y conversión por separado",
+  "tipo": "ficha",
+  "regla": "El veredicto del M2 se juzga por lo que generó la rama jugada (remates, xG, ocasiones claras); la conversión y el arquero rival se anotan aparte como varianza, y un acierto que sale por encima de lo generado no confirma el veredicto.",
+  "aplica_cuando": "Cierre con stats",
+  "disparo": "dato",
+  "dato_disparo": "`partidoAnterior.stats`",
+  "se_escribe_en": "cierre.m5.contraste (prosa)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Emelec–Guayaquil City: 30 remates y 2,35 de xG contra 9 atajadas.",
+  "contraejemplo": "Milan–Inter: tres goles con 0,74 de xG.",
+  "va_con": [],
+  "cede_ante": [
+   "DTP-M5-sin-stats",
+   "DTP-M5-rama-diferencia-numerica"
+  ],
+  "ancla": null,
+  "chars_hoy": 718,
+  "chars_ficha": 533,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Dos capas (v1.6, v1.7).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-volumen-en-area",
+  "origen": "SKILL.md:334",
+  "titulo": "El volumen se cuenta donde se remata",
+  "tipo": "ficha",
+  "regla": "El cierre mira el volumen dentro del área antes que el total.",
+  "aplica_cuando": "Cierre con stats",
+  "disparo": "dato",
+  "dato_disparo": "remates dentro y fuera del área (pendiente en los insumos)",
+  "se_escribe_en": "cierre.m5 (prosa)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Kocaelispor: 14 remates, 10 de afuera, 0,59 de xG.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-favorable-quien-remata"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 227,
+  "chars_ficha": 330,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-contra-lo-concedido",
+  "origen": "SKILL.md:336",
+  "titulo": "El veredicto se juzga contra lo concedido",
+  "tipo": "ficha",
+  "regla": "El volumen de la rama jugada se lee contra el que concedió el foco en esa rama, dentro del área primero: más → FAVORABLE, parejo → NEUTRO, menos → DESFAVORABLE. Manda la diferencia de volumen, no la lista de vías cumplida, y el punto que sostuvo el arquero propio no confirma la rama. Sin umbral para «parejo».",
+  "aplica_cuando": "Cierre con stats",
+  "disparo": "dato",
+  "dato_disparo": "stats de los dos lados del partido",
+  "se_escribe_en": "cierre.m5.contraste (prosa)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Groningen: FAVORABLE con 2,18 contra 2,48 de xG es NEUTRO por volumen.",
+  "contraejemplo": "NEC–Utrecht: 2,31 contra 2,1 es NEUTRO aunque los goles salieran por vías de la lista.",
+  "va_con": [],
+  "cede_ante": [
+   "DTP-M5-sin-stats",
+   "DTP-M5-rama-diferencia-numerica"
+  ],
+  "ancla": null,
+  "chars_hoy": 1016,
+  "chars_ficha": 670,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "regla",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "Es la regla con más «regla_fallo» del skill (el grupo M5 suma 131); la banda de «parejo» quedó a medición (historial v1.9 y v1.10).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-referencia-volumen",
+  "origen": "SKILL.md:337",
+  "titulo": "La referencia de volumen no viaja",
+  "tipo": "ficha",
+  "regla": "Como la posesión, la referencia de volumen sale de partidos en la misma sede y contra un rival del mismo perfil, nunca de un solo partido ni de una racha; sin ella, la rama dice la dirección y no un número.",
+  "aplica_cuando": "La apertura o el cierre usan un número de volumen",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "m2.veredictoRamas.*.razon",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": "Schalke: DESFAVORABLE por «4 sin marcar», y generó 2,61.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-POS-referencia",
+   "DTP-M2-cuanto-concede"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 256,
+  "chars_ficha": 549,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-penales-xg",
+  "origen": "SKILL.md:338",
+  "titulo": "Los penales, al lado del xG",
+  "tipo": "ficha",
+  "regla": "El xG de la API incluye los penales: el cierre dice cuántos hubo y lee el volumen en juego abierto aparte, sin restar un valor fijo por penal.",
+  "aplica_cuando": "Hubo penales en el partido",
+  "disparo": "dato",
+  "dato_disparo": "penales del partido (eventos de la ficha)",
+  "se_escribe_en": "cierre.m5 (prosa)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": "Sevilla–Alavés: cerca de 0,8 de 1,61 era el penal.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 478,
+  "chars_ficha": 382,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-sin-stats",
+  "origen": "SKILL.md:339",
+  "titulo": "Sin stats, el volumen no se juzga",
+  "tipo": "ficha",
+  "regla": "Sin stats en la ficha, el veredicto queda no evaluable por volumen y el lado no se carga como fallo.",
+  "aplica_cuando": "La ficha no trae stats",
+  "disparo": "dato",
+  "dato_disparo": "`partidoAnterior.stats` vacío",
+  "se_escribe_en": "cierre.m5 (prosa: «no evaluable por volumen»)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 248,
+  "chars_ficha": 320,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-fuente-volumen",
+  "origen": "SKILL.md:340",
+  "titulo": "De dónde sale el volumen y cuánto duró la rama",
+  "tipo": "calculo",
+  "regla": "Los stats de los insumos son del partido entero; el cierre dice cuánto del partido duró la rama jugada.",
+  "aplica_cuando": "Cierre con stats",
+  "disparo": "dato",
+  "dato_disparo": "`partidoAnterior.stats`",
+  "se_escribe_en": "cierre.m5 (prosa)",
+  "verifica": "dato",
+  "chequeo_recibo": "ninguno (volumen por bloque y marca «sin stats»: pendiente de la app)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 465,
+  "chars_ficha": 163,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-rearme",
+  "origen": "SKILL.md:341",
+  "titulo": "El costo de rearmar en el cierre",
+  "tipo": "ficha",
+  "regla": "Los cambios de la línea de fondo y las rojas de defensores se anotan con su minuto y los goles en contra que siguieron; la ventana la lee el cierre.",
+  "aplica_cuando": "Hubo cambios de la línea de fondo o rojas de defensores",
+  "disparo": "dato",
+  "dato_disparo": "eventos de la ficha",
+  "se_escribe_en": "cierre.m5 (prosa)",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M3-rearme"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 207,
+  "chars_ficha": 402,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-rehacer-tardio",
+  "origen": "SKILL.md:73,342",
+  "titulo": "Once tardío: apertura caída, no fallo",
+  "tipo": "ficha",
+  "regla": "Si DTP-REHACER trae `momento: tardio` (el once final llegó a menos de 15 minutos del pitazo) o la API corrigió la formación después del pitazo, es apertura caída por un once tardío, no un aviso ignorado ni un fallo de esta capa.",
+  "aplica_cuando": "DTP-REHACER con `momento` tardío o formación corregida tras el pitazo",
+  "disparo": "dato",
+  "dato_disparo": "DTP-REHACER.momento",
+  "se_escribe_en": "cierre.m5.contraste (prosa)",
+  "verifica": "recibo",
+  "chequeo_recibo": "DTP-REHACER (tipo dato, `momento`)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 594,
+  "chars_ficha": 481,
+  "lecciones": [
+   {
+    "grupo": "DTP-REHACER",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "DTP-REHACER momento tardío",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [
+   "docs/COWORK.md:1441-1447"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-pregunta-fallida",
+  "origen": "SKILL.md:343",
+  "titulo": "Qué pregunta del checklist se respondió mal",
+  "tipo": "ficha",
+  "regla": "Si el partido contradijo la clase del bloque rival, el cierre anota qué pregunta del checklist se respondió mal, no solo que la alerta falló.",
+  "aplica_cuando": "El partido contradijo la clase",
+  "disparo": "parte",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m5.preguntaChecklistFallida",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CHK-p6-sostener-no-arranque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 246,
+  "chars_ficha": 398,
+  "lecciones": [
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M5-rama-diferencia-numerica",
+  "origen": "SKILL.md:149,151",
+  "titulo": "La rama jugada con diferencia numérica no se pone a prueba",
+  "tipo": "ficha",
+  "regla": "Si la rama jugada pasó la mayor parte de sus minutos con diferencia numérica, su veredicto queda no puesto a prueba: ni acierto ni fallo.",
+  "aplica_cuando": "Hubo una roja que dejó la rama jugada mayormente con diferencia numérica",
+  "disparo": "dato",
+  "dato_disparo": "rojas con minuto; minutos con diferencia por rama (pendiente de la app)",
+  "se_escribe_en": "cierre.m5 (prosa)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "Melgar: roja antes del 15', el FAVORABLE de igualado se jugó 90 minutos con diez.",
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 975,
+  "chars_ficha": 485,
+  "lecciones": [
+   {
+    "grupo": "ramas por número",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 0,
+    "regla_fallo": 0
+   },
+   {
+    "grupo": "M5",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 184,
+    "mal_aplicada": 37,
+    "regla_fallo": 131
+   }
+  ],
+  "duplicada_en": [
+   "teorema-del-echado (disciplina 17)"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-seguro-sin",
+  "origen": "SKILL.md:348",
+  "titulo": "Candidato: El seguro «sin» impide un FAVORABLE persiguiendo",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 217,
+  "chars_ficha": 0,
+  "lecciones": [
+   {
+    "grupo": "candidato",
+    "alcance": "regla",
+    "sostuvo": 2,
+    "mal_aplicada": 0,
+    "regla_fallo": 2
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-penales-segundo",
+  "origen": "SKILL.md:349",
+  "titulo": "Candidato: El segundo de la lista de penales es el que recibe la falta",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 257,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-p6-arquero",
+  "origen": "SKILL.md:350",
+  "titulo": "Candidato: El caso de la 6 viaja con el arquero",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 71,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-penales-serie",
+  "origen": "SKILL.md:351",
+  "titulo": "Candidato: Los penales concedidos en serie son del equipo",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 306,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-mecanismo-baja-veredicto",
+  "origen": "SKILL.md:352",
+  "titulo": "Candidato: Con MECANISMO-ABIERTO activo y la misma pieza sola, el veredicto baja",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 174,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-ventaja-amplia",
+  "origen": "SKILL.md:353",
+  "titulo": "Candidato: Un 1-0 once contra once no prueba administrar una ventaja amplia",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 163,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-p1p2-izquierda",
+  "origen": "SKILL.md:354",
+  "titulo": "Candidato: Con la 1 y la 2 improvisadas, 3 de 5 quizás no alcanzan",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 169,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-CAND-condicion-sostenida",
+  "origen": "SKILL.md:355",
+  "titulo": "Candidato: Con la condición sostenida por el propio parte, manda la condición",
+  "tipo": "historial",
+  "regla": "Candidato abierto, no regla: no mueve nada; el cierre suma casos.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-CAND-bloque"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 340,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "Choca con DTP-M2-condicion-contrario (línea menos favorable).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M6-rotacion",
+  "origen": "SKILL.md:135,360",
+  "titulo": "Rotación: descoordinación y capa de nombres en dos versiones",
+  "tipo": "ficha",
+  "regla": "Un XI muy rotado arranca descoordinado los primeros 20-30 minutos. Con rotación posible (eliminación o copa a ≤ 6 días, gestión anunciada), la capa de nombres del M2 se escribe en dos versiones (con el núcleo y con la rotación) o no se escribe y queda solo la estructural.",
+  "aplica_cuando": "Eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado",
+  "disparo": "dato",
+  "dato_disparo": "calendario (días a la próxima copa o eliminación); rotación anunciada",
+  "se_escribe_en": "m6.rotacion + m2 (capa de nombres en dos versiones)",
+  "verifica": "recibo_posible",
+  "chequeo_recibo": null,
+  "ejemplo": "La Louvière–Zulte: M6 anunció la gestión, rotaron cuatro fijos y el arquero, y M1-M2 se apoyaban en el núcleo.",
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-piezas",
+   "DTP-M2-dos-capas"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 584,
+  "chars_ficha": 736,
+  "lecciones": [
+   {
+    "grupo": "M6",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 2,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": "La misma regla vive en el M2 (l. 135) y en el M6 (l. 360).",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M6-fatiga",
+  "origen": "SKILL.md:361",
+  "titulo": "Fatiga",
+  "tipo": "ficha",
+  "regla": "Se declara la fatiga: segundo partido en pocos días, viaje, falta de fondo de banco.",
+  "aplica_cuando": "Descanso corto o viaje",
+  "disparo": "dato",
+  "dato_disparo": "días de descanso (insumos del DTP)",
+  "se_escribe_en": "m6.fatiga",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 77,
+  "chars_ficha": 241,
+  "lecciones": [
+   {
+    "grupo": "M6",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 1,
+    "mal_aplicada": 2,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M6-ausencias",
+  "origen": "SKILL.md:362",
+  "titulo": "Ausencias estrella",
+  "tipo": "ficha",
+  "regla": "Quitar a un desequilibrante de 1v1 cambia las vías de gol: se declara.",
+  "aplica_cuando": "Baja de un desequilibrante",
+  "disparo": "dato",
+  "dato_disparo": "bajas (`fuera`)",
+  "se_escribe_en": "m6.ausencias",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 95,
+  "chars_ficha": 246,
+  "lecciones": [
+   {
+    "grupo": "M6",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 1,
+    "mal_aplicada": 2,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M6-reconstruccion",
+  "origen": "SKILL.md:363",
+  "titulo": "Equipo en reconstrucción o XI nuevo",
+  "tipo": "ficha",
+  "regla": "Sin automatismos ensayados, el ataque posicional contra defensas ordenadas suele fallar: se declara.",
+  "aplica_cuando": "XI nuevo o equipo en reconstrucción",
+  "disparo": "dato",
+  "dato_disparo": "cambios de XI y parejas nuevas (insumos)",
+  "se_escribe_en": "m6.otros",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 132,
+  "chars_ficha": 298,
+  "lecciones": [
+   {
+    "grupo": "M6",
+    "alcance": "regla",
+    "sostuvo": 1,
+    "mal_aplicada": 2,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-M6-primera-fecha",
+  "origen": "SKILL.md:364",
+  "titulo": "Primera fecha del torneo: sube la pelota parada",
+  "tipo": "ficha",
+  "regla": "En la primera fecha la referencia son amistosos, ninguno llega con automatismos y el peso de la pelota parada sube: se declara en el M2.",
+  "aplica_cuando": "Primera fecha del torneo",
+  "disparo": "dato",
+  "dato_disparo": "insumos del DTP: primera fecha",
+  "se_escribe_en": "m6.otros + m2.viasGol",
+  "verifica": "dato",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 280,
+  "chars_ficha": 348,
+  "lecciones": [
+   {
+    "grupo": "M6",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 1,
+    "mal_aplicada": 2,
+    "regla_fallo": 0
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-RESP-metodo",
+  "origen": "SKILL.md:253,368-375",
+  "titulo": "Método de Responsables",
+  "tipo": "ficha",
+  "regla": "Por cada evento decisivo: mérito (quién lo construyó), error (quién lo concedió), jerarquía (principal, secundario, estructural, sin descargar todo en uno ni diluir un error individual en «fue colectivo») y absolución del arquero cuando la definición fue de mérito.",
+  "aplica_cuando": "Cada gol, ocasión clara o error grave",
+  "disparo": "siempre",
+  "dato_disparo": null,
+  "se_escribe_en": "cierre.m4Goles[].responsablesMerito / responsablesError[{jugador, nivel}] / absolucion",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 628,
+  "chars_ficha": 530,
+  "lecciones": [
+   {
+    "grupo": "autopsia de goles",
+    "alcance": "regla",
+    "sostuvo": 0,
+    "mal_aplicada": 0,
+    "regla_fallo": 1
+   },
+   {
+    "grupo": "M4",
+    "alcance": "módulo (el grupo no separa reglas)",
+    "sostuvo": 17,
+    "mal_aplicada": 2,
+    "regla_fallo": 1
+   }
+  ],
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-INT-efe",
+  "origen": "SKILL.md:119,422",
+  "titulo": "Heredar del EFE sin re-investigar",
+  "tipo": "ficha",
+  "regla": "Tras un EFE se heredan sin re-investigar B5, D3, F4, F6/`EJE-DEBUTANTE`, el matchup H, las alertas activas y el banco probable de la tabla F1.",
+  "aplica_cuando": "Hay EFE en el mismo parte",
+  "disparo": "dato",
+  "dato_disparo": "bloque `equipos` del parte; tabla F1",
+  "se_escribe_en": "prosa (no hay campo de herencia en el DTP)",
+  "verifica": "criterio",
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-viasGol-renglon9",
+   "DTP-M1-minutos-compartidos"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 528,
+  "chars_ficha": 422,
+  "lecciones": null,
+  "duplicada_en": [
+   "teorema-del-echado SKILL.md:116"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-INT-tde",
+  "origen": "SKILL.md:136,423",
+  "titulo": "Lo que hereda el TDE del DTP",
+  "tipo": "calculo",
+  "regla": "El rest defense del M2 viaja directo al SOB2 del TDE (nivelFoco/nivelRival fuera de las ramas del que persigue; nivelFocoPersiguiendo, o el nivelRivalPersiguiendo del rival, en esas ramas) y la clase del bloque al C1; no se re-estiman.",
+  "aplica_cuando": "Siempre que hay TDE",
+  "disparo": "dato",
+  "dato_disparo": "dtp.bloques[].apertura.m2",
+  "se_escribe_en": "lo calcula el backend: herencia_tde()",
+  "verifica": "recibo",
+  "chequeo_recibo": "HERENCIA-DTP (tipo dato)",
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-rest-defense",
+   "DTP-CHK-recuento"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 910,
+  "chars_ficha": 295,
+  "lecciones": null,
+  "duplicada_en": [
+   "docs/COWORK.md:1415-1424",
+   "teorema-del-echado SKILL.md:410, 482"
+  ],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-ORIGEN",
+  "origen": "SKILL.md:1-8,22",
+  "titulo": "Frontmatter, versión y origen del DTP (Bloque H del EFE)",
+  "tipo": "historial",
+  "regla": "Descripción de activación, versión vigente y origen del DTP como «Bloque H» del EFE crecido.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 1365,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-HIST-minutos-seguro",
+  "origen": "references/HISTORIAL.md:167",
+  "titulo": "Minutos compartidos alimentan el seguro tras la pérdida",
+  "tipo": "historial",
+  "regla": "La v1.1 dice que la regla de minutos compartidos «alimenta el seguro tras la pérdida»; el cuerpo no lo dice.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M1-minutos-compartidos",
+   "DTP-M2-rest-defense"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": "Solo vive en el historial: ¿es regla (la pareja nueva baja el seguro) o nota?",
+  "motivo_retiro": null
+ },
+ {
+  "id": "DTP-HIST-corte-rehacer",
+  "origen": "references/HISTORIAL.md:77,105",
+  "titulo": "El corte de ausentes de DTP-REHACER",
+  "tipo": "historial",
+  "regla": "El historial lista «el corte de ausentes de DTP-REHACER» entre los números que no se mueven; el skill no lo enuncia y vive en el código.",
+  "aplica_cuando": null,
+  "disparo": null,
+  "dato_disparo": null,
+  "se_escribe_en": null,
+  "verifica": null,
+  "chequeo_recibo": null,
+  "ejemplo": null,
+  "contraejemplo": null,
+  "va_con": [
+   "DTP-M2-rehacer"
+  ],
+  "cede_ante": [],
+  "ancla": null,
+  "chars_hoy": 0,
+  "chars_ficha": 0,
+  "lecciones": null,
+  "duplicada_en": [],
+  "duda": null,
+  "motivo_retiro": null
+ }
+]

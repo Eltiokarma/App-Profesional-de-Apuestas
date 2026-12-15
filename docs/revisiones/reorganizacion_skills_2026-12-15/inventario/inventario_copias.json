@@ -1,0 +1,1766 @@
+[
+ {
+  "id_prov": "CW-0-batch",
+  "origen": "docs/COWORK.md:746-751",
+  "regla": "Modo batch desatendido: toda duda se declara por escrito en el parte; nunca se frena la tarea ni se inventa el dato.",
+  "skill_probable": "corrida",
+  "tipo": "copia",
+  "chars": 223,
+  "duda": "Repite el principio «sin dato» del EFE (SKILL.md:24) en clave de operación."
+ },
+ {
+  "id_prov": "CW-0-pre-ciega",
+  "origen": "docs/COWORK.md:752-753",
+  "regla": "Modo PRE / selección ciega: todo se declara antes del pitazo inicial.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 96,
+  "duda": "Principio de todos los skills (TDE modo PRE, DTP declarar contaminación); ninguno lo enuncia igual."
+ },
+ {
+  "id_prov": "CW-0-sin-dato",
+  "origen": "docs/COWORK.md:754-754",
+  "regla": "«Sin dato» es respuesta válida; prohibido estimar para rellenar.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 71,
+  "duda": "Principio compartido por EFE (SKILL.md:24) y TDE."
+ },
+ {
+  "id_prov": "CW-0-falsadores",
+  "origen": "docs/COWORK.md:755-757",
+  "regla": "Toda predicción lleva su falsador: la condición observable que la declara fallada.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 104,
+  "duda": "sad-analysis paso 6 (falsador observable, sobre el mecanismo, de los dos lados)."
+ },
+ {
+  "id_prov": "CW-0-memoria",
+  "origen": "docs/COWORK.md:758-764",
+  "regla": "La memoria es la app: antecedentes y latido por GET; no suponer nada de corridas anteriores.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 440,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-0-skills",
+  "origen": "docs/COWORK.md:765-769",
+  "regla": "Lista de skills de la cuenta; uno que no aparece no se simula: el documento queda fuera y va a pendientes.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 255,
+  "duda": "La lista nombra efe-dashboard y futbol-timeline, que el encargo de partes no manda cargar."
+ },
+ {
+  "id_prov": "CW-1-destino",
+  "origen": "docs/COWORK.md:770-774",
+  "regla": "Todo termina en la app por HTTP; sin archivos sueltos: el parte es el entregable.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 178,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-1-base-token",
+  "origen": "docs/COWORK.md:775-779",
+  "regla": "Base y token acotado; un 403 no se resuelve cambiando de token.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 252,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-1-fecha",
+  "origen": "docs/COWORK.md:780-782",
+  "regla": "Anclar la fecha real con la hora del sistema, zona America/Lima.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 117,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-1-expediente",
+  "origen": "docs/COWORK.md:783-792",
+  "regla": "Todo lo de la base en una llamada (expediente); una ruta suelta solo si su parte trae error.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 554,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-1-contrato",
+  "origen": "docs/COWORK.md:793-798",
+  "regla": "Leer el contrato antes de nada; si contradice al prompt, manda el contrato.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 258,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-2-partidos",
+  "origen": "docs/COWORK.md:799-805",
+  "regla": "La selección ya está hecha; el anexo la explica para quien arma la corrida.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 278,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-3-sesion",
+  "origen": "docs/COWORK.md:806-811",
+  "regla": "Una sesión limpia por partido; no arrastrar contexto; si uno falla, seguir.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 247,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-3b-prioridad",
+  "origen": "docs/COWORK.md:812-816",
+  "regla": "La prioridad del 1X2 es acertar más, no sacarle margen a la casa.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 134,
+  "duda": "Principio del usuario (CLAUDE.md «apostamos por acierto»); no está en sad-analysis."
+ },
+ {
+  "id_prov": "CW-3b-leer-sin-cuota",
+  "origen": "docs/COWORK.md:817-819",
+  "regla": "Antes del ciego se lee todo lo que no es cuota (K, motor, TDE, DTP, F1, banco, prensa) y no se buscan cuotas ni pronósticos de casas en la prensa.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 205,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-3b-dos-lecturas",
+  "origen": "docs/COWORK.md:820-833",
+  "regla": "El ciego son dos lecturas (gana local / gana visita, en %); el empate sale de la intersección; si suman más de 100 se cruzan y el empate lo pone el motor; el porqué dice qué lo sostiene; se sella una vez, antes del parte y del pitazo; un aRehacer vuelve a sellar.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 948,
+  "duda": "Mezcla regla (qué es cada lectura, sello único) y contrato (forma del POST). El 1X2 ciego no aparece en sad-analysis."
+ },
+ {
+  "id_prov": "CW-3b-espejo",
+  "origen": "docs/COWORK.md:834-843",
+  "regla": "Antes del número se mira el espejo (ciego propio contra lo que pasó, por tramo: corto/largo/bien); es guía, no regla, y el porqué dice en una frase si movió el número.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 675,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-3b-cuotas-despues",
+  "origen": "docs/COWORK.md:844-849",
+  "regla": "Las cuotas y ventajaPorFuerza llegan en la respuesta del sello; antes del sello dan 409 o vienen tapadas.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 419,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-3b-no-acercar",
+  "origen": "docs/COWORK.md:850-856",
+  "regla": "El ciego es la lectura propia: no se acerca a la casa; si el pronóstico publicado se aparta del ciego, la lectura del 1X2 dice qué lo movió.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 415,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-efe-nucleo",
+  "origen": "docs/COWORK.md:857-868",
+  "regla": "Leer la rúbrica del EFE antes de puntuar; el EFE es el núcleo: sin bloques A-E no hay EFE; un bloque que no se puede puntuar se deja fuera y se explica en pendientes, sin saltear el EFE por las dudas.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 587,
+  "duda": "La parte «SIN BLOQUES DECLARADOS» es contrato/pantalla."
+ },
+ {
+  "id_prov": "CW-4-subscores",
+  "origen": "docs/COWORK.md:869-872",
+  "regla": "Sub-scores crudos A≤4, B≤6, C≤4, D≤4, E≤3 con una línea de justificación; fuera de rango se topea y vuelve en rechazos.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 238,
+  "duda": "Máximos = rúbrica; el rechazo es contrato."
+ },
+ {
+  "id_prov": "CW-4-dt-red-manda",
+  "origen": "docs/COWORK.md:873-882",
+  "regla": "El DT: manda la prensa de ESTA semana sobre la base aunque fiable sea true; se escribe con la fuente en notas.A; no se discute con la base ni se promedia.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 685,
+  "duda": "No está en la rúbrica del EFE (que solo pide «DT actual» en la web). Las alertas DT-DISCREPANCIA y DT-VS-BANCO las pone la app."
+ },
+ {
+  "id_prov": "CW-4-dt-base-fiable",
+  "origen": "docs/COWORK.md:883-891",
+  "regla": "Sin prensa y con fiable true se toma el de la base diciéndolo; con desdeConfirmar la fecha de la base no puntúa antigüedad: se busca la llegada en prensa; sin fuente, desde va vacío.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 625,
+  "duda": "Coincide con la regla de la despensa (CLAUDE.md) pero no está en el skill."
+ },
+ {
+  "id_prov": "CW-4-dt-sin-establecer",
+  "origen": "docs/COWORK.md:892-898",
+  "regla": "Si no se establece el DT, dt = «sin establecer», el bloque A queda fuera y va a pendientes; el parte entra en cuarentena.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 492,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-dt-forma",
+  "origen": "docs/COWORK.md:899-907",
+  "regla": "Forma de dt: {nombre, desde} o {nombre, meses}; la antigüedad la calcula la app (meses null, nunca 0); nombre a secas; valor canónico «sin establecer».",
+  "skill_probable": "EFE",
+  "tipo": "contrato",
+  "chars": 613,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-dt-banco",
+  "origen": "docs/COWORK.md:908-915",
+  "regla": "Si el DT no se sienta (suspendido, ausente) o la API se equivoca: dt.banco {motivo, nombre, fuente}; sin esto cuarentena; después del partido, POST …/dt.",
+  "skill_probable": "EFE",
+  "tipo": "contrato",
+  "chars": 557,
+  "duda": "Tiene parte de regla (declarar el banco real) que no está en el EFE."
+ },
+ {
+  "id_prov": "CW-4-excluidos",
+  "origen": "docs/COWORK.md:916-920",
+  "regla": "Bloque que la rúbrica excluye va en excluidos con motivo (el máximo baja); distinto del bloque no puntuado, que se deja fuera y va a pendientes; nunca un 0.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 354,
+  "duda": "La distinción excluidos/pendientes solo vive acá; la rúbrica dice «se excluye del denominador»."
+ },
+ {
+  "id_prov": "CW-4-f1-tabla",
+  "origen": "docs/COWORK.md:921-933",
+  "regla": "Tabla F1 de 14-16 con zona, rol, apps y jugadorId, sin estado; arranca de f1/{id}; el rol se confirma con prensa; un decisivo nunca queda fuera (F1-DECISIVO-FUERA).",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 919,
+  "duda": "«14-16» fijo choca con la rúbrica v1.11 (una fila por titular sin umbral; la tabla crece con quien puede jugar). jugadorId es contrato."
+ },
+ {
+  "id_prov": "CW-4-f1-una-fila",
+  "origen": "docs/COWORK.md:934-942",
+  "regla": "Un jugador, una fila: el nombre de prensa distinto va en la fila de la base con su id; posibleMismoQue no se suma dos veces; jueganEnOtroEquipo no van.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 646,
+  "duda": "Identidad (backend/identidad.py); no está en la rúbrica."
+ },
+ {
+  "id_prov": "CW-4-fuera-plantel",
+  "origen": "docs/COWORK.md:943-945",
+  "regla": "Bajas y sanciones públicas en fuera con motivo y fuente, y también en plantel con zona y rol: sin fila F1 no pesan en el IP.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 219,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-alertas",
+  "origen": "docs/COWORK.md:946-952",
+  "regla": "Declarar las alertas del protocolo que disparen; COLAPSO EN CASCADA es riesgo de perder una ventaja, no goleada; G-SORPRESA amplía el rango y no mueve el 1X2; GK-FALLA-ACTIVA (≥ 2 errores con gol en los últimos 5) es declarativa y baja al DTP.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 449,
+  "duda": "Nombra COLAPSO EN CASCADA entre las que se declaran y CW-4-no-escribas dice que la calcula la app. La definición de GK-FALLA-ACTIVA (últimos 5) no coincide con el ancla del DTP («en el torneo en curso»)."
+ },
+ {
+  "id_prov": "CW-4-eje",
+  "origen": "docs/COWORK.md:953-955",
+  "regla": "EJE-DEBUTANTE: ≥ 2 titulares de la misma línea con ≤ 1 partido juntos, leídos del grid; amplía el rango y baja al DTP.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 210,
+  "duda": "Omite la regla v1.9: sin once va condicional sobre la línea (ancla del efe-dashboard)."
+ },
+ {
+  "id_prov": "CW-4-f3-zona",
+  "origen": "docs/COWORK.md:956-957",
+  "regla": "F3 por zona: una zona > 40 % activa F3 aunque el IP no pase de 7, y nombra la zona.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 102,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-oficio",
+  "origen": "docs/COWORK.md:958-959",
+  "regla": "Cada ausencia de zona ámbar o roja dice si el recambio es de oficio o reconvertido.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 103,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-f4-descanso",
+  "origen": "docs/COWORK.md:960-960",
+  "regla": "El no convocado por descanso va en F4, no en el IP.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 56,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-jerarquia",
+  "origen": "docs/COWORK.md:961-971",
+  "regla": "Jerarquía de fuentes F1 club > prensa local > nacional > agregador; solo agregador = en duda; en el mismo nivel manda la más reciente; baja de más de 7 días contradicha por la víspera = duda; salida no confirmada no saca de la F1; hoja con < 11 no cierra F; titular fijo que falta sin parte va a sensibilidad.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 597,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-t54",
+  "origen": "docs/COWORK.md:972-975",
+  "regla": "T.54 en los dos lados con la fecha del DT: < 6 meses es T.54 o T.54-B; oficializado en los 7 días previos se puntúa como el banco que dirige; si falta, la app pone T.54-SIN-DECLARAR.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 291,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-calendario",
+  "origen": "docs/COWORK.md:976-982",
+  "regla": "Calendario exigente (eliminatoria a ≤ 5 días o 3.er partido en 8): rama «once alternativo» y porcentaje «condicionado al once oficial»; con el once y ≥ 3 TF rotados se recomputan B y F.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 356,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-brecha",
+  "origen": "docs/COWORK.md:983-988",
+  "regla": "La brecha de EFE solo se lee en la misma base y sin R-KT.2 ni T.54; si no, «empate técnico de formación»; el EFE dice cuánto creerle a la K, no quién gana; la app pone EFE-EMPATE-TECNICO y el recibo pide esas palabras.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 486,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-d3-contexto",
+  "origen": "docs/COWORK.md:988-990",
+  "regla": "D3 con su contexto: medido solo de local baja una franja de visita; de otra competición o escala, sin dato.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 222,
+  "duda": "Comparte la línea 988 con CW-4-brecha (chars contados en los dos)."
+ },
+ {
+  "id_prov": "CW-4-matchup",
+  "origen": "docs/COWORK.md:991-996",
+  "regla": "Matchup H con diagnóstico, razón y h2a/h2b/h2c; el perfil táctico va en equipos.X.perfil, no en matchup.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 416,
+  "duda": "Lo de dónde va el perfil es contrato."
+ },
+ {
+  "id_prov": "CW-4-reventon-llamadas",
+  "origen": "docs/COWORK.md:997-1002",
+  "regla": "Leer las burbujas de los dos SIEMPRE con proximo={fixtureId}.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 415,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-reventon-guia",
+  "origen": "docs/COWORK.md:1003-1007",
+  "regla": "El riesgo del reventón es guía calculada, no probabilidad: no se reemplaza por la impresión; se lee familias.total (nivel, puntos, confianza, motivos, tramo).",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 367,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-reventon-puntos",
+  "origen": "docs/COWORK.md:1008-1025",
+  "regla": "Qué suma y resta el riesgo (+1/+2 rival, +1 mediana, +1 contramano, −1/−3 favorito por nivel; nivelConAmistosos con reserva), cortes bajo<0·medio 0·alto 1-2·muy alto ≥3, y lo que no suma (K alta, amistosos, parón…).",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1278,
+  "duda": "Es el cálculo del backend (REVENTON §13.2): candidato a referencia, no a regla del analista. sad-analysis solo lo resume en una fila (SKILL.md:31)."
+ },
+ {
+  "id_prov": "CW-4-reventon-alto",
+  "origen": "docs/COWORK.md:1026-1028",
+  "regla": "Riesgo muy alto o alto con confianza media o alta: no recomendar que la racha siga y bajar el peso de esa fuente.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 178,
+  "duda": "sad 1.7 (a) es más fina: no cargar sobre el mercado y tampoco darse vuelta contra el favorito solo por el riesgo."
+ },
+ {
+  "id_prov": "CW-4-reventon-bajo",
+  "origen": "docs/COWORK.md:1029-1030",
+  "regla": "Riesgo bajo no autoriza nada: es «sin señal de reventón»; seis de cada diez revientan igual.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 132,
+  "duda": "CONTRADICE a sad 1.7 (h) v4.7: «riesgo bajo se escribe como lo que es: la racha suele seguir; no se escribe ‘sin señal de reventón’; revienta uno de cada tres». El ejemplo de 1175-1178 también dice «bajo, sin señal»."
+ },
+ {
+  "id_prov": "CW-4-reventon-k-alta",
+  "origen": "docs/COWORK.md:1031-1036",
+  "regla": "La K alta no es alarma (lo que revienta es el rival frente a su nivel de caída); sin base no se usa; confianza baja: anotarlo y no apoyar nada solo en esto.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 415,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-extremo",
+  "origen": "docs/COWORK.md:1037-1050",
+  "regla": "K-EXTREMO no se salta: EXTREMO con el N de partidos en lecturaSad.reventon; ninguna carga fuerte a que siga; no convertirla en «va a reventar»; la app agrega la alerta.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 997,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-cerca-extremo",
+  "origen": "docs/COWORK.md:1051-1066",
+  "regla": "K-CERCA-EXTREMO: nombrarla en reventon y no cargar fuerte; no declararla en alertas (duplica); con extremo o cerca, la espina no dice que sigue: va «cero» o al corte, o el porqué nombra el extremo y el hecho.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1172,
+  "duda": "CONTRADICE a sad 1.6 (g) v4.4: sin hecho, en el extremo la espina «tampoco va a cero por prudencia», va con la tarjeta o al otro signo. El comoSeArregla del recibo (parte.py:4396) repite «cero o al corte»."
+ },
+ {
+  "id_prov": "CW-4-vsmercado",
+  "origen": "docs/COWORK.md:1067-1071",
+  "regla": "La ventaja sobre el mercado la calcula la app: no se escribe ni se estima; quedarse en el mercado no es «valor»; el «valor en el papel» no se escribe como oportunidad.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 443,
+  "duda": "Regla del usuario (acierto, no valor); sad solo define «cargar»."
+ },
+ {
+  "id_prov": "CW-4-corregir-dt",
+  "origen": "docs/COWORK.md:1072-1078",
+  "regla": "Corregir solo el DT con POST …/dt, no re-depositar el parte.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 446,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-espina-def",
+  "origen": "docs/COWORK.md:1079-1097",
+  "regla": "Espina obligatoria por equipo: adónde va la K total (positiva/cero/negativa) leyendo gráfica y tarjeta; neutra salió; sin lectura propia sigue al 1X2 con guia pronostico; con porqué.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1345,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-espina-tabla",
+  "origen": "docs/COWORK.md:1098-1114",
+  "regla": "Guía calibrada de movimiento por riesgo (sigue/cero/otro signo); no escribir cero sin un motivo del partido; la espina puede ir contra el 1X2 y se dice, sin acomodarla.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1160,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-espina-guia",
+  "origen": "docs/COWORK.md:1115-1131",
+  "regla": "guia condicion: la K de la condición de hoy cuando la diferencia local/visita se ve en la tarjeta, no por defecto; sus tasas son otras.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1237,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-otras-familias",
+  "origen": "docs/COWORK.md:1132-1149",
+  "regla": "Otras familias son narrativa; una grande en su récord (FAMILIA-RECORD) es cuidado con la carga; perfilDc de la condición pesa en el 1X2; dos perfiles alineados son un hecho, uno solo no; no copiar números.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1387,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-espina-vs-riesgo",
+  "origen": "docs/COWORK.md:1150-1155",
+  "regla": "Leer contra el riesgo se dice: «contra el riesgo X porque…» en el porqué y en el ensayo; el riesgo es de la burbuja.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 433,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-espina-tarjeta",
+  "origen": "docs/COWORK.md:1156-1174",
+  "regla": "La espina empieza en la tarjeta: leer la calibración; fuerte se sigue salvo hecho de un skill («contra la tarjeta porque…»); débil deciden los skills; el ensayo junta las dos.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1268,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-reventon-linea",
+  "origen": "docs/COWORK.md:1175-1178",
+  "regla": "Una línea por equipo en lecturaSad.reventon, sin copiar números.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 289,
+  "duda": "El ejemplo «B: bajo, sin señal» va contra sad (h)."
+ },
+ {
+  "id_prov": "CW-4-lectura-sad",
+  "origen": "docs/COWORK.md:1179-1181",
+  "regla": "Lectura SAD: módulo operativo, 1X2, contexto emocional, dato estructural y paradoja (vacía si no hay).",
+  "skill_probable": "SAD",
+  "tipo": "contrato",
+  "chars": 189,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-sensibilidad",
+  "origen": "docs/COWORK.md:1182-1184",
+  "regla": "Caja de sensibilidad por equipo: por cada hueco, qué cambiaría si el dato fuera otro.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 190,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-tde-por-equipo",
+  "origen": "docs/COWORK.md:1185-1187",
+  "regla": "TDE estructurado uno por equipo; el índice es de un equipo, no del partido.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 223,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-tde-calculados",
+  "origen": "docs/COWORK.md:1188-1194",
+  "regla": "P1a (de μ_partido, nunca del gap), F2 y F1 vienen calculados y se toman tal cual; F2 sube a mano solo por viaje, altitud, calor o un próximo no reconocido; P1a baja a 0 solo por «necesita ganar».",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 473,
+  "duda": "Las excepciones de F2 y P1a no las encontré enunciadas así en el TDE (solo «F2 es dato del motor»)."
+ },
+ {
+  "id_prov": "CW-4-tde-nocalculables",
+  "origen": "docs/COWORK.md:1195-1202",
+  "regla": "Los 16 noCalculables se puntúan con la definición que viaja en porque, no con la recordada; un indicador imposible se excluye con motivo.",
+  "skill_probable": "TDE",
+  "tipo": "exclusiva",
+  "chars": 593,
+  "duda": "La definición vive en el backend (tde.py) y en INDICE_IE: dos fuentes que pueden divergir."
+ },
+ {
+  "id_prov": "CW-4-tde-sinS",
+  "origen": "docs/COWORK.md:1203-1204",
+  "regla": "Sin S el IE sale parcial (sinS); puntuar S1 o S2 si hay dato.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 152,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-tde-indicadores",
+  "origen": "docs/COWORK.md:1205-1212",
+  "regla": "indicadores 0/0.5/1 de todos los puntuados; IE e ISE los calcula el backend; escala 0-10 nunca 0-100; sin P(echada) ni riesgo compuesto; niveles los pone el analista; número en ie y etiqueta en ieNivel; disciplina43 solo con las dos vías.",
+  "skill_probable": "TDE",
+  "tipo": "contrato",
+  "chars": 591,
+  "duda": "CONTRADICE dentro del prompt a 1542-1543 («el IE no lleva color, el nivel puede ir vacío») y al TDE (el IE no lleva semáforo). El ejemplo del punto 7 manda ieNivel."
+ },
+ {
+  "id_prov": "CW-4-goles-acotados",
+  "origen": "docs/COWORK.md:1213-1225",
+  "regla": "Marcador y falsador parten de golesAcotados: el marcador va dentro del acotado salvo un hecho del partido dicho en la lectura, y el falsador nombra la vía; porVentana es ese hecho; no mueve el 1X2 ni es señal de apuesta.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1036,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-entrarias",
+  "origen": "docs/COWORK.md:1226-1234",
+  "regla": "pronostico.entrar {decision, motivos, porque}: juicio de si el partido se lee; con dudo/noEntraria un motivo de la lista cerrada y el hecho; no repetir lo que la app calcula.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 648,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-sancionados",
+  "origen": "docs/COWORK.md:1235-1245",
+  "regla": "Los sancionados de la base van en fuera (baja, sanción, zona, rol) salvo prensa que diga que juega, con la nota en un bloque A-E (no existe notas.F); si no, SANCION-SIN-DECLARAR.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 826,
+  "duda": "notas.F es contrato. La rúbrica nombra sanciones, no el campo sancionados."
+ },
+ {
+  "id_prov": "CW-4-ventana-nivel",
+  "origen": "docs/COWORK.md:1246-1252",
+  "regla": "Con 3+ amistosos en la ventana del nivel, fiabilidadMu media: unXDos no es razón para separarse del mercado y la lectura lo dice.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 485,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-eliminatoria",
+  "origen": "docs/COWORK.md:1253-1259",
+  "regla": "Eventos institucionales en timelineEventos; quién pasó una llave sale de eliminatoria o del timeline, nunca del marcador; sin dato «sin confirmar»; ELIMINATORIA-AL-REVES se corrige antes.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 496,
+  "duda": "El timeline es contrato; la regla de la llave está en CLAUDE.md y sad."
+ },
+ {
+  "id_prov": "CW-4-cadena",
+  "origen": "docs/COWORK.md:1260-1261",
+  "regla": "cadena: el pronóstico clave por equipo foco en una frase refutable.",
+  "skill_probable": "DTP",
+  "tipo": "contrato",
+  "chars": 122,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-tres-fuentes",
+  "origen": "docs/COWORK.md:1262-1265",
+  "regla": "Tres fuentes en simultáneo (D33): motor, matriz y mercado; sin motor se dice y no se estima (D21).",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 299,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-pron-vs-motor",
+  "origen": "docs/COWORK.md:1265-1267",
+  "regla": "Con μ en fiabilidad baja (ESCALA-LIGAS), favorito más de 8 puntos sobre el motor: acercarlo o decir qué dato lo sostiene.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 212,
+  "duda": "Solo vive en el prompt y en el recibo (pronosticoVsMotor); comparte la línea 1265."
+ },
+ {
+  "id_prov": "CW-4-motor-copiar",
+  "origen": "docs/COWORK.md:1268-1273",
+  "regla": "La fuente motor es unXDos tal cual en pronostico.motor; μ son puntos, nunca un Poisson; si unXDos es null se dice.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 361,
+  "duda": "El ejemplo del punto 7 pone en motor «gap §5 a favor del local (+0.31)», no el unXDos."
+ },
+ {
+  "id_prov": "CW-4-dos-lecturas",
+  "origen": "docs/COWORK.md:1274-1280",
+  "regla": "El pronóstico va en pronostico.lecturas {ganaLocal, ganaVisita}; el backend arma probabilidades; no escribir probabilidades.",
+  "skill_probable": "SAD",
+  "tipo": "contrato",
+  "chars": 513,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-4-empate-favorito",
+  "origen": "docs/COWORK.md:1281-1285",
+  "regla": "El empate arranca en el del mercado sin margen y se aparta > 2 puntos solo con un hecho nombrado; el favorito de 50 %+ no queda bajo el mercado sin un dato con su cifra.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 370,
+  "duda": "Con lecturas el empate ya no se escribe (1278): la primera mitad quedó sin objeto y el sad 6-B no lo aclara."
+ },
+ {
+  "id_prov": "CW-4-sindato-indicador",
+  "origen": "docs/COWORK.md:1286-1291",
+  "regla": "Indicador sin dato dentro de un bloque puntuado va en sinDato y sale del denominador; no se escala a mano.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 349,
+  "duda": "Forma {score, sinDato} es contrato."
+ },
+ {
+  "id_prov": "CW-4-no-escribas",
+  "origen": "docs/COWORK.md:1293-1304",
+  "regla": "No se escribe lo calculado: total, máximo, %, clasificación, IP, reducción, ×1.5, ramas A/B, F3 y F4 del EFE, COLAPSO (sale de d3), nombres, fecha, calendario, resultados.",
+  "skill_probable": "EFE",
+  "tipo": "contrato",
+  "chars": 771,
+  "duda": "Choca con CW-4-alertas y ENC-P-colapso, que piden declarar COLAPSO EN CASCADA."
+ },
+ {
+  "id_prov": "CW-5-intro",
+  "origen": "docs/COWORK.md:1305-1309",
+  "regla": "Los documentos van en documentos con su id, en markdown.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 180,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-doc",
+  "origen": "docs/COWORK.md:1310-1316",
+  "regla": "DTP como cadena rodante: cierra el anterior y abre este; XI de referencia de la última fecha, declarado; estructurado obligatorio, prosa opcional.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 439,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-antecedentes",
+  "origen": "docs/COWORK.md:1317-1333",
+  "regla": "Antecedentes antes de investigar: lo dicho y vigente se cita con su fixtureId sin reinvestigar; lo fallado se corrige en notas; una lección abierta se aplica nombrándola o se dice por qué no; un antecedente en cuarentena no se cita; leerlos no contamina.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 1068,
+  "duda": "Ningún skill lo enuncia; toca a los cuatro."
+ },
+ {
+  "id_prov": "CW-5-dtp-insumos",
+  "origen": "docs/COWORK.md:1334-1346",
+  "regla": "Leer dtp/{id}; el cierre se valida contra aperturaPrevia (o cierreContra), no contra la memoria; sin apertura previa, el cierre no emite veredicto.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 944,
+  "duda": "Anti-hindsight del DTP; la parte de rutas es operación."
+ },
+ {
+  "id_prov": "CW-5-dtp-esquema",
+  "origen": "docs/COWORK.md:1347-1380",
+  "regla": "Esquema JSON de dtp.bloques[] (apertura m1/m2/m3Fases/m6 y cierre m4Goles/m5/mecanismoAbierto/casoBloque).",
+  "skill_probable": "DTP",
+  "tipo": "contrato",
+  "chars": 2572,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-v15",
+  "origen": "docs/COWORK.md:1381-1388",
+  "regla": "DTP v1.5: posesión y seguro de atrás en dos ramas; piezas con su lado; xiReferencia vacío o en prosa se rechaza; dos carriles de banda con vuelta; quinta vía: error en la salida.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 606,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-v16",
+  "origen": "docs/COWORK.md:1389-1401",
+  "regla": "DTP v1.6: veredictoRamas; área desde el lado débil; sistema y carriles del último once con grid (si no, M1-VS-ULTIMO-ONCE); ejecutor de penales de insumos; casoBloque con sede y competición (P6-OTRA-SEDE).",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 931,
+  "duda": "No recoge la v1.7/1.8 (el once oficial de ESTE partido manda si ya está)."
+ },
+ {
+  "id_prov": "CW-5-dtp-checklist",
+  "origen": "docs/COWORK.md:1402-1414",
+  "regla": "Seis preguntas del bloque rival; la clase y la vida útil las calcula el backend; valores permitidos y su guardado izq/der.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 960,
+  "duda": "Valores y guardado son contrato."
+ },
+ {
+  "id_prov": "CW-5-dtp-herencia",
+  "origen": "docs/COWORK.md:1415-1424",
+  "regla": "La clase del bloque rival fija el C1 del TDE del RIVAL del foco (0 / 0.5 / 1) y el rest defense el SOB2; no se re-estiman en el TDE (HERENCIA-DTP); si el DTP está mal, se corrige el DTP.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 678,
+  "duda": "Es regla de los dos skills (DTP y TDE)."
+ },
+ {
+  "id_prov": "CW-5-dtp-sin-carriles",
+  "origen": "docs/COWORK.md:1425-1428",
+  "regla": "Con sinCarriles la posición da la línea, no el lado: duelos con carril «sin dato» o fuente externa, nunca deducidos.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 300,
+  "duda": "En el DTP como «M2 por carril solo con fuente externa»; el nombre sinCarriles no aparece en el skill."
+ },
+ {
+  "id_prov": "CW-5-dtp-posesion",
+  "origen": "docs/COWORK.md:1429-1431",
+  "regla": "Posesión condicional (contra quién y con qué marcador), nunca suelta; no fabricar mecánica de gol: sin fuente, disparador y secuencia vacíos.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 206,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-apertura-cadena",
+  "origen": "docs/COWORK.md:1432-1433",
+  "regla": "La apertura entra a la cadena solo antes del pitazo y si no había una (aperturaNoGuardada).",
+  "skill_probable": "DTP",
+  "tipo": "operacion",
+  "chars": 151,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-v14-carril",
+  "origen": "docs/COWORK.md:1434-1437",
+  "regla": "Cada duelo de carril en las dos direcciones: mismatch y vuelta.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 238,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-v14-capas",
+  "origen": "docs/COWORK.md:1438-1447",
+  "regla": "Sin once oficial, dos capas: lo estructural con nivel C y el duelo con nombre condicional; momento de DTP-REHACER (tardio/sinRehacer/conocido/parteTardio); XI como lista.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 723,
+  "duda": "Dice «< 15 min» para tardio; el encargo de veredicto dice piso de 5 min desde el 31/10/2026 (el DTP:342 también dice 15)."
+ },
+ {
+  "id_prov": "CW-5-dtp-v14-vias",
+  "origen": "docs/COWORK.md:1448-1451",
+  "regla": "Cuatro líneas obligatorias en viasGol: aéreo por centro y por pelota parada, duelo aéreo con todos, banco del que persigue, ejecutor de penales del rival.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 259,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-v14-p6",
+  "origen": "docs/COWORK.md:1452-1457",
+  "regla": "Pregunta 6: ventaja o empate sostenido contra un obligado en sede y competición comparables; leer casosBloque del rival antes; la 4 con los cambios reales del DT.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 450,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-dtp-v14-cierre",
+  "origen": "docs/COWORK.md:1458-1463",
+  "regla": "En el cierre: casoBloque si el bloque sostuvo contra un obligado; ≥ 2 goles iguales sin fuente = sinMecanica; mecanismo por zona o rol; 80 % de intérpretes solo para parejas.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 449,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-matriz-forma",
+  "origen": "docs/COWORK.md:1464-1473",
+  "regla": "Matriz v2.0 estructurada en la clave matriz: por equipo ganar/empatar/perder con sus filas y probabilidad, más confirma/contradice; la autorización la da el prompt.",
+  "skill_probable": "SAD",
+  "tipo": "contrato",
+  "chars": 742,
+  "duda": "El skill dueño de la matriz es efe-dashboard."
+ },
+ {
+  "id_prov": "CW-5-matriz-cuadra",
+  "origen": "docs/COWORK.md:1474-1479",
+  "regla": "La probabilidad de cada escenario cuadra con el 1X2 (±5 puntos o se explica en notas, matrizVsPronostico); fila desconocida va vacía; pelota parada y gatillo del que pierde son las que más se olvidan.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 511,
+  "duda": "El ±5 está en CLAUDE.md y en el recibo; no lo encontré en efe-dashboard ni en sad."
+ },
+ {
+  "id_prov": "CW-5-matriz-fantasmas",
+  "origen": "docs/COWORK.md:1479-1481",
+  "regla": "El «checklist de 9 puntos» y la «Ficha de Mecanismo» que cita el skill no existen: no se citan como hechos.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 203,
+  "duda": "Parche a un texto del skill; debería arreglarse en el skill y desaparecer acá."
+ },
+ {
+  "id_prov": "CW-5-tde-doc",
+  "origen": "docs/COWORK.md:1482-1488",
+  "regla": "TDE: P1a, F1, F2 de la app; el resto con fuente; sin dato + caja de sensibilidad + pendientes; si IE o ISE cruzan el borde, D43 con las dos vías y ventanas separadas.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 509,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-timeline",
+  "origen": "docs/COWORK.md:1489-1492",
+  "regla": "El timeline no va como documento sino en timelineEventos.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 282,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-5-ensayo",
+  "origen": "docs/COWORK.md:1493-1501",
+  "regla": "Ensayo en prosa de periodista, sin siglas, con fundamento; cierra con probabilidad de marcador y ganador; lleva un párrafo de las burbujas (la espina, con qué K y por qué; si no, ensayo.espina).",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 670,
+  "duda": "sad-analysis no menciona el ensayo; el estilo vive en modos/estilo-ensayo.md."
+ },
+ {
+  "id_prov": "CW-5-no-csv",
+  "origen": "docs/COWORK.md:1503-1505",
+  "regla": "No escribir CSV ni tocar archivos compartidos.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 102,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-intro",
+  "origen": "docs/COWORK.md:1506-1513",
+  "regla": "El once no existe la noche anterior; lo cierra la ingesta o el pantallazo.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 396,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-d35",
+  "origen": "docs/COWORK.md:1514-1515",
+  "regla": "Disciplina 35: el bloque F no se puntúa sin XI confirmado; no se rellena con el plantel.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 122,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-f1-noche",
+  "origen": "docs/COWORK.md:1516-1518",
+  "regla": "Esta noche solo existen la tabla F1 y las bajas públicas.",
+  "skill_probable": "EFE",
+  "tipo": "operacion",
+  "chars": 179,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-reasignacion",
+  "origen": "docs/COWORK.md:1519-1531",
+  "regla": "reasignacion obligatoria (D44): SOB1 y tipo modal si marca y si recibe primero; cada rama con ventana relativa al gol; siLeEmpatan y siExpulsion; las ramas que pasan a SOB llevan sob1, sob2 (el seguro cuando persigue; sin evidencia 0.5) y sob3.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 872,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-administra",
+  "origen": "docs/COWORK.md:1532-1537",
+  "regla": "«Administra» no es el defecto de siMarcaPrimero: para favorito por μ ≥ 0.30, obligado de tabla o con uno más el defecto es «sigue atacando»; administrar se justifica; la rama del que persigue se cierra por el régimen (D61).",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 451,
+  "duda": "Desactualizada: falta la v0.1.26 (para los demás, «en su plan»; «sigue atacando» describe la amenaza, no la pelota)."
+ },
+ {
+  "id_prov": "CW-6-cinco-ramas",
+  "origen": "docs/COWORK.md:1538-1543",
+  "regla": "Las cinco ramas en su campo (la del empate en la nota de otra no cuenta); siIguala; siExpulsion propia y rival; la cuenta de jugadores manda (10 contra 10 caduca ECHADA-NUM); el IE no lleva color.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 412,
+  "duda": "«El nivel puede ir vacío» contradice 1209-1210 del mismo prompt."
+ },
+ {
+  "id_prov": "CW-6-desenlace",
+  "origen": "docs/COWORK.md:1544-1555",
+  "regla": "Ramas del que persigue con desenlace: defecto abierto (v0.1.25); se_rompe o rescata con porqueDesenlace del partido; la ventaja se lee por el minuto del gol (D66): hasta el 30 primero siLeEmpatan; desde el 31 citar ventajaPorMinuto.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 799,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-dtp-rehacer",
+  "origen": "docs/COWORK.md:1556-1560",
+  "regla": "Con el once oficial, mirar DTP-REHACER: antes del pitazo rehacer M1/M2 y re-depositar; después es apertura caída.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 310,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-xi-11",
+  "origen": "docs/COWORK.md:1561-1566",
+  "regla": "xiReferencia es un solo XI de 11 nombres; proyecciones y cambios en senalXi; sin XI, DTP-SIN-REFERENCIA; restDefense con un suplente dispara DTP-REHACER.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 456,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-ramas-impacto",
+  "origen": "docs/COWORK.md:1567-1571",
+  "regla": "Piso y techo del impacto y la marca XI NO CONFIRMADO los pone la app.",
+  "skill_probable": "EFE",
+  "tipo": "contrato",
+  "chars": 252,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-6-xi-aparece",
+  "origen": "docs/COWORK.md:1572-1575",
+  "regla": "Si aparece el XI, se deposita el parte normal y el once por su endpoint.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 233,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-7-json",
+  "origen": "docs/COWORK.md:1576-1708",
+  "regla": "Ejemplo completo del cuerpo del POST del parte.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 7648,
+  "duda": "El ejemplo trae motor en prosa y ieNivel; ver dudas de CW-4-motor-copiar y CW-4-tde-indicadores."
+ },
+ {
+  "id_prov": "CW-7-a-local",
+  "origen": "docs/COWORK.md:1709-1711",
+  "regla": "a es siempre el local y b el visitante.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 126,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-7-recibo",
+  "origen": "docs/COWORK.md:1712-1741",
+  "regla": "Cómo leer el recibo (discrepancias, jugadores, rechazos, perdido, eventosTimeline, conTde, ladosTde, faltan, sinBloques, cadena, cadenaIgnorada) y re-depositar completo.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1934,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-7-corregir",
+  "origen": "docs/COWORK.md:1742-1746",
+  "regla": "Para corregir: GET, modificar y POST del cuerpo entero.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 280,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-8-once",
+  "origen": "docs/COWORK.md:1747-1794",
+  "regla": "Tres caminos para el once: barrido xi/auto, desdeFicha y pantallazo; cómo leer cada respuesta.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 2417,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-9-no-inventar",
+  "origen": "docs/COWORK.md:1795-1798",
+  "regla": "No inventar alineaciones, lesiones, minutos ni estadísticas; el campo va vacío y el hueco a pendientes.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 156,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-9-dos-fuentes",
+  "origen": "docs/COWORK.md:1799-1801",
+  "regla": "Dos fuentes que se contradicen: se documentan las dos y se declara la contradicción en notas.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 195,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-9-sin-resultado",
+  "origen": "docs/COWORK.md:1802-1802",
+  "regla": "Nada de revisiones con el resultado puesto.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 46,
+  "duda": "Anti-hindsight de todos los skills."
+ },
+ {
+  "id_prov": "CW-9-ciego",
+  "origen": "docs/COWORK.md:1803-1804",
+  "regla": "El ciego va antes de las cuotas y del parte; sin ciego el parte queda fuera de la medición.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 139,
+  "duda": "Duplica CW-3b."
+ },
+ {
+  "id_prov": "CW-9-timeline-tipos",
+  "origen": "docs/COWORK.md:1805-1807",
+  "regla": "timelineEventos solo acepta institucional, tecnico, sancion e hito.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 221,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-9-fuentes-peru",
+  "origen": "docs/COWORK.md:1808-1810",
+  "regla": "Fuentes peruanas de referencia (futbolperuano.com, RPP, Ovación, Líbero, Depor, El Comercio).",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 98,
+  "duda": "¿Vigente? El padrón ya es de todo el mundo; puede ir a una referencia de fuentes del EFE."
+ },
+ {
+  "id_prov": "CW-10-terminar",
+  "origen": "docs/COWORK.md:1811-1818",
+  "regla": "Cierre en tres líneas.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 156,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-ANX-agenda",
+  "origen": "docs/COWORK.md:1819-1890",
+  "regla": "Anexo: cómo elegir los partidos (agenda, alcance, tope, corte, conflictos, retomar, no inventar fixtureId, saltar los jugados).",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 4121,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-PC-once",
+  "origen": "docs/COWORK.md:1891-1915",
+  "regla": "Prompt corto «llegó el once».",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 992,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-PC-retomar-ops",
+  "origen": "docs/COWORK.md:1916-1966",
+  "regla": "Prompt corto «retomar hoy»: latido, cerrar lo de ayer, agenda sin fecha.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 2781,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-PC-retomar-resumen",
+  "origen": "docs/COWORK.md:1967-1986",
+  "regla": "Resumen por partido de las reglas del parte (TDE, EFE, F1, reventón, extremo).",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1396,
+  "duda": "Tercera copia del reventón (prompt, encargo, este resumen)."
+ },
+ {
+  "id_prov": "CW-PC-separacion",
+  "origen": "docs/COWORK.md:1987-1992",
+  "regla": "separacionLiga baja: el riesgo pesa menos en la lectura y el 1X2; no cambia puntos; se dice.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 407,
+  "duda": "sad 1.7 (i) dice «en la carga», no «en el 1X2»."
+ },
+ {
+  "id_prov": "CW-PC-copa-nacional",
+  "origen": "docs/COWORK.md:1993-1999",
+  "regla": "Copa nacional: el 1X2 sale del mercado y de los skills, no de unXDos; separacionLiga trae la de la copa.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 503,
+  "duda": "sad 6-E; la lista de copas (FA Cup y Coppa desde cuartos) solo está acá."
+ },
+ {
+  "id_prov": "CW-PC-otras-familias",
+  "origen": "docs/COWORK.md:2000-2009",
+  "regla": "perfilDc pesa en el 1X2; el resto es narrativa; FAMILIA-RECORD es cuidado; lista de lo que lleva el parte.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 771,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-PC-no-recortar",
+  "origen": "docs/COWORK.md:2010-2014",
+  "regla": "Con poco margen no se recortan A-E, F1, bajas, alertas, tres fuentes, cadena, TDE; ensayo y timeline caen primero y van a pendientes.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 244,
+  "duda": "Prioridad de entrega; también en CW-PC-prueba."
+ },
+ {
+  "id_prov": "CW-PC-retomar-cierre",
+  "origen": "docs/COWORK.md:2015-2032",
+  "regla": "Depósito, recibo, xi/auto y cierre del prompt corto.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 788,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-EMERG",
+  "origen": "docs/COWORK.md:2033-2045",
+  "regla": "Modo emergencia por API.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 491,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-ops",
+  "origen": "docs/COWORK.md:2046-2067",
+  "regla": "Validar lo de ayer: pendientes, leer el parte; lo objetivo lo calcula la app.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1100,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-json",
+  "origen": "docs/COWORK.md:2068-2087",
+  "regla": "Ejemplo del POST del veredicto.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 913,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-escenario",
+  "origen": "docs/COWORK.md:2088-2094",
+  "regla": "escenario por lado: si la palanca o el gatillo escrito fue lo que pasó (si/parcial/no + que); no es tasa.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 443,
+  "duda": "La matriz es de efe-dashboard; el cierre de la matriz no está en ningún skill."
+ },
+ {
+  "id_prov": "CW-VAL-cortes",
+  "origen": "docs/COWORK.md:2095-2105",
+  "regla": "cortes: cada burbuja porExplicar con familia, ámbito, mecanismo de la lista cerrada y el hecho.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 1166,
+  "duda": "La lista MECANISMOS vive en el backend (reventones.py)."
+ },
+ {
+  "id_prov": "CW-VAL-seleccion",
+  "origen": "docs/COWORK.md:2106-2118",
+  "regla": "seleccion ciega / por_resultado / post_resultado; ante la duda, post_resultado cuando había resultado que mirar; 0-0 en marcha sigue ciego.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 730,
+  "duda": "El TDE (disciplina 19) trata la selección de casos RETRO, no esta regla."
+ },
+ {
+  "id_prov": "CW-VAL-mancha",
+  "origen": "docs/COWORK.md:2119-2125",
+  "regla": "mancha: una frase para el caso ciego con algo que contar; no salva una seleccion mal declarada.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 389,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-modo",
+  "origen": "docs/COWORK.md:2126-2135",
+  "regla": "modoEvaluacion PRE contra el resultado final, COND contra un parcial; ver en vivo no lo vuelve COND.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 594,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-leccion",
+  "origen": "docs/COWORK.md:2136-2143",
+  "regla": "La lección es una frase accionable sobre el mecanismo, no sobre el rival; skill siempre; reglaTocada solo si sale del texto.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 492,
+  "duda": "DEUDA 51 la reemplaza por id de una lista cerrada."
+ },
+ {
+  "id_prov": "CW-VAL-otras",
+  "origen": "docs/COWORK.md:2144-2149",
+  "regla": "otrasLecciones: hasta 6, cada una con skill y lección; heredan el veredicto del lado.",
+  "skill_probable": "corrida",
+  "tipo": "contrato",
+  "chars": 376,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-poblacion",
+  "origen": "docs/COWORK.md:2150-2163",
+  "regla": "Qué puede mover cada lección lo calcula la app; leer rechazos; sinPronosticoPrevio no se arregla re-depositando.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 651,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-VAL-terminar",
+  "origen": "docs/COWORK.md:2164-2169",
+  "regla": "Cierre en tres líneas.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 128,
+  "duda": ""
+ },
+ {
+  "id_prov": "CW-PC-prueba",
+  "origen": "docs/COWORK.md:2170-2206",
+  "regla": "Prompt corto de corrida de prueba sobre una liga.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1779,
+  "duda": "Repite la lista de lo que no se recorta."
+ },
+ {
+  "id_prov": "ENC-SK-indice",
+  "origen": ".claude/skills/corrida-sad/SKILL.md:1-56",
+  "regla": "Índice de la corrida: paso 0 de cada modo, vacío, archivos.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 3739,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-SK-credenciales",
+  "origen": ".claude/skills/corrida-sad/SKILL.md:57-92",
+  "regla": "Credenciales, prueba del token acotado, hora de Lima, carpeta por subagente, rutas absolutas.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 2256,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-SK-final",
+  "origen": ".claude/skills/corrida-sad/SKILL.md:93-109",
+  "regla": "Aviso al celular y lo que la corrida no hace.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 796,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-PA-modo",
+  "origen": ".claude/skills/corrida-sad/modos/partes.md:1-76",
+  "regla": "Modo partes: contrato, latido, agenda por tramo, calibración y espejo comunes, especialistas, subagentes en tandas de 8, xi/auto, incidencias.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 4816,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-VE-modo",
+  "origen": ".claude/skills/corrida-sad/modos/veredictos.md:1-52",
+  "regla": "Modo veredictos: pendientes, prensa marcada por el backend, subagentes, línea skills:, historia del especialista.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 3394,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-intro",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:1-23",
+  "regla": "Encargo de partes: leer el prompt (sin anexo), carpeta propia, cargar los cuatro skills y WebSearch.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1403,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-estilo",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:24-33",
+  "regla": "Leer modos/estilo-ensayo.md antes del ensayo y escribir según ella (toda la prosa con especialista); no cambia números; no cargar escribidor-escribano.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 700,
+  "duda": "Regla de escritura; no es de análisis pero cambia lo que se escribe."
+ },
+ {
+  "id_prov": "ENC-P-especialista",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:34-55",
+  "regla": "Voz del especialista: leer su memoria antes del ciego; después del parte un párrafo de 200-1500 caracteres por lado con lo que su memoria agrega o discute, decir claro si es partido de tropiezo, sin porcentajes ni recomendaciones; POST …/especialista fuera del parte.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 1608,
+  "duda": "Mezcla regla (contenido del párrafo) y operación (endpoint, 422)."
+ },
+ {
+  "id_prov": "ENC-P-orden",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:56-70",
+  "regla": "Orden: expediente, f1 (decisivos, sancionados en fuera o nota A-E), banco.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1088,
+  "duda": "Copia la regla de sancionados (CW-4-sancionados)."
+ },
+ {
+  "id_prov": "ENC-P-banco",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:71-75",
+  "regla": "bancoProbable es UNA lista: antes del once es «probable» en ramas del TDE, vías del DTP, B5 y matriz; con fuente hoja son los suplentes reales; el titular habitual en el banco se nombra primero.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 425,
+  "duda": "EFE B5 v1.10 y DTP v1.8 lo heredan; «titularesHabitualesEnElBanco primero» no lo encontré en los skills."
+ },
+ {
+  "id_prov": "ENC-P-ciego",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:75-81",
+  "regla": "Prensa sin cuotas; el ciego con dos lecturas antes de las cuotas; cuotas desde despuesDelSello; JSON exacto al punto 7.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 634,
+  "duda": "Copia de CW-3b (exclusiva del prompt)."
+ },
+ {
+  "id_prov": "ENC-P-motor",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:82-86",
+  "regla": "unXDos de predicciones; μ son puntos, nunca Poisson; sin unXDos se calcula con unxdos_motor y se dice; P1a y ventajaPorFuerza vienen calculados.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 546,
+  "duda": "El cálculo local de unXDos es operación."
+ },
+ {
+  "id_prov": "ENC-P-ventana",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:86-91",
+  "regla": "Una ventana que cambia según quién marque va en la rama, relativa al gol («desde el gol +15») o en minutos de reloj; sin «+N» no se cobra; la apertura del DTP entra una vez.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 626,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-bajas-viejas",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:91-93",
+  "regla": "Las bajas de la base (jugador_bajas) pueden ser viejas: manda el parte médico de esta semana.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 165,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-reasig",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:94-97",
+  "regla": "reasignacion con las dos ramas en cada bloque; la ventana de una echada condicionada a ir ganando se ancla al minuto de la ventaja.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 231,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-colapso",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:97-98",
+  "regla": "COLAPSO EN CASCADA solo si el rival con D3 superior va a seguir atacando.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 152,
+  "duda": "CONTRADICE: el prompt (1297) dice que la calcula la app de d3 (❌ contra ✅/🔶) y que no se escribe; la rúbrica v1.6 no pone la condición «seguir atacando»."
+ },
+ {
+  "id_prov": "ENC-P-posesion",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:98-99",
+  "regla": "La posesión y el rest defense valen contra ESTE rival y con ESTE once.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 119,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-espina",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:100-124",
+  "regla": "Espina por equipo (positiva/cero/negativa, guia pronostico, guia condicion), el ensayo la cuenta, empieza en la tarjeta, contra el riesgo se dice.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 1777,
+  "duda": "Segunda copia de CW-4-espina-*."
+ },
+ {
+  "id_prov": "ENC-P-lecturas",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:125-130",
+  "regla": "El pronóstico en dos lecturas; no mandar probabilidades.",
+  "skill_probable": "SAD",
+  "tipo": "contrato",
+  "chars": 403,
+  "duda": "Las líneas 129-130 («no olvides la pelota parada ni el gatillo… ya no va como documento») son de la matriz y quedaron pegadas aquí."
+ },
+ {
+  "id_prov": "ENC-P-llave",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:131-138",
+  "regla": "Quién pasó una llave no se deduce del marcador (eliminatoria o timeline; Shootout no se cuenta a mano); sin dato «sin confirmar».",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 573,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-alertas-existentes",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:139-147",
+  "regla": "Solo códigos de alerta que existen en los skills (lista); lo que no tiene código va en notas o la lectura, nunca como alerta inventada.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 632,
+  "duda": "La lista incluye COLAPSO EN CASCADA (calculada)."
+ },
+ {
+  "id_prov": "ENC-P-recibo",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:148-154",
+  "regla": "Leer el recibo entero; GET → corregir → POST entero; reloj y hora tope; después del pitazo no depositar.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 491,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-P-final",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-partes.md:155-160",
+  "regla": "Respuesta final del subagente.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 426,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-intro",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:1-31",
+  "regla": "Encargo de veredicto: prompt VALIDAR, expediente-veredicto en dos pasos.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1936,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-por-skill",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:33-42",
+  "regla": "La autopsia es por skill: cargar TDE, EFE y DTP y seguir su cierre; cada hallazgo es una lección con skill y reglaTocada; una confirmación también es lección.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 666,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-rubrica-efe",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:44-54",
+  "regla": "Antes de la primera lección del EFE leer ALERTAS AUTOMÁTICAS y F3 de la rúbrica; juzgar cada alerta por lo que anuncia (COLAPSO con D3 ❌ que abrió queda sin probar; EJE anuncia volumen; F3 cubierta es confianza en la K).",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 795,
+  "duda": "Las tres lecturas están en la rúbrica; lo exclusivo es la orden de leer esas secciones."
+ },
+ {
+  "id_prov": "ENC-V-sin-skills",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:56-62",
+  "regla": "Sin los tres skills cargados no hay POST.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 495,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-empate-tecnico",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:64-73",
+  "regla": "No escribir lección por un EFE-EMPATE-TECNICO «declarado y cumplido»; sí si el caso lo contradice con un hecho o si el EFE se apartó de la alerta.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 713,
+  "duda": "Decisión del usuario atada a la medición A6; no está en la rúbrica."
+ },
+ {
+  "id_prov": "ENC-V-dtp-rehacer-momento",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:75-88",
+  "regla": "DTP-REHACER en el cierre según momento: tardio no es fallo; sinRehacer va a «Roto»; conocido es lección; parteTardio va a «Roto»; sin momento, no se sabe.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 970,
+  "duda": "DTP:342 trae tardio con 15 min; acá «piso de 15 hasta el 31/10, de 5 desde entonces». parteTardio no está en el DTP."
+ },
+ {
+  "id_prov": "ENC-V-no-hacia-atras",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:90-95",
+  "regla": "Una regla no se cobra hacia atrás: posteriorAlParte o noEvaluable no son incumplimiento; a lo sumo confirmación o contraejemplo.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 400,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-matriz",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:97-102",
+  "regla": "objetivo.matriz dice qué escenario jugó; sin matriz estructurada se juzga contra la prosa; escenario si/parcial/no.",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 458,
+  "duda": "Copia de CW-VAL-escenario."
+ },
+ {
+  "id_prov": "ENC-V-cortes",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:104-110",
+  "regla": "Cada otra burbuja porExplicar lleva familia, ámbito, mecanismo y el hecho que lo prueba; sin hecho, varianza.",
+  "skill_probable": "SAD",
+  "tipo": "exclusiva",
+  "chars": 505,
+  "duda": "«Sin hecho, varianza» solo está acá."
+ },
+ {
+  "id_prov": "ENC-V-banco-dt",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:112-120",
+  "regla": "Si la ficha trae en el banco a otro DT y la prensa lo explica, POST …/dt con banco; si el DT del parte era el equivocado, se corrige y que entre en cuarentena, sin taparlo.",
+  "skill_probable": "EFE",
+  "tipo": "exclusiva",
+  "chars": 617,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-no-cobra",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:122-128",
+  "regla": "Lo que la app ya no cobra: ventana con 3 recibidos (roto, D3), con 3 arriba (rama_abandonada, D24), ventana relativa o de rama; la prosa del reventón anterior al 14/10 no se compara.",
+  "skill_probable": "TDE",
+  "tipo": "copia",
+  "chars": 497,
+  "duda": "Disciplinas 3 y 24 del TDE; lo del reventón es historial."
+ },
+ {
+  "id_prov": "ENC-V-prensa",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:130-144",
+  "regla": "Con «prensa: sí», buscar la crónica y escribir el reporte en notas; lo que prueba entra donde corresponde con fuente; lo que opina no es lección; los números de la ficha mandan.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 1076,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-V-final",
+  "origen": ".claude/skills/corrida-sad/modos/encargo-veredicto.md:146-151",
+  "regla": "seleccion ciega y modo PRE; leer rechazos; respuesta final con la línea skills:.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 384,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-ventana",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:1-48",
+  "regla": "Modo rehacer: una llamada, alertas que lo disparan (DTP-REHACER, PARTE-OTRA-FECHA, DT-VS-BANCO, ALERTA-CONDICIONAL-AL-ONCE, FUERA-EN-LA-HOJA, ONCE-SIN-FILA-F1, EFE-RECOMPUTO-PENDIENTE), tope de 8, encargo.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 4121,
+  "duda": "Línea 27 trae reglas: resolver la alerta condicional sobre el grid y escribir «confirmada/descartada con el once»."
+ },
+ {
+  "id_prov": "ENC-R-banco-hoja",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:49-58",
+  "regla": "El banco real es el bancoProbable con fuente hoja; un lado sin hoja escribe su banco «probable» y no se toca con nombres de la hoja.",
+  "skill_probable": "DTP",
+  "tipo": "exclusiva",
+  "chars": 760,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-m1m2",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:59-66",
+  "regla": "Rehacer M1 y M2 en el bloque marcado y SIEMPRE en el del rival; lo estructural se revisa; los duelos con nombre se reescriben con este once en las dos direcciones; vías que dependían de quien no está, se sacan.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 581,
+  "duda": "DTP v1.4-1.5 (incidencia 525); «siempre también el rival» no lo encontré enunciado así."
+ },
+ {
+  "id_prov": "ENC-R-nombre",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:67-71",
+  "regla": "Cambiar el nombre no es reescribir: el duelo del que entró va con su rol y su casilla; sin tiempo, se saca y se dice.",
+  "skill_probable": "DTP",
+  "tipo": "exclusiva",
+  "chars": 378,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-sistema-grid",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:72-75",
+  "regla": "m1.sistema es la formación de la ficha oficial, no la de la apertura.",
+  "skill_probable": "DTP",
+  "tipo": "copia",
+  "chars": 239,
+  "duda": "DTP v1.8 (SKILL.md:73)."
+ },
+ {
+  "id_prov": "ENC-R-todo-once",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:76-91",
+  "regla": "Todo lo que nombra al once viejo se reescribe en el parte entero (TDE, matriz, falsador, alertas, prosa, ensayo, documentos, bancos del DTP); la voz del especialista se re-deposita; un jugador de fuera que está en la hoja sale de fuera.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 1198,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-cierre-intacto",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:91-94",
+  "regla": "El cierre de cada bloque del DTP no entra en el reemplazo de nombres: es el partido anterior.",
+  "skill_probable": "DTP",
+  "tipo": "exclusiva",
+  "chars": 303,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-efe-recomputo",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:94-103",
+  "regla": "Con EFE-RECOMPUTO-PENDIENTE, rehacer el EFE en el orden v1.10 (F1 → bajas → B6 → EJE → B y F → D1 y H), sin borrar filas delOnceOficial, con «recomputado con el once» solo si A-E se movieron; sin sub-scores, B se re-juzga a nivel de bloque.",
+  "skill_probable": "EFE",
+  "tipo": "copia",
+  "chars": 824,
+  "duda": "El orden y la frase están en la rúbrica (anclas); «B a nivel de bloque» (1470) y fraseSinRecomputo solo acá."
+ },
+ {
+  "id_prov": "ENC-R-espina-once",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:103-108",
+  "regla": "El hecho de la espina que se apoyaba en el once probable se revisa con la hoja; si cae, vuelve a la tarjeta o se reescribe; si el 1X2 se mueve, con su porqué (D33).",
+  "skill_probable": "SAD",
+  "tipo": "copia",
+  "chars": 533,
+  "duda": "sad 1.6 (i) y 1.7 (g), ancla «se rehace con el once oficial»."
+ },
+ {
+  "id_prov": "ENC-R-listar",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:109-114",
+  "regla": "Listar los nombres que salieron y confirmar que ninguno queda como titular; reemplazar no es pegar un nombre encima; con NOMBRE-REPETIDO corregir y re-depositar.",
+  "skill_probable": "corrida",
+  "tipo": "exclusiva",
+  "chars": 438,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-herencia",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:115-120",
+  "regla": "El TDE hereda del DTP: si el once cambia rest defense o clase, se reescriben SOB2 y C1 del TDE; nunca se devuelve el DTP a la apertura para callar HERENCIA-DTP.",
+  "skill_probable": "TDE",
+  "tipo": "exclusiva",
+  "chars": 429,
+  "duda": "La herencia es copia (CW-5-dtp-herencia); lo exclusivo es «al rehacer se mueve el TDE»."
+ },
+ {
+  "id_prov": "ENC-R-tipologia",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:121-127",
+  "regla": "Si suena TIPOLOGIA-VS-INDICES, cargar el TDE y re-juzgar la tipología con el skill; si se sostiene, decirlo en notas; nunca cambiarla a mano ni dejarla callada.",
+  "skill_probable": "TDE",
+  "tipo": "exclusiva",
+  "chars": 523,
+  "duda": ""
+ },
+ {
+  "id_prov": "ENC-R-deposito",
+  "origen": ".claude/skills/corrida-sad/modos/rehacer.md:128-151",
+  "regla": "POST del cuerpo entero con entrada; verificar que las alertas se fueron; no depositar tras el pitazo; incidencias y lo que no lo es.",
+  "skill_probable": "corrida",
+  "tipo": "operacion",
+  "chars": 1592,
+  "duda": ""
+ }
+]

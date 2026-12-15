@@ -1,0 +1,586 @@
+[
+ {
+  "codigo": "DT-SIN-ANTIGUEDAD",
+  "que_comprueba": "El dt llegó sin desde ni meses: la antigüedad queda null (aviso en faltan).",
+  "skill": "EFE",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/parte.py: avisos_dt_sin_antiguedad, l.553 (código l.565)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "T.54",
+  "que_comprueba": "Solo como ejemplo de la forma de una alerta declarada (y en _alerta, la alerta a secas sin texto se acepta y se delata en rechazos).",
+  "skill": "EFE",
+  "tipo_hoy": "otro (ejemplo de forma / rechazo de forma)",
+  "funcion": "backend/analisis/parte.py: _equipo l.756; _alerta l.3202 (l.3209)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "K-EXTREMO",
+  "que_comprueba": "Burbuja total en su máximo histórico.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (tipo estructural en la tira)",
+  "funcion": "backend/analisis/parte.py: alertas_extremo, l.1096 (l.1127)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "K-CERCA-EXTREMO",
+  "que_comprueba": "Burbuja total en la franja alta sin llegar al récord.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_extremo, l.1096 (l.1117)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "K-EXTREMO-CONDICION",
+  "que_comprueba": "El extremo es de la K de la condición de hoy, no de la total.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_extremo, l.1096 (l.1159)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "K-CERCA-EXTREMO-CONDICION",
+  "que_comprueba": "La franja alta es de la K de la condición de hoy.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_extremo, l.1096 (l.1159, rama del if)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "FAMILIA-RECORD",
+  "que_comprueba": "Una de las otras burbujas (DC, márgenes, goles) grande y en su récord.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_familias, l.1170 (l.1189)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "ESPINA-VS-RIESGO",
+  "que_comprueba": "La espina va contra el riesgo calculado y el porqué no lo dice.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (tira) + aviso en faltan",
+  "funcion": "backend/analisis/parte.py: alertas_espina l.1260 (l.1265); faltan en guardar l.4416 vía espina_vs_riesgo l.1203",
+  "determinista": "sí (búsqueda de frase en el porqué)"
+ },
+ {
+  "codigo": "ESPINA-SIGUE-EN-EXTREMO",
+  "que_comprueba": "La espina dice que la racha sigue con K-EXTREMO o K-CERCA-EXTREMO y el porqué no nombra el extremo.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (tira) + aviso en faltan",
+  "funcion": "backend/analisis/parte.py: alertas_espina_extremo l.1333 (l.1339); guardar l.4393",
+  "determinista": "sí (búsqueda de frase)"
+ },
+ {
+  "codigo": "T.54-SIN-DECLARAR",
+  "que_comprueba": "DT de menos de 6 meses sin T.54 ni T.54-B declarada en ese lado.",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_t54_sin_declarar, l.1356 (l.1367)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "EFE-EMPATE-TECNICO",
+  "que_comprueba": "Brecha de EFE ≥ 5 con ESCALA-LIGAS, R-KT.2 o T.54; el recibo avisa si el parte no dice «empate técnico».",
+  "skill": "EFE",
+  "tipo_hoy": "dato (tira) + aviso en faltan",
+  "funcion": "backend/analisis/parte.py: alerta_empate_tecnico l.1404 (l.1409); guardar l.4409",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "COLAPSO-EN-CASCADA",
+  "que_comprueba": "Un lado con D3 ❌ y el otro ✅/🔶, si el parte no la escribió.",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_colapso, l.1918 (l.1928)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "ELIMINATORIA-AL-REVES",
+  "que_comprueba": "Una frase del parte dice lo contrario de la base sobre quién pasó la llave.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (tira) + aviso en faltan",
+  "funcion": "backend/analisis/parte.py: alertas_eliminatoria l.1994 (l.2060); guardar l.4126",
+  "determinista": "sí (patrones de texto)"
+ },
+ {
+  "codigo": "FUERA-EN-LA-HOJA",
+  "que_comprueba": "Baja de fuera en la hoja; titular de la hoja nombrado de banco en el DTP/TDE; no convocado en el banco.",
+  "skill": "EFE",
+  "tipo_hoy": "dato (tira) + aviso en faltan; dispara rehacer",
+  "funcion": "backend/analisis/parte.py: alertas_fuera_en_la_hoja l.2212 (l.2250, 2320, 2374)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "VIAS-SIN-BANCO",
+  "que_comprueba": "Las vías de gol propias del DTP no nombran a nadie de bancoProbable.",
+  "skill": "DTP",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_vias_sin_banco, l.2384 (l.2413)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DT-SIN-DT",
+  "que_comprueba": "El bloque A no tiene entrenador: el caso no entra al aprendizaje.",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_dt, l.2423 (l.2440)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DT-DISCREPANCIA",
+  "que_comprueba": "El DT del parte (prensa) y el de la base no coinciden.",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alertas_dt, l.2423 (l.2447)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DT-VS-BANCO",
+  "que_comprueba": "El once oficial capturado sienta a otro DT que el del parte.",
+  "skill": "EFE",
+  "tipo_hoy": "dato; dispara rehacer",
+  "funcion": "backend/analisis/parte.py: alertas_dt, l.2423 (l.2464)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "ESCALA-LIGAS",
+  "que_comprueba": "Los dos equipos vienen de bases distintas: el nivel no compara.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alerta_escala, l.2486 (l.2518, 2533)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "TIPOLOGIA-VS-INDICES",
+  "que_comprueba": "La tipología declarada contradice el índice que manda (ISE>IE → SOB; IE>ISE → ECHADA).",
+  "skill": "TDE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: tipologia_vs_indices, l.2645 (l.2670)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "TDE-DUAL-SIN-INDICES",
+  "que_comprueba": "La prosa invoca la configuración dual (D43) con IE o ISE calculado < 5.",
+  "skill": "TDE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: dual_sin_indices, l.2679 (l.2697)",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "TDE-RELEVANCIA-SIN-DECLARAR",
+  "que_comprueba": "P1a y SOB1 ≤ 0,5 en los dos lados y ningún texto del TDE dice RELEVANCIA BAJA.",
+  "skill": "TDE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: relevancia_tde, l.2706 (l.2728)",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "LOCAL-INVERTIDO",
+  "que_comprueba": "El lado a del parte ya no es el local de la base.",
+  "skill": "corrida",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: alerta_local_invertido, l.3899 (l.3907)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "NOMBRE-REPETIDO",
+  "que_comprueba": "El mismo nombre propio a los dos lados de «por», «en lugar de», «o»… (reemplazo mal hecho).",
+  "skill": "corrida",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/parte.py: avisos_nombre_repetido, l.4628 (l.4652)",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "EFE-RECOMPUTO-PENDIENTE",
+  "que_comprueba": "Con el once: 3+ TF que no arrancan sin declarar, TF declarados fuera que arrancan, o el arquero TF fuera; se calla con «recomputado con el once» y A-E movidos.",
+  "skill": "EFE",
+  "tipo_hoy": "dato; dispara rehacer",
+  "funcion": "backend/analisis/parte.py: alerta_recomputo_efe, l.4959 (l.5015)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "ONCE-SIN-FILA-F1",
+  "que_comprueba": "Titulares del once oficial sin fila en la tabla F1.",
+  "skill": "EFE",
+  "tipo_hoy": "dato; dispara rehacer",
+  "funcion": "backend/analisis/parte.py: dto, l.5861 (l.5943)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "HERENCIA-DTP",
+  "que_comprueba": "C1 o SOB2 del TDE escritos distinto de lo que hereda del DTP (el DTP pisa).",
+  "skill": "TDE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: dto, l.5861 (l.5963)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "HUECO-DOBLE",
+  "que_comprueba": "Al mismo equipo le faltan sub-scores del EFE y el TDE usó < 75 % de los indicadores.",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/parte.py: dto, l.5861 (l.6007)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "ALERTA-CONDICIONAL-AL-ONCE",
+  "que_comprueba": "Una alerta declarada «condicional al once» cuando el once ya llegó y no dice «confirmada/descartada».",
+  "skill": "EFE",
+  "tipo_hoy": "dato; dispara rehacer",
+  "funcion": "backend/analisis/parte.py: alertas_condicionales_con_once, l.8069 (l.8090)",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "PARTE-OTRA-FECHA",
+  "que_comprueba": "El parte se escribió para otra fecha (partido reprogramado).",
+  "skill": "corrida",
+  "tipo_hoy": "dato; dispara rehacer entero",
+  "funcion": "backend/analisis/parte.py: rehacer_pendientes, l.8107 (l.8142)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "F3",
+  "que_comprueba": "Alerta F3 del EFE por IP o zona (la calcula el bloque F con el once).",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/bloque_f.py: alerta_f3, l.479 (l.509); listada en parte.py l.3164",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "F1-DECISIVO-FUERA",
+  "que_comprueba": "Un decisivo de la base (titular habitual o top 3 G+A) falta de la tabla F1.",
+  "skill": "EFE",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/f1_base.py: alertas, l.1217 (l.1229); listada en parte.py l.3165",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "SANCION-SIN-DECLARAR",
+  "que_comprueba": "Un sancionado de la base que el parte tiene disponible (ni en fuera ni explicado).",
+  "skill": "EFE",
+  "tipo_hoy": "dato (tira) + aviso en faltan",
+  "funcion": "backend/analisis/f1_base.py: alertas_sancion, l.1239 (l.1281); parte.py guardar l.4134",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DTP-REHACER",
+  "que_comprueba": "El once oficial contradice sistema/XI de la apertura, o restDefense nombra a un suplente.",
+  "skill": "DTP",
+  "tipo_hoy": "dato; dispara rehacer",
+  "funcion": "backend/analisis/dtp_cowork.py: alertas_rehacer, l.2328 (l.2346); parte.py l.5560, 8104",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DTP-SIN-REFERENCIA",
+  "que_comprueba": "Sin XI de referencia escrito o con proyecciones mezcladas: el once no se puede comparar.",
+  "skill": "DTP",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/dtp_cowork.py: alertas_rehacer, l.2328 (l.2336)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DESCONFIAR",
+  "que_comprueba": "Elegido del 1X2 2+ puntos sobre la casa o con burbuja de un partido en riesgo alto.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/desconfianza.py: alerta_tira, l.166 (l.174)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "1X2-CARGA-CONTRA-RIESGO",
+  "que_comprueba": "El 1X2 carga a favor de una racha con riesgo alto o muy alto.",
+  "skill": "SAD",
+  "tipo_hoy": "dato",
+  "funcion": "backend/analisis/desconfianza.py: alerta_carga, l.132 (l.160)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "COHERENCIA-BLOQUE",
+  "que_comprueba": "Jev: la nota de un bloque del EFE no sostiene su puntaje.",
+  "skill": "EFE",
+  "tipo_hoy": "dato (capturada, sellada)",
+  "funcion": "backend/analisis/coherencia.py: _hallazgo, l.214 (l.221)",
+  "determinista": "no (clasificador de texto Jev)"
+ },
+ {
+  "codigo": "COHERENCIA-1X2",
+  "que_comprueba": "Jev: el porqué del 1X2 no sostiene el número.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (capturada, sellada)",
+  "funcion": "backend/analisis/coherencia.py: _hallazgo, l.214 (l.230)",
+  "determinista": "no"
+ },
+ {
+  "codigo": "COHERENCIA-MATCHUP",
+  "que_comprueba": "Jev: la razón del matchup no sostiene el diagnóstico.",
+  "skill": "EFE",
+  "tipo_hoy": "dato (capturada, sellada)",
+  "funcion": "backend/analisis/coherencia.py: _hallazgo, l.214 (l.238)",
+  "determinista": "no"
+ },
+ {
+  "codigo": "COHERENCIA-REVENTON",
+  "que_comprueba": "Jev: la línea del reventón no casa con el riesgo calculado.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (capturada, sellada)",
+  "funcion": "backend/analisis/coherencia.py: _hallazgo, l.214 (l.247)",
+  "determinista": "no"
+ },
+ {
+  "codigo": "DTP-INCOMPLETO",
+  "que_comprueba": "Un bloque del DTP vacío tras un rehacer.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_vacios, l.2471 (l.2496); parte.py l.4107",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "M2-VEREDICTO-VS-RAMAS",
+  "que_comprueba": "El veredicto único del M2 contradice a sus dos ramas.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_veredicto_ramas, l.2508 (l.2527); parte.py l.4109",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "M1-VS-ULTIMO-ONCE",
+  "que_comprueba": "El sistema del M1 no es el del último once oficial y senalXi no dice por qué.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_v16, l.2536 (l.2582); parte.py l.4117",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "DTP-PENAL-SIN-EJECUTOR",
+  "que_comprueba": "Las vías de gol no nombran al ejecutor de penales de los insumos.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_v16, l.2536 (l.2604)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "P6-OTRA-SEDE",
+  "que_comprueba": "El caso de la pregunta 6 es de la otra sede.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_v16, l.2536 (l.2625)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:dtp.m2.duelosCarril",
+  "que_comprueba": "Menos de dos duelos de banda o sin vuelta en un bloque del DTP.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_carril, l.2360; parte.py l.4105",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:dtp.m2.piezas",
+  "que_comprueba": "Una pieza del M2 que el mismo parte tiene en fuera.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/dtp_cowork.py: avisos_piezas_fuera, l.2398; parte.py l.4113",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:equipos.plantel (nombre vs id)",
+  "que_comprueba": "El nombre de una fila F1 no es el de su jugadorId.",
+  "skill": "EFE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: nombres_vs_id, l.4660; guardar l.4103",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:cadena",
+  "que_comprueba": "Ningún lado tiene cadena.X.pronostico.",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4150",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde",
+  "que_comprueba": "El parte no trae bloques del TDE.",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4160",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde (el otro equipo)",
+  "que_comprueba": "El TDE trae un solo lado.",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4168",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde.reasignacion",
+  "que_comprueba": "Un bloque sin siMarcaPrimero y siRecibePrimero (D44).",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4179",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde.reasignacion (empate/expulsión)",
+  "que_comprueba": "Falta siLeEmpatan o siExpulsion en su campo (v0.1.23).",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4192",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde.reasignacion.ventana",
+  "que_comprueba": "La ventana de la rama está en la nota y no en su campo.",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: ramas_con_ventana_en_la_nota, l.2595",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "sin-codigo:equipos.fuera (en el banco)",
+  "que_comprueba": "Un jugador de fuera nombrado como suplente o recambio en DTP, TDE o matriz.",
+  "skill": "EFE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: fuera_en_el_banco l.2082; guardar l.4204",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "sin-codigo:tde.reasignacion.sob2",
+  "que_comprueba": "Rama que pasa a SOB sin su sob2 (v0.1.22).",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4222",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde.reasignacion.desenlace",
+  "que_comprueba": "Rama del que persigue sin desenlace (v0.1.24-25).",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: avisos_desenlace l.3024; guardar l.4233",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde.ie (sinDato)",
+  "que_comprueba": "El IE no se puede calcular (faltan F, C o P) y no está declarado en sinDato.",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4264",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:tde.ie (sinS)",
+  "que_comprueba": "IE parcial sin ningún indicador S.",
+  "skill": "TDE",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4272",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:pronostico.probabilidades",
+  "que_comprueba": "Sin reparto 1X2.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4283",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:pronostico.probabilidades (empate en la cima)",
+  "que_comprueba": "Dos resultados empatados arriba: no hay elegido.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: empate_en_la_cima l.4751; guardar l.4292",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:pronostico.falsador",
+  "que_comprueba": "Sin falsador.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4301",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:ciego",
+  "que_comprueba": "El partido no tiene 1X2 ciego vigente.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4311",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:pronostico.entrar",
+  "que_comprueba": "Sin juicio de entrada, o dudo/noEntraria sin motivo de la lista o sin porqué.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4324 y l.4331",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:matriz",
+  "que_comprueba": "Un lado (o los dos) sin escenarios en la matriz.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: guardar, l.4341",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:ensayo.espina",
+  "que_comprueba": "El ensayo no cuenta la espina ni las burbujas.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: ensayo_cuenta_espina l.3403; guardar l.4354",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "sin-codigo:lecturaSad.espina (contra la tarjeta)",
+  "que_comprueba": "Tarjeta fuerte contradicha sin «contra la tarjeta porque».",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: espina_vs_tarjeta l.1238; guardar l.4372",
+  "determinista": "sí (patrón de texto)"
+ },
+ {
+  "codigo": "sin-codigo:matrizVsPronostico",
+  "que_comprueba": "Probabilidad de un escenario de la matriz a más de 5 puntos del 1X2.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: matriz_vs_pronostico, l.3669 (campo del resumen)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:pronosticoVsMotor.aviso",
+  "que_comprueba": "Con μ en fiabilidad baja, favorito más de 8 puntos sobre el motor.",
+  "skill": "SAD",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: pronostico_vs_motor, l.3439 (campo del resumen)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:dtp.aperturaNoGuardada",
+  "que_comprueba": "La apertura del DTP no entró a la cadena (ya había una o después del pitazo).",
+  "skill": "DTP",
+  "tipo_hoy": "dato (aviso en faltan, sin código)",
+  "funcion": "backend/analisis/parte.py: _sellar_o_corregir_apertura_dtp, l.5218",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:rechazos",
+  "que_comprueba": "78 rechazos por campo (rechazos.append): valor fuera de rango (se topea), ieNivel con número, espina «neutra», dt.nombre en oración, notas.F, clave extra en matchup, xiReferencia vacío o en prosa, checklist fuera de valores, disciplina43 sin vías, alerta calculada inyectada, tipo de timeline. Ese campo no entra; el parte sí.",
+  "skill": "corrida",
+  "tipo_hoy": "rechazo (de campo; no bloquea el parte)",
+  "funcion": "backend/analisis/parte.py: varias (normalizador y _alerta l.3202)",
+  "determinista": "sí"
+ },
+ {
+  "codigo": "sin-codigo:ParteInvalido",
+  "que_comprueba": "fixtureId ausente o fuera de la base, equipos vacíos; en …/dt sin fuente o lado inválido; veredicto PRE sobre partido sin terminar, porLado vacío, cuarentena sin motivo.",
+  "skill": "corrida",
+  "tipo_hoy": "rechazo que bloquea (422)",
+  "funcion": "backend/analisis/parte.py: raise ParteInvalido l.3748, 3751, 3957, 1754-1858, 6282-6600",
+  "determinista": "sí"
+ }
+]
