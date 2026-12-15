@@ -53,6 +53,8 @@ jobs:
         run: python -m backend.test_ficha
       - name: Tests del DTP (cadena rodante y anti-hindsight)
         run: python -m backend.test_dtp
+      - name: Sitio en el parte de las reglas del DTP y del TDE (DEUDA 51, etapa 3)
+        run: python -m backend.test_sitio_reglas
       - name: Tests del calendario SAD (bloque G calculado, sin IA)
         run: python -m backend.test_calendario
       - name: Tests de la cronología SAD (partidos del timeline calculados)

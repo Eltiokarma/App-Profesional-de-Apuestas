@@ -848,6 +848,17 @@ def dtp_objetivo(dtp: dict, goles: list[dict], sin_eventos: bool = False,
         pasa = (ventaja_ida or {}).get("empatePasa")
         rj = rama_del_foco(goles, lado, ida, empate_pierde=bool(pasa) and pasa != lado)
         escrito = (ramas.get(rj["rama"]) or {})
+        # decisión 17 (DEUDA 51, etapa 3): con la rama «arriba» escrita, dentro de
+        # igualadoOArriba se juzga la de más minutos (arriba o igualado)
+        fino = {}
+        if (ramas.get("arriba") or {}).get("veredicto"):
+            from backend.analisis.sitio_reglas import subrama_del_foco
+            mf = subrama_del_foco(goles, lado, ida, empate_pierde=bool(pasa) and pasa != lado)
+            sub = ("arriba" if mf["arriba"] > mf["igualado"] else "igualado") \
+                if rj["rama"] == "igualadoOArriba" else "persiguiendo"
+            fino = {"subRama": sub, "minutosFinos": mf}
+            if sub == "arriba":
+                escrito = ramas["arriba"]
         out["porBloque"].append({
             "equipo": lado, "ramaJugada": rj["rama"], "minutos": rj["minutos"],
             # EN LA VUELTA MANDA EL GLOBAL (1247): la rama del marcador de hoy viaja
@@ -858,6 +869,7 @@ def dtp_objetivo(dtp: dict, goles: list[dict], sin_eventos: bool = False,
             **({"empateDeMinutos": "las dos ramas jugaron los mismos minutos: se juzga igualadoOArriba y "
                                    "el veredicto de persiguiendo también vale (1057)"}
                if rj.get("empateDeMinutos") else {}),
+            **fino,
             "veredictoDeLaRama": escrito.get("veredicto") or "",
             "razonDeLaRama": escrito.get("razon") or "",
             "veredictoUnico": m2.get("veredicto") or "",

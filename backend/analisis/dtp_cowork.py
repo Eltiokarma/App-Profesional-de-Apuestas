@@ -30,6 +30,7 @@ from itertools import combinations
 
 from backend import identidad as _identidad
 from backend import db as saddb
+from backend.analisis import sitio_reglas as _sitio
 
 LADOS = ("a", "b")
 _FIN = "(status_short IN ('FT','AET','PEN') OR status_long='Match Finished')"
@@ -1010,8 +1011,12 @@ def _veredicto(v) -> str:
 
 def _veredicto_ramas(x) -> dict:
     x = _dict(x)
-    return {r: {"veredicto": _veredicto(_dict(x.get(r)).get("veredicto")), "razon": _txt(_dict(x.get(r)).get("razon"))}
-            for r in RAMAS_VEREDICTO}
+    out = {r: {"veredicto": _veredicto(_dict(x.get(r)).get("veredicto")), "razon": _txt(_dict(x.get(r)).get("razon"))}
+           for r in RAMAS_VEREDICTO}
+    # decisión 17 (DEUDA 51, etapa 3): la rama «arriba», opcional; solo si llega
+    arriba = {"veredicto": _veredicto(_dict(x.get("arriba")).get("veredicto")),
+              "razon": _txt(_dict(x.get("arriba")).get("razon"))}
+    return out | ({"arriba": arriba} if arriba["veredicto"] or arriba["razon"] else {})
 
 
 def _rama_posesion(x) -> dict:
@@ -1149,7 +1154,8 @@ def _bloque(x: dict, lado: str) -> dict:
         f = _dict(f)
         if _txt(f.get("tramo")) in TRAMOS:
             fases.append({"tramo": _txt(f.get("tramo")), "plan": _txt(f.get("plan")),
-                          "palancas": _lista_txt(f.get("palancas"))})
+                          "palancas": _lista_txt(f.get("palancas")),
+                          **_sitio.quien_queda_atras(f.get("quienQuedaAtras"))})
     return {
         "equipo": lado,
         "apertura": {
@@ -1167,7 +1173,8 @@ def _bloque(x: dict, lado: str) -> dict:
                                     for d in (m2.get("duelosCarril") or []) if _txt(_dict(d).get("duelo"))],
                    "checklistBloqueRival": {**{p: _col(chk.get(p)) for p in PREGUNTAS},
                                             "casoP6": _txt(chk.get("casoP6")), "notas": _txt(chk.get("notas"))},
-                   "viasGol": {"foco": _lista_txt(vias.get("foco")), "rival": _lista_txt(vias.get("rival"))},
+                   # decisión 18: texto o {renglon, texto, jugadores?} (backend/analisis/sitio_reglas.py)
+                   "viasGol": _sitio.vias_gol(vias),
                    "restDefense": {"foco": _txt(rest.get("foco")), "rival": _txt(rest.get("rival")),
                                    "nivelFoco": _nivel_seguro(rest.get("nivelFoco")),
                                    "nivelRival": _nivel_seguro(rest.get("nivelRival")),
@@ -1332,6 +1339,7 @@ def normalizar_dtp(x, rechazos: list) -> dict:
             continue
         vistos.add(lado)
         _checklist_raros(y, i, rechazos)
+        rechazos.extend(_sitio.rechazos_vias(y, i) + _sitio.rechazos_m3(y, i))
         # v1.5 (cambio 6): sin XI de referencia el once oficial no se puede
         # comparar (Chapecoense, incidencia 525) — se dice al depositar
         xi_ref = _xi_texto(_dict(_dict(y.get("apertura")).get("m1")).get("xiReferencia"))

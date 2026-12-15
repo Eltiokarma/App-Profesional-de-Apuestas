@@ -278,19 +278,26 @@ export function parteCoworkDemo(fixtureId: number, equipoA: string, equipoB: str
             choqueSistemas: '4-3-3 contra 5-3-2: superioridad por fuera',
             duelosCarril: [{ carril: 'derecha', duelo: 'extremo vs carrilero', mismatch: 'velocidad a la espalda' }],
             checklistBloqueRival: { p1: 'der', p2: 'der', p3: 'der', p4: 'der', p5: 'der', p6: 'izq', casoP6: '', notas: 'vallas invictas sin presión real' },
-            viasGol: { foco: ['desborde por derecha', 'pelota parada'], rival: ['transición por el carril del lateral reconvertido'] },
+            viasGol: {
+              foco: ['desborde por derecha', 'córner cerrado al primer palo (el 4, el 5)'],
+              rival: ['transición por el carril del lateral reconvertido'],
+              // decisión 18: las vías que llegaron por renglón (la lista sigue trayendo su texto)
+              renglones: { foco: [{ renglon: 2, texto: 'córner cerrado al primer palo', jugadores: ['el 4', 'el 5'] }], rival: [] },
+            },
             restDefense: { foco: 'dos centrales y pivote', rival: 'sin seguro tras la pérdida', nivelFoco: 'fijo', nivelRival: 'sin' },
             posesion: { valor: '58%', contraQuien: 'rival que cede el balón', marcador: 'empatado la mayor parte', sede: 'local' },
             veredicto: 'FAVORABLE', razon: 'superioridad por fuera contra un bloque no probado',
             veredictoRamas: {
               igualadoOArriba: { veredicto: 'FAVORABLE', razon: 'carga el carril derecho a la espalda del lateral que sube' },
               persiguiendo: { veredicto: 'NEUTRO', razon: 'contra un bloque bajo solo queda el centro al segundo palo' },
+              arriba: { veredicto: 'NEUTRO', razon: 'cede la pelota y vive de la contra por la derecha' },
             },
           },
           m3Fases: [
             { tramo: '0-25', plan: 'golpear si el rival arranca frío', palancas: ['presión tras pérdida'] },
             { tramo: '25-65', plan: 'cargar el carril derecho', palancas: ['lateral alto', 'pivote de seguro'] },
-            { tramo: '65-80+', plan: 'piernas frescas por fuera', palancas: ['córner con dos centrales altos'] },
+            { tramo: '65-80+', plan: 'piernas frescas por fuera', palancas: ['córner con dos centrales altos'],
+              quienQuedaAtras: { persiguiendo: 'el central izquierdo solo, con el pivote fresco por delante' } },
           ],
           m6: { competitivo: true, rotacion: 'sin rotación', fatiga: 'tres días de descanso', ausencias: 'baja del central titular', otros: '' },
         },
@@ -309,7 +316,8 @@ export function parteCoworkDemo(fixtureId: number, equipoA: string, equipoB: str
         {
           ie: 58, ieNivel: 'ambar', ise: 31, iseNivel: 'verde', equipo: 'b',
           tipologia: 'repliegue por agotamiento', ventana: "75-90'", disciplina43: false,
-          vias: [{ nombre: 'echada', indice: 58, ventana: "75-90'", detalle: 'el bloque baja diez metros tras el primer gol en contra' }],
+          vias: [{ nombre: 'echada', indice: 58, ventana: "75-90'", detalle: 'el bloque baja diez metros tras el primer gol en contra',
+            falsador: "si la línea sigue por encima de su área tras el 75', la echada está mal leída." }],
           falsador: "si el visitante mantiene la línea por encima de su área tras el 75', el índice está mal calculado.",
         },
         {

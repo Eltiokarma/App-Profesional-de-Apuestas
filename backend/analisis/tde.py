@@ -973,3 +973,65 @@ def _indice(ind: dict) -> dict:
                         "en la banda más baja y las dos altas tienen cero")
     out["altaDelSemaforo"] = ALTA_DEL_SEMAFORO
     return out
+
+
+# ── LA CAJA DE SENSIBILIDAD (TDE-D32-caja-sensibilidad, DEUDA 51 etapa 3) ──
+# Con indicadores sin dato, el IE se publica en el mínimo y el máximo que abren,
+# combinados todos a la vez. LOS EXTREMOS LOS CALCULA EL BACKEND, con la MISMA
+# `indice()` (compuertas incluidas): no hay otra fórmula. Se recorre cada
+# indicador sin dato en 0, 0,5 y 1 (con muchos, solo 0 y 1). F2 no se rellena:
+# sin F2 el bloque F entero es sin dato (disciplina 21), no un hueco a recorrer.
+CAJA_MAX_TERNARIOS = 6      # 3^6 = 729 cuentas
+CAJA_MAX_BINARIOS = 10      # 2^10 = 1024 cuentas
+_IND_IE = tuple(k for ks in INDICADORES.values() for k in ks)
+_RE_IND = re.compile(r"^\s*(F[1-4]|C[1-3]|P1[ABCabc]|P[2-4]|S[1-3])(?![0-9])", re.I)
+
+
+def _indicadores_sin_dato(sin_dato, ind: dict) -> list[str]:
+    claves = list(sin_dato.keys()) if isinstance(sin_dato, dict) else list(sin_dato or [])
+    out: list[str] = []
+    for c in claves:
+        c = str(c or "").strip()
+        m = _RE_IND.match(c)
+        if m:
+            k = m.group(1).upper().replace("P1A", "P1a").replace("P1B", "P1b").replace("P1C", "P1c")
+            cand = [k]
+        elif c.upper() in INDICADORES:          # un bloque entero: todos sus indicadores
+            cand = list(INDICADORES[c.upper()])
+        else:
+            cand = []
+        out += [k for k in cand if k != "F2" and ind.get(k) is None and k not in out]
+    return out
+
+
+def caja_sensibilidad(ind: dict, sin_dato) -> dict | None:
+    """{min, max, bandaMin, bandaMax, cruzaBanda, indicadores, valores, cuentas,
+    nota} del IE recorriendo los indicadores de `sin_dato` que no tienen valor.
+    None si no hay ninguno o si ninguna combinación da un IE."""
+    import itertools
+    ind = {k: v for k, v in (ind or {}).items() if v is not None}
+    faltan = _indicadores_sin_dato(sin_dato, ind)
+    if not faltan:
+        return None
+    if len(faltan) <= CAJA_MAX_TERNARIOS:
+        valores = (0.0, 0.5, 1.0)
+    elif len(faltan) <= CAJA_MAX_BINARIOS:
+        valores = (0.0, 1.0)
+    else:
+        return {"min": None, "max": None, "cruzaBanda": None, "indicadores": faltan, "valores": [],
+                "cuentas": 0, "nota": f"{len(faltan)} indicadores sin dato: demasiados para recorrerlos; "
+                                      "el IE no se puede leer como número"}
+    ies = []
+    for combo in itertools.product(valores, repeat=len(faltan)):
+        r = indice({**ind, **dict(zip(faltan, combo))})
+        if r.get("ie") is not None:
+            ies.append(r["ie"])
+    if not ies:
+        return None
+    lo, hi = min(ies), max(ies)
+    b_lo, b_hi = _ordinal(lo)["tramo"], _ordinal(hi)["tramo"]
+    return {"min": round(lo, 2), "max": round(hi, 2), "bandaMin": b_lo, "bandaMax": b_hi,
+            "cruzaBanda": b_lo != b_hi, "indicadores": faltan, "valores": list(valores), "cuentas": len(ies),
+            "nota": ("los extremos caen en bandas distintas: la lectura depende de un dato que no se tiene y no "
+                     "se publica un punto medio" if b_lo != b_hi else
+                     "los dos extremos caen en la misma banda: el dato que falta no cambia la lectura")}

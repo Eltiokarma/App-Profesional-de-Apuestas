@@ -43,6 +43,7 @@ from backend.analisis import modo_fallo as _modo_fallo
 from backend.analisis import leccion_id as _leccion_id
 from backend.analisis import dtp_cowork as _dtp
 from backend.analisis import f1_base as _f1_base
+from backend.analisis import sitio_reglas as _sitio
 from backend.nombres import canonizar, normalizar
 
 VERSION = "cowork/1"
@@ -2389,6 +2390,29 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
     return out
 
 
+def _avisos_sitio(parte: dict, fx, tde_bloques: list[dict]) -> list[dict]:
+    """Los avisos del recibo de los campos nuevos de DEUDA 51, etapa 3
+    (backend/analisis/sitio_reglas.py). Un aviso nunca tumba el depósito."""
+    nombres = {"a": fx["home_name"], "b": fx["away_name"]}
+    dtp = parte.get("dtp") or {}
+    out = []
+    for f in (lambda: _sitio.avisos_renglones(dtp, nombres), lambda: _sitio.avisos_via_categoria(dtp, nombres),
+              lambda: _sitio.avisos_rama_arriba(dtp, nombres),
+              lambda: _sitio.avisos_falsador_vias(tde_bloques, nombres)):
+        try:
+            out.extend(f())
+        except Exception:  # noqa: BLE001
+            pass
+    if any(rel for b in tde_bloques for r in (b.get("reasignacion") or {}).values()
+           for rel in (r or {}).get("relevoPieza") or []):
+        try:
+            from backend.analisis.banco import banco_probable
+            out.extend(_sitio.avisos_relevo(tde_bloques, banco_probable(parte.get("fixtureId")) or {}, nombres))
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
 def alertas_vias_sin_banco(parte: dict, fixture_id: int, nombres: dict, banco: dict | None = None) -> list[dict]:
     """VIAS-SIN-BANCO (17/11/2026, DTP v1.9 punto 7, la parte del banco que seguía
     pendiente): las vías de gol propias de un bloque del DTP (`m2.viasGol.foco`) no
@@ -2560,7 +2584,9 @@ def _via_tde(v, rechazos: list, donde: str) -> dict | None:
                          "esperado": "ECHADA / SOBREEXPOSICIÓN"})
         return None
     return {"nombre": nombre, "indice": _num(v.get("indice"), 1000),
-            "ventana": _txt(v.get("ventana")), "detalle": _txt(v.get("detalle"))}
+            "ventana": _txt(v.get("ventana")), "detalle": _txt(v.get("detalle")),
+            # TDE-PLA-A-falsador-por-via (DEUDA 51, etapa 3): uno por vía, opcional
+            **({"falsador": _txt(v.get("falsador"))} if _txt(v.get("falsador")) else {})}
 
 
 # TDE v0.1.21 (21/10/2026): además de las dos del primer gol, la línea del
@@ -2813,6 +2839,10 @@ def _reasignacion(x, rechazos: list, donde: str) -> dict:
                 rama_ok["desenlace"] = des
                 if _txt(r.get("porqueDesenlace")):
                     rama_ok["porqueDesenlace"] = _txt(r.get("porqueDesenlace"))
+        # TDE-D63-relevo-pieza (DEUDA 51, etapa 3): la pieza del seguro y su relevo
+        relevo = _sitio.relevo_pieza(r.get("relevoPieza"), rechazos, f"{donde}.{rama}.relevoPieza")
+        if relevo:
+            rama_ok["relevoPieza"] = relevo
         if rama_ok["sob1"] is None and not rama_ok["tipologia"] and not rama_ok["nota"] \
                 and not rama_ok.get("ventana"):
             continue
@@ -4207,6 +4237,7 @@ def guardar(payload: dict) -> dict:
                              '"siIguala" si el equipo puede ir abajo y empatar (TDE v0.1.23)',
         })
     faltan.extend(ramas_con_ventana_en_la_nota(tde_bloques))
+    faltan.extend(_avisos_sitio(parte, fx, tde_bloques))
     # EL QUE ESTÁ FUERA NO ES SUPLENTE (incidencia 1051, Monterrey: De la Rosa en
     # `fuera` y como recambio en el DTP, en las ramas del TDE y en la matriz)
     fuera_usado = fuera_en_el_banco(parte)
@@ -5379,6 +5410,10 @@ def _bloque_calculado(tde: dict) -> dict:
         return tde
     from backend.analisis import tde as tdemod
     calc = tdemod.indice(ind)
+    # TDE-D32: la caja de sensibilidad la calcula el backend (no la trae el parte)
+    caja = tdemod.caja_sensibilidad(ind, tde.get("sinDato"))
+    if caja:
+        calc = {**calc, "caja": caja}
     fuera = dict(tde)
     fuera["calculado"] = calc
     # UN 0.0 NO DECLARA NADA. Es el relleno de `_num(None)` de los partes
@@ -6075,6 +6110,8 @@ def dto(fixture_id: int) -> dict | None:
                                             {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
     # las vías de gol que no nombran a nadie del banco (DTP v1.9, punto 7)
     alertas.extend(alertas_vias_sin_banco(parte, fila["fixture_id"], {"a": fila["equipo_a"], "b": fila["equipo_b"]}))
+    alertas.extend(_sitio.alertas_vias_rival_sin_banco(parte, {"a": fila["equipo_a"], "b": fila["equipo_b"]},
+                                                       fixture_id=fila["fixture_id"]))
     # el once oficial contra la apertura del DTP: si no cuadra, el M2 se
     # escribió sobre otro equipo
     oficial = _dtp.oficial_de(fila["fixture_id"])
