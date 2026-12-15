@@ -3,7 +3,7 @@
  "fuentes": {
   "teorema-del-echado": "855da65edd0d1ad3f225422f846ca93b38b965f789c80d051e1f1190304a3411",
   "diagnostico-tactico": "0a9a03cbba7064026f315e65f3005a43bd86633e9946e18767eb4133a19f1b63",
-  "efe-clasificador": "f393ba05c025d695e9e3334cb9ab6d3cf1bfb6c3a6bd59a1cbc5ff72b00b061e",
+  "efe-clasificador": "adb7d8e282c2011e60896e6cb8ff4ad5c91efa4e6a6791fb8c3244baf5eed88c",
   "sad-analysis": "ba0795fbe468c2184dce3100db322f337c036714f239f99e69698cc6dd27f545",
   "veredicto-sad": "df53e189a9c61aa2f774469aeea664b96827183859f610a5aa07bbbf5b852ca4"
  },
@@ -4726,6 +4726,16 @@
      "aplica_cuando": "El DT cambió, fue anunciado o está suspendido en la semana del partido.",
      "disparo": "dato",
      "dato_disparo": "dt.desde < 7 días; DT de la hoja (DT-VS-BANCO)",
+     "dispara": {
+      "alerta": [
+       "DT-VS-BANCO",
+       "DT-DISCREPANCIA",
+       "DT-SIN-DT"
+      ],
+      "condicion": [
+       "dt_semana"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.dt (nombre, desde); equipos.{lado}.dt.banco",
      "verifica": "recibo",
      "chequeo": "DT-VS-BANCO, DT-DISCREPANCIA, DT-SIN-DT (tipo dato)",
@@ -4753,6 +4763,15 @@
      "aplica_cuando": "No hay prensa de la semana sobre el DT.",
      "disparo": "dato",
      "dato_disparo": "dt.fiable y dt.desdeConfirmar de la base",
+     "dispara": {
+      "alerta": [
+       "DT-SIN-ANTIGUEDAD",
+       "DT-DISCREPANCIA"
+      ],
+      "condicion": [
+       "dt_desde_por_confirmar"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.dt.desde; equipos.{lado}.notas.A",
      "verifica": "criterio",
      "va_con": [],
@@ -4765,6 +4784,14 @@
      "aplica_cuando": "Ni la prensa ni la base permiten saber quién dirige el partido.",
      "disparo": "dato",
      "dato_disparo": "dt ausente en la base y sin prensa de la semana",
+     "dispara": {
+      "alerta": [
+       "DT-SIN-DT"
+      ],
+      "condicion": [
+       "dt_sin_base"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.dt; equipos.{lado}.excluidos.A; pendientes",
      "verifica": "recibo",
      "chequeo": "DT-SIN-DT",
@@ -4778,6 +4805,12 @@
      "aplica_cuando": "El DT actual dirigió primero como interino y después lo confirmaron en el cargo.",
      "disparo": "dato",
      "dato_disparo": "entrenadores de la base (inicio del interinato y fecha de la confirmación)",
+     "dispara": {
+      "condicion": [
+       "dt_interino",
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.dt.desde; equipos.{lado}.bloques.A",
      "verifica": "dato",
      "chequeo": "A1 y A2 los calculará la app en la etapa 3 (calculos.md, EFE-A-indicadores)",
@@ -4793,6 +4826,11 @@
      "aplica_cuando": "Al cerrar el partido, la hoja muestra en el banco a un DT distinto del que declaró el parte.",
      "disparo": "dato",
      "dato_disparo": "DT de la hoja contra equipos.{lado}.dt",
+     "dispara": {
+      "alerta": [
+       "DT-VS-BANCO"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.dt.banco (POST …/dt); veredicto",
      "verifica": "recibo",
      "chequeo": "DT-VS-BANCO",
@@ -4808,6 +4846,16 @@
      "aplica_cuando": "Al menos uno de los dos DT lleva menos de seis meses en el cargo.",
      "disparo": "dato",
      "dato_disparo": "dt.desde / meses (parte o base)",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "alertas[T.54|T.54-B]; equipos.{lado}.dt.desde",
      "verifica": "recibo",
      "chequeo": "T.54-SIN-DECLARAR (tipo dato; cuenta para EFE-EMPATE-TECNICO)",
@@ -4822,6 +4870,16 @@
      "aplica_cuando": "Hay T.54 y el DT nuevo hereda el plantel de un ciclo exitoso.",
      "disparo": "dato",
      "dato_disparo": "duración del DT anterior, % titulares retenidos, PPP por DT",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "alertas[T.54-B]",
      "verifica": "dato",
      "ejemplo": "Estudiantes (Domínguez→Medina, feb 2026): plantel campeón con PPP ≥ 1,80 bajo un DT de un mes.",
@@ -4837,6 +4895,16 @@
      "aplica_cuando": "Hay T.54 y la serie de un bloque viene del DT anterior.",
      "disparo": "dato",
      "dato_disparo": "dt.desde < 6 meses",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "notas.C/D; d3 «sin dato»",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con T.54 activo, aviso si `d3` es ❌ o la nota C lee un colapso sin decir «sin dato»",
@@ -4851,6 +4919,16 @@
      "aplica_cuando": "Hay T.54 y la lectura usa partidos de antes y de después del cambio.",
      "disparo": "dato",
      "dato_disparo": "dt.desde",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "notas A-E",
      "verifica": "dato",
      "ejemplo": "Santos Laguna: se descontaron también las cuatro victorias con Paiva, la única señal de ese equipo.",
@@ -4864,6 +4942,16 @@
      "aplica_cuando": "Hay T.54 y la lectura va a hablar del resultado.",
      "disparo": "dato",
      "dato_disparo": "T.54",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad",
      "verifica": "criterio",
      "ejemplo": "Universitario, cuarto DT del año, ganó 4-1 de visita con su núcleo intacto.",
@@ -4877,6 +4965,17 @@
      "aplica_cuando": "Hay T.54 y el once del DT nuevo repite 9 de 11 titulares o más del anterior.",
      "disparo": "dato",
      "dato_disparo": "onces del DT anterior y del nuevo (base)",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente",
+       "dt_interino"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad",
      "verifica": "dato",
      "ejemplo": "Defensor Sporting: perdía ventajas con el cesado y las siguió perdiendo con el interino y 10 de 11.",
@@ -4890,6 +4989,16 @@
      "aplica_cuando": "Hay T.54 y el DT nuevo dirigió menos partidos que la ventana de validación.",
      "disparo": "dato",
      "dato_disparo": "partidos del DT nuevo (base)",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "prosa: sensibilidad, lecturaSad",
      "verifica": "dato",
      "ejemplo": "Antwerp: cinco derrotas con el DT de agosto, cortadas con un 3-0.",
@@ -4904,6 +5013,12 @@
      "aplica_cuando": "El DT que dirige dirigió dos partidos o menos.",
      "disparo": "dato",
      "dato_disparo": "dt.desde + partidos del DT en la base",
+     "dispara": {
+      "condicion": [
+       "dt_dos_partidos",
+       "dt_interino"
+      ]
+     },
      "se_escribe_en": "notas.B; sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con dt.desde de dos partidos o menos, aviso si B6 y la nota B no dicen «condicionado al once»",
@@ -4918,6 +5033,11 @@
      "aplica_cuando": "D1 es 🔶 o el DT dirigió dos partidos o menos.",
      "disparo": "parte",
      "dato_disparo": "D1 declarado 🔶 en notas.D, o dt.desde con dos partidos o menos",
+     "dispara": {
+      "condicion": [
+       "dt_dos_partidos"
+      ]
+     },
      "se_escribe_en": "notas.D; matchup.razon; sensibilidad",
      "verifica": "criterio",
      "va_con": [],
@@ -4943,6 +5063,11 @@
      "aplica_cuando": "El equipo no jugó ningún partido oficial del torneo que se disputa.",
      "disparo": "dato",
      "dato_disparo": "partidos oficiales del torneo en la base",
+     "dispara": {
+      "condicion": [
+       "fecha_1"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.bloques.E.sinDato; sensibilidad",
      "verifica": "dato",
      "va_con": [
@@ -4957,6 +5082,14 @@
      "aplica_cuando": "El equipo subió de categoría en la última temporada.",
      "disparo": "dato",
      "dato_disparo": "calendario._es_ascendido (primera temporada en la liga)",
+     "dispara": {
+      "alerta": [
+       "R-KT.2"
+      ],
+      "condicion": [
+       "ascendido"
+      ]
+     },
      "se_escribe_en": "alertas[R-KT.2]; excluidos.C",
      "verifica": "recibo_posible",
      "chequeo": "cuenta para EFE-EMPATE-TECNICO si se declara",
@@ -4973,6 +5106,14 @@
      "aplica_cuando": "El equipo es recién ascendido y tiene R-KT.2 activo.",
      "disparo": "dato",
      "dato_disparo": "equipo ascendido (calendario._es_ascendido)",
+     "dispara": {
+      "alerta": [
+       "R-KT.2"
+      ],
+      "condicion": [
+       "ascendido"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.notas.E; segundo porcentaje (campo nuevo)",
      "verifica": "dato",
      "chequeo": "calculos.md, EFEDASH-2-E-cuarentena",
@@ -4987,6 +5128,15 @@
      "aplica_cuando": "No hay K suficientes para puntuar C. La corrida también lo excluye con R-KT.2, como pide E-CUARENTENA.",
      "disparo": "dato",
      "dato_disparo": "K de la base; ascendido",
+     "dispara": {
+      "alerta": [
+       "R-KT.2"
+      ],
+      "condicion": [
+       "k_insuficientes",
+       "ascendido"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.excluidos.C",
      "verifica": "recibo",
      "chequeo": "parte.py: un bloque excluido no suma al total ni al máximo",
@@ -5013,6 +5163,11 @@
      "aplica_cuando": "La baja se apoya en una fuente vieja o en una salida que el club no confirmó.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.fuera; equipos.{lado}.sensibilidad",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.fuera"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera; equipos.{lado}.sensibilidad",
      "verifica": "criterio",
      "ejemplo": "Aldosivi: una lesión de 8 días antes se declaró baja y atajó el titular.",
@@ -5027,6 +5182,15 @@
      "aplica_cuando": "La vuelta o la entrada de un jugador tiene una sola fuente, de nivel 4.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.factorX; equipos.{lado}.fuera",
+     "dispara": {
+      "alerta": [
+       "FACTOR-X"
+      ],
+      "campo": [
+       "equipos.{lado}.factorX",
+       "equipos.{lado}.fuera"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.factorX; equipos.{lado}.fuera",
      "verifica": "criterio",
      "ejemplo": "Tottenham: FACTOR-X por la vuelta de Udogie según una previa de agregador; arrancó en el banco.",
@@ -5040,6 +5204,11 @@
      "aplica_cuando": "La baja viene solo de la API o de `jugador_bajas` de la base.",
      "disparo": "dato",
      "dato_disparo": "jugador_bajas de la base",
+     "dispara": {
+      "condicion": [
+       "bajas_api"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera[].estado",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: aviso si una fila de `fuera` en estado baja coincide con `jugador_bajas` y su motivo no cita otra fuente",
@@ -5054,6 +5223,15 @@
      "aplica_cuando": "La base marca a un jugador sancionado por una roja en esta competición.",
      "disparo": "dato",
      "dato_disparo": "f1.sancionados",
+     "dispara": {
+      "alerta": [
+       "SANCION-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "sancionados",
+       "expulsion_reciente"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera (estado baja, motivo «sanción»); sensibilidad; nota de un bloque A-E si juega",
      "verifica": "recibo",
      "chequeo": "SANCION-SIN-DECLARAR (tipo dato, en `faltan`; no bloquea)",
@@ -5068,6 +5246,14 @@
      "aplica_cuando": "Un jugador cumplió el ciclo de amarillas o arrastra una sanción de otra competición.",
      "disparo": "dato",
      "dato_disparo": "f1.sancionados (amarillas); sancion_de_otra_competicion",
+     "dispara": {
+      "alerta": [
+       "SANCION-SIN-DECLARAR"
+      ],
+      "condicion": [
+       "sancionados"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera[estado duda]; sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: aviso si un sancionado por amarillas de `f1.sancionados` va en `fuera` con estado baja",
@@ -5084,6 +5270,11 @@
      "aplica_cuando": "La convocatoria la publicó la prensa y no el club.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.fuera[].estado",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.fuera"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera[].estado",
      "verifica": "criterio",
      "ejemplo": "Medellín: Mantilla era baja y el arquero Chaux titular, y fue al revés.",
@@ -5097,6 +5288,11 @@
      "aplica_cuando": "Cada baja o duda que el parte escribe a partir de una redacción de prensa.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.fuera[].estado; sensibilidad",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.fuera"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera[].estado; sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: aviso si el motivo de una baja contiene «se recupera», «en recuperación», «no está descartado» o «llega justo»",
@@ -5112,6 +5308,12 @@
      "aplica_cuando": "El partido es de una competición peruana o juega un club peruano.",
      "disparo": "dato",
      "dato_disparo": "competición peruana del padrón (Primera, Liga 2, Copa Bicentenario, Copa de la Liga) o club peruano en cancha",
+     "dispara": {
+      "condicion": [
+       "liga_peru",
+       "club_peruano"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.fuera[].motivo (con la fuente)",
      "verifica": "criterio",
      "va_con": [
@@ -5153,6 +5355,11 @@
      "aplica_cuando": "El equipo tiene al menos una baja o una duda.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.plantel",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.fuera"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: por cada fila de `fuera`, al menos un jugador de la misma zona en `plantel`; el arquero suplente siempre",
@@ -5167,6 +5374,12 @@
      "aplica_cuando": "La rama «once alternativo» está abierta.",
      "disparo": "dato",
      "dato_disparo": "calendario exigente",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: los nombres que la rama de la caja cita tienen fila en `plantel`",
@@ -5195,6 +5408,15 @@
      "aplica_cuando": "Un titular rota, una duda puede ir al banco o un jugador vuelve de una lesión.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en notas.B, hasta que exista el estado",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.fuera"
+      ],
+      "condicion": [
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "prosa: notas.B, hasta que exista el estado",
      "verifica": "criterio",
      "va_con": [],
@@ -5208,6 +5430,11 @@
      "aplica_cuando": "Todavía no hay once oficial.",
      "disparo": "dato",
      "dato_disparo": "once oficial capturado",
+     "dispara": {
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "bloque F (calculado por la app)",
      "verifica": "recibo",
      "chequeo": "parte.py: F congelado; F3 provisional por rama A",
@@ -5221,6 +5448,11 @@
      "aplica_cuando": "Todavía no hay once oficial.",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel; equipos.{lado}.fuera",
      "verifica": "recibo",
      "chequeo": "FUERA-EN-LA-HOJA; baja sin fila (rechazo: «esta baja no está en la tabla F1»)",
@@ -5234,6 +5466,11 @@
      "aplica_cuando": "Todavía no hay once oficial.",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "estado del bloque F (campo nuevo, lo marca la app)",
      "verifica": "recibo",
      "chequeo": "la app conoce el estado del bloque F (congelado sin once); falta mostrarlo en el parte",
@@ -5248,6 +5485,11 @@
      "aplica_cuando": "No hay once oficial y el análisis se apoya en el once probable de la prensa.",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "condicion": [
+       "sin_once"
+      ]
+     },
      "se_escribe_en": "prosa: sensibilidad",
      "verifica": "criterio",
      "va_con": [
@@ -5262,6 +5504,11 @@
      "aplica_cuando": "La alineación de la API se capturó antes del pitazo.",
      "disparo": "dato",
      "dato_disparo": "alineación capturada",
+     "dispara": {
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "no aplica (jerarquía)",
      "verifica": "criterio",
      "va_con": [
@@ -5276,6 +5523,14 @@
      "aplica_cuando": "El once oficial está a la vista al depositar el parte.",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "alerta": [
+       "ONCE-SIN-FILA-F1"
+      ],
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel",
      "verifica": "recibo",
      "chequeo": "ONCE-SIN-FILA-F1 (tipo dato, mete el parte en el rehacer)",
@@ -5290,6 +5545,16 @@
      "aplica_cuando": "El once oficial se capturó antes del pitazo.",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "alerta": [
+       "FUERA-EN-LA-HOJA",
+       "ONCE-SIN-FILA-F1",
+       "EFE-RECOMPUTO-PENDIENTE"
+      ],
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "toda la parte EFE del parte",
      "verifica": "recibo",
      "chequeo": "FUERA-EN-LA-HOJA, ONCE-SIN-FILA-F1, EFE-RECOMPUTO-PENDIENTE (tipo dato; REHACER_POR)",
@@ -5307,6 +5572,15 @@
      "aplica_cuando": "El once oficial está capturado.",
      "disparo": "dato",
      "dato_disparo": "once oficial vs F1 (TF fuera, arquero)",
+     "dispara": {
+      "alerta": [
+       "EFE-RECOMPUTO-PENDIENTE",
+       "FUERA-EN-LA-HOJA"
+      ],
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.bloques.B, notas.B («recomputado con el once»); prosa de bajas",
      "verifica": "recibo",
      "chequeo": "EFE-RECOMPUTO-PENDIENTE (tipo dato; se calla solo si la nota B lo dice Y los puntajes A–E cambiaron, `efe_antes_once_json`); escaneo.py lo vuelve incidencia",
@@ -5322,6 +5596,11 @@
      "aplica_cuando": "El once se capturó a menos de 20 minutos del pitazo.",
      "disparo": "dato",
      "dato_disparo": "hora de captura del once vs pitazo",
+     "dispara": {
+      "condicion": [
+       "once_tardio"
+      ]
+     },
      "se_escribe_en": "prosa: notas (parte); alertas[EJE-DEBUTANTE].detalle",
      "verifica": "recibo_posible",
      "chequeo": "parte.py reconoce «once tardío» en _CONDICIONAL_RESUELTA",
@@ -5336,6 +5615,11 @@
      "aplica_cuando": "La hoja del partido trae menos de 11 titulares.",
      "disparo": "dato",
      "dato_disparo": "alineaciones del fixture (titulares)",
+     "dispara": {
+      "condicion": [
+       "hoja_incompleta"
+      ]
+     },
      "se_escribe_en": "bloque F (calculado)",
      "verifica": "recibo",
      "chequeo": "parte.py: el once casa con < 7 (MINIMO_CASADOS) → conConflicto; alertas_condicionales exige ≥ 11 titulares",
@@ -5350,6 +5634,11 @@
      "aplica_cuando": "Un titular fijo falta en la hoja sin ninguna noticia previa.",
      "disparo": "dato",
      "dato_disparo": "hoja vs F1",
+     "dispara": {
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con el once, aviso si un titular fijo sin fila en `fuera` falta en la hoja y la caja no lo nombra",
@@ -5364,6 +5653,11 @@
      "aplica_cuando": "Hay once oficial con grid.",
      "disparo": "dato",
      "dato_disparo": "grid de la alineación",
+     "dispara": {
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel[].zona",
      "verifica": "dato",
      "ejemplo": "Caracas: el EFE llamó «eje central» a dos defensas que jugaron de laterales y el 0-1 entró por la espalda de uno.",
@@ -5407,6 +5701,13 @@
      "aplica_cuando": "Hay rotación de inicio o un banco que decidió partidos.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en notas.B; bloque F (F4, calculado)",
+     "dispara": {
+      "condicion": [
+       "banco_decisivo",
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "notas.B; bloque F (F4, calculado)",
      "verifica": "criterio",
      "ejemplo": "Dortmund: Beier y Bellingham, suplentes, decidieron.",
@@ -5420,6 +5721,15 @@
      "aplica_cuando": "Un DT nuevo, con T.54, rota titulares del XI tipo al banco.",
      "disparo": "dato",
      "dato_disparo": "dt.desde < 6 meses + titularesHabitualesEnElBanco",
+     "dispara": {
+      "alerta": [
+       "T.54",
+       "T.54-B"
+      ],
+      "condicion": [
+       "cambio_dt_reciente"
+      ]
+     },
      "se_escribe_en": "notas.B",
      "verifica": "criterio",
      "ejemplo": "La Calera: Ferreyra y Oyarzo, del XI tipo, arrancaron en el banco y entraron para dos goles y una asistencia.",
@@ -5433,6 +5743,11 @@
      "aplica_cuando": "El B5 se apoya en uno o pocos partidos.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en notas.B",
+     "dispara": {
+      "condicion": [
+       "banco_decisivo"
+      ]
+     },
      "se_escribe_en": "notas.B",
      "verifica": "criterio",
      "ejemplo": "Freiburg: dos goles y una asistencia de suplentes.",
@@ -5461,6 +5776,14 @@
      "aplica_cuando": "La rama «once alternativo» está abierta o ya hay once oficial.",
      "disparo": "dato",
      "dato_disparo": "calendario exigente / once oficial",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "nada_en_juego",
+       "dt_dos_partidos",
+       "con_once"
+      ]
+     },
      "se_escribe_en": "notas.B",
      "verifica": "criterio",
      "ejemplo": "Boston River 1649058: el banco de impacto de la temporada fue titular.",
@@ -5475,6 +5798,11 @@
      "aplica_cuando": "Hay F3 rojo y la rotación toca una pareja de la misma línea.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en notas.B, sensibilidad",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: notas.B, sensibilidad",
      "verifica": "criterio",
      "ejemplo": "Fluminense: la rotación tocó la pareja del medio y el once alternativo perdió el segundo tiempo.",
@@ -5490,6 +5818,12 @@
      "aplica_cuando": "Hay once oficial, o hay más de un arquero que puede atajar.",
      "disparo": "dato",
      "dato_disparo": "once oficial; arquero_suplente de arquero.py",
+     "dispara": {
+      "condicion": [
+       "con_once",
+       "arqueros_alternados"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.bloques.B.nota; equipos.{lado}.sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con el once, aviso si la nota B nombra a un arquero distinto del de la hoja; sin once y con arqueros alternados, aviso si la caja no lo trae",
@@ -5504,6 +5838,11 @@
      "aplica_cuando": "Dos o más arqueros se alternan en los últimos onces sin un motivo publicado.",
      "disparo": "dato",
      "dato_disparo": "titularidades de arqueros en los últimos onces",
+     "dispara": {
+      "condicion": [
+       "arqueros_alternados"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad; equipos.{lado}.plantel (filas GK)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con arqueros alternados en los últimos onces, la caja nombra a todos los arqueros convocables con su fila",
@@ -5519,6 +5858,11 @@
      "aplica_cuando": "El arco se alterna entre dos o más arqueros.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en sensibilidad, dtp",
+     "dispara": {
+      "condicion": [
+       "arqueros_alternados"
+      ]
+     },
      "se_escribe_en": "prosa: sensibilidad, dtp",
      "verifica": "criterio",
      "ejemplo": "Barracas–Estudiantes de Río Cuarto: el «cuarto arquero de la temporada» hizo 10 atajadas.",
@@ -5534,6 +5878,11 @@
      "aplica_cuando": "Va a atajar un arquero distinto del titular habitual.",
      "disparo": "dato",
      "dato_disparo": "titularidades del arquero (f1/{id})",
+     "dispara": {
+      "condicion": [
+       "arquero_nuevo"
+      ]
+     },
      "se_escribe_en": "notas.B",
      "verifica": "dato",
      "chequeo": "bloque_f.gk_cubierta (proxy: ≥ 1 titularidad en la temporada)",
@@ -5548,6 +5897,11 @@
      "aplica_cuando": "El arquero titular queda fuera por una lesión corta.",
      "disparo": "dato",
      "dato_disparo": "arquero de la hoja ≠ habitual",
+     "dispara": {
+      "condicion": [
+       "arquero_nuevo"
+      ]
+     },
      "se_escribe_en": "prosa: notas.B, sensibilidad",
      "verifica": "criterio",
      "ejemplo": "Aldosivi: el suplente que entró por el desgarro cometió el error del 2-1.",
@@ -5564,6 +5918,11 @@
      "aplica_cuando": "Va a atajar un arquero sin rodaje en la categoría.",
      "disparo": "dato",
      "dato_disparo": "arquero de la hoja + titularidades",
+     "dispara": {
+      "condicion": [
+       "arquero_nuevo"
+      ]
+     },
      "se_escribe_en": "prosa: notas.B; dtp (vía a vigilar)",
      "verifica": "criterio",
      "ejemplo": "Independiente Rivadavia: tercer error con gol en seis partidos (vía firme).",
@@ -5581,6 +5940,15 @@
      "aplica_cuando": "B6 es 🔶, la zona GK está en rojo o hay GK-DOWNGRADE.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en sensibilidad; dtp; matriz.perder.gatillo",
+     "dispara": {
+      "alerta": [
+       "GK-DOWNGRADE"
+      ],
+      "condicion": [
+       "arquero_nuevo",
+       "arqueros_alternados"
+      ]
+     },
      "se_escribe_en": "sensibilidad; dtp; matriz.perder.gatillo",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: aviso si `matriz.perder.gatillo` nombra al arquero sin GK-FALLA-ACTIVA declarada",
@@ -5596,6 +5964,14 @@
      "aplica_cuando": "B6 es ❌.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en alertas[GK-DOWNGRADE]",
+     "dispara": {
+      "alerta": [
+       "GK-DOWNGRADE"
+      ],
+      "condicion": [
+       "arquero_nuevo"
+      ]
+     },
      "se_escribe_en": "alertas[GK-DOWNGRADE]",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: requiere el sub-score de B6 en el parte; con B6 ❌, aviso si falta GK-DOWNGRADE",
@@ -5654,6 +6030,15 @@
      "aplica_cuando": "La serie del D3 no es de la condición, la competición o la escala de hoy.",
      "disparo": "dato",
      "dato_disparo": "condición L/V, competición y base del rival (escala.py)",
+     "dispara": {
+      "alerta": [
+       "ESCALA-LIGAS"
+      ],
+      "condicion": [
+       "copa",
+       "rival_internacional"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.d3; notas.D",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: aviso si la serie de D3 en la nota no es de la condición de hoy y `d3` no bajó una franja",
@@ -5669,6 +6054,11 @@
      "aplica_cuando": "El equipo tiene tres partidos o más en la condición de hoy.",
      "disparo": "dato",
      "dato_disparo": "partidos por condición (base)",
+     "dispara": {
+      "condicion": [
+       "tres_en_condicion"
+      ]
+     },
      "se_escribe_en": "notas.D",
      "verifica": "dato",
      "ejemplo": "GAE: 🔶 de toda la liga con 0 victorias de visita en 5; de visita quedó 0-3 al 41'.",
@@ -5682,6 +6072,11 @@
      "aplica_cuando": "La serie del D3 incluye un partido con una roja de más de 20 minutos.",
      "disparo": "dato",
      "dato_disparo": "eventos de tarjeta roja con minuto (base)",
+     "dispara": {
+      "condicion": [
+       "expulsion_reciente"
+      ]
+     },
      "se_escribe_en": "notas.D",
      "verifica": "dato",
      "ejemplo": "Barcelona SC: un 0-4 con uno más desde el 70'.",
@@ -5722,6 +6117,11 @@
      "aplica_cuando": "El equipo lleva tres partidos de liga o más sin ganar.",
      "disparo": "dato",
      "dato_disparo": "resultados de liga (base)",
+     "dispara": {
+      "condicion": [
+       "racha_sin_ganar"
+      ]
+     },
      "se_escribe_en": "notas.E",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con tres partidos de liga o más sin ganar en la base, aviso si la nota E no lo dice",
@@ -5736,6 +6136,11 @@
      "aplica_cuando": "El equipo tiene tres partidos o más en la condición de hoy.",
      "disparo": "dato",
      "dato_disparo": "resultados por condición",
+     "dispara": {
+      "condicion": [
+       "tres_en_condicion"
+      ]
+     },
      "se_escribe_en": "notas.E",
      "verifica": "dato",
      "ejemplo": "Genoa: el E en 0 mezcló tres victorias de local con todo perdido fuera.",
@@ -5749,6 +6154,14 @@
      "aplica_cuando": "Las ausencias se concentran en una zona o tocan al jugador más influyente.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en notas (parte), sensibilidad",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ],
+      "campo": [
+       "equipos.{lado}.fuera"
+      ]
+     },
      "se_escribe_en": "prosa: notas (parte), sensibilidad",
      "verifica": "criterio",
      "va_con": [],
@@ -5761,6 +6174,17 @@
      "aplica_cuando": "Una zona queda en ámbar o en rojo.",
      "disparo": "dato",
      "dato_disparo": "reduccionNivel por zona (calculado)",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ],
+      "campo": [
+       "equipos.{lado}.disponibilidad.zonasCriticas"
+      ],
+      "condicion": [
+       "zona_reducida"
+      ]
+     },
      "se_escribe_en": "prosa: sensibilidad / notas; dtp",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con una zona en ámbar o rojo, aviso si la nota no dice «de oficio» o «reconvertido»",
@@ -5776,6 +6200,14 @@
      "aplica_cuando": "El ausente tiene una posición ambigua, o la zona DEF queda reducida.",
      "disparo": "dato",
      "dato_disparo": "grid del último once",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.fuera"
+      ],
+      "condicion": [
+       "zona_reducida"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel[].zona; dtp",
      "verifica": "dato",
      "ejemplo": "Lecce–Juventus: la reducción del medio (43,8 %) se armó con carrileros y el eje que jugó hizo los dos goles.",
@@ -5792,6 +6224,11 @@
      "aplica_cuando": "La alerta F3 está activa.",
      "disparo": "dato",
      "dato_disparo": "alerta F3",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3 (notas del parte / sensibilidad)",
      "verifica": "criterio",
      "ejemplo": "Como: la zona ATK en rojo no bajó la producción porque el generador jugaba en MID.",
@@ -5805,6 +6242,11 @@
      "aplica_cuando": "Hay F3 por MID y ninguna ausencia toca el eje.",
      "disparo": "dato",
      "dato_disparo": "zona MID roja + roles de los ausentes",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con F3 por MID armada sin ausencias del eje, aviso si la nota no dice «eje entero»",
@@ -5819,6 +6261,11 @@
      "aplica_cuando": "La alerta F3 está activa.",
      "disparo": "dato",
      "dato_disparo": "alerta F3 con su zona",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: la nota de la F3 nombra la zona y lo que anuncia (volumen, conversión, vía o volumen concedido)",
@@ -5834,6 +6281,11 @@
      "aplica_cuando": "Hay F3 por ATK o por MID.",
      "disparo": "dato",
      "dato_disparo": "titularidades del recambio en esa línea del grid",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3",
      "verifica": "dato",
      "ejemplo": "Bayern, Inter, Gil Vicente.",
@@ -5847,6 +6299,11 @@
      "aplica_cuando": "Hay F3 por ATK o MID y el generador juega en otra zona, o B5 es ✅ pieza por pieza.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en nota de la F3",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3",
      "verifica": "criterio",
      "ejemplo": "Corinthians 1492450: 16 remates y 4-0.",
@@ -5861,6 +6318,14 @@
      "aplica_cuando": "Una zona queda en rojo.",
      "disparo": "dato",
      "dato_disparo": "zona roja + titularidades del recambio",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ],
+      "campo": [
+       "equipos.{lado}.disponibilidad.zonasCriticas"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3; sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: la nota de la F3 nombra quién cubre la zona roja",
@@ -5875,6 +6340,13 @@
      "aplica_cuando": "El rol del ausente en esta competición no es el de la temporada.",
      "disparo": "dato",
      "dato_disparo": "titularidades por competición",
+     "dispara": {
+      "condicion": [
+       "copa",
+       "rival_internacional",
+       "con_once"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.plantel[].rol",
      "verifica": "dato",
      "ejemplo": "Bélgica 1528958: Courtois.",
@@ -5889,6 +6361,14 @@
      "aplica_cuando": "Hay F3 y el rival es de otra base (ESCALA-LIGAS) o está SIN FORMACIÓN.",
      "disparo": "dato",
      "dato_disparo": "ESCALA-LIGAS; clasificación del rival",
+     "dispara": {
+      "alerta": [
+       "ESCALA-LIGAS"
+      ],
+      "condicion": [
+       "sin_formacion"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con ESCALA-LIGAS o rival SIN FORMACIÓN, aviso si la nota de la F3 no dice «confianza en la K»",
@@ -5903,6 +6383,11 @@
      "aplica_cuando": "La zona roja de la F3 se arma con titulares rotados por decisión del DT.",
      "disparo": "dato",
      "dato_disparo": "rotados (f4) que arman la zona roja",
+     "dispara": {
+      "alerta": [
+       "F3"
+      ]
+     },
      "se_escribe_en": "prosa: nota de la F3",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: aviso si la F3 se arma con jugadores que la hoja deja en el banco por decisión y no van como «descanso»",
@@ -5917,6 +6402,11 @@
      "aplica_cuando": "Hay una eliminatoria a cinco días o menos, o es el tercer partido en ocho días.",
      "disparo": "dato",
      "dato_disparo": "calendario del equipo (backend/calendario.py)",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad (rama); prosa «condicionado al once oficial»",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con eliminatoria a cinco días o tercer partido en ocho (calendario.py), aviso si la caja no abre la rama",
@@ -5932,6 +6422,12 @@
      "aplica_cuando": "El partido es de copa y alguno de los dos juega liga a cinco días o menos.",
      "disparo": "dato",
      "dato_disparo": "competición + calendario de los dos",
+     "dispara": {
+      "condicion": [
+       "copa",
+       "copa_nacional"
+      ]
+     },
      "se_escribe_en": "equipos.a/b.sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: en copa con liga a cinco días o menos, aviso si la rama falta en uno de los dos equipos",
@@ -5946,6 +6442,12 @@
      "aplica_cuando": "La rama «once alternativo» está abierta.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.sensibilidad",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad",
      "verifica": "criterio",
      "ejemplo": "Inter: Chivu deshizo la rotación al descanso.",
@@ -5960,6 +6462,11 @@
      "aplica_cuando": "Hay una rotación anunciada, un DT que rota por costumbre o un equipo sin nada en juego.",
      "disparo": "dato",
      "dato_disparo": "tabla/clasificación (nada en juego); onces previos (costumbre)",
+     "dispara": {
+      "condicion": [
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con el equipo clasificado o eliminado en la tabla, aviso si la caja no abre la rama",
@@ -5974,6 +6481,12 @@
      "aplica_cuando": "La rama está abierta y aparece un argumento en contra.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.sensibilidad",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad",
      "verifica": "criterio",
      "ejemplo": "Always Ready 1649146: la gala de otra eliminatoria no era antecedente; rotó.",
@@ -5987,6 +6500,12 @@
      "aplica_cuando": "La rama «once alternativo» está abierta.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.sensibilidad; equipos.{lado}.plantel",
+     "dispara": {
+      "condicion": [
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad; equipos.{lado}.plantel",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: los rotables de la rama cubren cada línea que el calendario toca",
@@ -6001,6 +6520,11 @@
      "aplica_cuando": "Al cerrar el partido, el sistema que jugó el equipo no es el del H.",
      "disparo": "dato",
      "dato_disparo": "formación de la hoja vs perfil.sistema",
+     "dispara": {
+      "condicion": [
+       "sistema_distinto_hoja"
+      ]
+     },
      "se_escribe_en": "veredicto (lección)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: en el veredicto, aviso si la formación de la hoja no es `perfil.sistema` y la lección valida el H",
@@ -6043,6 +6567,14 @@
      "aplica_cuando": "F5 encontró un emergente con impacto documentado que es titular o está convocado.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.factorX; alertas[FACTOR-X]; lecturaSad.unXDos.rangoAmpliado",
+     "dispara": {
+      "alerta": [
+       "FACTOR-X"
+      ],
+      "campo": [
+       "equipos.{lado}.factorX"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.factorX; alertas[FACTOR-X]; lecturaSad.unXDos.rangoAmpliado",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con `factorX` no vacío, aviso si `rangoAmpliado` es falso",
@@ -6057,6 +6589,11 @@
      "aplica_cuando": "El máximo goleador de la temporada está disponible y fuera del once.",
      "disparo": "dato",
      "dato_disparo": "goles de la temporada + once oficial",
+     "dispara": {
+      "condicion": [
+       "goleador_al_banco"
+      ]
+     },
      "se_escribe_en": "alertas[GOLEADOR-AL-BANCO]",
      "verifica": "dato",
      "va_con": [
@@ -6072,6 +6609,14 @@
      "aplica_cuando": "El arquero titular de la temporada anterior se fue del club o lleva tres meses o más afuera. La dirección del cambio se decide con criterios objetivos: monto, liga de origen, internacionalidades y vallas invictas.",
      "disparo": "dato",
      "dato_disparo": "arquero habitual vs arquero de los últimos onces; GC por partido",
+     "dispara": {
+      "alerta": [
+       "GK-DOWNGRADE"
+      ],
+      "condicion": [
+       "arquero_nuevo"
+      ]
+     },
      "se_escribe_en": "alertas[GK-DOWNGRADE]",
      "verifica": "dato",
      "ejemplo": "Bucaramanga 2026: Quintana → Vásquez.",
@@ -6103,6 +6648,15 @@
      "aplica_cuando": "Dos titulares o más de una misma línea compartieron como mucho un partido de titulares en la competición.",
      "disparo": "dato",
      "dato_disparo": "parejasNuevas (dtp_cowork, hoy sobre el XI de referencia)",
+     "dispara": {
+      "alerta": [
+       "EJE-DEBUTANTE",
+       "ALERTA-CONDICIONAL-AL-ONCE"
+      ],
+      "condicion": [
+       "parejas_nuevas"
+      ]
+     },
      "se_escribe_en": "alertas[EJE-DEBUTANTE]",
      "verifica": "dato",
      "chequeo": "ALERTA-CONDICIONAL-AL-ONCE (tipo dato) si quedó condicional con el once",
@@ -6121,6 +6675,14 @@
      "aplica_cuando": "No hay once oficial y una línea puede salir con jugadores que no jugaron juntos.",
      "disparo": "dato",
      "dato_disparo": "once oficial",
+     "dispara": {
+      "alerta": [
+       "ALERTA-CONDICIONAL-AL-ONCE"
+      ],
+      "condicion": [
+       "parejas_nuevas"
+      ]
+     },
      "se_escribe_en": "alertas[EJE-DEBUTANTE].detalle",
      "verifica": "recibo",
      "chequeo": "ALERTA-CONDICIONAL-AL-ONCE (tipo dato; mete el parte en el rehacer)",
@@ -6136,6 +6698,14 @@
      "aplica_cuando": "El once oficial está capturado.",
      "disparo": "dato",
      "dato_disparo": "grid del once oficial",
+     "dispara": {
+      "alerta": [
+       "EJE-DEBUTANTE"
+      ],
+      "condicion": [
+       "con_once"
+      ]
+     },
      "se_escribe_en": "alertas[EJE-DEBUTANTE]",
      "verifica": "dato",
      "ejemplo": "Brujas: el recambio de Potts fue Tsawa y la alerta quedó sobre la pareja equivocada.",
@@ -6149,6 +6719,11 @@
      "aplica_cuando": "EJE-DEBUTANTE está activa, en el parte o en el veredicto.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en dtp, matriz.{lado}.perder.gatillo, cadena; veredicto",
+     "dispara": {
+      "alerta": [
+       "EJE-DEBUTANTE"
+      ]
+     },
      "se_escribe_en": "prosa: dtp, matriz.{lado}.perder.gatillo, cadena; veredicto",
      "verifica": "criterio",
      "ejemplo": "Racing Santander 1570459: 3,73 de xG en contra; los goles, por un centro y una segunda jugada.",
@@ -6163,6 +6738,15 @@
      "aplica_cuando": "El rival de hoy subió de categoría en la última temporada.",
      "disparo": "dato",
      "dato_disparo": "calendario._es_ascendido",
+     "dispara": {
+      "alerta": [
+       "G-ASCENDIDO",
+       "R-KT.2"
+      ],
+      "condicion": [
+       "ascendido"
+      ]
+     },
      "se_escribe_en": "alertas[G-ASCENDIDO]",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con el rival ascendido según calendario._es_ascendido, aviso si falta G-ASCENDIDO",
@@ -6176,6 +6760,14 @@
      "aplica_cuando": "El rival de hoy lleva la etiqueta EQUIPO SORPRESA.",
      "disparo": "dato",
      "dato_disparo": "gap §5 del motor (calendario)",
+     "dispara": {
+      "alerta": [
+       "G-SORPRESA"
+      ],
+      "condicion": [
+       "equipo_sorpresa"
+      ]
+     },
      "se_escribe_en": "alertas[G-SORPRESA]; lecturaSad.unXDos.rangoAmpliado",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con la etiqueta EQUIPO SORPRESA del rival, aviso si falta G-SORPRESA o `rangoAmpliado`",
@@ -6191,6 +6783,14 @@
      "aplica_cuando": "El rival juega en bloque bajo contra un equipo superior.",
      "disparo": "dato",
      "dato_disparo": "etiqueta BLOQUE BAJO (formación dominante); posesión",
+     "dispara": {
+      "alerta": [
+       "G-BLOQUE"
+      ],
+      "condicion": [
+       "bloque_bajo"
+      ]
+     },
      "se_escribe_en": "alertas[G-BLOQUE]",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con la etiqueta BLOQUE BAJO del rival, aviso si falta G-BLOQUE o su descarte",
@@ -6206,6 +6806,14 @@
      "aplica_cuando": "El rival de hoy juega en bloque bajo.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en matchup.h2c; dtp.checklistBloqueRival",
+     "dispara": {
+      "alerta": [
+       "G-BLOQUE"
+      ],
+      "condicion": [
+       "bloque_bajo"
+      ]
+     },
      "se_escribe_en": "matchup.h2c; dtp.checklistBloqueRival",
      "verifica": "criterio",
      "va_con": [
@@ -6221,6 +6829,11 @@
      "aplica_cuando": "El bloque rival es estructural y nunca se probó contra un rival obligado a atacar.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en dtp.checklistBloqueRival (p6)",
+     "dispara": {
+      "condicion": [
+       "bloque_bajo"
+      ]
+     },
      "se_escribe_en": "dtp.checklistBloqueRival (p6)",
      "verifica": "criterio",
      "va_con": [],
@@ -6233,6 +6846,11 @@
      "aplica_cuando": "Al cerrar un partido con COLAPSO EN CASCADA activa.",
      "disparo": "dato",
      "dato_disparo": "primer gol y rojas con minuto",
+     "dispara": {
+      "alerta": [
+       "COLAPSO-EN-CASCADA"
+      ]
+     },
      "se_escribe_en": "veredicto",
      "verifica": "dato",
      "ejemplo": "Charleroi, Chico: no testeada.",
@@ -6259,6 +6877,17 @@
      "aplica_cuando": "El rival de hoy lleva la etiqueta CLÁSICO, RECIÉN ASCENDIDO o EQUIPO SORPRESA.",
      "disparo": "dato",
      "dato_disparo": "etiquetas de calendario.py",
+     "dispara": {
+      "alerta": [
+       "G-ASCENDIDO",
+       "G-SORPRESA"
+      ],
+      "condicion": [
+       "clasico",
+       "ascendido",
+       "equipo_sorpresa"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad / notas",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: con la etiqueta CLÁSICO, ASCENDIDO o SORPRESA del rival, aviso si la prosa no menciona el H2H",
@@ -6285,6 +6914,12 @@
      "aplica_cuando": "El partido es de copa.",
      "disparo": "dato",
      "dato_disparo": "competición (copa)",
+     "dispara": {
+      "condicion": [
+       "copa",
+       "copa_nacional"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad",
      "verifica": "criterio",
      "va_con": [],
@@ -6333,6 +6968,14 @@
      "aplica_cuando": "Hay una duda real en DEF o en el arco y no hay recambio de oficio.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en lecturaSad.unXDos; sensibilidad",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.disponibilidad.zonasCriticas"
+      ],
+      "condicion": [
+       "zona_reducida"
+      ]
+     },
      "se_escribe_en": "lecturaSad.unXDos; sensibilidad",
      "verifica": "criterio",
      "ejemplo": "Barcelona–Real Madrid: «si Espart no llega, la zona DEF se vuelve crítica»; pasó al 30'.",
@@ -6346,6 +6989,11 @@
      "aplica_cuando": "El diagnóstico del matchup es FAVORABLE o DESFAVORABLE.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en matchup.razon; lecturaSad",
+     "dispara": {
+      "condicion": [
+       "matchup_no_neutro"
+      ]
+     },
      "se_escribe_en": "matchup.razon; lecturaSad",
      "verifica": "criterio",
      "va_con": [],
@@ -6358,6 +7006,20 @@
      "aplica_cuando": "Se comparan los porcentajes de los dos equipos.",
      "disparo": "dato",
      "dato_disparo": "ESCALA-LIGAS, R-KT.2, T.54 (y dt.desde)",
+     "dispara": {
+      "alerta": [
+       "EFE-EMPATE-TECNICO",
+       "T.54",
+       "T.54-B",
+       "T.54-SIN-DECLARAR",
+       "R-KT.2",
+       "ESCALA-LIGAS"
+      ],
+      "condicion": [
+       "cambio_dt_reciente",
+       "ascendido"
+      ]
+     },
      "se_escribe_en": "prosa: «empate técnico de formación» en lecturaSad/ensayo",
      "verifica": "recibo",
      "chequeo": "EFE-EMPATE-TECNICO (tipo dato; aviso en `faltan` si la frase falta)",
@@ -6375,6 +7037,11 @@
      "aplica_cuando": "Los dos equipos están en la misma base, sin T.54 ni R-KT.2.",
      "disparo": "dato",
      "dato_disparo": "sin EFE-EMPATE-TECNICO",
+     "dispara": {
+      "condicion": [
+       "misma_base"
+      ]
+     },
      "se_escribe_en": "prosa: lecturaSad",
      "verifica": "criterio",
      "ejemplo": "Levante–Atlético, Barcelona–Alavés.",
@@ -6400,6 +7067,17 @@
      "aplica_cuando": "Hay algún sin dato, una duda o una rama abierta.",
      "disparo": "parte",
      "dato_disparo": "lo que el parte declara en equipos.{lado}.sensibilidad[{supuesto, efecto}]",
+     "dispara": {
+      "campo": [
+       "equipos.{lado}.sensibilidad",
+       "equipos.{lado}.fuera"
+      ],
+      "condicion": [
+       "sin_once",
+       "calendario_exigente",
+       "nada_en_juego"
+      ]
+     },
      "se_escribe_en": "equipos.{lado}.sensibilidad[{supuesto, efecto}]",
      "verifica": "criterio",
      "chequeo": "los extremos los dará el backend en la etapa 3 (calculos.md, EFEDASH-2bis-extremos)",
