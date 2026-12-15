@@ -1,0 +1,1897 @@
+# Fichas del Diagnóstico Táctico de Partido (DTP).
+# Formato: docs/revisiones/reorganizacion_skills_2026-12-15/FORMATO.md.
+# Cada ficha conserva el id del inventario de la etapa 1; `origen` lista los ids fundidos en ella.
+skill: diagnostico-tactico
+principios:
+- id: DTP-P-capas
+  texto: 'El DTP responde cómo se juega y se decide este partido con lo que se ve en cancha: sistemas, perfiles,
+    duelos, fases y contexto. No usa constantes K ni clasifica la estabilidad, que son trabajo del EFE y de sad-analysis.'
+  origen:
+  - DTP-P-capas
+- id: DTP-P-cadena
+  texto: 'Cada DTP es un documento pre-partido que abre cerrando el partido anterior del mismo foco: el cierre (M4
+    y M5) valida lo que se declaró antes y la apertura (M1, M2, M3 y M6) proyecta el de hoy. El pasado no se reescribe.'
+  origen:
+  - DTP-P-cadena
+- id: DTP-P-hecho-interpretacion
+  texto: Lo observado se separa de lo interpretado, y la interpretación se escribe como tal, con su nivel de confianza.
+  origen:
+  - DTP-P-hecho-interpretacion
+- id: DTP-P-varianza
+  texto: Un partido tiene pocos eventos decisivos, así que el DTP describe mecanismos y no decreta causas.
+  origen:
+  - DTP-P-varianza
+- id: DTP-P-anti-hindsight
+  texto: El cierre se reconstruye solo con lo que reportaron las fuentes, y si el DTP previo falló, se registra
+    como fallo.
+  origen:
+  - DTP-P-anti-hindsight
+- id: DTP-P-no-fabricar
+  texto: Si las fuentes solo dan el autor y el asistente de un gol, se dice lo que hay y se marca lo que falta;
+    la jugada no se deduce.
+  origen:
+  - DTP-P-no-fabricar
+- id: DTP-P-clasificar-antes
+  texto: Ninguna alerta de vida útil, degradación o colapso se emite sin haber corrido antes el checklist del bloque.
+    Cuando una alerta falla, lo primero que se revisa es si la clasificación existía.
+  origen:
+  - DTP-P-clasificar-antes
+- id: DTP-P-contaminacion
+  texto: Si el resultado aparece durante la investigación, se declara antes de escribir el primer módulo, no al
+    cerrar.
+  origen:
+  - DTP-P-contaminacion
+- id: DTP-P-via-no-certeza
+  texto: Una vía de gol constata que un mecanismo tiene frecuencia y merece casillero, pero no predice que vaya
+    a ocurrir. Se escribe igual aunque haya casos en que no se cumplió.
+  origen:
+  - DTP-P-via-no-certeza
+- id: DTP-P-sin-numero-nuevo
+  texto: 'Donde el skill no da un número, como la ventana del rearme, la banda de «parejo» o la magnitud de la posesión,
+    no se inventa uno: lo lee el cierre con los números a la vista.'
+  origen:
+  - DTP-P-sin-numero-nuevo
+fichas:
+- id: DTP-CAD-sin-anterior
+  titulo: Sin partido anterior en la cadena
+  regla: Si no hay partido anterior en la serie, se omite el CIERRE y se anota «Sin partido anterior en la cadena».
+  aplica_cuando: No existe apertura previa del mismo foco
+  disparo: dato
+  dato_disparo: 'insumos del DTP: `aperturaPrevia` vacía'
+  se_escribe_en: cierre.sinAnterior
+  verifica: recibo_posible
+  chequeo: 'propuesto: con `aperturaPrevia` vacía, que el cierre traiga `sinAnterior`'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-P-cadena
+  cede_ante: []
+  origen:
+  - DTP-CAD-sin-anterior
+- id: DTP-CAD-validar
+  titulo: Validar honestamente la apertura previa
+  regla: Con un DTP previo, se recuperan su M2 y su M3 y se validan contra lo que pasó; no se reescribe el pasado.
+  aplica_cuando: Existe `aperturaPrevia` (o `cierreContra`)
+  disparo: dato
+  dato_disparo: 'insumos del DTP: `aperturaPrevia` / `cierreContra`'
+  se_escribe_en: cierre.m5.contraste
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-P-anti-hindsight
+  cede_ante: []
+  origen:
+  - DTP-CAD-validar
+- id: DTP-M6-amistoso
+  titulo: 'Amistoso: confianza baja y nivel de dato C'
+  regla: En un amistoso se baja la confianza, porque los estímulos de los dos equipos son asimétricos. Si el partido
+    que se cierra fue amistoso, el cierre se hace igual, pero declara nivel de dato C y sus conclusiones no se transfieren.
+  aplica_cuando: El partido de hoy o el que se cierra es amistoso
+  disparo: dato
+  dato_disparo: competición del fixture (amistoso)
+  se_escribe_en: 'm6.competitivo = false; prosa del cierre: «nivel C»'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M6-amistoso
+- id: DTP-M1-sistema-del-grid
+  titulo: El sistema y los carriles salen del grid del once
+  regla: 'El sistema es la formación de la ficha y el rol de cada titular sale de su fila del grid y la banda de
+    su casilla: del once oficial de ESTE partido si ya está capturado, y si no, del último once oficial. Apartarse
+    se escribe con su fuente (anuncio del DT, previa del club); una coordenada que se cita tiene que existir en
+    la ficha.'
+  aplica_cuando: Siempre; con el once oficial capturado antes del depósito manda su grid sobre el último once y
+    sobre el rol habitual
+  disparo: dato
+  dato_disparo: once oficial de hoy (`grid`) o `partidoAnterior.xi` de los insumos
+  se_escribe_en: m1.sistema; m1.senalXi (motivo para apartarse)
+  verifica: recibo
+  chequeo: 'M1-VS-ULTIMO-ONCE (`faltan`, aviso sin rechazo). Diferencia con la app: el texto pedía un aviso contra
+    el once oficial de hoy, y el recibo ya mira ese once (y `ultimoOnceDeLiga`), pero solo para callarse, no para
+    avisar; la coordenada inexistente no se comprueba'
+  ejemplo: 'Los Chankas–Cusco: once capturado 17:32 con cuatro atrás y apertura de 17:40 con línea de cinco.'
+  contraejemplo: Si la API corrige la formación después del pitazo es once tardío, no fallo del M1.
+  va_con:
+  - DTP-M1-dos-variantes
+  - DTP-M1-referencia-competicion
+  - DTP-M2-rehacer
+  cede_ante:
+  - DTP-M1-dos-variantes
+  origen:
+  - DTP-M1-sistema-del-grid
+  - DTP-M1-sistema-del-grid-v1.6
+  - DTP-M1-sistema-del-grid-v1.7
+  - DTP-M1-sistema-del-grid-v1.8
+  - ENC-R-sistema-grid
+- id: DTP-M1-dos-variantes
+  titulo: Sistema y forma sin balón en dos variantes
+  regla: 'El sistema y la forma sin balón se escriben en dos variantes cuando el de referencia no es confiable;
+    un sistema nacido de una expulsión temprana no fija el siguiente: manda el anterior a la roja.'
+  aplica_cuando: Sistema nacido de una roja temprana; el EFE trae otra línea en su caja de sensibilidad; la señal
+    del once anuncia regresos en una línea; rotación anunciada; sin grid (rol contado por puestos) hasta que el
+    grid llegue
+  disparo: dato
+  dato_disparo: rojas del partido anterior, caja de sensibilidad del EFE del mismo parte, `sinCarriles`, rotación
+    anunciada
+  se_escribe_en: 'm1.sistema / m1.formaSinBalon (prosa: dos variantes)'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con `sinCarriles`, roja temprana en el partido anterior o rotación anunciada, que `m1.sistema`
+    traiga dos variantes'
+  ejemplo: 'Pumas–Tigres: el 5-4-1 de jugar con diez desde el 2'' no fijó el siguiente.'
+  contraejemplo: 'Nacional–Braga: la línea de cinco del interino venía de la caja de sensibilidad del EFE.'
+  va_con:
+  - DTP-M1-sistema-del-grid
+  - DTP-M6-rotacion
+  cede_ante: []
+  origen:
+  - DTP-M1-dos-variantes
+- id: DTP-M1-referencia-competicion
+  titulo: El último once de otra competición, rotado, no fija la referencia
+  regla: 'Cuando el último partido fue de otra competición y rotado, el M1 se apoya en el último once de la misma
+    competición (de liga: `ultimoOnceDeLiga`).'
+  aplica_cuando: El último partido es de copa u otra competición con rotación
+  disparo: dato
+  dato_disparo: 'insumos del DTP: `ultimoOnceDeLiga`'
+  se_escribe_en: m1.xiReferencia / m1.sistema
+  verifica: dato
+  ejemplo: 'Mainz: el xiReferencia tomó arquero y dos medios del once de copa.'
+  contraejemplo: 'Una copa internacional entre dos de liga: el último de la misma competición está pendiente de
+    la app.'
+  va_con:
+  - DTP-M1-sistema-del-grid
+  cede_ante: []
+  origen:
+  - DTP-M1-referencia-competicion
+- id: DTP-M1-roles-reasignados
+  titulo: 'Roles reasignados: la grieta'
+  regla: 'Un jugador fuera de su puesto natural se nombra como rol reasignado: suele ser la grieta del equipo.'
+  aplica_cuando: Un titular juega fuera de su puesto natural
+  disparo: parte
+  se_escribe_en: m1.rolesReasignados
+  verifica: recibo_posible
+  chequeo: 'propuesto: comparar el puesto natural con la fila del grid (`rolesVsGrid`, hoy en sombra)'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-M1-via-expulsion
+  - DTP-M1-reconvertido-ataca
+  - DTP-M2-mismatch-reconvertido
+  cede_ante: []
+  origen:
+  - DTP-M1-roles-reasignados
+- id: DTP-M1-via-expulsion
+  titulo: 'Vía de expulsión: de los dos lados y con toda la línea del duelo'
+  regla: Se escribe como vía de expulsión, de los dos lados, a toda pieza que defiende el duelo contra el velocista
+    rival (el reasignado y el propio que corre hacia atrás) y a cada pieza de `m2.piezas` que sostiene el seguro
+    o la línea, cada una con sus amarillas en la competición, su roja reciente o su vuelta de suspensión (de la
+    tabla F1).
+  aplica_cuando: Hay un reasignado o una pieza del seguro o de la línea que defiende un duelo de velocidad; o una
+    pieza con amarillas, roja reciente o que vuelve de suspensión
+  disparo: dato
+  dato_disparo: F1 `amarillasEnLaCompeticion` (backend/sanciones.py); rojas y suspensiones
+  se_escribe_en: m2.viasGol (renglón 11) + m1.rolesReasignados
+  verifica: dato
+  ejemplo: 'Aucas–Barcelona SC: central adelantado amonestado al 40'', segunda amarilla al 70''.'
+  contraejemplo: 'Monterrey: se nombró a Chávez (al borde del ciclo) y la roja fue del central Salcedo.'
+  va_con:
+  - DTP-M2-rama-uno-menos
+  - DTP-M2-piezas
+  cede_ante: []
+  origen:
+  - DTP-M1-via-expulsion
+  - DTP-M1-via-expulsion-v1.6
+  - DTP-M1-via-expulsion-v1.7
+  - DTP-M1-via-expulsion-v1.8
+- id: DTP-M1-reconvertido-ataca
+  titulo: El reconvertido también ataca
+  regla: 'El reconvertido también ataca: el rol reasignado se escribe con sus dos caras. Su vulnerabilidad va en
+    el M1 y, si su puesto de hoy lo lleva al área, su llegada va en las `viasGol` del foco, con su zona.'
+  aplica_cuando: Lateral que pasa, volante de lateral o central de lateral que sube
+  disparo: parte
+  se_escribe_en: m1.rolesReasignados + m2.viasGol.foco (renglón 6)
+  verifica: recibo_posible
+  chequeo: 'propuesto: un reasignado de banda que no aparece en las `viasGol` del foco se avisa'
+  ejemplo: 'Leones del Norte: Luque, volante de lateral, hizo los dos goles.'
+  contraejemplo: Contra el reconvertido rival, el mismatch es vía a verificar (DTP-M2-mismatch-reconvertido).
+  va_con:
+  - DTP-M2-viasGol-renglon6
+  - DTP-M2-mismatch-reconvertido
+  cede_ante: []
+  origen:
+  - DTP-M1-reconvertido-ataca
+- id: DTP-M1-vulnerabilidad
+  titulo: La vulnerabilidad que el XI introduce
+  regla: 'Todo plan abre un flanco: se nombra la vulnerabilidad que el propio XI introduce.'
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m1.vulnerabilidad
+  verifica: recibo_posible
+  chequeo: 'propuesto: `m1.vulnerabilidad` vacío se avisa'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M1-vulnerabilidad
+- id: DTP-M1-forma-sin-balon
+  titulo: Forma sin balón por estado de marcador
+  regla: Se escribe cómo se reordena el dibujo al defender, y se declara por estado de marcador, como la posesión.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m1.formaSinBalon
+  verifica: criterio
+  ejemplo: Real Potosí replegó con el 1-0 en El Alto y presionó alto en casa ante el líder.
+  contraejemplo: null
+  va_con:
+  - DTP-POS-ramas
+  cede_ante: []
+  origen:
+  - DTP-M1-forma-sin-balon
+- id: DTP-M1-minutos-compartidos
+  titulo: Minutos compartidos de una línea
+  regla: Se dice si dos titulares de la misma línea nunca jugaron juntos; si el EFE activó `EJE-DEBUTANTE`, se hereda
+    sin re-investigar.
+  aplica_cuando: Hay parejas de la misma línea sin minutos juntos
+  disparo: dato
+  dato_disparo: 'insumos del DTP: parejas que nunca arrancaron juntas; EFE `EJE-DEBUTANTE`'
+  se_escribe_en: m1.minutosCompartidos
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-INT-efe
+  cede_ante: []
+  origen:
+  - DTP-M1-minutos-compartidos
+- id: DTP-M1-xi-referencia
+  titulo: 'XI de referencia obligatorio: lista de 11'
+  regla: Cada bloque lleva su `xiReferencia` como lista de 11 nombres; sin previa que lo dé, va el último once oficial
+    y se dice así en `senalXi`.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m1.xiReferencia; m1.senalXi
+  verifica: recibo
+  chequeo: rechazo al depositar (`rechazos`, xiReferencia vacío o en prosa) + DTP-SIN-REFERENCIA (tipo dato)
+  ejemplo: 'Chapecoense (incidencia 525): sin lista no saltó DTP-REHACER.'
+  contraejemplo: Sin ningún once en ninguna fuente se acepta «sin dato» con el motivo (incidencia 813, Laredo).
+  va_con:
+  - DTP-M2-dos-capas
+  - DTP-M2-rehacer
+  cede_ante:
+  - DTP-M2-rehacer
+  origen:
+  - DTP-M1-xi-referencia
+- id: DTP-M1-once-probable-nivelC
+  titulo: El once probable es nivel C aunque converjan fuentes
+  regla: El once probable es nivel de dato C aunque varias previas coincidan, porque la convergencia entre redacciones
+    es copia, no observación independiente. Si se deposita antes del once oficial, el DTP declara la ventana de
+    confirmación pendiente y ofrece rehacer el mapa de duelos.
+  aplica_cuando: El DTP se deposita sin once oficial
+  disparo: dato
+  dato_disparo: estado `pendiente_xi` del parte / sin once oficial capturado
+  se_escribe_en: m1.senalXi (prosa); duelosCarril[].condicional
+  verifica: dato
+  ejemplo: 'Alianza Lima–Universitario: cuatro previas dieron el mismo once y jugó un titular que ninguna nombró.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-dos-capas
+  - DTP-M2-rehacer
+  cede_ante: []
+  origen:
+  - DTP-M1-once-probable-nivelC
+- id: DTP-M2-carriles
+  titulo: Los dos carriles de cada equipo, con ida y vuelta
+  regla: 'Cada equipo escribe sus dos carriles de banda, haya o no mismatch, y cada duelo en las dos direcciones:
+    lo que gana el que ataca por ahí y lo que expone si pierde la pelota, resuelto por el rest defense de ese lado.
+    Un carril «parejo» también lleva su vuelta y el seguro que la cubre.'
+  aplica_cuando: Siempre; sin grid, por línea o con carril «sin dato» (ver DTP-M2-sin-carriles)
+  disparo: siempre
+  se_escribe_en: m2.duelosCarril[].mismatch / .vuelta
+  verifica: recibo
+  chequeo: 'avisos_carril (`faltan`, sin código, sin rechazo): menos de dos carriles de banda o mismatch sin `vuelta`'
+  ejemplo: 'Sporting–LASK: el gol llegó por el carril que no se escribió.'
+  contraejemplo: 'Peñarol: una vuelta escrita que nunca se atacó es dato, no fallo.'
+  va_con:
+  - DTP-M2-rest-defense
+  - DTP-M2-sin-carriles
+  cede_ante: []
+  origen:
+  - DTP-M2-carriles
+- id: DTP-M2-mismatch-reconvertido
+  titulo: El mismatch contra un reconvertido o una línea nueva es vía a verificar
+  regla: Un mismatch contra un reconvertido, un lateral suplente o una línea nueva sostiene un FAVORABLE solo si
+    la vía que lo ataca está nombrada (quién, por dónde, qué remate); con la vía nombrada la rama sube, sin ella
+    va como vía a verificar y la rama no sube.
+  aplica_cuando: El rival alinea un reconvertido, un lateral suplente o una línea nueva
+  disparo: parte
+  se_escribe_en: m2.duelosCarril[].mismatch + m2.veredictoRamas.*.razon
+  verifica: criterio
+  ejemplo: 'Napoli–Lazio: FAVORABLE apoyado en el 2 contra 1 sobre el reconvertido; 0,92 contra 2,44 de xG.'
+  contraejemplo: 'Talleres: la vuelta escrita contra el central reconvertido fue el 0-1.'
+  va_con:
+  - DTP-M2-favorable-quien-remata
+  - DTP-M1-reconvertido-ataca
+  cede_ante: []
+  origen:
+  - DTP-M2-mismatch-reconvertido
+- id: DTP-M2-dos-capas
+  titulo: Dos capas cuando el once es nivel C
+  regla: Con el once en nivel C, el M2 separa la capa estructural (carril, zona, mecanismo), que vale igual, de
+    los duelos con nombre propio, marcados condicionales al once. Si suena DTP-REHACER y no se rehace antes del
+    pitazo, el cierre lee la capa de nombres como apertura caída, no como fallo del mecanismo.
+  aplica_cuando: El DTP se escribe sin once oficial
+  disparo: dato
+  dato_disparo: sin once oficial; alerta DTP-REHACER
+  se_escribe_en: m2.duelosCarril[].condicional
+  verifica: recibo
+  chequeo: DTP-REHACER (tipo dato, con `momento`)
+  ejemplo: 'Rayo: el mapa acertó el carril aun con el XI rotado en tres nombres.'
+  contraejemplo: null
+  va_con:
+  - DTP-M1-once-probable-nivelC
+  - DTP-M5-rehacer-tardio
+  cede_ante:
+  - DTP-M5-rehacer-tardio
+  origen:
+  - DTP-M2-dos-capas
+- id: DTP-M2-piezas
+  titulo: Las piezas del M2
+  regla: El M2 declara en `m2.piezas` los jugadores de los que depende la capa de nombres, propios y rivales (duelos
+    con nombre, contenedor del seguro, ejecutor de penales), cada uno con lado y rol. Si una pieza arranca en el
+    banco, la capa de nombres cae aunque no se alcance el corte de ausentes.
+  aplica_cuando: Siempre que la apertura nombra jugadores
+  disparo: siempre
+  se_escribe_en: m2.piezas[{nombre, lado, rol}]
+  verifica: recibo
+  chequeo: 'DTP-REHACER (pieza en el banco, tipo dato) + avisos_piezas_fuera (`faltan`: pieza que el parte da en
+    `fuera`)'
+  ejemplo: 'Tottenham (incidencia 525): Solanke arrancó en el banco.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-rehacer
+  - DTP-M6-rotacion
+  - DTP-M1-via-expulsion
+  cede_ante: []
+  origen:
+  - DTP-M2-piezas
+- id: DTP-M2-rest-defense
+  titulo: Rest defense de cada equipo, también persiguiendo
+  regla: Se declara el seguro tras la pérdida de cada equipo (fijo, depende o sin) con la pieza que lo sostiene,
+    y también el de la rama persiguiendo, medido con los centrales arriba y no con el dibujo de partida. Viaja directo
+    al TDE y no se vuelve a estimar allá.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m2.restDefense.{foco, rival, nivelFoco, nivelRival, nivelFocoPersiguiendo, nivelRivalPersiguiendo}
+  verifica: recibo
+  chequeo: HERENCIA-DTP (tipo dato, en el TDE) si el TDE declara otro valor
+  ejemplo: 'Rayo–Elche: con Ciss único contenedor, el seguro persiguiendo no era el de partida.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-carriles
+  cede_ante: []
+  origen:
+  - DTP-M2-rest-defense
+- id: DTP-M2-viasGol-renglon1
+  titulo: 'Renglón 1: lo aéreo, por centro y por pelota parada'
+  regla: La vía aérea se declara por centro en juego abierto y por pelota parada, con todos los que atacan el área,
+    centrales incluidos; el centro se nombra por su zona de origen y su altura (raso o aéreo).
+  aplica_cuando: Siempre (de los dos lados)
+  disparo: siempre
+  se_escribe_en: m2.viasGol.foco / .rival
+  verifica: recibo_posible
+  chequeo: 'propuesto: con `viasGol` por renglón, que el renglón aéreo nombre centro y pelota parada en los dos
+    lados'
+  ejemplo: 'Pumas–Tigres: la vía de los centros se cumplió, pero raso desde la izquierda.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon1
+- id: DTP-M2-viasGol-renglon2-origen
+  titulo: 'Renglón 2: la pelota parada por zona y por origen'
+  regla: 'La pelota parada se nombra por zona e incluye al lanzador de tiro libre directo, la segunda jugada tras
+    el despeje y su origen además del rematador: córner en corto, lateral al área y el tiro libre directo de quien
+    no es el lanzador habitual.'
+  aplica_cuando: Siempre (de los dos lados)
+  disparo: siempre
+  se_escribe_en: m2.viasGol.foco / .rival
+  verifica: recibo_posible
+  chequeo: 'propuesto: que el renglón de pelota parada nombre zona y lanzador'
+  ejemplo: 'Banfield–Tucumán: el tiro libre directo de L. Gómez, que no era el lanzador habitual.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-viasGol-renglon2-materia
+  cede_ante:
+  - DTP-M2-viasGol-renglon2-materia
+  origen:
+  - DTP-M2-viasGol-renglon2-origen
+- id: DTP-M2-viasGol-renglon2-materia
+  titulo: 'Renglón 2: la pelota parada necesita materia del cruce'
+  regla: 'La vía de pelota parada lleva los córners esperados del cruce: los que saca uno y los que concede el rival
+    en su condición de hoy, no el promedio propio. Con pocos va condicional (no descartada); el que cede la pelota
+    o el que ataca un bloque que cierra la llevan condicional por defecto, y se relee en cada rama de posesión.
+    No se rebaja por la reputación del arquero sin dato.'
+  aplica_cuando: Siempre que hay vía de pelota parada
+  disparo: dato
+  dato_disparo: córners que saca cada equipo (`/equipos/{id}/stats`, avanzadas.corners con n); los concedidos, pendientes
+  se_escribe_en: m2.viasGol (renglón 2, «condicional» en el texto)
+  verifica: dato
+  ejemplo: 'Oriente: la vía principal de córner tuvo 0 córners en 90 minutos.'
+  contraejemplo: 'Letonia–Armenia: condicional por 4,5 de media y sacó 13 contra un rival que ataca con centros.'
+  va_con:
+  - DTP-POS-ramas
+  - DTP-M2-viasGol-renglon2-origen
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon2-materia
+- id: DTP-M2-viasGol-renglon3
+  titulo: 'Renglón 3: la transición de los dos, también la del favorito'
+  regla: 'La transición se escribe de los dos lados: el que domina recupera alto y medio, y su contra se escribe
+    aunque sea el que ataca.'
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m2.viasGol.foco / .rival
+  verifica: recibo_posible
+  chequeo: 'propuesto: que el renglón de transición exista en los dos lados'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon3
+- id: DTP-M2-viasGol-renglon4
+  titulo: 'Renglón 4: el error en la salida bajo presión'
+  regla: Se escribe para el rival cuando sale jugando desde atrás (sobre todo con línea de tres, pareja nueva o
+    pivote sin rodaje) y el que lo enfrenta presiona alto o tras pérdida; se nombra el rol que recibe bajo presión.
+    Puede ser vía de gol o de expulsión y no cambia la clase del bloque.
+  aplica_cuando: El rival sale jugando desde atrás y el otro presiona alto o tras pérdida
+  disparo: parte
+  se_escribe_en: m2.viasGol.rival (renglón 4)
+  verifica: criterio
+  ejemplo: 'Real Potosí–Bolívar: estaba en M1 como vulnerabilidad y no como vía; el 1-0 salió de ahí.'
+  contraejemplo: 'Alverca: el mal pase en la salida de tres terminó en roja al 6'', no en gol.'
+  va_con:
+  - DTP-M2-viasGol-renglon4-presion
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon4
+- id: DTP-M2-viasGol-renglon4-presion
+  titulo: La presión alta, con su vuelta
+  regla: 'La presión alta, con su vuelta: una vía o un veredicto que se apoya en presionar alto escribe qué pasa
+    si la salida rival la supera y qué seguro queda detrás de la línea que salta. También escribe la presión del
+    rival sobre la salida propia, que es la misma vía en espejo.'
+  aplica_cuando: Una vía o un veredicto se apoya en la presión alta o en el error de la salida rival
+  disparo: parte
+  se_escribe_en: m2.viasGol + m2.veredictoRamas.*.razon
+  verifica: criterio
+  ejemplo: 'España–Inglaterra: el FAVORABLE contaba con el error inglés; Inglaterra presionó y concedió la salida
+    española.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-viasGol-renglon4
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon4-presion
+- id: DTP-M2-viasGol-renglon5
+  titulo: 'Renglón 5: el balón largo a la espalda'
+  regla: El balón largo a la espalda se escribe en las vías del equipo que defiende cuando el rival juega con la
+    línea alta. La vía nombra al central que queda mano a mano.
+  aplica_cuando: El rival juega con línea alta
+  disparo: parte
+  se_escribe_en: m2.viasGol (renglón 5)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon5
+- id: DTP-M2-viasGol-renglon6
+  titulo: 'Renglón 6: lado débil y segunda línea'
+  regla: 'Se escribe quién llega al segundo palo desde el lado débil y quién lo defiende, y la llegada de segunda
+    línea del interior o del pivote, también la del propio y también en pelota parada. Figurar en otro renglón no
+    saca a nadie de este: el centrador, el asistidor o el de media distancia van también acá como llegada, con su
+    zona.'
+  aplica_cuando: Siempre; la segunda línea, cuando el rival deja espacio entre medios y centrales
+  disparo: siempre
+  se_escribe_en: m2.viasGol (renglón 6)
+  verifica: recibo_posible
+  chequeo: 'propuesto: cruzar los nombres de los otros renglones contra el renglón 6'
+  ejemplo: 'Juventus: Cabal, nombrado como centrador, hizo el 3-0.'
+  contraejemplo: 'Nacional–Liverpool: en un espejo 3-4-1-2 el segundo palo lo cubre el carrilero del lado débil.'
+  va_con:
+  - DTP-M1-reconvertido-ataca
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon6
+- id: DTP-M2-viasGol-renglon7
+  titulo: 'Renglón 7: la media distancia con todos sus rematadores'
+  regla: Cuando uno de los dos ataca un bloque replegado (o un bloque estructural que no concede transiciones, o
+    uno bajo o de cinco que cede), la media distancia va en las vías de los dos lados y en la rama persiguiendo,
+    con todos los rematadores de afuera del once. Contra un bloque que presiona alto y deja el frontal, va en las
+    del rival.
+  aplica_cuando: Hay un bloque replegado, estructural sin transiciones o que presiona alto dejando el frontal
+  disparo: parte
+  se_escribe_en: m2.viasGol (renglón 7)
+  verifica: recibo_posible
+  chequeo: 'propuesto: con un bloque replegado en el parte, que el renglón 7 aparezca en los dos lados'
+  ejemplo: 'Torino–Lecce: el que cedía remató 5 de 6 de afuera y empató así.'
+  contraejemplo: 'Kasımpaşa: el 1-0 fue de un titular que la línea no nombraba.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon7
+- id: DTP-M2-viasGol-renglon8
+  titulo: 'Renglón 8: la pelota sucia del área'
+  regla: 'La pelota sucia del área se escribe a favor y en contra: quién llega al rebote y contra qué arquero.'
+  aplica_cuando: Obligatoria cuando el arquero rival es suplente o viene de un error
+  disparo: dato
+  dato_disparo: arquero rival suplente (once) o con error reciente
+  se_escribe_en: m2.viasGol (renglón 8)
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el arquero rival suplente en el once, que el renglón 8 no falte'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon8
+- id: DTP-M2-viasGol-arquero
+  titulo: La vía del arquero con errores
+  regla: Cuando un arquero acumula dos o más intervenciones fallidas con gol en el torneo en curso, entra en las
+    vías de gol del rival con el mismo estatus que un centro al segundo palo. Un arquero suplente o nuevo no la
+    activa por serlo.
+  aplica_cuando: El arquero suma ≥ 2 intervenciones fallidas con gol en el torneo en curso
+  disparo: dato
+  dato_disparo: errores del arquero con gol en el torneo (hoy no está en los insumos)
+  se_escribe_en: m2.viasGol.rival
+  verifica: dato
+  ejemplo: 'Alianza Lima–Universitario: mala salida del arquero al 90+7, declarada antes.'
+  contraejemplo: 'Atlético: un suplente no es vía por serlo (B6 y ARQUERO-NUEVO miden otra cosa).'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-arquero
+- id: DTP-M2-viasGol-renglon9
+  titulo: 'Renglón 9: el banco ofensivo, de los dos lados y en todas las ramas'
+  regla: El banco ofensivo es vía de los dos lados y en todas las ramas, no solo persiguiendo. Se escribe por rol
+    y con todos los atacantes frescos (delanteros, extremos, mediapuntas, el volante que llega y el lateral o carrilero
+    fresco que llega; persiguiendo, el defensor que entra a cargar el área), primero el titular habitual rotado.
+    La lista es `bancoProbable` de los insumos (la hoja con el once), tomada sin re-investigar.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m2.viasGol.foco / .rival (renglón 9)
+  verifica: recibo
+  chequeo: 'VIAS-SIN-BANCO (tipo dato). Diferencia con la app: solo mira las vías del foco; que el lado rival no
+    nombre a nadie de `bancoProbable` no se comprueba'
+  ejemplo: 'Cambuur: el 4-0 llegó del banco con 3-0, escrito solo «si persigue».'
+  contraejemplo: 'Base que no cubre el renglón: el arquero suplente no es banco ofensivo (lo dice el TDE).'
+  va_con:
+  - DTP-M2-banco-no-en-xi
+  - DTP-M2-banco-sin-minuto
+  - DTP-INT-efe
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon9
+  - DTP-M2-viasGol-capa-v1.4
+  - DTP-M2-viasGol-capa-v1.5
+  - DTP-M2-viasGol-capa-v1.8
+- id: DTP-M2-banco-no-en-xi
+  titulo: Ningún nombre a la vez en el XI y en el banco
+  regla: Ningún jugador va a la vez en el XI de referencia y en el banco; con el once oficial, el banco es la hoja.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m1.xiReferencia + m2.viasGol
+  verifica: recibo
+  chequeo: FUERA-EN-LA-HOJA caso `dtpBanco` (tipo dato)
+  ejemplo: 'Cruz Azul: Ibáñez, nombrado banco, fue titular y marcó.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-viasGol-renglon9
+  cede_ante: []
+  origen:
+  - DTP-M2-banco-no-en-xi
+- id: DTP-M2-banco-sin-minuto
+  titulo: El banco va sin minuto fijo
+  regla: El M3 dice cuándo es probable que entre cada suplente, pero las vías no lo condicionan a ese minuto.
+  aplica_cuando: Siempre que se nombra banco
+  disparo: parte
+  se_escribe_en: m2.viasGol + m3Fases[].palancas
+  verifica: criterio
+  ejemplo: 'Utrecht: Alarcón, escrito «para la última media hora», entró al 37''.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-viasGol-renglon9
+  cede_ante: []
+  origen:
+  - DTP-M2-banco-sin-minuto
+- id: DTP-M2-viasGol-renglon10-fuente
+  titulo: 'Renglón 10: el ejecutor de penales sale de la base, en las dos direcciones'
+  regla: El ejecutor de penales se nombra en las dos direcciones desde `penales` de los insumos (quién tiró en la
+    temporada, convertidos y errados), según la hoja del día; «por jerarquía» no es fuente. Si el arquero rival
+    atajó penales, se anota al lado.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m2.viasGol.foco / .rival (renglón 10)
+  verifica: recibo
+  chequeo: DTP-PENAL-SIN-EJECUTOR (`faltan`, sin rechazo)
+  ejemplo: 'Always Ready–Real Oruro: «Bravo por jerarquía» y lo tiró el central.'
+  contraejemplo: 'Monterrey–Chivas: Rangel había atajado penales y atajó el de Ocampos.'
+  va_con:
+  - DTP-M2-viasGol-renglon10-lista
+  cede_ante:
+  - DTP-M2-viasGol-renglon10-lista
+  origen:
+  - DTP-M2-viasGol-renglon10-fuente
+- id: DTP-M2-viasGol-renglon10-lista
+  titulo: 'Renglón 10: la lista de penales y su orden'
+  regla: 'El ejecutor es una lista de dos nombres en orden, condicionada a quién esté en cancha: si el de la base
+    no es titular o puede salir antes, va primero el titular que lo sigue. Con la base corta (0 o 1 penal) entran
+    también el 9 titular, o los dos delanteros si juega con dos, y el lanzador de pelota parada, con el orden no
+    fijado; sin penales en la base va el lanzador de pelota parada, declarado sin fuente. La lista suma un tercer
+    nombre «si entra», dice quién patea tras un errado y nunca va vacía.'
+  aplica_cuando: Siempre
+  disparo: dato
+  dato_disparo: '`penales` de los insumos: muestra (convertidos + errados) y si sigue en la plantilla; once oficial'
+  se_escribe_en: m2.viasGol (renglón 10)
+  verifica: recibo_posible
+  chequeo: 'DTP-PENAL-SIN-EJECUTOR. Diferencia con la app: el recibo todavía acepta «sin ejecutor» cuando la base
+    no trae penales (incidencia 802); la ficha manda «nunca vacía» y el recibo se alinea en la etapa 3 (decisión
+    15). El último errado y el primer nombre en el banco siguen pendientes de la app'
+  ejemplo: 'Once Caldas: Dayro Moreno en el banco y pateó Barrios, titular.'
+  contraejemplo: 'AZ: Meerdink erró al 59'' y convirtió al 90+1 (el mismo patea tras el errado).'
+  va_con:
+  - DTP-M2-viasGol-renglon10-fuente
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-renglon10-lista
+- id: DTP-M2-viasGol-forma
+  titulo: Cada vía nombra zona o intérprete
+  regla: 'Una vía que solo dice la categoría («pelota parada», «media distancia») no cuenta como vía en el cierre:
+    cada vía nombra zona o intérprete.'
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m2.viasGol
+  verifica: recibo_posible
+  chequeo: 'propuesto: una vía que solo trae la categoría, sin zona ni nombre, se avisa'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-viasGol-forma
+  campo_nuevo: m2.viasGol estructurado por renglón (etapa 3, decisión 18)
+- id: DTP-M2-veredicto-ramas
+  titulo: 'Un veredicto por rama: igualado, arriba y persiguiendo'
+  regla: El M2 escribe un veredicto (FAVORABLE, NEUTRO o DESFAVORABLE) para cada rama del marcador, igualado, arriba
+    y persiguiendo, cada uno con su razón táctica y la vía del foco en esa rama. Mientras el parte no tenga un campo
+    para «arriba», su veredicto va en prosa dentro de la razón de `igualadoOArriba`. El `veredicto` de siempre es
+    el de la rama más probable, y el cierre juzga el de la rama que se jugó.
+  aplica_cuando: Siempre, en los dos bloques
+  disparo: siempre
+  se_escribe_en: m2.veredictoRamas.{igualadoOArriba, persiguiendo}; m2.veredicto; m2.razon; «arriba», en prosa dentro
+    de la razón de igualadoOArriba
+  verifica: recibo
+  chequeo: M2-VEREDICTO-VS-RAMAS (`faltan`) + DTP-INCOMPLETO
+  ejemplo: 'Barcelona–Real Madrid: se escribió solo el de igualado y el partido se jugó en la otra rama.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-rama-cita-renglones
+  - DTP-M5-rama-jugada
+  cede_ante:
+  - DTP-M2-rama-sin-via
+  - DTP-M2-favorable-quien-remata
+  - DTP-M2-mismatch-reconvertido
+  origen:
+  - DTP-M2-veredicto-ramas
+  campo_nuevo: m2.veredictoRamas.arriba (etapa 3, decisión 17)
+- id: DTP-M2-ceder-no-es-senal
+  titulo: Quién tiene la pelota no decide el veredicto
+  regla: 'Que el rival ceda la pelota no es señal a favor del foco (puede ser su plan), que el foco ceda no es señal
+    en contra, y tenerla no sostiene un FAVORABLE: la rama se juzga por las vías contra el bloque y el seguro.'
+  aplica_cuando: Un veredicto se apoya en quién tendrá la pelota
+  disparo: parte
+  se_escribe_en: m2.veredictoRamas.*.razon
+  verifica: criterio
+  ejemplo: 'Toulouse–Troyes: leyeron a favor que el rival cediera y fue lo contrario.'
+  contraejemplo: Telstar cedió el 65 % y generó 2,49 de xG.
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-ceder-no-es-senal
+- id: DTP-M2-rama-cita-renglones
+  titulo: La razón de cada rama nombra todas sus vías, por renglón
+  regla: El veredicto de cada rama nombra todas las vías que la rama tiene, tomadas de la lista del propio M2 (banco,
+    media distancia, transición si el rival sigue atacando, pelota parada), citando los renglones de `viasGol` que
+    usa. Una rama que no cita ninguno, o solo pelota parada y centros cuando la lista tiene más, se revisa antes
+    de depositar.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m2.veredictoRamas.*.razon
+  verifica: recibo_posible
+  chequeo: ninguno (aviso pendiente de la app; necesita `viasGol` por renglón, decisión 18)
+  ejemplo: 'Göztepe: «su vía sería la pelota parada» y lo dio vuelta con dos delanteros del banco que el M2 tenía.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-rama-sin-via
+  cede_ante: []
+  origen:
+  - DTP-M2-rama-cita-renglones
+- id: DTP-M2-rama-sin-via
+  titulo: Sin vía contra el bloque, la rama es DESFAVORABLE
+  regla: Si después de nombrar todas sus vías la rama no tiene vía contra el bloque del rival, el veredicto es DESFAVORABLE,
+    no NEUTRO.
+  aplica_cuando: La rama no tiene vía contra el bloque rival
+  disparo: parte
+  se_escribe_en: m2.veredictoRamas.*.veredicto
+  verifica: criterio
+  ejemplo: 'GO Ahead: 1 remate al arco en 83 minutos persiguiendo.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-via-sobrevive-cambios
+  cede_ante: []
+  origen:
+  - DTP-M2-rama-sin-via
+- id: DTP-M2-favorable-quien-remata
+  titulo: El FAVORABLE apoyado en una zona dice quién remata
+  regla: Un FAVORABLE que se apoya en la superioridad en una zona escribe quién remata dentro del área y desde dónde
+    le llega la pelota; sin eso, la rama es NEUTRO.
+  aplica_cuando: Un FAVORABLE se apoya en superioridad en una zona
+  disparo: parte
+  se_escribe_en: m2.veredictoRamas.*.razon
+  verifica: criterio
+  ejemplo: 'U. de Chile–U. Católica: 7 de 11 remates de afuera y 0 al arco.'
+  contraejemplo: null
+  va_con:
+  - DTP-M5-volumen-en-area
+  - DTP-M2-mismatch-reconvertido
+  cede_ante: []
+  origen:
+  - DTP-M2-favorable-quien-remata
+- id: DTP-M2-via-sobrevive-cambios
+  titulo: La vía persiguiendo tiene que sobrevivir a los cambios
+  regla: 'En la rama persiguiendo se cruzan las vías con el M3: si las piezas que las sostienen son las que el DT
+    de hoy suele cambiar primero, o están amonestadas, la razón dice qué vía queda después de los cambios y qué
+    suplente la hereda; si no queda ninguna, la rama es DESFAVORABLE. Sin minuto fijo y sin umbral.'
+  aplica_cuando: Rama persiguiendo cuyas vías dependen de piezas que suelen salir o están amonestadas
+  disparo: parte
+  se_escribe_en: m2.veredictoRamas.persiguiendo.razon
+  verifica: criterio
+  ejemplo: 'Huachipato: Altez salió al 45'' y Briceño al 59'', un remate al arco en 67 minutos persiguiendo.'
+  contraejemplo: 'Palestino (acierto): la vía principal se apagó al 63'' y el parte lo decía.'
+  va_con:
+  - DTP-M3-rearme
+  - DTP-M2-rama-sin-via
+  cede_ante: []
+  origen:
+  - DTP-M2-via-sobrevive-cambios
+- id: DTP-M2-cuanto-concede
+  titulo: El veredicto dice cuánto concede mientras espera
+  regla: 'Con cualquier etiqueta, el veredicto que se apoya en el nivel, la contra o la transición dice cuánto concede
+    mientras espera: cuánto volumen le deja al otro, y en qué zona, hasta que llega la vía que lo sostiene. Se escribe
+    como dirección con su razón, no como un número prestado.'
+  aplica_cuando: El veredicto se apoya en el nivel, la contra o la transición
+  disparo: parte
+  se_escribe_en: m2.veredictoRamas.*.razon
+  verifica: criterio
+  ejemplo: 'Vasco–Internacional: FAVORABLE por la transición, 0,52 de xG contra 1,40.'
+  contraejemplo: 'IdV–Macará: NEUTRO apoyado en la contra, 0,63 contra 2,28.'
+  va_con:
+  - DTP-POS-referencia
+  cede_ante: []
+  origen:
+  - DTP-M2-cuanto-concede
+- id: DTP-M2-condicion-contrario
+  titulo: El veredicto con condición escribe su contrario
+  regla: Una rama que se apoya en algo que tiene que hacer el rival (abrirse, volcarse, salir, caerse, correr la
+    contra) se escribe como condición y lleva dos líneas, la de la condición y la de su contrario, cada una con
+    su veredicto. Si la condición no depende del foco, la rama vale lo de la línea menos favorable hasta que el
+    cierre diga cuál se jugó.
+  aplica_cuando: La razón de una rama se apoya en una conducta del rival
+  disparo: parte
+  se_escribe_en: 'm2.veredictoRamas.*.razon (NUEVO: línea contraria)'
+  verifica: criterio
+  ejemplo: 'Libertad–Guayaquil City: «cerrar y correr», cerró y no corrió.'
+  contraejemplo: 'Candidato: con la condición sostenida por el propio parte, mandaría la condición (Köln–Bayern).'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-condicion-contrario
+  campo_nuevo: 'm2.veredictoRamas.*.lineaContraria: la línea de la condición contraria, con su veredicto'
+- id: DTP-M2-rama-uno-menos
+  titulo: Con vía de expulsión nombrada, la rama más probable también con uno menos
+  regla: Cuando el M2 nombra una vía de expulsión, el veredicto de la rama más probable escribe también su línea
+    con uno menos.
+  aplica_cuando: Hay vía de expulsión nombrada (DTP-M1-via-expulsion)
+  disparo: parte
+  se_escribe_en: 'm2.veredictoRamas.*.razon (NUEVO: siExpulsion)'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con una vía de expulsión nombrada, avisar si la rama más probable no trae su línea con uno
+    menos'
+  ejemplo: 'Cuenca: el FAVORABLE se apoyaba en la contra, la primera vía que se cae con diez.'
+  contraejemplo: null
+  va_con:
+  - DTP-M1-via-expulsion
+  - DTP-M5-rama-diferencia-numerica
+  cede_ante: []
+  origen:
+  - DTP-M2-rama-uno-menos
+  campo_nuevo: m2.veredictoRamas.*.siExpulsion
+- id: DTP-M2-rehacer
+  titulo: Al rehacer, todo lo que nombra piezas
+  regla: En el modo `rehacer`, con el once oficial, se reescriben M1, M2 (duelos, vías y la razón de las dos ramas),
+    M3 (palancas), M6, la referencia de posesión y `m2.piezas`; una pieza que no está en la hoja se saca y la vía
+    que dependía de ella se reescribe con quien la hereda.
+  aplica_cuando: Llega el once oficial y suena DTP-REHACER, o corre el modo `rehacer`; se rehace el bloque marcado
+    y siempre también el del rival, porque su M2 nombra como rivales a los jugadores que cambiaron
+  disparo: dato
+  dato_disparo: once oficial; alerta DTP-REHACER
+  se_escribe_en: todo `dtp.bloques[]` re-depositado
+  verifica: recibo
+  chequeo: DTP-REHACER (tipo dato)
+  ejemplo: 'Kalamata: el doble pivote del seguro «fijo» con un jugador fuera de la hoja.'
+  contraejemplo: 'Llaneros: rehecho, el veredicto siguió nombrando la espalda de un suplente.'
+  va_con:
+  - DTP-M2-piezas
+  - DTP-M1-xi-referencia
+  - DTP-M2-dos-capas
+  - ENC-R-nombre
+  - ENC-R-cierre-intacto
+  - ENC-R-banco-hoja
+  cede_ante: []
+  origen:
+  - DTP-M2-rehacer
+  - ENC-R-m1m2
+- id: DTP-M2-espejo-favorable
+  titulo: Dos FAVORABLE en espejo se contradicen
+  regla: Si los dos bloques del mismo partido dan FAVORABLE a su foco en la misma rama, se contradicen y se revisan
+    antes de depositar.
+  aplica_cuando: Los dos bloques dan FAVORABLE en la misma rama
+  disparo: parte
+  se_escribe_en: m2.veredictoRamas (de los dos bloques)
+  verifica: recibo_posible
+  chequeo: 'ninguno; propuesto: dos FAVORABLE en la misma rama del mismo partido se avisan'
+  ejemplo: 'Gladbach–Paderborn: 0,98 contra 1,04 de xG.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M2-espejo-favorable
+- id: DTP-CHK-p1-modelo
+  titulo: La 1 mide el modelo; la 2, la línea concreta
+  regla: 'La pregunta 1 mide el modelo defensivo, no al DT ni el dibujo: un interino que no toca el modelo no la
+    reinicia, y un cambio de dibujo con el mismo modelo tampoco. La 2 mide la línea de fondo concreta.'
+  aplica_cuando: Cambio de DT o de dibujo
+  disparo: dato
+  dato_disparo: cambio de DT en la base; formación distinta
+  se_escribe_en: m2.checklistBloqueRival.p1 / p2
+  verifica: criterio
+  ejemplo: 'Rio Ave–Famalicão: 4-2-3-1 heredado por el interino; el bloque sostuvo 42 minutos.'
+  contraejemplo: 'Hull City: dibujo nuevo (3-4-2-1) con modelo de una temporada.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p1-modelo
+- id: DTP-CHK-p5-plan
+  titulo: La 5 se responde con el DT de hoy
+  regla: 'La 5 se responde con el DT de hoy: plan o reacción sale de lo que hizo el DT que dirige este partido,
+    con su `n`. Un repliegue que el DT anunció es plan, y también lo es uno que ya eligió con el marcador igualado
+    aunque no lo anuncie; la obligación de tabla no es evidencia para la 5.'
+  aplica_cuando: Siempre (pregunta 5)
+  disparo: siempre
+  se_escribe_en: m2.checklistBloqueRival.p5 + notas
+  verifica: criterio
+  ejemplo: 'Cercle: «reacción al 1-0» y era el segundo partido seguido de Caixinha cediendo la pelota.'
+  contraejemplo: 'Wanderers: «obligado a ir», plantó una línea de cinco y sostuvo 59 minutos de visita.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p5-plan
+- id: DTP-CHK-p4-cambios
+  titulo: La 4 se responde con lo que el DT cambió
+  regla: La capacidad de refresco se mide por los cambios reales de los últimos partidos y en qué líneas, no por
+    el conteo de lesionados.
+  aplica_cuando: Siempre (pregunta 4)
+  disparo: dato
+  dato_disparo: cambios de los últimos partidos (eventos de la ficha)
+  se_escribe_en: m2.checklistBloqueRival.p4
+  verifica: dato
+  ejemplo: 'Alianza Valledupar: clasificado improvisado por las bajas y su DT hizo cinco cambios con recambio en
+    todas las líneas.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p4-cambios
+- id: DTP-CHK-vida-util-techo
+  titulo: La vida útil del improvisado es techo, no piso
+  regla: 'Los 55-65 minutos del improvisado son un techo: si el rival ataca la debilidad desde el arranque, se rompe
+    antes.'
+  aplica_cuando: Bloque improvisado
+  disparo: dato
+  dato_disparo: clase calculada = improvisado
+  se_escribe_en: 'prosa: m2.razon / m3Fases'
+  verifica: criterio
+  ejemplo: Parma se rompió al 4'.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-vida-util-techo
+- id: DTP-CHK-p6-caso-cierre
+  titulo: El cierre escribe el caso de la 6
+  regla: Cuando el partido puso al bloque del foco a sostener contra un obligado, el cierre escribe un solo caso
+    en `cierre.casoBloque` (sostuvo, caso, uno más/menos, tipo, arquero, línea, sede, competición), armado con la
+    ficha a la vista, y la apertura siguiente de ese bloque lo lee de la cadena.
+  aplica_cuando: El partido que se cierra puso al bloque a sostener contra un obligado
+  disparo: dato
+  dato_disparo: marcador por minuto y obligación del rival (hoy la app solo completa sede y competición)
+  se_escribe_en: cierre.casoBloque
+  verifica: dato
+  ejemplo: 'Cohorte c3: en unos quince cierres el propio partido fue «el caso que le faltaba a la 6».'
+  contraejemplo: null
+  va_con:
+  - DTP-CHK-p6-numerica
+  - DTP-CHK-p6-tipo
+  - DTP-CHK-p6-arquero
+  - DTP-CHK-p6-linea
+  - DTP-CHK-p6-sede
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-caso-cierre
+- id: DTP-CHK-p6-numerica
+  titulo: Con uno más no prueba; con uno menos cuenta
+  regla: 'La igualdad numérica es parte del caso: sostener con uno menos cuenta, con uno más no prueba el bloque.'
+  aplica_cuando: El caso tuvo diferencia numérica
+  disparo: dato
+  dato_disparo: rojas del partido
+  se_escribe_en: cierre.casoBloque.conUnoMas / conUnoMenos
+  verifica: dato
+  ejemplo: Arouca sostuvo un 1-0 del 25' al 90' con uno más desde el 6'.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-numerica
+- id: DTP-CHK-p6-tipo
+  titulo: 'Tipo del caso: ventaja, empate que sirve o 0-0'
+  regla: Un 0-0 cuenta como caso solo si el empate le servía al que defendía (`empate_que_sirve`); si solo le servía
+    no perder es `cero_cero`, caso parcial que no promueve solo a estructural.
+  aplica_cuando: El caso es un empate
+  disparo: parte
+  se_escribe_en: cierre.casoBloque.tipo
+  verifica: criterio
+  ejemplo: 'Palmeiras–Fluminense: empate que servía.'
+  contraejemplo: 'Coventry–Fulham: `cero_cero`, parcial.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-tipo
+- id: DTP-CHK-p6-arquero
+  titulo: Sostuvo el bloque o el arquero
+  regla: El caso dice si sostuvo el bloque o el arquero, con el volumen concedido en el tramo; con penal atajado
+    o atajadas decisivas, se anota y no prueba el bloque.
+  aplica_cuando: Siempre que hay caso
+  disparo: parte
+  se_escribe_en: cierre.casoBloque.sostuvoArquero
+  verifica: criterio
+  ejemplo: Muslera ante Estudiantes.
+  contraejemplo: Palmeiras sostuvo con el rival en 0,24 de xG.
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-arquero
+- id: DTP-CHK-p6-linea
+  titulo: El caso viaja con la línea que lo sostuvo
+  regla: 'Antes de responder la 6 del lado estructural se compara `casoBloque.linea` con el `xiReferencia` o el
+    once oficial: si cambió la pareja central o la mitad de la línea, la 6 es «no» o «sin dato».'
+  aplica_cuando: La 6 se responde «sí» con un caso de la cadena
+  disparo: dato
+  dato_disparo: '`casosBloque[].linea` contra el once'
+  se_escribe_en: m2.checklistBloqueRival.p6
+  verifica: recibo_posible
+  chequeo: 'ninguno; propuesto: comparar `casosBloque[].linea` con el once y avisar si cambió la pareja central
+    o la mitad de la línea'
+  ejemplo: 'Manchester City: probado con Dias–Guéhi, jugó Dias–Khusanov y concedió al 11''.'
+  contraejemplo: 'Coventry: «con reserva» con otra pareja y el bloque sostuvo; no mueve la regla.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-linea
+- id: DTP-CHK-p6-reciente
+  titulo: Manda el caso comparable más reciente
+  regla: Si la cadena trae casos de los dos signos, decide la 6 el último en sede y competición comparables.
+  aplica_cuando: La cadena trae casos de los dos signos
+  disparo: dato
+  dato_disparo: '`casosBloque` con fecha'
+  se_escribe_en: m2.checklistBloqueRival.p6
+  verifica: recibo_posible
+  chequeo: 'propuesto: con casos de los dos signos en la cadena, avisar si la 6 no sigue al más reciente comparable'
+  ejemplo: 'Arsenal: el caso de liga ante Forest no se transfirió a la Champions.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-reciente
+- id: DTP-CHK-p6-sede
+  titulo: La sede y la competición viajan con el caso
+  regla: Un caso de la otra sede o de otra competición no responde la 6.
+  aplica_cuando: La 6 se responde «sí»
+  disparo: dato
+  dato_disparo: '`casosBloque[].sede/competicion` y la sede de hoy'
+  se_escribe_en: cierre.casoBloque.sede/competicion; m2.checklistBloqueRival.casoP6
+  verifica: recibo
+  chequeo: P6-OTRA-SEDE (`faltan`, sin rechazo)
+  ejemplo: 'Leones del Norte–Libertad: probado con un 4-0 de local y de visita concedió tres.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-sede
+- id: DTP-CHK-p6-sostener-no-arranque
+  titulo: La 6 mide sostener un resultado, no aguantar el arranque
+  regla: La clase describe al bloque protegiendo un resultado contra un obligado; una concesión temprana con el
+    marcador igualado no la refuta ni la confirma y el cierre la anota como no puesta a prueba. El riesgo del arranque
+    se lee en las vías.
+  aplica_cuando: En el cierre, el bloque concedió con el marcador igualado
+  disparo: dato
+  dato_disparo: minuto del gol y marcador previo
+  se_escribe_en: 'cierre.m5.preguntaChecklistFallida (vacía) + prosa: «no puesta a prueba»'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el gol recibido en marcador igualado, que `preguntaChecklistFallida` vaya vacía'
+  ejemplo: 'Trinidense: estructural y probado, concedió tres en 13 minutos desde el 0-0.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-p6-sostener-no-arranque
+- id: DTP-CHK-improvisado-no-atacado
+  titulo: Un improvisado que no fue atacado no puso a prueba la vida útil
+  regla: Si el improvisado no concede porque tiene la pelota o cae por pelota parada, el cierre lo anota como no
+    puesto a prueba, no como fallo de la clase.
+  aplica_cuando: En el cierre, bloque improvisado no atacado o caído por pelota parada
+  disparo: parte
+  se_escribe_en: prosa del cierre (m5)
+  verifica: criterio
+  ejemplo: Fulham en Coventry.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-CHK-improvisado-no-atacado
+- id: DTP-POS-nunca-suelto
+  titulo: Nunca un porcentaje de posesión suelto
+  regla: 'El perfil de balón es una constante de la interacción, no del equipo: ningún porcentaje se importa sin
+    declarar contra quién, con qué marcador, en qué sede y competición. Un porcentaje suelto está prohibido, y también
+    uno único con el contexto al lado.'
+  aplica_cuando: Siempre que se escribe posesión
+  disparo: siempre
+  se_escribe_en: m2.posesion.*.{valor, contraQuien, marcador, sede}
+  verifica: recibo_posible
+  chequeo: 'propuesto: un `valor` de posesión sin `contraQuien`, marcador o sede se avisa'
+  ejemplo: «Cedió el 77 % yendo empatado o arriba ante un rival que también quería la pelota».
+  contraejemplo: «Cede el 77 %».
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-POS-nunca-suelto
+  - DTP-POS-origen
+- id: DTP-POS-ramas
+  titulo: Posesión y conducta por rama de marcador; «arriba» siempre aparte
+  regla: La posesión, la forma sin balón, el seguro de atrás y el plan de transición se declaran por rama, cada
+    uno con la pieza que lo sostiene. La posesión va en tres ramas, igualado, arriba y persiguiendo, y la de «arriba»
+    se escribe siempre aparte; sin una referencia de ese equipo ganando, «arriba» es menos pelota que en igualado.
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: 'm2.posesion.{igualadoOArriba, persiguiendo} (NUEVO: arriba; hasta entonces en la razón de la rama)'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con el campo «arriba», avisar si falta'
+  ejemplo: 'U. Católica–U. de Chile: 55-60 % escrito, arriba desde el 4'', 30 %.'
+  contraejemplo: 'Suecia–Bosnia (candidato espejo): con el favorito 3-0 arriba, el que persigue tuvo 58 %.'
+  va_con:
+  - DTP-M1-forma-sin-balon
+  - DTP-POS-referencia
+  cede_ante: []
+  origen:
+  - DTP-POS-ramas
+  campo_nuevo: m2.posesion.arriba (hasta que exista, en la razón de la rama)
+- id: DTP-POS-referencia
+  titulo: La referencia de posesión y de volumen sale de un rival del mismo perfil y la misma cuenta
+  regla: La referencia de posesión y la de volumen de cada rama salen de partidos contra un rival del mismo perfil
+    de balón que el de hoy, con la misma cuenta de jugadores y en la misma sede. Nunca salen de un solo partido,
+    de una racha ni de un partido de copa contra un rival de otra categoría, y sin esa referencia la rama dice la
+    dirección y no un número.
+  aplica_cuando: La apertura o el cierre dan un número de posesión o de volumen
+  disparo: parte
+  se_escribe_en: m2.posesion.*.contraQuien; m2.veredictoRamas.*.razon
+  verifica: dato
+  ejemplo: 'Fiorentina: 37 % importado de San Siro contra el Inter, y contra una Atalanta rotada tuvo 60 %; Schalke:
+    DESFAVORABLE por «4 sin marcar», y generó 2,61 de xG'
+  contraejemplo: 'PEC Zwolle: 72 % ante el FC Oss en copa, 34 % hoy.'
+  va_con:
+  - DTP-POS-perfil-rival
+  - DTP-POS-sin-referencia
+  - DTP-M2-cuanto-concede
+  cede_ante:
+  - DTP-POS-sin-referencia
+  origen:
+  - DTP-POS-referencia
+  - DTP-M5-referencia-volumen
+- id: DTP-POS-perfil-rival
+  titulo: El perfil de balón del rival es el de su condición de hoy y dice de dónde sale
+  regla: 'El perfil de balón del rival es su posesión en la sede de hoy en la competición y con el objetivo de hoy,
+    y dice de dónde sale: la sede, el DT con que se midió y `n`. Con DT nuevo sin partidos, solo la dirección. No
+    son perfil una tasa de resultados, el volumen de la otra sede, una etiqueta («de visita cede», «un bloque de
+    cinco cede»), el promedio de temporada, un solo partido ni lo medido con el DT anterior.'
+  aplica_cuando: Siempre que la rama usa el perfil del rival
+  disparo: dato
+  dato_disparo: posesión del rival por sede y DT (hoy no está en los insumos)
+  se_escribe_en: 'm2.posesion.*.contraQuien (NUEVO: perfil con sede, DT y n)'
+  verifica: dato
+  ejemplo: 'OFI–Atromitos: el 54 % de temporada de Atromitos, que de visita cedió (37 %).'
+  contraejemplo: 'Sport Boys–UTC: «el descendido cede», y sin objetivo no cedió.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-POS-perfil-rival
+  campo_nuevo: m2.posesion.*.perfilRival, con sede, DT y n
+- id: DTP-POS-sin-referencia
+  titulo: Sin referencia, la dirección con su razón, nunca vacía
+  regla: Sin una referencia válida, la rama declara solo la dirección («más pelota que el rival» o «menos») con
+    su razón, nunca un número prestado y nunca vacía; la magnitud no se calibra.
+  aplica_cuando: No hay referencia del mismo perfil, sede y DT
+  disparo: parte
+  se_escribe_en: m2.posesion.*.valor
+  verifica: recibo_posible
+  chequeo: 'propuesto: una rama de posesión vacía se avisa'
+  ejemplo: Telstar y Utrecht dejaron una rama «sin dato».
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-POS-sin-referencia
+- id: DTP-POS-organizador
+  titulo: La ausencia del organizador va en la rama de salir jugando
+  regla: La ausencia del pivote organizador se escribe en la rama en que el equipo tiene que salir jugando.
+  aplica_cuando: Falta el organizador
+  disparo: dato
+  dato_disparo: baja del organizador (once / fuera)
+  se_escribe_en: m2.posesion (rama)
+  verifica: criterio
+  ejemplo: 'Stuttgart: ganando desde el 14'' cedió el 63 % y salió de contra.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-POS-organizador
+- id: DTP-M3-tramos
+  titulo: Plan por fases con palancas concretas
+  regla: El M3 es un plan en tres tramos (0-25', 25-65', 65-80'+), cada uno con palancas concretas y no genéricas
+    («circular vertical en 2-3 toques», no «jugar mejor»).
+  aplica_cuando: Siempre
+  disparo: siempre
+  se_escribe_en: m3Fases[{tramo, plan, palancas}]
+  verifica: recibo
+  chequeo: DTP-INCOMPLETO si falta; tramos fuera de la lista se descartan al normalizar
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante:
+  - DTP-M2-banco-sin-minuto
+  origen:
+  - DTP-M3-tramos
+- id: DTP-M3-rearme
+  titulo: El rearme del doble pivote o del contenedor cuenta como el de la línea
+  regla: 'El rearme del doble pivote o del contenedor cuenta como el de la línea: todo cambio que rearma la línea
+    de fondo o el seguro abre un tramo en que se concede. El M3 dice quién entra, cómo se reordena y quién queda
+    atrás o de seguro después de los cambios, y eso entra como vía del rival en ese tramo, con la pelota parada
+    inmediata y las marcas reasignadas; si el cambio toca al lateral y al de delante de la misma banda, es el costo
+    de ese carril. Es vía, no certeza, y no lleva ventana de minutos.'
+  aplica_cuando: Un cambio obligado o planificado de la línea de fondo (lesión, doble cambio atrás), la roja de
+    un defensor, o el cambio del contenedor del seguro o de los dos del doble pivote; en cualquier tramo y en todas
+    las ramas (persiguiendo, cuidando o administrando una ventaja)
+  disparo: parte
+  se_escribe_en: 'm3Fases[].plan / palancas (NUEVO: quién queda atrás por rama)'
+  verifica: criterio
+  ejemplo: 'Villarreal–Espanyol: doble cambio al 59'' y gol de tiro libre al 60''.'
+  contraejemplo: Argentinos rearmó al 29' sin conceder; Bahía cambió el contenedor al 46' sin conceder.
+  va_con:
+  - DTP-M2-via-sobrevive-cambios
+  - DTP-M5-rearme
+  cede_ante: []
+  origen:
+  - DTP-M3-rearme
+  - DTP-M3-rearme-v1.6
+  - DTP-M3-rearme-v1.7
+  - DTP-M3-rearme-v1.8
+  - DTP-M3-rearme-v1.10
+  campo_nuevo: m3Fases[].quienQuedaAtras, por rama
+- id: DTP-M4-autopsia
+  titulo: Autopsia de cada gol del partido anterior
+  regla: Cada gol del partido anterior se escribe como disparador → secuencia → definición, con su categoría y su
+    vía, y con el Método de Responsables, distinguiendo siempre mérito de error.
+  aplica_cuando: Hay partido anterior con goles
+  disparo: dato
+  dato_disparo: goles del partido anterior en los insumos
+  se_escribe_en: cierre.m4Goles[{gol, minuto, via, disparador, secuencia, definicion, responsablesMerito, responsablesError,
+    absolucion}]
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-RESP-metodo
+  - DTP-M4-categoria
+  cede_ante: []
+  origen:
+  - DTP-M4-autopsia
+- id: DTP-M4-categoria
+  titulo: La categoría del gol, de una lista cerrada
+  regla: Cada gol lleva una categoría principal de la lista cerrada (pelota parada, penal, transición alta/media/baja,
+    salida, ataque elaborado, directo, remate de media distancia, pelota sucia, sin fuente), y las marcas «desvío»
+    y «banco» cuando corresponden.
+  aplica_cuando: Cada gol del cierre
+  disparo: siempre
+  se_escribe_en: 'NUEVO: cierre.m4Goles[].categoria y marcas (hoy solo `via`)'
+  verifica: recibo_posible
+  chequeo: 'propuesto: con `categoria` en el contrato, un valor fuera de la lista se rechaza'
+  ejemplo: La contra tras un córner rival es transición baja.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M4-categoria
+  campo_nuevo: cierre.m4Goles[].categoria y sus marcas (desvío, banco); hoy solo existe `via`
+- id: DTP-M4-sin-fuente
+  titulo: «Sin fuente» es una categoría, no un hueco
+  regla: Si ninguna página abierta nombra el disparador o la secuencia, la categoría es «sin fuente», con lo que
+    sí se sepa, y la vía queda vacía; la jugada nunca se deduce de la asistencia, del tipo de la ficha ni del puesto
+    del autor.
+  aplica_cuando: Ninguna fuente abierta nombra la jugada
+  disparo: parte
+  se_escribe_en: 'cierre.m4Goles[].via = "" (NUEVO: categoria «sin fuente»)'
+  verifica: criterio
+  ejemplo: Un central que marca no es «pelota parada» sin fuente.
+  contraejemplo: null
+  va_con:
+  - DTP-P-no-fabricar
+  - DTP-M4-fuentes
+  cede_ante: []
+  origen:
+  - DTP-M4-sin-fuente
+  campo_nuevo: cierre.m4Goles[].categoria con el valor «sin fuente»
+- id: DTP-M4-disparador-decide
+  titulo: La categoría la decide el disparador
+  regla: La categoría del gol la decide el disparador, no la definición.
+  aplica_cuando: Cada gol
+  disparo: siempre
+  se_escribe_en: 'NUEVO: cierre.m4Goles[].categoria'
+  verifica: criterio
+  ejemplo: El gol de Havertz es «error en la salida» aunque terminó en un centro.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M4-disparador-decide
+  campo_nuevo: cierre.m4Goles[].categoria
+- id: DTP-M4-reclasificar
+  titulo: Reclasificar cuando aparece la crónica
+  regla: Si la crónica aparece después del cierre, el gol (y el MECANISMO-ABIERTO `sin mecánica`) se reclasifica;
+    un partido de menos de 48 horas se escribe «sin fuente · a reintentar» y el cierre siguiente del mismo equipo
+    la vuelve a buscar.
+  aplica_cuando: Gol «sin fuente» de un partido anterior
+  disparo: dato
+  dato_disparo: goles «sin fuente» en la cadena del equipo
+  se_escribe_en: cierre.m4Goles (del cierre siguiente)
+  verifica: recibo_posible
+  chequeo: 'propuesto: goles «sin fuente» de la cadena del equipo listados en los insumos del cierre siguiente'
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-MEC-sin-mecanica
+  cede_ante: []
+  origen:
+  - DTP-M4-reclasificar
+- id: DTP-M4-fuentes
+  titulo: Protocolo de fuentes de la crónica
+  regla: Antes de escribir «sin fuente», el cierre abre al menos dos páginas de la lista de su liga y cita la URL
+    abierta en la nota del gol; el resumen del buscador no es fuente.
+  aplica_cuando: Se va a escribir «sin fuente» en un gol
+  disparo: parte
+  se_escribe_en: cierre.m4Goles[].disparador (URL citada)
+  verifica: recibo_posible
+  chequeo: 'propuesto: un gol «sin fuente» sin URL citada se avisa'
+  ejemplo: En el estudio el resumen del buscador inventó la jugada dos veces.
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M4-fuentes
+- id: DTP-MEC-activacion
+  titulo: Activación de MECANISMO-ABIERTO
+  regla: Se activa con ≥ 2 goles recibidos que comparten un mecanismo identificable (centro y cabezazo, rechace
+    de córner, pase interior, transición por el mismo carril) en el mismo partido o en partidos consecutivos, en
+    ≤ 15 minutos o sin corrección entre ellos.
+  aplica_cuando: ≥ 2 goles recibidos con mecanismo común en el mismo partido o consecutivos
+  disparo: dato
+  dato_disparo: 'insumos: `partidoAnterior.mecanismoAbiertoCandidato` (corte grueso: dos o más goles recibidos)'
+  se_escribe_en: cierre.mecanismoAbierto.{activo, mecanismo}
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-MEC-nombrar
+  cede_ante: []
+  origen:
+  - DTP-MEC-activacion
+- id: DTP-MEC-nombrar
+  titulo: El mecanismo se nombra con precisión, por zona o rol
+  regla: El mecanismo se nombra con precisión y por la zona o el rol, no por el intérprete ni por la categoría («envío
+    al segundo palo con marca zonal y sin hombre al rechace», no «pelota parada»).
+  aplica_cuando: Mecanismo activo
+  disparo: parte
+  se_escribe_en: cierre.mecanismoAbierto.mecanismo
+  verifica: criterio
+  ejemplo: Porto concedió por el mismo carril con otro lateral.
+  contraejemplo: 'Una lección: se nombró por reloj y marcador («descuento tardío») y se repitió por tercera vez.'
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-MEC-nombrar
+- id: DTP-MEC-linea-repite
+  titulo: 'Cuándo viaja: pareja con ≥ 80 % de intérpretes, zona mientras el rol se repita'
+  regla: Un mecanismo de pareja (los dos centrales, el doble pivote) viaja si la línea repite ≥ 80 % de sus intérpretes;
+    uno de carril o zona sigue abierto aunque cambie el intérprete, mientras el rol se repita. Con DT nuevo o la
+    mitad de la línea cambiada, no viaja.
+  aplica_cuando: Mecanismo activo y hay partido siguiente
+  disparo: dato
+  dato_disparo: once siguiente contra la línea implicada; cambio de DT
+  se_escribe_en: cierre.mecanismoAbierto.lineaRepite
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-MEC-linea-repite
+- id: DTP-MEC-correccion
+  titulo: La corrección en vivo y qué cuenta como corrección
+  regla: 'Se verifica si hubo corrección entre el primer gol y el segundo: cuenta el cambio de un jugador de la
+    línea o la banda donde nacieron los goles, o un cambio de sistema; un cambio de otra zona se anota y no corta
+    la frecuencia. Dos concesiones del mismo tipo separadas por más de 15 minutos sin ajuste son un fallo de lectura
+    del banco.'
+  aplica_cuando: Mecanismo con dos goles en el mismo partido
+  disparo: dato
+  dato_disparo: cambios del partido (eventos de la ficha)
+  se_escribe_en: cierre.mecanismoAbierto.correccionEnVivo
+  verifica: dato
+  ejemplo: 'Villarroel: los cambios del 55-56 fueron ofensivos y no cortaron la frecuencia.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-MEC-correccion
+- id: DTP-MEC-efecto
+  titulo: 'Efecto del mecanismo: vía declarada del próximo rival'
+  regla: 'Un mecanismo con la mecánica nombrada entra al M2 del próximo rival como vía declarada, en la lista principal
+    y no como vía a verificar. No es un coeficiente ni mueve ningún número: es una vía declarada.'
+  aplica_cuando: Mecanismo activo con mecánica que viaja
+  disparo: dato
+  dato_disparo: '`mecanismoAbierto` en la cadena del rival'
+  se_escribe_en: m2.viasGol.rival (del partido siguiente)
+  verifica: recibo_posible
+  chequeo: 'propuesto: un `mecanismoAbierto` activo en la cadena del rival que no aparece en sus `viasGol` se avisa'
+  ejemplo: 'Alavés–Málaga: el pase interior entre medios y centrales volvió a dar el gol con otro intérprete.'
+  contraejemplo: null
+  va_con: []
+  cede_ante:
+  - DTP-MEC-sin-mecanica
+  - DTP-MEC-regimen
+  - DTP-MEC-reserva
+  - DTP-MEC-linea-repite
+  origen:
+  - DTP-MEC-efecto
+- id: DTP-MEC-sin-mecanica
+  titulo: MECANISMO-ABIERTO · sin mecánica
+  regla: 'Cuando se cumple la frecuencia y ninguna fuente nombra la jugada, el mecanismo se declara `sin mecánica`:
+    no se fabrica la jugada ni se descarta el mecanismo. Entra al M2 del próximo rival como vía a verificar, con
+    nivel de dato C, y si se ve en dos partidos seguidos entra a las vías del rival en la rama en que se dio.'
+  aplica_cuando: Frecuencia cumplida sin fuente de la jugada
+  disparo: dato
+  dato_disparo: frecuencia (pares ≤ 15') + goles «sin fuente»
+  se_escribe_en: cierre.mecanismoAbierto.sinMecanica = true
+  verifica: recibo_posible
+  chequeo: 'propuesto: frecuencia cumplida y goles «sin fuente» sin `sinMecanica` se avisa'
+  ejemplo: 'Westerlo: tres goles en seis minutos y cuatro en 14, dos partidos seguidos.'
+  contraejemplo: Querétaro heredó uno que no se repitió y quedó «a verificar», que es lo correcto.
+  va_con:
+  - DTP-M4-reclasificar
+  cede_ante: []
+  origen:
+  - DTP-MEC-sin-mecanica
+- id: DTP-MEC-regimen
+  titulo: El de transición viaja condicional al régimen
+  regla: 'Un mecanismo de transición o de pérdida con el equipo volcado viaja con régimen `persiguiendo`: va en
+    la rama persiguiendo del M2 siguiente y se juzga solo si el equipo tuvo que perseguir; si no, el cierre lo anota
+    como no puesto a prueba.'
+  aplica_cuando: Mecanismo de transición o de pérdida con el equipo volcado
+  disparo: parte
+  se_escribe_en: cierre.mecanismoAbierto.regimen
+  verifica: criterio
+  ejemplo: 'Tigres–León: el de pivote único no se arrastró porque León replegó.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-MEC-regimen
+- id: DTP-MEC-reserva
+  titulo: La reserva del par
+  regla: El mecanismo declarado lleva su reserva escrita (`con diez`, `autogol/penal`, `resuelto`) y entra al M2
+    del próximo rival como vía a verificar con esa reserva, sin descartarlo ni sumarle peso.
+  aplica_cuando: Par de goles con diez, por autogol o penal, o ya resuelto
+  disparo: dato
+  dato_disparo: rojas, autogoles, penales del par
+  se_escribe_en: 'cierre.mecanismoAbierto.mecanismo (NUEVO: reserva)'
+  verifica: recibo_posible
+  chequeo: 'propuesto: un par con roja, autogol o penal sin reserva escrita se avisa'
+  ejemplo: 'Charleroi: dos goles en dos minutos con 4-0.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-MEC-reserva
+  campo_nuevo: cierre.mecanismoAbierto.reserva
+- id: DTP-M5-plan
+  titulo: ¿Funcionó el plan y hasta qué minuto?
+  regla: El cierre dice si funcionó el plan del M3 pronosticado y hasta qué minuto, con honestidad.
+  aplica_cuando: Hay apertura previa
+  disparo: dato
+  dato_disparo: '`aperturaPrevia`'
+  se_escribe_en: cierre.m5.planFuncionoHastaMin
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-plan
+- id: DTP-M5-peligro
+  titulo: De dónde salió el peligro real
+  regla: El cierre separa el juego abierto, la pelota parada y la transición para decir de dónde salió el peligro
+    real del partido.
+  aplica_cuando: Siempre en el cierre
+  disparo: siempre
+  se_escribe_en: cierre.m5.peligroReal
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-peligro
+- id: DTP-M5-cronologia
+  titulo: Cronología del giro
+  regla: El cierre dice cuándo cambió el partido y por qué cambió, con el minuto y el hecho que lo movió.
+  aplica_cuando: Siempre en el cierre
+  disparo: siempre
+  se_escribe_en: cierre.m5.cronologiaGiro
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-cronologia
+- id: DTP-M5-contraste
+  titulo: Contraste con el pronóstico y lección
+  regla: Se escribe qué acertó y qué no del pronóstico previo y qué lección entra al M6/M3 del siguiente.
+  aplica_cuando: Hay apertura previa
+  disparo: dato
+  dato_disparo: '`aperturaPrevia`'
+  se_escribe_en: cierre.m5.contraste.{aciertos, fallos}
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-contraste
+- id: DTP-M5-rama-jugada
+  titulo: Se juzga el veredicto de la rama jugada
+  regla: El cierre dice en qué rama del estado de marcador se jugó y juzga el veredicto de esa rama.
+  aplica_cuando: Hay apertura previa con sus veredictos por rama
+  disparo: dato
+  dato_disparo: '`dtp.porBloque[].ramaJugada` (la calcula la app)'
+  se_escribe_en: 'veredicto: dtp.porBloque[].ramaJugada'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-M2-veredicto-ramas
+  cede_ante:
+  - DTP-M5-rama-diferencia-numerica
+  origen:
+  - DTP-M5-rama-jugada
+- id: DTP-M5-volumen-conversion
+  titulo: Volumen y conversión por separado
+  regla: El veredicto del M2 se juzga por lo que generó la rama jugada (remates, xG, ocasiones claras); la conversión
+    y el arquero rival se anotan aparte como varianza, y un acierto que sale por encima de lo generado no confirma
+    el veredicto.
+  aplica_cuando: Cierre con stats
+  disparo: dato
+  dato_disparo: '`partidoAnterior.stats`'
+  se_escribe_en: cierre.m5.contraste (prosa)
+  verifica: dato
+  ejemplo: 'Emelec–Guayaquil City: 30 remates y 2,35 de xG contra 9 atajadas.'
+  contraejemplo: 'Milan–Inter: tres goles con 0,74 de xG.'
+  va_con: []
+  cede_ante:
+  - DTP-M5-sin-stats
+  - DTP-M5-rama-diferencia-numerica
+  origen:
+  - DTP-M5-volumen-conversion
+- id: DTP-M5-volumen-en-area
+  titulo: El volumen se cuenta donde se remata
+  regla: El cierre mira el volumen dentro del área antes que el total.
+  aplica_cuando: Cierre con stats
+  disparo: dato
+  dato_disparo: remates dentro y fuera del área (pendiente en los insumos)
+  se_escribe_en: cierre.m5 (prosa)
+  verifica: dato
+  ejemplo: 'Kocaelispor: 14 remates, 10 de afuera, 0,59 de xG.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-favorable-quien-remata
+  cede_ante: []
+  origen:
+  - DTP-M5-volumen-en-area
+- id: DTP-M5-contra-lo-concedido
+  titulo: El veredicto se juzga contra lo concedido
+  regla: 'El volumen de la rama jugada se lee contra el que concedió el foco en esa rama, dentro del área primero:
+    si generó más, el veredicto justo era FAVORABLE; si fue parejo, NEUTRO, y si generó menos, DESFAVORABLE. Manda
+    la diferencia de volumen, no la lista de vías cumplida, y el punto que sostuvo el arquero propio no confirma
+    la rama. Cuánto es «parejo» no tiene umbral: lo lee el cierre con los dos números a la vista.'
+  aplica_cuando: Cierre con stats
+  disparo: dato
+  dato_disparo: stats de los dos lados del partido
+  se_escribe_en: cierre.m5.contraste (prosa)
+  verifica: dato
+  ejemplo: 'Groningen: FAVORABLE con 2,18 contra 2,48 de xG es NEUTRO por volumen.'
+  contraejemplo: 'NEC–Utrecht: 2,31 contra 2,1 es NEUTRO aunque los goles salieran por vías de la lista.'
+  va_con: []
+  cede_ante:
+  - DTP-M5-sin-stats
+  - DTP-M5-rama-diferencia-numerica
+  origen:
+  - DTP-M5-contra-lo-concedido
+- id: DTP-M5-penales-xg
+  titulo: Los penales, al lado del xG
+  regla: 'El xG de la API incluye los penales: el cierre dice cuántos hubo y lee el volumen en juego abierto aparte,
+    sin restar un valor fijo por penal.'
+  aplica_cuando: Hubo penales en el partido
+  disparo: dato
+  dato_disparo: penales del partido (eventos de la ficha)
+  se_escribe_en: cierre.m5 (prosa)
+  verifica: dato
+  ejemplo: 'Sevilla–Alavés: cerca de 0,8 de 1,61 era el penal.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-penales-xg
+- id: DTP-M5-sin-stats
+  titulo: Sin stats, el volumen no se juzga
+  regla: Sin stats en la ficha, el veredicto queda no evaluable por volumen y el lado no se carga como fallo.
+  aplica_cuando: La ficha no trae stats
+  disparo: dato
+  dato_disparo: '`partidoAnterior.stats` vacío'
+  se_escribe_en: 'cierre.m5 (prosa: «no evaluable por volumen»)'
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-sin-stats
+- id: DTP-M5-rearme
+  titulo: El costo de rearmar en el cierre
+  regla: Los cambios de la línea de fondo y las rojas de defensores se anotan con su minuto y los goles en contra
+    que siguieron; la ventana la lee el cierre.
+  aplica_cuando: Hubo cambios de la línea de fondo o rojas de defensores
+  disparo: dato
+  dato_disparo: eventos de la ficha
+  se_escribe_en: cierre.m5 (prosa)
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-M3-rearme
+  cede_ante: []
+  origen:
+  - DTP-M5-rearme
+- id: DTP-M5-rehacer-tardio
+  titulo: 'Once tardío: apertura caída, no fallo'
+  regla: 'Si DTP-REHACER trae `momento: tardio` (el once final llegó a menos de 15 minutos del pitazo) o la API
+    corrigió la formación después del pitazo, es apertura caída por un once tardío, no un aviso ignorado ni un fallo
+    de esta capa.'
+  aplica_cuando: DTP-REHACER con `momento` tardío o formación corregida tras el pitazo
+  disparo: dato
+  dato_disparo: DTP-REHACER.momento
+  se_escribe_en: cierre.m5.contraste (prosa)
+  verifica: recibo
+  chequeo: 'DTP-REHACER (tipo dato, `momento`). Diferencia: el skill y la alerta cortan en 15 minutos, y el encargo
+    del veredicto toma 5 minutos como piso desde el 31/10'
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-rehacer-tardio
+- id: DTP-M5-pregunta-fallida
+  titulo: Qué pregunta del checklist se respondió mal
+  regla: Si el partido contradijo la clase del bloque rival, el cierre anota qué pregunta del checklist se respondió
+    mal, y no solo que la alerta falló.
+  aplica_cuando: El partido contradijo la clase
+  disparo: parte
+  se_escribe_en: cierre.m5.preguntaChecklistFallida
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-CHK-p6-sostener-no-arranque
+  cede_ante: []
+  origen:
+  - DTP-M5-pregunta-fallida
+- id: DTP-M5-rama-diferencia-numerica
+  titulo: La rama jugada con diferencia numérica no se pone a prueba
+  regla: 'Si la rama jugada pasó la mayor parte de sus minutos con diferencia numérica, su veredicto queda no puesto
+    a prueba: ni acierto ni fallo.'
+  aplica_cuando: Hubo una roja que dejó la rama jugada mayormente con diferencia numérica
+  disparo: dato
+  dato_disparo: rojas con minuto; minutos con diferencia por rama (pendiente de la app)
+  se_escribe_en: cierre.m5 (prosa)
+  verifica: recibo_posible
+  chequeo: 'propuesto: minutos con diferencia numérica por rama calculados en el veredicto (pendiente de la app)'
+  ejemplo: 'Melgar: roja antes del 15'', el FAVORABLE de igualado se jugó 90 minutos con diez.'
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M5-rama-diferencia-numerica
+- id: DTP-M6-rotacion
+  titulo: 'Rotación: descoordinación y capa de nombres en dos versiones'
+  regla: Un XI muy rotado arranca descoordinado los primeros 20-30 minutos. Con rotación posible (eliminación o
+    copa a ≤ 6 días, gestión anunciada), la capa de nombres del M2 se escribe en dos versiones (con el núcleo y
+    con la rotación) o no se escribe y queda solo la estructural.
+  aplica_cuando: Eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado
+  disparo: dato
+  dato_disparo: calendario (días a la próxima copa o eliminación); rotación anunciada
+  se_escribe_en: m6.rotacion + m2 (capa de nombres en dos versiones)
+  verifica: recibo_posible
+  chequeo: 'propuesto: con copa o eliminación a 6 días o menos, avisar si la capa de nombres va en una sola versión'
+  ejemplo: 'La Louvière–Zulte: M6 anunció la gestión, rotaron cuatro fijos y el arquero, y M1-M2 se apoyaban en
+    el núcleo.'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-piezas
+  - DTP-M2-dos-capas
+  cede_ante: []
+  origen:
+  - DTP-M6-rotacion
+- id: DTP-M6-fatiga
+  titulo: Fatiga
+  regla: La fatiga se declara cuando el equipo juega su segundo partido en pocos días, viene de un viaje o no tiene
+    fondo de banco.
+  aplica_cuando: Descanso corto o viaje
+  disparo: dato
+  dato_disparo: días de descanso (insumos del DTP)
+  se_escribe_en: m6.fatiga
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M6-fatiga
+- id: DTP-M6-ausencias
+  titulo: Ausencias estrella
+  regla: La baja de un desequilibrante en el uno contra uno cambia las vías de gol de su equipo, y por eso se declara
+    con lo que cambia.
+  aplica_cuando: Baja de un desequilibrante
+  disparo: dato
+  dato_disparo: bajas (`fuera`)
+  se_escribe_en: m6.ausencias
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M6-ausencias
+- id: DTP-M6-reconstruccion
+  titulo: Equipo en reconstrucción o XI nuevo
+  regla: 'Un equipo en reconstrucción o con un XI nuevo no tiene automatismos ensayados, y su ataque posicional
+    contra una defensa ordenada suele fallar: se declara.'
+  aplica_cuando: XI nuevo o equipo en reconstrucción
+  disparo: dato
+  dato_disparo: cambios de XI y parejas nuevas (insumos)
+  se_escribe_en: m6.otros
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M6-reconstruccion
+- id: DTP-M6-primera-fecha
+  titulo: 'Primera fecha del torneo: sube la pelota parada'
+  regla: 'En la primera fecha la referencia son amistosos, ninguno llega con automatismos y el peso de la pelota
+    parada sube: se declara en el M2.'
+  aplica_cuando: Primera fecha del torneo
+  disparo: dato
+  dato_disparo: 'insumos del DTP: primera fecha'
+  se_escribe_en: m6.otros + m2.viasGol
+  verifica: dato
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-M6-primera-fecha
+- id: DTP-RESP-metodo
+  titulo: Método de Responsables
+  regla: 'Por cada evento decisivo se escriben el mérito, quién lo construyó, y el error, quién lo concedió, con
+    su jerarquía: principal, secundario y estructural. No se descarga todo en uno ni se diluye un error individual
+    en «fue colectivo», y el arquero se absuelve cuando la definición fue de mérito.'
+  aplica_cuando: Cada gol, ocasión clara o error grave
+  disparo: siempre
+  se_escribe_en: cierre.m4Goles[].responsablesMerito / responsablesError[{jugador, nivel}] / absolucion
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con: []
+  cede_ante: []
+  origen:
+  - DTP-RESP-metodo
+- id: DTP-INT-efe
+  titulo: Heredar del EFE sin re-investigar
+  regla: Tras un EFE se heredan sin re-investigar B5, D3, F4, F6/`EJE-DEBUTANTE`, el matchup H, las alertas activas
+    y el banco probable de la tabla F1.
+  aplica_cuando: Hay EFE en el mismo parte
+  disparo: dato
+  dato_disparo: bloque `equipos` del parte; tabla F1
+  se_escribe_en: prosa (no hay campo de herencia en el DTP)
+  verifica: criterio
+  ejemplo: null
+  contraejemplo: null
+  va_con:
+  - DTP-M2-viasGol-renglon9
+  - DTP-M1-minutos-compartidos
+  cede_ante: []
+  origen:
+  - DTP-INT-efe
+- id: DTP-M2-sin-carriles
+  titulo: Sin grid, el carril va «sin dato»
+  regla: Cuando el XI de referencia trae `sinCarriles`, la ficha de esa liga no da el grid, y la posición dice la
+    línea del jugador pero no su lado. Los `duelosCarril` van entonces por línea, con carril «sin dato» o con la
+    fuente externa citada que los sostenga, y nunca se deducen de la posición.
+  aplica_cuando: 'Los insumos del DTP traen `sinCarriles` en el XI de referencia: el once capturado no trae grid,
+    como pasa en cerca de un tercio de los onces'
+  disparo: dato
+  dato_disparo: '`partidoAnterior.xi.sinCarriles` en los insumos del DTP (`dtp_cowork.py`)'
+  se_escribe_en: m2.duelosCarril[].carril
+  verifica: recibo_posible
+  chequeo: '`avisos_carril` no cobra los dos carriles de banda cuando un duelo dice «sin dato» (incidencia 628);
+    que el carril no se deduzca de la posición todavía no se comprueba'
+  ejemplo: 'La Guaira–Metropolitanos (incidencia 628): sin grid, el M2 fue por línea y el aviso pedía igual dos
+    carriles de banda; se corrigió el aviso'
+  contraejemplo: 'Con el grid capturado manda DTP-M1-sistema-del-grid: el carril sale de la casilla, no de una fuente
+    externa'
+  va_con:
+  - DTP-M2-carriles
+  - DTP-M1-dos-variantes
+  - DTP-M1-sistema-del-grid
+  cede_ante: []
+  origen:
+  - DTP-M2-sin-carriles
+  - CW-5-dtp-sin-carriles
+- id: ENC-R-banco-hoja
+  titulo: Un lado sin hoja no tiene banco real
+  regla: 'El banco real de un lado es su `bancoProbable` con `fuente: hoja`, y con él se reescriben las listas de
+    banco del DTP. Un lado cuyo `bancoProbable` no trae `fuente: hoja` no tiene banco real: su banco se escribe
+    «probable» y no se toca con nombres de la hoja.'
+  aplica_cuando: Se rehace el DTP con el once oficial, o se deposita con el once de un solo lado capturado
+  disparo: dato
+  dato_disparo: '`bancoProbable[].fuente` de `GET …/analisis/cowork/dtp/{id}`; el detalle de DTP-REHACER y `dtp.bloques[].calculado.contraElOnce`'
+  se_escribe_en: m2.viasGol (renglón 9) y m2.veredictoRamas.*.razon
+  verifica: recibo_posible
+  chequeo: 'propuesto: un banco que se dice «hoja» en un lado cuyo `bancoProbable` no trae `fuente: hoja` se avisa'
+  ejemplo: 'Instituto–River (incidencia 1538): el once de Instituto llegó después del partido y el DTP escribió
+    su banco como «fuente: hoja oficial»'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-viasGol-renglon9
+  - DTP-M2-banco-no-en-xi
+  - DTP-M2-rehacer
+  cede_ante: []
+  origen:
+  - ENC-R-banco-hoja
+- id: ENC-R-nombre
+  titulo: Cambiar el nombre no es reescribir
+  regla: Al rehacer, el duelo del jugador que entró al once se escribe con su rol y su casilla del grid, no con
+    la frase del que salió. Si no hay tiempo para reescribirlo, el duelo se saca y se dice en `notas`.
+  aplica_cuando: Modo rehacer, cuando un titular del once oficial reemplaza a uno que la apertura nombraba en un
+    duelo
+  disparo: dato
+  dato_disparo: once oficial contra `xiReferencia`; alerta DTP-REHACER
+  se_escribe_en: m2.duelosCarril; notas
+  verifica: criterio
+  ejemplo: 'Willem II–PEC Zwolle (incidencia 1259, 06/11/2026): los duelos del extremo Slory pasaron a Vilhena,
+    que juega por dentro, con la misma frase'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-rehacer
+  - DTP-M1-sistema-del-grid
+  cede_ante: []
+  origen:
+  - ENC-R-nombre
+- id: ENC-R-cierre-intacto
+  titulo: El cierre no entra en el reemplazo de nombres
+  regla: El cierre de cada bloque del DTP no entra en el reemplazo de nombres del modo rehacer. Es la autopsia del
+    partido anterior y conserva los nombres de ese día.
+  aplica_cuando: Modo rehacer, al reemplazar en el parte los nombres del once viejo
+  disparo: dato
+  dato_disparo: alerta DTP-REHACER o modo `rehacer`
+  se_escribe_en: dtp.bloques[].cierre (no se toca)
+  verifica: recibo_posible
+  chequeo: 'propuesto: comparar el cierre re-depositado con el de la apertura y avisar si cambió'
+  ejemplo: 'Incidencia 1258: al rehacer se reemplazaron también los nombres del cierre, que eran los del partido
+    anterior'
+  contraejemplo: null
+  va_con:
+  - DTP-M2-rehacer
+  - DTP-M4-autopsia
+  cede_ante: []
+  origen:
+  - ENC-R-cierre-intacto
+- id: DTP-CAND-bloque
+  titulo: Candidatos abiertos (no regla)
+  regla: 'Candidatos abiertos (no regla): viven en `candidatos.yaml`, no mueven ningún número ni cambian lo que
+    el parte escribe. El veredicto les suma el caso nuevo que vea, y un candidato sube a regla en una revisión del
+    skill con su umbral de casos acreditables; la copa enseña, pero no acredita.'
+  aplica_cuando: El cierre o el veredicto ven un caso que toca un candidato abierto
+  disparo: parte
+  se_escribe_en: candidatos.yaml (lo suma el veredicto; no se carga en los partes)
+  verifica: criterio
+  ejemplo: 'El seguro «sin» persiguiendo sumó su primer contraejemplo en Dinamarca–Noruega: Noruega persiguió 72
+    minutos con el seguro «sin» y generó 4,28 de xG contra 1,7'
+  contraejemplo: 'Con la condición sostenida por el propio parte (Köln–Bayern), el candidato no cambia DTP-M2-condicion-contrario:
+    manda la línea menos favorable'
+  va_con:
+  - DTP-M2-condicion-contrario
+  cede_ante: []
+  origen:
+  - DTP-CAND-bloque

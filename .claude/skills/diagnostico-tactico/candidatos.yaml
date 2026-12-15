@@ -1,0 +1,76 @@
+# Candidatos abiertos del DTP: no son regla, no mueven ningún número y no cambian lo que el parte escribe.
+# Este archivo se carga en el veredicto, no en los partes (decisión 20 de DECISIONES_FABLE.md).
+# El veredicto suma acá el caso nuevo que vea; un candidato sube a regla en una revisión del skill,
+# con su umbral de casos acreditables. La copa enseña, pero no acredita (va en `copa`).
+skill: diagnostico-tactico
+regla_del_archivo: DTP-CAND-bloque
+candidatos:
+  - id: DTP-CAND-seguro-sin
+    hipotesis: El seguro «sin» tras la pérdida impide un FAVORABLE en la rama persiguiendo.
+    toca: [DTP-M2-rest-defense, DTP-M2-veredicto-ramas]
+    a_favor: [Groningen, Portugal–Dinamarca 1528974]
+    en_contra:
+      - "Dinamarca–Noruega 1528993:b: Noruega persiguió 72 minutos con el seguro «sin» y generó 4,28 de xG contra 1,7"
+    copa: [The Strongest]
+    estado: abierto
+  - id: DTP-CAND-penales-segundo
+    hipotesis: El segundo de la lista de penales es el que recibe la falta, y por eso no patea.
+    toca: [DTP-M2-viasGol-renglon10-lista]
+    a_favor:
+      - Panathinaikos 1593355
+      - Dinamarca 1528974
+      - "Dinamarca–Noruega 1528993:b:2: la falta la recibió Ødegaard y pateó Haaland"
+      - "Racing–Real Sociedad 1570459:a:6: la falta la recibió Zabiri y pateó Canales"
+    con_reserva:
+      - "Barcelona–Villarreal 1570455:a:5: Yamal figura en el penal y lo pateó"
+    en_contra: []
+    copa: []
+    estado: "abierto; decisión del usuario del 24/11/2026: la lista de dos nombres ya cubre la conducta"
+  - id: DTP-CAND-p6-arquero
+    hipotesis: El caso de la pregunta 6 viaja con el arquero que lo sostuvo.
+    toca: [DTP-CHK-p6-arquero, DTP-CHK-p6-linea]
+    a_favor: [Villarroel 1645530, Liechtenstein 1528970]
+    en_contra: []
+    copa: []
+    estado: "abierto; Sassuolo–Genoa 1550206:b:3 y Hull–Brighton 1557472:b:3 no suman, porque son `sostuvoArquero` con el mismo arquero"
+  - id: DTP-CAND-penales-serie
+    hipotesis: Los penales concedidos en serie son un mecanismo del equipo, no de la línea.
+    toca: [DTP-MEC-activacion]
+    a_favor:
+      - "La Guaira: tres en dos partidos con dos líneas distintas"
+      - Portuguesa–La Guaira
+      - Universitario–UCV Moquegua
+    en_contra: []
+    copa: ["Nacional Potosí 1649149, del mismo cruce"]
+    estado: "abierto; dos de los casos son del mismo cruce y espera uno de otro equipo (decisión del usuario del 10/11/2026)"
+  - id: DTP-CAND-mecanismo-baja-veredicto
+    hipotesis: Con MECANISMO-ABIERTO activo y la misma pieza sola, la rama igualado no sale FAVORABLE sin una corrección nombrada.
+    toca: [DTP-MEC-efecto, DTP-M2-veredicto-ramas]
+    a_favor: [Cúcuta, "Westerlo, segundo caso"]
+    en_contra: []
+    copa: []
+    estado: abierto
+  - id: DTP-CAND-ventaja-amplia
+    hipotesis: Un 1-0 once contra once no prueba que el bloque sepa administrar una ventaja amplia cediendo la pelota (pregunta 6).
+    toca: [DTP-CHK-p6-tipo, DTP-CHK-p6-caso-cierre]
+    a_favor: ["Instituto no sostuvo un 3-0 con uno más, cediendo el 74 %"]
+    en_contra: []
+    copa: []
+    estado: abierto
+  - id: DTP-CAND-p1p2-izquierda
+    hipotesis: Con la 1 y la 2 del lado improvisado, 3 de 5 del lado estructural quizás no alcanzan para la vida útil de 80-90 minutos.
+    toca: [DTP-CHK-p1-modelo]
+    a_favor: [San Lorenzo]
+    en_contra: []
+    copa: []
+    estado: "abierto; el recuento del checklist (DTP-CHK-recuento) no cambia"
+  - id: DTP-CAND-condicion-sostenida
+    hipotesis: Con la condición sostenida por el propio parte, manda la condición y no la línea menos favorable.
+    toca: [DTP-M2-condicion-contrario]
+    a_favor:
+      - "Köln–Bayern 1575221:b:6: el DTP decía que Bayern no administra"
+      - "Excelsior–Feyenoord 1552226:b: el TDE del rival decía «sigue atacando»"
+    en_contra: []
+    nota: "La obligación de tabla sola no sostiene la condición, porque va para los dos lados: en Boston River–Maldonado 1650500:a:4 el obligado se volcó, y en Liverpool M.–Wanderers 1650504 no se abrió"
+    copa: []
+    estado: "abierto; mientras tanto manda DTP-M2-condicion-contrario (la línea menos favorable), que acertó donde se incumplió en 7 partidos"
