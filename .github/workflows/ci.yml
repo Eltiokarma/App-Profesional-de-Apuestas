@@ -75,6 +75,7 @@ jobs:
           python -m backend.test_reglas_skills
           python -m backend.test_fichas
           python -m backend.test_disparo
+          python -m backend.test_condiciones_tde
       - name: A6 del EFE, la brecha con y sin EFE-EMPATE-TECNICO (sintéticos)
         run: python -m backend.test_medir_brecha_efe
       - name: El banco probable, una lista para EFE, DTP y TDE (la hoja con el once)
