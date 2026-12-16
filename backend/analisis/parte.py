@@ -670,10 +670,16 @@ def _equipo(bruto: dict, equipos_db: list[tuple[str, str]],
                                  "esperado": f"un número de 0 a {MAX_BLOQUE[letra]:g}"})
             else:
                 if round(pedido, 2) != score:
+                    # EL TOPE DICE DE DÓNDE SALE (16/12/2026, incidencia 1581,
+                    # Mirandés–Deportivo 1654371): con `sinDato: ["A3"]` el A va
+                    # de 0 a 3 y el subagente lo leyó como contrato (4) contra
+                    # depósito (3). El rechazo nombra los indicadores que lo bajan.
+                    por_que = (f" ({MAX_BLOQUE[letra]:g} del bloque menos {len(sin_dato)} sin dato: "
+                               f"{', '.join(sin_dato)})" if sin_dato else "")
                     rechazos.append({"donde": f"equipos.{lado}.bloques.{letra}",
                                      "porque": f"sub-score fuera de rango: {pedido:g} "
                                                f"(se guardó {score:g})",
-                                     "esperado": f"0 a {maximo:g}"})
+                                     "esperado": f"0 a {maximo:g}{por_que}"})
         bloques[letra] = {
             "score": score,
             "max": maximo,

@@ -7656,6 +7656,13 @@ def main():
           _e467["bloques"]["B"]["max"] == 5.0 and _e467["bloques"]["B"]["sinDato"] == ["B5"]
           and _e467["bloques"]["C"]["max"] == 4.0 and any("no es un indicador del bloque C" in x["porque"] for x in _r467),
           (_e467["bloques"]["B"], _r467))
+    # 1581 (16/12/2026, Mirandés–Deportivo 1654371): con sinDato el rechazo dice
+    # de dónde sale el tope (4 del bloque A menos A3), no solo «0 a 3»
+    _r1581: list = []
+    _eq467({"bloques": {"A": {"score": 4, "sinDato": ["A3"]}}}, [], _r1581, "b")
+    _x1581 = [x for x in _r1581 if x["donde"] == "equipos.b.bloques.A"]
+    check("1581: el rechazo por encima del tope con sinDato nombra el indicador que lo baja",
+          len(_x1581) == 1 and _x1581[0]["esperado"] == "0 a 3 (4 del bloque menos 1 sin dato: A3)", _r1581)
     from backend.analisis.parte import _dt_equipo as _dte
     _rz577: list = []
     _o577 = _dte({"nombre": "Didier Digard"}, _rz577, "a", "2026-10-25",
