@@ -88,6 +88,23 @@ _ciego.tapado = lambda _fid: True          # como un partido por jugarse sin el 
 vf = (c.get(f"{A}/analisis/cowork/expediente/{fid}", headers=cw).json()["tde"].get("referencias") or {}).get("ventajaPorFuerza") or {}
 _ciego.tapado = _tapado
 check("con el ciego sin sellar, la ventaja por fuerza viaja tapada también en el expediente", vf.get("pendienteCiego") is True, vf)
+# 1582 (16/12/2026, Bucaramanga–Santa Fe 1655702): la vuelta de una llave trae
+# en el expediente la MISMA `llaveAntes` que la ficha (la ida y el global); el
+# analista ya no la saca de la prensa. Sin ida en la base, null.
+from backend import eliminatoria as _elim  # noqa: E402
+
+_previa = _elim.previa
+_ll = {"competicion": "Primera A", "ronda": "Clausura - Final", "ida": 1, "fechaIda": "2026-12-13",
+       "marcadorIda": "0-2", "global": "2-0", "nota": "vuelta"}
+_elim.previa = lambda f: dict(_ll) if f == fid else None
+try:
+    _e1582 = c.get(f"{A}/analisis/cowork/expediente/{fid}", headers=cw).json()
+    _fi1582 = c.get(f"{A}/fixtures/{fid}/ficha", headers=cw).json()
+finally:
+    _elim.previa = _previa
+check("1582: la vuelta trae `llaveAntes` en el expediente, la misma de la ficha",
+      _e1582.get("llaveAntes") == _ll and _fi1582.get("llaveAntes") == _ll, (_e1582.get("llaveAntes"), _fi1582.get("llaveAntes")))
+check("1582: sin ida en la base, `llaveAntes` viaja null", "llaveAntes" in e and e["llaveAntes"] is None, e.get("llaveAntes"))
 check("partido inexistente: 404", c.get(f"{A}/analisis/cowork/expediente/999999999", headers=cw).status_code == 404)
 
 print(f"\n{'TODO OK' if not fallos else f'{fallos} FALLA(S)'}")
