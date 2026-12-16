@@ -343,6 +343,35 @@ finally:
 check("1499: «pasó la eliminatoria» (el sustantivo) no suena; «quedó eliminado» sí",
       _al1499 == [] and [a["equipo"] for a in _al1499b] == ["b"], (_al1499, _al1499b))
 
+# 1580 (16/12/2026, Copa del Rey y Taça): «eliminó al Celta» (Arosa 1654370), «ya
+# eliminó al Eibar» (Sant Andreu 1654373), «elimina a» y la URL de Flashscore
+# «vianense-elimina-rio-ave» (Vianense 1651285) son lo que el equipo HIZO: no
+# suenan. Decir que quedó eliminado sigue sonando.
+_ll1580 = [{"fixtureId": 1654300, "competicion": "Copa del Rey", "penales": None, "pasa": True,
+            "texto": "pasó en los 90", "rival": "Celta Vigo", "rivalId": 77}]
+try:
+    eliminatoria.recientes = lambda tid, antes, dias=30: _ll1580 if tid == 1 else []
+    _fx1580 = {"home_team_id": 1, "away_team_id": 2, "date": "2026-12-16 20:00:00"}
+    _nom1580 = {"a": "Arosa", "b": "Atletico Madrid"}
+    _txt1580 = ["El Arosa repite el once que eliminó al Celta en la Copa del Rey.",
+                "Arosa ya eliminó al Celta y al Ourense en la Copa del Rey.",
+                "En la Copa del Rey el Arosa elimina a un Primera por segunda vez.",
+                "Arosa y su rival eliminaron equipos de Primera en la Copa del Rey.",
+                "Fuente: https://www.flashscore.es/noticias/arosa-elimina-celta-copa-del-rey/abc/",
+                "Fuente: arosa-elimina-al-celta-copa-del-rey (Copa del Rey)."]
+    _al1580 = [parte.alertas_eliminatoria({"equipos": {"a": {"nota": x}}}, _fx1580, _nom1580) for x in _txt1580]
+    _al1580b = parte.alertas_eliminatoria({"equipos": {"a": {"nota": "Arosa quedó eliminado de la Copa del Rey "
+                                                                     "ante el Celta."}}}, _fx1580, _nom1580)
+    _al1580c = parte.alertas_eliminatoria({"equipos": {"a": {"nota": "El Celta eliminó al Arosa en la Copa del "
+                                                                     "Rey."}}}, _fx1580, _nom1580)
+finally:
+    eliminatoria.recientes = _rec_orig
+check("1580: «eliminó al», «elimina a», «eliminaron equipos» y una URL/slug no suenan; «quedó eliminado» sí",
+      all(x == [] for x in _al1580) and [a["equipo"] for a in _al1580b] == ["a"], (_al1580, _al1580b))
+# y la forma activa con el equipo de OBJETO sí afirma que lo eliminaron
+check("1580: «el Celta eliminó al Arosa» (el eliminado es él) suena", [a["equipo"] for a in _al1580c] == ["a"],
+      _al1580c)
+
 print()
 print("TODO OK" if not fallos else f"{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)

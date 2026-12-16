@@ -1955,7 +1955,19 @@ _DICE_ELIMINADO = re.compile(r"elimin(?!atori)|qued[oó] (?:afuera|fuera|out)|se
                              r"cay[oó] en (?:la )?(?:semi|cuartos|octavos|final|repechaje)", re.I)
 _DICE_PASA = re.compile(r"clasific[oó]|pas[oó] a (?:la )?(?:final|semi|cuartos|octavos)|finalista|avanz[oó]|"
                         r"sigue (?:vivo|en carrera)", re.I)
-_ACTIVA = re.compile(r"elimin(?:[oó]|ando|ar|aron)\s+a\b|dej[oó] (?:afuera|fuera) a\b", re.I)
+# LA FORMA ACTIVA ES LO QUE EL EQUIPO HIZO, en cualquier tiempo y con «al»
+# (16/12/2026, incidencia 1580, Arosa 1654370 «el once que eliminó al Celta»,
+# Majadahonda 1654372 «eliminó al Mallorca», Sant Andreu 1654373 «ya eliminó al
+# Eibar»): solo se sacaba «eliminó a» con la «a» suelta, así que «al» y el
+# presente («elimina a») sonaban como si el parte diera por eliminado al equipo
+# que pasó la llave. También «eliminaron equipos de Primeira» (Vianense 1651285).
+_ACTIVA = re.compile(r"elimin(?:[oó]|a|an|ando|ar|aron|amos|ará|aría)\s+(?:a|al)\b|"
+                     r"elimin(?:[oó]|a|an|ando|ar|aron|amos)\s+(?:a\s+)?(?:equipos?|rivales?|clubes|dos|tres)\b|"
+                     r"dej[oó] (?:afuera|fuera) al?\b", re.I)
+# UNA URL O UN SLUG NO ES UNA FRASE DEL PARTE (1580, Vianense–Mafra 1651285: la
+# dirección de Flashscore «…/vianense-elimina-rio-ave/…» en las fuentes del cierre
+# del DTP sonó ELIMINATORIA-AL-REVES). Se saca antes de leer, como el formato.
+_URL = re.compile(r"\b(?:https?://|www\.)\S+|\b\w+(?:-\w+){2,}\b", re.I)
 # EL FORMATO DEL TORNEO NO ES UN DESENLACE (28/11/2026, incidencia 1524, Vélez–
 # Independiente 1651632, cuartos del Clausura a partido único): «eliminación
 # directa» casaba con «elimin» y sonaba como si el parte diera por eliminado a
@@ -2038,8 +2050,12 @@ def alertas_eliminatoria(parte: dict, fx, nombres: dict) -> list[dict]:
             for frase, donde in frases:
                 plano = " ".join(_palabras(frase, 3))
                 # «eliminó a Fluminense» es lo que HIZO, no lo que le pasó
-                activa = _FORMATO.sub(" ", _ACTIVA.sub(" ", frase))
-                if not dice.search(activa) or _NIEGA.search(activa):
+                activa = _FORMATO.sub(" ", _ACTIVA.sub(" ", _URL.sub(" ", frase)))
+                # …salvo que el eliminado sea ÉL: «el Celta eliminó al Arosa» (1580)
+                sin_url = unicodedata.normalize("NFKD", _URL.sub(" ", frase)).encode("ascii", "ignore").decode().lower()
+                lo_eliminaron = ll["pasa"] and any(
+                    re.search(rf"\belimin\w*\s+(?:a|al)\s+(?:\w+\s+)?{w}\b", sin_url) for w in equipo)
+                if not (dice.search(activa) or lo_eliminaron) or _NIEGA.search(activa):
                     continue
                 if _FUENTE.search(frase) and _EQUIVOCA.search(frase):
                     continue  # cita el error de una fuente, no lo afirma (1456)
