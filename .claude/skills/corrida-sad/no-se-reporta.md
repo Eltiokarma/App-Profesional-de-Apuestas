@@ -385,3 +385,18 @@
   decisión pendiente en la #1232). Se reporta solo si cambia la línea de
   atrás (cuatro contra tres/cinco) o, con cuatro atrás, el número de puntas
   entre dos y una/tres, y contraElOnce no lo marca.
+  Y desde la pasada del 15/12 (noche): **`fichasDisparadas: null` en un
+  parte depositado antes de la etapa 3 de DEUDA 51** (1577: Juventus–Monza,
+  Hull–Tottenham y U. Católica–Everton, depositados el 14/12). Las fichas se
+  sellan en el depósito ANTES del pitazo (`disparo.sellar`) y la etapa 3
+  entró el 15/12 a las 01:21 UTC; `docs/openapi.yaml` dice que va null en
+  esos partes, y el veredicto no las sella con el partido jugado. Se juzga
+  con `GET …/{id}/fichas` y se dice en notas. Se reporta solo si un parte
+  depositado DESPUÉS del 15/12 a las 03:00 UTC llega sin ellas.
+  Y **la roja con minuto negativo del DT o de un suplente que no entró**
+  (1578, U. Católica–Everton: Garnero y Ó. Opazo al -5): la del DT la saltea
+  `cuerpoTecnico` (155) y la del suplente `veredicto._rojas` por `_en_cancha`
+  (655, 1561), así que los tramos y la autopsia no la ven; las sanciones sí
+  la cuentan, por reglamento. El minuto es el de la API. Se reporta solo si
+  una roja así mueve el número en cancha de los tramos o si una roja del
+  banco no sale en las sanciones.
