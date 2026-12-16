@@ -400,3 +400,14 @@
   la cuentan, por reglamento. El minuto es el de la API. Se reporta solo si
   una roja así mueve el número en cancha de los tramos o si una roja del
   banco no sale en las sanciones.
+  Y desde la pasada del 16/12 (tarde): **EFE-RECOMPUTO-PENDIENTE que sigue
+  sonando en un parte jugado que el rehacer SÍ atendió** (1576 Zamora–Betis,
+  1583 Castellón–Albacete y Girona–Alavés, Copa del Rey: el once 27-28 min
+  antes del pitazo, el rehacer reescribió DTP, TDE y matriz con la hoja y los
+  puntajes A–E no se movieron, así que no escribió «recomputado con el
+  once»). La alerta queda declarada para el veredicto, por diseño
+  (`parte.alerta_recomputo_efe`, EFE v1.11, 1467/1470); el escaneo la marca
+  `recomputo-sin-atender` y el mantenimiento la cierra remitiendo a la #1576.
+  El veredicto la juzga como disciplina del skill (B y F con ≥ 3 rotados), no
+  la reporta. Se reporta si el rehacer NO corrió con el once en mano antes del
+  pitazo (sin la línea «Rehacer con el once oficial» en notas).
