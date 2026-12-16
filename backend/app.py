@@ -29,7 +29,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
 
 from backend import db
-from backend.jugadores import choque, dias_descanso
+from backend.jugadores import _llave_antes, choque, dias_descanso
 from backend.nombres import canonizar, normalizar
 
 # /docs, /redoc y /openapi.json: encendidos en local, apagados por defecto en
@@ -3599,6 +3599,12 @@ def cowork_expediente(fixture_id: int, request: Request):
             "visita": parte(lambda: _burbujas_resumen(equipo_burbujas(f["away_team_id"], None, fixture_id))),
         },
         "prediccion": parte(lambda: prediccion(fixture_id)),
+        # LA LLAVE ANTES DE LA VUELTA (16/12/2026, incidencia 1582, Bucaramanga–
+        # Santa Fe 1655702, vuelta de la final del Clausura colombiano con 0-2 en
+        # la ida): la base la calculaba en la ficha (`llaveAntes`), pero el
+        # expediente no la llevaba y el analista sacó el global de la prensa.
+        # Lo que la base calcula viaja en la llamada que el analista sí hace.
+        "llaveAntes": parte(lambda: _llave_antes(fixture_id)),
         # LA MEMORIA DEL ESPECIALISTA (05/12/2026): ficha y últimas entradas de cada
         # lado que tiene especialista; null el que no (no lleva párrafo en el Ensayo)
         "especialistas": {
@@ -3606,7 +3612,8 @@ def cowork_expediente(fixture_id: int, request: Request):
             "visita": parte(lambda: _especialista_memoria(f["away_team_id"])),
         },
         "nota": ("reemplaza a antecedentes, fixtures/{id}, tde, dtp, f1, las dos /burbujas?proximo= y predicciones: "
-                 "no las pidas aparte salvo la parte que traiga `error`. Las burbujas vienen sin `reventones`, "
+                 "no las pidas aparte salvo la parte que traiga `error`. `llaveAntes` (la ida y el global de una "
+                 "vuelta) es la de la ficha: no la busques en la prensa. Las burbujas vienen sin `reventones`, "
                  "`historialPorPeriodo` ni `otrasFamilias.familias`; `bancoProbable` va una sola vez, arriba."),
     }
 

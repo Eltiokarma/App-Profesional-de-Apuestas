@@ -71,7 +71,8 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
 - Orden: **UNA llamada para todo lo de la base: `GET analisis/cowork/expediente/{id}`**.
   Trae `antecedentes`, `fixture`, `tde`, `dtp`, `f1`,
   `bancoProbable`, `burbujas.local` y `burbujas.visita` (ya con el próximo
-  rival) y `prediccion`: son las mismas respuestas de esas rutas. NO las pidas
+  rival), `prediccion` y `llaveAntes` (la ida y el global de una vuelta, la de
+  la ficha; 1582): son las mismas respuestas de esas rutas. NO las pidas
   por separado, salvo la parte que venga con `error` (ahí sí, por su ruta:
   `analisis/cowork/antecedentes/{id}`, `fixtures/{id}`, `analisis/cowork/tde/{id}`,
   `…/dtp/{id}`, `…/f1/{id}`, `equipos/{equipoId}/burbujas?proximo={id}`,

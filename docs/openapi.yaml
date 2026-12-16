@@ -1959,7 +1959,7 @@ paths:
   /analisis/cowork/expediente/{fixtureId}:
     get:
       summary: El expediente del partido, todo lo de la base para el análisis en una llamada (02/12/2026)
-      description: 'Junta las respuestas de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/equipos/{id}/burbujas?proximo=` de los dos equipos y `predicciones`, armadas con esas mismas rutas. `especialistas.local` / `especialistas.visita` traen la memoria del especialista de ese lado (ficha y últimas 3 entradas de la historia) o null si el equipo no tiene especialista (05/12/2026). `bancoProbable` va una sola vez; las burbujas vienen sin `reventones`, `historialPorPeriodo` ni `otrasFamilias.familias`. Una parte que no se pudo armar trae `error`. No trae cuotas y respeta el 1X2 ciego.'
+      description: 'Junta las respuestas de `antecedentes`, `fixtures/{id}`, `tde`, `dtp`, `f1`, `/equipos/{id}/burbujas?proximo=` de los dos equipos y `predicciones`, armadas con esas mismas rutas. `especialistas.local` / `especialistas.visita` traen la memoria del especialista de ese lado (ficha y últimas 3 entradas de la historia) o null si el equipo no tiene especialista (05/12/2026). `llaveAntes` es la de `fixtures/{id}/ficha`: la ida ya jugada y el global de una vuelta antes de jugarla, o null (16/12/2026, incidencia 1582). `bancoProbable` va una sola vez; las burbujas vienen sin `reventones`, `historialPorPeriodo` ni `otrasFamilias.familias`. Una parte que no se pudo armar trae `error`. No trae cuotas y respeta el 1X2 ciego.'
       parameters:
         - { name: fixtureId, in: path, required: true, schema: { type: integer } }
       responses:
@@ -1983,6 +1983,10 @@ paths:
                       local: { type: object }
                       visita: { type: object }
                   prediccion: { type: object }
+                  llaveAntes:
+                    type: object
+                    nullable: true
+                    description: 'la misma `llaveAntes` de la ficha (FichaPartido): la ida y el global local-visita de ESTE partido antes de jugarlo; null si no es la vuelta de una llave con la ida en la base. Quién pasa lo dice `eliminatoria` cuando termine'
                   nota: { type: string }
         '404': { description: El partido no está en la base }
   /analisis/cowork/expediente-veredicto/{fixtureId}:
