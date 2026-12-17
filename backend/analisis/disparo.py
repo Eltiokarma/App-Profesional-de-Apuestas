@@ -611,6 +611,33 @@ def disparadas(fixture_id: int, parte: dict | None = None, alertas: list | None 
     }
 
 
+# ── las fichas del cierre (16/12/2026, incidencia 1584) ──────────────────────
+# El sello (`fichasDisparadas`) guarda las de ANTES del pitazo, y está bien: el
+# veredicto no juzga con lo que se supo después. Pero hay fichas hechas PARA el
+# cierre, que disparan por un hecho del partido (la roja, los goles, la rama que
+# se jugó) o se escriben en el cierre o el veredicto (DTP-M5-rehacer-tardio,
+# `cierre.m5`): esas nunca pueden estar en el sello, y la lección que las citaba
+# salía con LECCION-ID-NO-DISPARO (Girona–Alavés, Castellón–Albacete,
+# Cartagena–Sevilla, Atromitos–AEK) y el analista la movía a una ficha vecina.
+def es_de_cierre(f: dict) -> bool:
+    """¿La ficha es del cierre? Dispara por una condición del partido jugado o
+    se escribe en el cierre o el veredicto."""
+    from backend.analisis.condiciones_tde import CIERRE
+    if set(((f.get("dispara") or {}).get("condicion")) or []) & CIERRE:
+        return True
+    donde = str(f.get("se_escribe_en") or "").strip().strip("'\"").lower()
+    return donde.startswith("cierre") or "veredicto" in donde
+
+
+def de_cierre_que_disparan(fixture_id: int) -> set[str]:
+    """Las fichas del cierre que disparan HOY en el partido (con el partido
+    jugado a la vista). Solo las del cierre: una de antes del pitazo sigue
+    saliendo del sello."""
+    cat = _fichas.catalogo()
+    d = disparadas(int(fixture_id))
+    return {i for ids in d["skills"].values() for i in ids if es_de_cierre(cat.get(i) or {})}
+
+
 def _motivos(f: dict, ctx: Contexto, presentes: set[str], con_parte: bool, usadas: set[str]) -> list[str]:
     """Por qué vale la ficha ([] si no vale)."""
     if f.get("disparo") == "siempre":

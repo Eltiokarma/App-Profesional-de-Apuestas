@@ -60,6 +60,15 @@ def main():
         nombres = set(yaml.safe_load(open(yaml_tde, encoding="utf-8")) or {})
         check("las 28 del condiciones.yaml del TDE están implementadas", nombres == set(ct.CONDICIONES),
               sorted(nombres ^ set(ct.CONDICIONES)))
+        # 1584: CIERRE (en código, Railway no lleva .claude/) es la sección «el cierre» del yaml
+        _sec, _cierre = None, set()
+        for _l in open(yaml_tde, encoding="utf-8"):
+            if _l.startswith("# ──"):
+                _sec = "cierre" if "el cierre" in _l else None
+            elif _sec and _l[:1].isalpha() and ":" in _l:
+                _cierre.add(_l.split(":", 1)[0].strip())
+        check("1584: condiciones_tde.CIERRE es la sección «el cierre» del condiciones.yaml",
+              _cierre and _cierre == set(ct.CIERRE), sorted(_cierre ^ set(ct.CIERRE)))
     check("disparo suma el módulo del TDE sin repetir nombres",
           set(ct.CONDICIONES) <= set(disparo.CONDICIONES) and not [r for r in disparo.REPETIDAS if r[1] == "condiciones_tde"],
           disparo.REPETIDAS)

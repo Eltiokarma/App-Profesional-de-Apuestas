@@ -36,6 +36,14 @@ LADOS = ("a", "b")
 NO_EMPEZADO = {"NS", "TBD", "PST", "CANC"}
 JUGADO = {"FT", "AET", "PEN"}            # condiciones.yaml: partido_jugado = FT/AET/PEN
 
+# LAS CONDICIONES DEL CIERRE: las de la sección «el cierre (partido jugado)» de
+# condiciones.yaml, que solo se saben con el partido jugado (16/12/2026,
+# incidencia 1584). Las fichas que disparan por una de estas no pueden estar en
+# el sello de antes del pitazo; el veredicto las acepta igual (leccion_id). Va
+# en código porque la imagen de Railway no lleva `.claude/`; test_condiciones_tde
+# la compara con la sección del yaml.
+CIERRE = frozenset({"partido_jugado", "partido_con_goles", "roja_en_el_partido", "segunda_roja",
+                    "gol_en_el_tramo_final", "recibe_dos_o_mas", "rama_persigue_jugada"})
 # condiciones.yaml: «un gol desde el minuto 75 hasta el final del tiempo reglamentario»
 TRAMO_FINAL_DESDE = 75
 # condiciones.yaml: «un equipo recibe dos goles o más»

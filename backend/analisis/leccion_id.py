@@ -78,15 +78,23 @@ def disparadas(obj) -> set[str] | None:
 
 
 def disparadas_del_parte(fixture_id: int, parte: dict) -> set[str] | None:
-    """`fichasDisparadas` del parte guardado o, si no está, del GET del parte."""
+    """`fichasDisparadas` del parte guardado o, si no está, del GET del parte,
+    más las fichas del CIERRE que disparan con el partido jugado (1584)."""
     d = disparadas(parte)
-    if d is not None:
-        return d
-    try:
-        from backend.analisis import parte as _parte
-        return disparadas(_parte.dto(fixture_id) or {})
-    except Exception:  # noqa: BLE001 — sin la lista se valida contra el skill entero; se dice en el aviso
+    if d is None:
+        try:
+            from backend.analisis import parte as _parte
+            d = disparadas(_parte.dto(fixture_id) or {})
+        except Exception:  # noqa: BLE001 — sin la lista se valida contra el skill entero; se dice en el aviso
+            return None
+    if d is None:
         return None
+    try:
+        from backend.analisis import disparo as _disparo
+        d = d | _disparo.de_cierre_que_disparan(fixture_id)
+    except Exception as e:  # noqa: BLE001 — sin las del cierre queda el sello solo, como antes de 1584
+        print(f"[veredicto] fichas del cierre de {fixture_id}: no se pudieron calcular ({e})", flush=True)
+    return d
 
 
 # ── la validación de cada lección ────────────────────────────────────────────

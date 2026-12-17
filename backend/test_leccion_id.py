@@ -67,6 +67,31 @@ def unidad() -> None:
           li.regla_id_de({"reglaTocada": tde[3]}, "teorema-del-echado") == tde[3]
           and li.regla_id_de({"reglaTocada": "disciplina 16"}, "teorema-del-echado") == "")
 
+    # 1584 (16/12/2026, Girona–Alavés y otros): las fichas del CIERRE (disparan por
+    # un hecho del partido o se escriben en el cierre/veredicto) no pueden estar en
+    # el sello de antes del pitazo; el veredicto las suma a la lista y no avisa.
+    from backend.analisis import disparo
+    cierre = {"TDE-D61-via-del-gol", "TDE-TIP-NUM", "TDE-D61-salidas-rama", "DTP-M5-rehacer-tardio"}
+    check("1584: las fichas de los casos son del cierre",
+          all(disparo.es_de_cierre(fichas.ficha(i) or {}) for i in cierre),
+          [i for i in cierre if not disparo.es_de_cierre(fichas.ficha(i) or {})])
+    check("1584: una ficha de antes del pitazo no es del cierre (sigue saliendo del sello)",
+          not disparo.es_de_cierre(fichas.ficha("TDE-D23-prorroga") or {}), fichas.ficha("TDE-D23-prorroga"))
+    _real = disparo.de_cierre_que_disparan
+    disparo.de_cierre_que_disparan = lambda fid: {"TDE-D61-via-del-gol"}
+    try:
+        lista = li.disparadas_del_parte(1, {"fichasDisparadas": {"teorema-del-echado": [tde[0]]}})
+        out, rech, av = {}, [], []
+        li.validar({"skill": "teorema-del-echado", "reglaId": "TDE-D61-via-del-gol", "clase": "regla_sostuvo"},
+                   out, rech, av, "x", lista)
+        sin = li.disparadas_del_parte(1, {"fichasDisparadas": None, "fixtureId": -1})
+    finally:
+        disparo.de_cierre_que_disparan = _real
+    check("1584: la ficha del cierre que dispara con el partido jugado entra sin LECCION-ID-NO-DISPARO",
+          lista == {tde[0], "TDE-D61-via-del-gol"} and out.get("reglaId") == "TDE-D61-via-del-gol" and not av,
+          (lista, av))
+    check("1584: sin sello sigue None (se valida contra el skill entero)", sin is None, sin)
+
 
 def main() -> int:
     unidad()
