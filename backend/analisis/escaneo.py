@@ -115,7 +115,8 @@ CHEQUEOS: dict[str, dict] = {
         "area": "once", "severidad": "error",
         "regla": "con el once oficial antes del pitazo, el rehacer recomputa el EFE del lado que la alerta "
                  "nombra (EFE v1.10, modos/rehacer.md): una alerta que sigue sonando con el partido jugado "
-                 "es un rehacer que no la cerró (o un once que llegó sin tiempo para hacerlo)",
+                 "y sin ningún depósito posterior al once antes del pitazo es un rehacer que no corrió "
+                 "(el que corrió y no llegó por el tope lo dice en notas y no se marca, #1586)",
     },
     # INFORMATIVO desde el 21/11/2026 (mantenimiento, prevención): la familia
     # #94 se cerró 13 veces `dato_api` por la decisión del usuario en la #1379
@@ -473,9 +474,19 @@ def _recomputo_sin_atender(item: dict, d: dict, pitazo: datetime) -> list[dict]:
     parte.alertas_recomputo, la alerta sola: con `dto` entero por parte el
     escaneo pasó de 17 s a 64-84 s en producción el mismo 09/12):
     uno por lado con EFE-RECOMPUTO-PENDIENTE cuyo once se capturó al menos
-    RECOMPUTO_MIN_ANTES minutos antes del pitazo. Puro: lo prueba test_sanciones."""
+    RECOMPUTO_MIN_ANTES minutos antes del pitazo. Puro: lo prueba test_sanciones.
+
+    EL LADO QUE EL REHACER ATENDIÓ NO SE MARCA (17/12/2026, mantenimiento,
+    prevención: #1576 Zamora–Betis, #1583 Castellón–Albacete y Girona–Alavés,
+    #1586 Cádiz–Sporting, las tres `por_diseno` en tres días): con el parte
+    re-depositado DESPUÉS de capturado el once de ese lado y antes del pitazo
+    (`depositoPrevioEn`, el último depósito previo al saque), el rehacer corrió
+    con la hoja en mano; si dejó la alerta es porque el tope no le alcanzó y lo
+    dijo en notas, como manda `modos/rehacer.md`, y el veredicto la juzga. Lo
+    que se grita es lo que no-se-reporta deja reportar: el rehacer que NO corrió."""
     out = []
     xi = d.get("xi") if isinstance(d.get("xi"), dict) else {}
+    rehecho = str(d.get("depositoPrevioEn") or "")[:19].replace("T", " ")
     for a in d.get("alertas") or []:
         if a.get("codigo") != "EFE-RECOMPUTO-PENDIENTE":
             continue
@@ -488,6 +499,8 @@ def _recomputo_sin_atender(item: dict, d: dict, pitazo: datetime) -> list[dict]:
         antes = int((pitazo.replace(tzinfo=None) - once).total_seconds() // 60)
         if antes < RECOMPUTO_MIN_ANTES:
             continue
+        if rehecho and rehecho >= capturado[:19].replace("T", " "):
+            continue       # el rehacer depositó con este once en mano: atendido (#1586)
         out.append(_hallazgo(
             "recomputo-sin-atender", item,
             f"once de este lado capturado {antes} min antes del pitazo y el EFE sin recomputar. "

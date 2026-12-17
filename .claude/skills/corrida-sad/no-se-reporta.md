@@ -406,8 +406,10 @@
   antes del pitazo, el rehacer reescribió DTP, TDE y matriz con la hoja y los
   puntajes A–E no se movieron, así que no escribió «recomputado con el
   once»). La alerta queda declarada para el veredicto, por diseño
-  (`parte.alerta_recomputo_efe`, EFE v1.11, 1467/1470); el escaneo la marca
-  `recomputo-sin-atender` y el mantenimiento la cierra remitiendo a la #1576.
+  (`parte.alerta_recomputo_efe`, EFE v1.11, 1467/1470). Desde el 17/12
+  (#1586, Cádiz–Sporting) el escaneo ya no la marca `recomputo-sin-atender`
+  cuando el parte se re-depositó después del once y antes del pitazo; si
+  aparece igual, el mantenimiento la cierra remitiendo a la #1576.
   El veredicto la juzga como disciplina del skill (B y F con ≥ 3 rotados), no
   la reporta. Se reporta si el rehacer NO corrió con el once en mano antes del
   pitazo (sin la línea «Rehacer con el once oficial» en notas).

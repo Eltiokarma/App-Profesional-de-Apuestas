@@ -5921,14 +5921,17 @@ def alertas_recomputo(fixture_id: int) -> dict | None:
     por cada parte jugado y el escaneo pasó de 17 s a 64-84 s en producción).
     Los mismos pasos que `dto` para esta alerta: `{xi, alertas}`."""
     with _conectar() as con:
-        fila = con.execute("SELECT parte_json, xi_json, efe_antes_once_json FROM parte_cowork WHERE fixture_id=?",
-                           (fixture_id,)).fetchone()
+        fila = con.execute("SELECT parte_json, xi_json, efe_antes_once_json, deposito_previo_en "
+                           "FROM parte_cowork WHERE fixture_id=?", (fixture_id,)).fetchone()
     if not fila:
         return None
     parte = json.loads(fila["parte_json"])
     xi = json.loads(fila["xi_json"]) if fila["xi_json"] else {}
+    # el último depósito ANTES del pitazo (17/12/2026, #1586): el escaneo lo
+    # compara con la hora del once para saber si el rehacer corrió con la hoja
+    dep_previo = fila["deposito_previo_en"] or ""
     if not any((xi.get(lado) or {}).get("once") for lado in LADOS):
-        return {"xi": xi, "alertas": []}      # sin once oficial la alerta no puede sonar
+        return {"xi": xi, "alertas": [], "depositoPrevioEn": dep_previo}  # sin once oficial no suena
     try:
         efe_antes_once = json.loads(fila["efe_antes_once_json"] or "{}")
     except (ValueError, TypeError):
@@ -5944,7 +5947,7 @@ def alertas_recomputo(fixture_id: int) -> dict | None:
         a = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado)
         if a:
             alertas.append(a)
-    return {"xi": xi, "alertas": alertas}
+    return {"xi": xi, "alertas": alertas, "depositoPrevioEn": dep_previo}
 
 
 def dto(fixture_id: int) -> dict | None:
