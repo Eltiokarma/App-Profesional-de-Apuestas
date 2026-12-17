@@ -387,6 +387,22 @@ check("09/12: sin la alerta, o sin hora del once, no hay recomputo-sin-atender",
           {"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a"}]}, _pit1570476) == []
       and escaneo._recomputo_sin_atender({"fixtureId": 1}, {"xi": _d1570476["xi"], "alertas": []},
                                          _pit1570476) == [])
+# 17/12/2026 (mantenimiento, prevención; #1576, #1583 y #1586, las tres
+# `por_diseno`): Cádiz–Sporting (1654374), once a las 17:31 y el rehacer
+# re-depositó a las 17:50 con el tope encima, sin el EFE y diciéndolo en notas.
+# El lado con un depósito posterior al once antes del pitazo NO se marca; el
+# depósito anterior al once (el rehacer que no corrió) sí.
+_pit1654374 = datetime(2026, 12, 17, 18, 0)
+_d1654374 = {"xi": {"a": {"capturadoEn": "2026-12-17 17:31:00"}, "b": {"capturadoEn": "2026-12-17 17:31:00"}},
+             "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "a", "detalle": "Javi Castro"},
+                         {"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "b", "detalle": "Rubén Yáñez"}]}
+_item1654374 = {"fixtureId": 1654374, "partido": "Cadiz vs Sporting Gijon"}
+_rehecho = escaneo._recomputo_sin_atender(_item1654374, {**_d1654374, "depositoPrevioEn": "2026-12-17 17:50:12"},
+                                          _pit1654374)
+_sin_rehacer = escaneo._recomputo_sin_atender(_item1654374, {**_d1654374, "depositoPrevioEn": "2026-12-17 15:04:03"},
+                                              _pit1654374)
+check("#1586: el rehacer que depositó con el once en mano no es recomputo-sin-atender; el que no corrió, sí",
+      _rehecho == [] and [h["lado"] for h in _sin_rehacer] == ["a", "b"], (_rehecho, _sin_rehacer))
 _rec_real = _parte.alertas_recomputo
 _parte.alertas_recomputo = lambda fid: (
     {"xi": {"a": {"capturadoEn": "2026-10-25 20:00:00"}},
