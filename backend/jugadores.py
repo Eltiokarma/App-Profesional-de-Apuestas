@@ -411,8 +411,8 @@ def sanciones_de_ficha(team_id: int) -> dict[int, dict]:
                      f"AND {_FIN90} ORDER BY date DESC LIMIT 1", (team_id, team_id))
         if not ult:
             return {}
-        filas = _query("SELECT jugador_id, detalle FROM fixture_eventos WHERE fixture_id=? AND equipo_id=? "
-                       "AND tipo='Card' AND jugador_id > 0", (ult[0]["id"], team_id))
+        filas = _query("SELECT jugador_id, jugador, minuto, detalle FROM fixture_eventos WHERE fixture_id=? "
+                       "AND equipo_id=? AND tipo='Card' AND jugador_id > 0", (ult[0]["id"], team_id))
     except Exception:  # noqa: BLE001 — base sin la ficha de partido
         return {}
     fecha = str(ult[0]["date"] or "")[:10]
@@ -433,6 +433,11 @@ def sanciones_de_ficha(team_id: int) -> dict[int, dict]:
     for f in filas:
         det = (f["detalle"] or "").lower()
         if "red" in det or "second yellow" in det:
+            # 1587: la roja que el mismo partido desmiente no suspende
+            from backend.sanciones import roja_desmentida
+            _f = dict(f)
+            if roja_desmentida(ult[0]["id"], _f.get("minuto"), _f.get("jugador_id"), _f.get("jugador")):
+                continue
             out[f["jugador_id"]] = {"player_id": f["jugador_id"], "tipo": "Suspended",
                                     "detalle": f"Red Card ({f['detalle']} el {fecha}"
                                                + (f" en {liga}" if liga else "") + ", de nuestra ficha)",
