@@ -838,5 +838,63 @@ check("1552: la fase regular de la Liga MX sigue con «cada 5»",
 check("1371: la vuelta de la Copa Perú no es un próximo del calendario de Nacional",
       76 not in {p.get("fixtureId") for p in _cal.calendario_de(NAC, 10)}, _cal.calendario_de(NAC, 10))
 
+# 18/12/2026 (#1587, FC Andorra–Tenerife 1654369, Copa del Rey): la API cargó
+# roja directa a D. Alende al 4' y él mismo pateó el primer penal de la tanda;
+# la prensa da cero rojas. La roja que el mismo partido desmiente no existe:
+# ni para los tramos del veredicto (y el objetivo del TDE), ni para las sanciones,
+# ni para la F1 de jugadores.
+_roja1587 = {"minuto": 4, "jugador_id": 104828, "jugador": "D. Alende"}
+_evs1587 = [
+    {"minuto": 10, "tipo": "Goal", "detalle": "Normal Goal", "jugador_id": 335335, "jugador": "J. Rijkhoff",
+     "asistente_id": 135875, "asistente": "J. Cano"},
+    {"minuto": 69, "tipo": "subst", "detalle": "Substitution 1", "jugador_id": 135875, "jugador": "J. Cano",
+     "asistente_id": 540292, "asistente": "S. Golubovic"},
+    {"minuto": 121, "tipo": "Shootout", "detalle": "Missed Penalty", "jugador_id": 104828, "jugador": "D. Alende"},
+]
+check("#1587: el expulsado que patea en la tanda desmiente su roja; sin eventos suyos después, la roja vale",
+      sanciones.desmiente_roja(_roja1587, _evs1587)
+      and not sanciones.desmiente_roja(_roja1587, _evs1587[:2]))
+check("#1587: una asistencia o una amarilla posteriores desmienten; una roja repetida o un evento anterior, no",
+      sanciones.desmiente_roja(_roja1587, [{**_evs1587[0], "asistente_id": 104828}])
+      and sanciones.desmiente_roja(_roja1587, [{"minuto": 50, "tipo": "Card", "detalle": "Yellow Card",
+                                                "jugador_id": 104828, "jugador": "D. Alende"}])
+      and not sanciones.desmiente_roja(_roja1587, [{"minuto": 6, "tipo": "Card", "detalle": "Red Card",
+                                                    "jugador_id": 104828, "jugador": "D. Alende"}])
+      and not sanciones.desmiente_roja({**_roja1587, "minuto": 90}, _evs1587[:2])
+      and sanciones.desmiente_roja({"minuto": 4, "jugador_id": None, "jugador": "D. Alende"},
+                                   [{**_evs1587[2], "jugador_id": None}]))
+_AND, _TEN = 98157, 98719
+_v1587fx = {"id": 91587, "date": "2030-01-01 18:00:00", "status_short": "PEN", "status_long": "",
+            "league_id": 143, "league_season": 2026, "league_round": "Round of 32",
+            "home_team_id": _AND, "away_team_id": _TEN}
+_c1587 = [c for c in (d[0] for d in con.execute("SELECT * FROM fixtures LIMIT 0").description) if c in _v1587fx]
+con.execute(f"INSERT INTO fixtures ({','.join(_c1587)}) VALUES ({','.join('?' * len(_c1587))})",
+            [_v1587fx[c] for c in _c1587])
+con.executemany("INSERT INTO fixture_eventos (fixture_id, minuto, tipo, detalle, equipo_id, jugador, jugador_id) "
+                "VALUES (91587, ?, ?, ?, ?, ?, ?)",
+                [(4, "Card", "Red Card", _AND, "D. Alende", 104828),
+                 (121, "Shootout", "Missed Penalty", _AND, "D. Alende", 104828),
+                 (88, "Card", "Red Card", _TEN, "E. Gallego", 47581)])
+con.commit()
+from backend.analisis import veredicto as _v1587  # noqa: E402
+from backend import jugadores as _j1587  # noqa: E402
+_rv1587 = _v1587._rojas(91587, _AND)
+_tj1587 = sanciones._tarjetas_de([91587], _AND).get(91587) or []
+_tt1587 = sanciones._tarjetas_de([91587], _TEN).get(91587) or []
+try:
+    _sf1587 = _j1587.sanciones_de_ficha(_AND)
+    _sf1587t = _j1587.sanciones_de_ficha(_TEN)
+except Exception as _e1587:  # noqa: BLE001 — se informa en el check
+    _sf1587, _sf1587t = {"error": str(_e1587)}, {}
+con.execute("DELETE FROM fixture_eventos WHERE fixture_id=91587")
+con.execute("DELETE FROM fixtures WHERE id=91587")
+con.commit()
+check("#1587: los tramos del veredicto no ven la roja desmentida y sí la verdadera del rival",
+      [(r["lado"], r["jugador"]) for r in _rv1587] == [("b", "E. Gallego")], _rv1587)
+check("#1587: las sanciones no cuentan la roja desmentida y sí la verdadera",
+      not _tj1587 and [t["jugador"] for t in _tt1587] == ["E. Gallego"], (_tj1587, _tt1587))
+check("#1587: la F1 no suspende por la roja desmentida y sí por la verdadera",
+      104828 not in _sf1587 and 47581 in _sf1587t, (_sf1587, _sf1587t))
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)

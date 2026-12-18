@@ -174,6 +174,59 @@ def _previos(team_id: int, liga: int | tuple, temporada, antes: str, fase: str) 
 _UPGRADE = re.compile(r"card upgrade", re.I)
 
 
+# LA ROJA QUE EL MISMO PARTIDO DESMIENTE NO EXISTE (18/12/2026, incidencia
+# 1587, FC Andorra–Tenerife 1654369: la API cargó roja directa a D. Alende al
+# 4', la prensa da cero rojas y él mismo pateó un penal de la tanda; las stats
+# de la ficha tampoco traen rojas). Un expulsado no vuelve a aparecer en el
+# partido: un gol o una asistencia suya, una amarilla, un cambio que lo nombra
+# o un penal de la tanda DESPUÉS del minuto de la roja la desmienten. La usan
+# todos los que cuentan rojas: los tramos del veredicto y el objetivo del TDE
+# (`veredicto._rojas`), las sanciones (`_tarjetas_de`) y la F1 de jugadores
+# (`jugadores.sanciones_de_ficha`).
+_EN_CANCHA = re.compile(r"^(goal|subst|shootout)$", re.I)
+
+
+def _mismo(ev_id, ev_nombre, jid, nombre) -> bool:
+    if jid and ev_id:
+        return ev_id == jid
+    return bool(nombre) and (ev_nombre or "").strip().lower() == nombre.strip().lower()
+
+
+def desmiente_roja(roja: dict, eventos: list[dict]) -> bool:
+    """¿Algún evento del mismo partido pone al expulsado en cancha después de
+    su roja? `roja` y cada evento: `{minuto, tipo, detalle, jugador_id, jugador,
+    asistente_id?, asistente?}`. Puro: lo prueba test_sanciones."""
+    m = roja.get("minuto") or 0
+    jid, nombre = roja.get("jugador_id"), roja.get("jugador") or ""
+    for e in eventos:
+        if (e.get("minuto") or 0) <= m:
+            continue
+        tipo = e.get("tipo") or ""
+        if tipo == "Card":
+            # solo la amarilla: una roja repetida más tarde es el mismo evento dos veces
+            if not _AMARILLA.search(e.get("detalle") or ""):
+                continue
+        elif not _EN_CANCHA.search(tipo):
+            continue
+        if _mismo(e.get("jugador_id"), e.get("jugador"), jid, nombre):
+            return True
+        if tipo != "Card" and _mismo(e.get("asistente_id"), e.get("asistente"), jid, nombre):
+            return True
+    return False
+
+
+def roja_desmentida(fixture_id: int, minuto, jugador_id, jugador) -> bool:
+    """`desmiente_roja` contra los eventos de la base de ese partido."""
+    try:
+        # SELECT *: una base anterior a M4 no tiene las columnas del asistente
+        evs = db.query("sad", "SELECT * FROM fixture_eventos WHERE fixture_id=? AND minuto > ?",
+                       (fixture_id, minuto or 0))
+    except Exception:  # noqa: BLE001 — base sin eventos: la roja queda como vino
+        return False
+    return desmiente_roja({"minuto": minuto, "jugador_id": jugador_id, "jugador": jugador},
+                          [dict(e) for e in evs])
+
+
 def _rojas_en_stats(ids: list[int], team_id: int) -> dict[int, int]:
     """«Red Cards» de las estadísticas de la ficha, por partido (sin el número,
     el partido no está en el dict)."""
@@ -256,6 +309,9 @@ def _tarjetas_de(ids: list[int], team_id: int) -> dict[int, list]:
         if k in vistos:
             continue
         vistos.add(k)
+        if (r["tipo"] == "Card" and _ROJA.search(r["detalle"] or "")
+                and roja_desmentida(r["fixture_id"], r["minuto"], r["jugador_id"], r["jugador"])):
+            continue      # 1587: el expulsado vuelve a aparecer después; la roja no existió
         out.setdefault(r["fixture_id"], []).append(dict(r))
     _ids_de_la_hoja(out, team_id)
     stats = _rojas_en_stats(ids, team_id)

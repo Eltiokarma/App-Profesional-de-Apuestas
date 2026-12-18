@@ -270,6 +270,12 @@ def _rojas(fixture_id: int, home_id: int) -> list[dict]:
             continue
         if e.get("cuerpoTecnico"):
             continue
+        # LA ROJA QUE EL MISMO PARTIDO DESMIENTE (1587, Andorra–Tenerife: Alende
+        # «expulsado» al 4' pateó en la tanda; los tramos ponían al Andorra con
+        # diez 117 minutos y el objetivo del TDE quedaba sin testear)
+        from backend.sanciones import roja_desmentida
+        if roja_desmentida(fixture_id, f["minuto"], f["jugador_id"], f["jugador"]):
+            continue
         jid = f["jugador_id"] or _id_en_la_hoja(fixture_id, f["equipo_id"], f["jugador"])
         if not jid:
             continue
