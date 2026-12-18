@@ -413,3 +413,17 @@
   El veredicto la juzga como disciplina del skill (B y F con ≥ 3 rotados), no
   la reporta. Se reporta si el rehacer NO corrió con el once en mano antes del
   pitazo (sin la línea «Rehacer con el once oficial» en notas).
+  Y desde la pasada del 17/12 (noche): **la lección con una ficha del CIERRE
+  que no está en `fichasDisparadas` del parte y no da LECCION-ID-NO-DISPARO**
+  (1588: `DTP-M5-rehacer-tardio` en Cádiz–Sporting, Bucaramanga–Santa Fe y
+  Mineros–ABB). Por diseño desde el PR #743 (#1584): las fichas que se
+  escriben en el cierre o el veredicto (`disparo.es_de_cierre`) se suman al
+  sello al cerrar (`leccion_id.disparadas_del_parte`), así que el recibo no
+  avisa (FALLAS clase 6, `backend/test_leccion_id.py`). Se reporta si una
+  ficha de ANTES del pitazo que no disparó pasa sin el aviso.
+  Y la **roja que el mismo partido desmiente** (1587, Andorra–Tenerife: el
+  expulsado al 4' pateó en la tanda): desde el PR #746 no cuenta para los
+  tramos, el objetivo del TDE, las sanciones ni la F1
+  (`sanciones.roja_desmentida`). Se reporta si una roja falsa SIN ningún
+  evento posterior del jugador mueve los tramos (la prensa la desmiente y la
+  base no tiene con qué).
