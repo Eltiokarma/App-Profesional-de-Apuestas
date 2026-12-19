@@ -724,6 +724,19 @@ def _con_sanciones(t: dict, sanc: dict | None) -> dict:
         c_ = next((ciclo[i] for i in ids if i in ciclo), None)
         if c_:
             f["cicloAmarillas"] = c_   # cumplido · suspende · enLaHoja · roja (1043)
+        # EL CICLO QUE LA BASE DA POR CUMPLIDO DESMIENTE LA BAJA DE AMARILLAS DE LA
+        # API (19/12/2026, incidencia 1589, Barcelona–Real Sociedad 1570495:
+        # Zubeldia con la 5.ª en un partido anterior al último de LaLiga —lo
+        # cumplió ante el Getafe— seguía con «Missing Fixture · Yellow Cards» en
+        # `senal` porque el partido siguiente, de copa, no tenía la hoja
+        # capturada). El conteo es completo (sin `conteoParcial` no hay ciclo) y
+        # la amarilla del ciclo no está en el último partido: ya se perdió uno.
+        b = f.get("baja") or {}
+        if (c_ == "cumplido" and b.get("sancion") and b.get("lectura") == "senal"
+                and "yellow" in (b.get("detalle") or "").lower()):
+            f["baja"] = {**b, "lectura": "desmentida", "lecturaApi": b.get("lectura"),
+                         "cumplidaEnLaBase": f"{n}.ª amarilla de un partido anterior al último de la competición: "
+                                             "la fecha de suspensión ya se cumplió"}
     t["sancionados"] = sanc.get("sancionados") or []
     if sanc.get("regla"):
         t["reglaAmarillas"] = sanc["regla"]
@@ -738,6 +751,8 @@ def _con_sanciones(t: dict, sanc: dict | None) -> dict:
         t["amarillasSinRegla"] = sanc["sinRegla"]
     if sanc.get("sinJugador"):
         t["amarillasSinJugador"] = sanc["sinJugador"]   # 1313
+    if sanc.get("rojasSinJugador"):
+        t["rojasSinJugador"] = sanc["rojasSinJugador"]   # 1590
     if sanc.get("sinPreviosEnLaFase"):
         t["amarillasSinPrevios"] = sanc["sinPreviosEnLaFase"]   # 1542
     if sanc.get("cuerpoTecnico"):

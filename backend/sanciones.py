@@ -492,6 +492,16 @@ def del_equipo(team_id: int, fx) -> dict:
                             "hoja (cuerpo técnico): si es quien dirige, no se sienta hoy y va en `dt.banco` "
                             "(confirmar en prensa); no va en `fuera`")
             out.setdefault("cuerpoTecnico", []).append(r)
+        elif not rojas[k]["jugadorId"] and not (rojas[k]["nombre"] or "").strip():
+            # LA ROJA SIN NOMBRE NI ID NO SE LE CARGA A NADIE, Y SE DICE (19/12/2026,
+            # incidencia 1590, Limonest–Annecy: la roja de Annecy del 28/11 en Feurs
+            # vino sin jugador; SANCION-SIN-DECLARAR pedía en `fuera` a «None» y no
+            # había nombre con qué apagarla). Lo mismo que la amarilla sin jugador
+            # (1313): viaja aparte, la prensa dice de quién era y si ya la cumplió
+            r = rojas.pop(k)
+            out.setdefault("rojasSinJugador", []).append(
+                f"roja al {r['minuto']}' el {fecha} sin jugador en los eventos de la API: no se le carga a "
+                "nadie (confirmar en prensa de quién era y si ya cumplió)")
     out["sancionados"].extend(rojas.values())
 
     # AMARILLAS ACUMULADAS: solo con la regla de la competición y el conteo completo

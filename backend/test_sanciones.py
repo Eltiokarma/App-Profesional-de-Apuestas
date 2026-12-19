@@ -900,5 +900,46 @@ check("#1587: las sanciones no cuentan la roja desmentida y sí la verdadera",
 check("#1587: la F1 no suspende por la roja desmentida y sí por la verdadera",
       104828 not in _sf1587 and 47581 in _sf1587t, (_sf1587, _sf1587t))
 
+# 1590 (Limonest–Annecy): la roja sin nombre ni id no va a `sancionados` (no hay a quién
+# declarar en `fuera`) y viaja en `rojasSinJugador`, también en la tabla F1
+con.execute("INSERT INTO fixture_eventos (fixture_id, minuto, tipo, detalle, equipo_id, jugador, jugador_id) "
+            "VALUES (11, 70, 'Card', 'Red Card', ?, NULL, NULL)", (SAN,))
+con.commit()
+_s1590 = sanciones.de_fixture(12)["a"]
+con.execute("DELETE FROM fixture_eventos WHERE fixture_id=11 AND minuto=70")
+con.commit()
+check("#1590: la roja sin nombre ni id no entra en `sancionados` y la de Neymar sí",
+      [x["jugadorId"] for x in _s1590["sancionados"]] == [276], _s1590["sancionados"])
+check("#1590: viaja en `rojasSinJugador` con el minuto y la fecha",
+      any("70'" in r and "2026-10-25" in r for r in _s1590.get("rojasSinJugador") or []), _s1590)
+check("#1590: la tabla F1 la lleva en `rojasSinJugador`",
+      f1_base._con_sanciones({"candidatos": []}, _s1590).get("rojasSinJugador") == _s1590["rojasSinJugador"])
+check("#1590: SANCION-SIN-DECLARAR no pide declarar a «None»",
+      all("None" not in a["detalle"] for a in f1_base.alertas_sancion(
+          {"equipos": {"a": {"fuera": [{"nombre": "Neymar", "jugadorId": 276}]}, "b": {}}},
+          {"id": 12}, {"a": "Santos"}, {"a": _s1590, "b": {}})))
+
+# 1589 (Barcelona–Real Sociedad, Zubeldia): el ciclo que la base da por cumplido desmiente
+# la baja «Yellow Cards» de la API que quedó vieja; la roja de la API no se toca
+_t1589 = {"candidatos": [
+    {"jugadorId": 47314, "nombre": "Zubeldia",
+     "baja": {"tipo": "Missing Fixture", "detalle": "Yellow Cards", "lectura": "senal", "sancion": True}},
+    {"jugadorId": 405073, "nombre": "Jon Martín",
+     "baja": {"tipo": "Missing Fixture", "detalle": "Red Card", "lectura": "senal", "sancion": True}},
+    {"jugadorId": 199044, "nombre": "Aramburu",
+     "baja": {"tipo": "Missing Fixture", "detalle": "Yellow Cards", "lectura": "senal", "sancion": True}}]}
+_s1589 = {"sancionados": [], "amarillas": [
+    {"jugadorId": 47314, "nombre": "Zubeldia", "amarillas": 5, "ciclo": "cumplido"},
+    {"jugadorId": 405073, "nombre": "Jon Martín", "amarillas": 5, "ciclo": "cumplido"},
+    {"jugadorId": 199044, "nombre": "Aramburu", "amarillas": 5, "ciclo": "suspende"}]}
+_c1589 = {c["nombre"]: c["baja"] for c in f1_base._con_sanciones(_t1589, _s1589)["candidatos"]}
+check("#1589: la baja de amarillas con el ciclo cumplido en la base sale desmentida",
+      _c1589["Zubeldia"]["lectura"] == "desmentida" and _c1589["Zubeldia"]["lecturaApi"] == "senal"
+      and "cumplidaEnLaBase" in _c1589["Zubeldia"], _c1589["Zubeldia"])
+check("#1589: una roja de la API no la desmiente el ciclo de amarillas",
+      _c1589["Jon Martín"]["lectura"] == "senal", _c1589["Jon Martín"])
+check("#1589: con el ciclo en el último partido (suspende) la baja sigue siendo señal",
+      _c1589["Aramburu"]["lectura"] == "senal", _c1589["Aramburu"])
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)
