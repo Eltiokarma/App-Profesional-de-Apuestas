@@ -8281,6 +8281,23 @@ def main():
               len(_con_once) == 1 and _con_once[0]["alerta"] == "EJE-DEBUTANTE"
               and _con_once[0]["detalle"].startswith("alerta condicional al once: EJE-DEBUTANTE"), _con_once)
         check("1190: ya confirmada o descartada con el once, no vuelve a pedirse", _resuelta == [], _resuelta)
+        # 1600 (19/12/2026, Leipzig–Dortmund y otros dos): EJE-DEBUTANTE-SIN-DECLARAR sobre el once oficial
+        # entra a `pendientes` ANTES del depósito, con la misma regla del recibo
+        from backend.analisis import recibo_reglas as _rr1600
+        _po1600 = _rr1600._parejas_once
+        _rr1600._parejas_once = lambda fx: {"b": [{"linea": "defensa", "jugadores": ["Anton", "Schlotterbeck"],
+                                                   "vecesJuntos": 0}]}
+        try:
+            _r1600 = _pt.rehacer_pendientes(ahora=_pit - _td(minutes=45))
+            _x1600 = next((x for x in _r1600["pendientes"] if x["fixtureId"] == _ns[0]), None)
+            _e1600 = [a for a in (_x1600 or {}).get("alertas", []) if a["codigo"] == "EJE-DEBUTANTE-SIN-DECLARAR"]
+            _d1600 = _pt.eje_sin_declarar_con_once(_ns[0], {"alertas": [
+                {"codigo": "EJE-DEBUTANTE", "equipo": "b", "detalle": "zaga nueva Anton–Schlotterbeck"}]})
+        finally:
+            _rr1600._parejas_once = _po1600
+        check("1600: la línea nueva del once oficial sin EJE-DEBUTANTE entra a `pendientes` del rehacer",
+              len(_e1600) == 1 and _e1600[0]["equipo"] == "b" and "defensa" in _e1600[0]["detalle"], _e1600)
+        check("1600: declarada la EJE-DEBUTANTE de esa línea, no se pide", _d1600 == [], _d1600)
 
     # TDE v0.1.24 · DISCIPLINA 66: la ventaja por el minuto del primer gol, de la base y antes del partido
     from backend.analisis.tde import ventaja_por_minuto as _vpm, _VENTAJA_CACHE

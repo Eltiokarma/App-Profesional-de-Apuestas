@@ -8225,6 +8225,30 @@ def alertas_condicionales_con_once(fixture_id: int, alertas: list) -> list[dict]
     return out
 
 
+def eje_sin_declarar_con_once(fixture_id: int, parte: dict) -> list[dict]:
+    """EJE-DEBUTANTE-SIN-DECLARAR ANTES DEL DEPÓSITO (19/12/2026, incidencia 1600,
+    Leipzig–Dortmund, Osasuna–Villarreal y Asteras–PAOK: el aviso del recibo
+    sobre el once oficial salía recién al re-depositar, con el tope encima, y
+    pedía un segundo, tercer o cuarto depósito). Con el once oficial capturado,
+    la misma regla del recibo (`recibo_reglas.avisos_eje_once`) corre sobre el
+    parte guardado y la línea nueva sin declarar entra en los pendientes del
+    rehacer. Sin once o sin datos, nada."""
+    from backend.analisis import recibo_reglas as _rr
+    try:
+        fx = saddb.query_one("sad", "SELECT id, date, home_team_id, away_team_id FROM fixtures WHERE id=?",
+                             (fixture_id,))
+        if not fx:
+            return []
+        partido = parte.get("partido") or {}
+        nombres = {"a": partido.get("equipoA") or "a", "b": partido.get("equipoB") or "b"}
+        avisos = _rr.avisos_eje_once(parte, _rr._parejas_once(fx), nombres)
+    except Exception:  # noqa: BLE001 — sin la ficha o sin parejas: el recibo lo dirá al depositar
+        return []
+    return [{"codigo": a["codigo"], "tipo": "dato", "equipo": a.get("equipo") or "global",
+             "detalle": f"{a.get('costara', '')} — {a.get('comoSeArregla', '')}",
+             **({"lineas": a["lineas"]} if a.get("lineas") else {})} for a in avisos]
+
+
 # LAS ALERTAS QUE METEN UN PARTE EN EL REHACER. Hasta el 17/11/2026 eran solo
 # DTP-REHACER y DT-VS-BANCO: FUERA-EN-LA-HOJA (un titular nombrado de banco, una
 # baja que está en la hoja) y ONCE-SIN-FILA-F1 sonaban en la tira y nadie volvía
@@ -8274,6 +8298,7 @@ def rehacer_pendientes(desde_min: int = REHACER_DESDE_MIN, hasta_min: int = REHA
                                        f"{pitazo.strftime('%Y-%m-%d')} ({movido:+d} días): rehacer el parte entero "
                                        "con la semana nueva (si no, cae en cuarentena al cerrar el veredicto)"})
         rehacer.extend(alertas_condicionales_con_once(f["fixture_id"], d.get("alertas") or []))
+        rehacer.extend(eje_sin_declarar_con_once(f["fixture_id"], d))   # 1600
         if rehacer:
             pendientes.append({**item, "alertas": rehacer})
     return {"ahora": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"), "ventanaMin": [desde_min, hasta_min],
