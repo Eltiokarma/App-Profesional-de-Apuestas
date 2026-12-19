@@ -254,6 +254,10 @@ _dup1472 = escaneo._duplicados([{"jugadorId": 1, "nombre": "Y. Guzmán"}, {"juga
                                lambda a, b: _pares1472.append((a, b)) or False)
 check("1472: _duplicados consulta `juntos` solo para el par que casa por nombre, y el hallazgo es el mismo",
       _pares1472 == [(1, 2)] and len(_dup1472) == 1, (_pares1472, _dup1472))
+check("prevención 18/12: `sin-cuotas` es informativo (familia #318, dato_api por la decisión de la #1379) "
+      "y la falla general la grita el latido",
+      escaneo.CHEQUEOS["sin-cuotas"].get("informativo") is True
+      and "cuotasPrepartido" in open("backend/analisis/parte.py", encoding="utf-8").read())
 check("prevención 21/11: `ficha-sin-eventos` es informativo (familia #94, dato_api por la decisión de la #1379)",
       escaneo.CHEQUEOS["ficha-sin-eventos"].get("informativo") is True)
 check("1333: `sede-compartida` es informativo y sin la sede en la base no suena",

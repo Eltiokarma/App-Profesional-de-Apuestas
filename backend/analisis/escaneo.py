@@ -93,9 +93,17 @@ CHEQUEOS: dict[str, dict] = {
                  "después los cruza, todo lo calculado al leer va con el local de hoy y no casa con lo escrito "
                  "(parte.lados_invertidos, alerta LOCAL-INVERTIDO)",
     },
+    # INFORMATIVO desde el 18/12/2026 (mantenimiento de la noche, prevención):
+    # desde la decisión del usuario en la #1379 (13/11: dato de la API, sin
+    # regla nueva) todo lo que este chequeo depositó se cerró igual —1454,
+    # 1493 y 1585 `dato_api`; 1506 y 1531 agrupadas en el aplazado de la
+    # #1429—. Lo que destapó código (1200, 1255) fue antes. La falla de
+    # verdad, la captura que deja de correr para todos, la grita el latido
+    # (`cuotasPrepartido.alarma`, deuda 8); el partido suelto sin mercado lo
+    # sigue leyendo la corrida de partes, que usa la casa de la web con fuente.
     "sin-cuotas": {
         "titulo": "Partido de la agenda sin cuota prepartido a pocas horas",
-        "area": "cuotas", "severidad": "aviso",
+        "area": "cuotas", "severidad": "aviso", "informativo": True,
         "regla": "el 1X2 parte del mercado (sad-analysis 6-B): sin captura, el parte sale sin su ancla",
     },
     "once-tarde": {
