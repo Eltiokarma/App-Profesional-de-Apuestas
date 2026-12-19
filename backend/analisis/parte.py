@@ -415,7 +415,10 @@ _ECO_PARTE = {"partido", "estado", "creadoEn", "actualizadoEn", "xi", "veredicto
               # las fichas disparadas las sella el backend (disparo.py): eco, no se depositan
               "fichasDisparadas", "fichasDisparadasEn"}
 _ECO_EQUIPO = {"total", "maximoAlcanzable", "porcentaje", "clasificacion", "disponibilidad",
-               "sinBloques", "bloquesSinDeclarar", "notaTotales"}
+               "sinBloques", "bloquesSinDeclarar", "notaTotales",
+               # 1592 (19/12/2026, rehacer de 1653657): `pocosBloques` lo calcula `_totales`
+               # como `sinBloques`, y el eco del GET salía en `rechazos`
+               "pocosBloques"}
 # LAS FILAS QUE LA APP SUMA AL LEER (14/11/2026, incidencia 1404, rehacer de
 # Kosovo–Israel): `con_filas_del_once` completa el plantel con los titulares de
 # la hoja sin fila (1400) y el eco del GET los devolvía con `delOnceOficial` y

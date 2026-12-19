@@ -3726,6 +3726,14 @@ def main():
     check("799: con 2 bloques declarados el EFE no tiene porcentaje ni clasificación (pocos bloques)",
           d2["porcentaje"] is None and d2["clasificacion"] == "" and d2.get("pocosBloques")
           and "pocos bloques" in d2["notaTotales"], (d2["porcentaje"], d2["notaTotales"]))
+    # 1592 (19/12/2026, rehacer de 1653657): el eco del GET con `pocosBloques` no es un rechazo
+    _eco1592 = c.get(f"{A}/analisis/cowork/{sin_ficha}").json()
+    _r1592 = c.post(f"{A}/analisis/cowork", json={"fixtureId": sin_ficha, "equipos": {
+        l: {"bloques": {"A": 4, "B": 6}, "pocosBloques": _eco1592["equipos"][l].get("pocosBloques")}
+        for l in ("a", "b")}}).json()
+    check("1592: re-depositar el eco con `pocosBloques` no da rechazos de campo desconocido",
+          not [r for r in _r1592.get("rechazos") or [] if "pocosBloques" in r.get("donde", "")],
+          _r1592.get("rechazos"))
     c.post(f"{A}/analisis/cowork", json={"fixtureId": sin_ficha,
                                          "equipos": {l: {"bloques": {"A": 4, "B": 6, "C": 3}}
                                                      for l in ("a", "b")}})

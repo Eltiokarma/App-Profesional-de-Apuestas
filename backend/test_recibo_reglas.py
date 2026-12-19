@@ -127,6 +127,11 @@ def main() -> int:
                                          "fuera": [{"nombre": "Pedro Sosa", "zona": "MID", "rol": "TF"}]}}}
     check("F3: sin nota que hable de la F3 → F3-NOTA-INCOMPLETA",
           codigos(rr.avisos_f3_nota(eq("B4 sin dato"), f3)) == ["F3-NOTA-INCOMPLETA"])
+    _a1595 = rr.avisos_f3_nota(eq("B4 sin dato"), f3)[0]
+    check("1595: el aviso pide la nota en un lugar que el POST acepta (notas.B, sensibilidad o `notas` del parte), "
+          "nunca en la clave «F»",
+          _a1595["bloque"] == "equipos.a.notas.B" and "A a la E" in _a1595["comoSeArregla"]
+          and "sensibilidad" in _a1595["comoSeArregla"], _a1595)
     check("F3: la nota nombra la F3 sin la zona → avisa la zona",
           "la zona" in rr.avisos_f3_nota(eq("F3: entra Ruiz de oficio"), f3)[0]["costara"])
     check("F3: zona y quién la cubre (por nombre o «de oficio»), nada; sin F3, nada",
