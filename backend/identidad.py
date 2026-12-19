@@ -92,12 +92,27 @@ def _hipocoristico(uno: str, otro: str) -> bool:
     return otro in HIPOCORISTICOS.get(uno, ()) or uno in HIPOCORISTICOS.get(otro, ())
 
 
+# LAS DOS GRAFÍAS DE UNA PILA TRANSLITERADA (19/12/2026, incidencia 1591,
+# Volos–Levadiakos 1593393: el DT es Ηλίας Χαραλάμπους, «Ilias» o «Elias»
+# Charalambous según la prensa, y el banco trae «I. Charalambous»; con «Elias»
+# la inicial no era de ninguna pila y `mismo_dt` daba dos personas). Lista
+# cerrada, con su caso, como HIPOCORISTICOS.
+TRANSLITERACIONES = {
+    "ilias": ("elias",),
+}
+
+
+def variantes_pila(pila: str) -> set[str]:
+    """La pila y sus otras grafías de `TRANSLITERACIONES` (en los dos sentidos)."""
+    return {pila, *TRANSLITERACIONES.get(pila, ()), *(k for k, v in TRANSLITERACIONES.items() if pila in v)}
+
+
 def misma_pila(uno: str, otro: str) -> bool:
     """Nombre de pila igual, con una letra doble de más o de menos («Emmanuel» /
     «Emanuel», incidencia 449), uno es la inicial del otro («a» ↔ «ángelo») o el
     diminutivo de la lista cerrada («fran» ↔ «francisco», 937). Nada más:
     «jose» y «joselu» son personas distintas."""
-    if uno == otro or _hipocoristico(uno, otro):
+    if uno == otro or _hipocoristico(uno, otro) or otro in variantes_pila(uno):
         return True
     # LA I Y LA J INICIALES DE LA PILA VASCA (11/11/2026, incidencia 1385,
     # Amorebieta: «Ion Etxaniz» en la tabla F1 y «Jon Etxaniz» en la hoja; salía
@@ -637,9 +652,10 @@ def pilas_distintas_dt(a: str, b: str) -> bool:
     # Peña»; como la inicial no contaba, `elegir_dt` casaba la hoja con Héctor y
     # la base lo registraba «desde la alineación» con la llegada del interino).
     ia, ib = _iniciales_dt(a, tb), _iniciales_dt(b, ta)
-    if ia and pb and not any(w.startswith(l) for l in ia for w in pb):
+    # (la inicial vale para cualquier grafía de la pila: «I.» es de «Elias», 1591)
+    if ia and pb and not any(v.startswith(l) for l in ia for w in pb for v in variantes_pila(w)):
         return True
-    if ib and pa and not any(w.startswith(l) for l in ib for w in pa):
+    if ib and pa and not any(v.startswith(l) for l in ib for w in pa for v in variantes_pila(w)):
         return True
     if not pa or not pb:
         return False

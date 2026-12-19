@@ -394,5 +394,11 @@ check("1554: «Sales Ruan» puede ser «Ruan Sales Oliveira»; «J. Sales» (una
       idn.puede_ser("Sales Ruan", None, "Ruan Sales Oliveira", 681309)
       and not idn.puede_ser("J. Sales", None, "Ruan Sales Oliveira", 681309))
 
+# 1591 (Volos–Levadiakos 1593393, 19/12/2026): «Elias» e «Ilias» son la misma pila griega
+check("1591: «Elias Charalambous» es el DT del banco «I. Charalambous», y al revés con «E.»; otra pila no",
+      idn.mismo_dt("Elias Charalambous", "I. Charalambous") and idn.mismo_dt("Ilias Charalambous", "E. Charalambous")
+      and idn.mismo_dt("Elias Charalambous", "Ilias Charalambous")
+      and not idn.mismo_dt("Andreas Charalambous", "I. Charalambous"))
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)
