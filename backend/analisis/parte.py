@@ -2217,7 +2217,10 @@ def _donde_fuera_en_la_hoja(a: dict) -> tuple[str, str]:
         partes.append("tde")
         arreglos.append("las ramas y las vías del TDE")
     if any(d.startswith("efe") for d in dondes):
-        partes.append(f"equipos.{a['equipo']}.bloques.B")
+        # la nota B de CADA lado que lo nombra (1603: la de los dos equipos)
+        lados_b = sorted({x.get("dtp") or a["equipo"] for x in (a.get("titulares") or a.get("jugadores") or [])
+                          if (x.get("donde") or "").startswith("efe")}) or [a["equipo"]]
+        partes += [f"equipos.{l}.bloques.B" for l in lados_b]
         arreglos.append("la nota del bloque B del EFE (B5)")
     return (" + ".join(partes),
             "la hoja oficial manda: reescribir " + ", ".join(arreglos[:-1])
@@ -2339,14 +2342,18 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
         # cualquiera del rival) deja la mención sin dueño: no se afirma
         otros = [j["nombre"] for j in (hoja.get(lado) or {}).get("banca") or []] + \
                 [j["nombre"] for k in ("titulares", "banca") for j in (hoja.get(rival) or {}).get(k) or []]
+        # UNA VEZ POR NOMBRE Y SECCIÓN, NO POR NOMBRE (19/12/2026, incidencia 1603,
+        # Fortuna–Sparta 1552267: el recibo marcó solo `dtp.veredictoRamas` y la
+        # misma frase de banco viejo en la nota B del EFE de los dos lados salió
+        # recién en los depósitos siguientes: cinco POST con el tope encima)
         hallados, vistos = [], set()
         for foco, donde, texto in textos + textos_tde:
             for trozo in _dtp.nombrados_de_banco(_txt(texto)):
                 for n in tit:
-                    if n in vistos or not _identidad.menciona(n, trozo, nombre_suelto=True) \
+                    if (n, foco, donde) in vistos or not _identidad.menciona(n, trozo, nombre_suelto=True) \
                             or _identidad.mencion_compartida(n, otros, trozo, nombre_suelto=True):
                         continue
-                    vistos.add(n)
+                    vistos.add((n, foco, donde))
                     hallados.append({"nombre": n, "dtp": foco, "donde": donde,
                                      "frase": _frase_del_trozo(_txt(texto), trozo)})
         if hallados:
@@ -2355,7 +2362,7 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
                 "detalle": f"{nombres.get(lado, lado)}: el "
                            + _quien_nombra(hallados)
                            + " como banco a "
-                           + "; ".join(f"{x['nombre']} ({x['donde']})" for x in hallados)
+                           + "; ".join(dict.fromkeys(f"{x['nombre']} ({x['donde']})" for x in hallados))
                            + ", titular(es) en la hoja oficial. Las vías de gol y las ramas se escribieron sobre "
                              "otro once: rehacer el M2 y las ramas del TDE con la hoja (GET /analisis/cowork/dtp/{id})"
                            + (" y la nota del bloque B del EFE (B5, el banco)"

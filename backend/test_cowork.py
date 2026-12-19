@@ -3273,6 +3273,20 @@ def main():
           len(_a1548) == 1 and _a1548[0]["caso"] == "dtpBanco"
           and [(x["nombre"], x["donde"]) for x in _a1548[0]["titulares"]] == [("D. Rigg", "efe.B"), ("L. O'Nien", "efe.B")]
           and "EFE nombra" in _a1548[0]["detalle"] and "bloque B del EFE" in _a1548[0]["detalle"], _a1548)
+    # 1603 (19/12/2026, Fortuna–Sparta 1552267): la misma frase de banco en varias secciones sale
+    # TODA en el primer recibo (rama del DTP y nota B del EFE de los dos lados), no una por depósito
+    _d1603 = {"dtp": {"bloques": [{"equipo": "b", "apertura": {"m2": {"veredictoRamas": {
+                  "arriba": {"razon": "Sparta arriba cierra con Rigg y O'Nien desde el banco"}}}}}]},
+              "equipos": {l: {"bloques": {"B": {"declarado": True, "score": 4, "nota":
+                  "B5: banco probable por rol (Rigg medio, O'Nien defensor)"}}} for l in ("a", "b")}}
+    _a1603 = _feh(_d1603, _h1548, {"b": "Sparta"})
+    _w1603 = sorted({(x["donde"], x["dtp"]) for x in (_a1603[0]["titulares"] if _a1603 else [])})
+    check("1603: el primer recibo lista cada sección donde aparece el titular (rama del DTP y la nota B de los dos lados)",
+          len(_a1603) == 1 and _w1603 == [("efe.B", "a"), ("efe.B", "b"), ("veredictoRamas", "b")], _w1603)
+    from backend.analisis.parte import _donde_fuera_en_la_hoja as _dfh1603
+    check("1603: el bloque a reescribir nombra la nota B de cada lado que lo cuenta de banco",
+          _a1603 and "equipos.a.bloques.B" in _dfh1603(_a1603[0])[0] and "equipos.b.bloques.B" in _dfh1603(_a1603[0])[0],
+          _a1603 and _dfh1603(_a1603[0]))
     # 1556/1557/1558 (03/12/2026): lo que NO es el banco de hoy dentro de una lista de banco
     _h1556 = {"a": _hj([(1, "J. Calleri"), (2, "Luciano"), (3, "T. Borbas"), (4, "A. Vega"), (5, "Paulinho")],
                        [(6, "Ferreira"), (7, "Erick")])}
@@ -3337,7 +3351,7 @@ def main():
     check("1434: titulares de la hoja nombrados de banco en las ramas del TDE («del banco», «Banco …:») → dtpBanco, "
           "el suplente de verdad no",
           len(_a1434) == 1 and _a1434[0]["equipo"] == "a"
-          and sorted(x["nombre"] for x in _a1434[0]["titulares"]) == ["B. Islamkhan", "G. Kenzhebek"]
+          and sorted({x["nombre"] for x in _a1434[0]["titulares"]}) == ["B. Islamkhan", "G. Kenzhebek"]
           and all(x["donde"] == "tde.reasignacion" for x in _a1434[0]["titulares"])
           and "TDE nombra" in _a1434[0]["detalle"], _a1434)
     # 1520 (28/11/2026, Petrolero–Real Oruro 1645551): tras el rehacer, la señal del XI
