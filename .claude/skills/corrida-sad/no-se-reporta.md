@@ -257,9 +257,10 @@
   reporta si `GET /analisis/cowork/revisor` da errores en más de la mitad
   de los partes de una corrida (Jev caído, no saturado). Y el partido de la
   agenda sin cuotas prepartido en la app (1453, 1261, 1267: decidido por el
-  usuario en la #1379, dato de la API sin regla nueva): el escaneo del
-  mantenimiento ya lo deposita con su chequeo `sin-cuotas` y el parte usa
-  la casa de la web con fuente y hora. Y el ciclo de amarillas que la prensa
+  usuario en la #1379, dato de la API sin regla nueva): el escaneo lo marca
+  con su chequeo `sin-cuotas` (informativo desde el 18/12/2026: no se
+  deposita) y el parte usa la casa de la web con fuente y hora. Se reporta
+  si el latido da `cuotasPrepartido` en alarma (la captura dejó de correr). Y el ciclo de amarillas que la prensa
   da y la base cuenta más corto en una liga con `amarillasSinRegla` (1452,
   Primera de Uruguay: Queiroz con 5 según la prensa y 2 en la base): sin
   la regla la base no afirma el ciclo y la prensa manda (1254, 1373, 1263).
