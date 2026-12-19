@@ -1656,7 +1656,12 @@ _BANCO_DE_ANTES = re.compile(r"\b\w{3,}(?:ó|aron|ieron)\b", re.I)   # 1558: un 
 _SIN_EN_LISTA = re.compile(r"\s[—–]\s|(?<![\wÀ-ÿ])(?i:sin)\b")                 # 1556
 _ARRANCA = re.compile(r"\b(?:arranca|titular)\b(?!\s+(?:en\s+el\s+banco|en\s+la\s+banca|de\s+suplente))", re.I)  # 1557
 # 1566: la lista entera dice que arrancan («(Gyökeres, Eze y Merino arrancan de titulares)»)
-_ARRANCAN_TODOS = re.compile(r"\b(?:arrancan|son\s+titulares|de\s+titulares)\b", re.I)
+_ARRANCAN_TODOS = re.compile(r"\b(?:arrancan|son\s+titulares|de\s+titulares|"
+                             # 1606: «(… van en el XI de referencia)», «están en el once»
+                             r"(?:van|est[áa]n|siguen|quedan)\s+en\s+el\s+(?:xi|once)|"
+                             r"en\s+el\s+(?:xi|once)\s+de\s+referencia)\b", re.I)
+# la lista que sigue a un paréntesis que no es la lista (iniciales «A.» incluidas)
+_LISTA_QUE_SIGUE = re.compile(r"\s*:?\s*((?:(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÑÜ]\.|[^.;])+)")
 # 1566: la cláusula que abre la lista dice que FALTAN («faltan los recambios de lateral (Hickey, Henry)»)
 _FALTAN = re.compile(r"\b(?:faltan?|no\s+est[áa]n?|ausentes?|no\s+viaj\w*|no\s+convocad\w*)\b", re.I)
 
@@ -1708,6 +1713,16 @@ def nombrados_de_banco(texto: str) -> list[str]:
         # 1558, Toluca–Cruz Azul: «en la vuelta ante Atlas el banco de la hoja
         # decidió (Vega penal, Paulinho asistió…)», titulares hoy los dos)
         if _BANCO_DE_ANTES.search(texto[m.start():m.start(1)]):
+            continue
+        # EL PARÉNTESIS QUE DICE QUIÉNES VAN EN EL ONCE NO ES LA LISTA (19/12/2026,
+        # incidencia 1606, Utrecht–Heerenveen 1552269: «banco de Utrecht (…; Rivera,
+        # Hilgers, Amrabat, van den Berg y van Duijn van en el XI de referencia):
+        # Ángel Alarcón, A. Blake…» daba de suplentes a cinco titulares y perdía la
+        # lista de verdad): va la lista que sigue
+        if _ARRANCAN_TODOS.search(m.group(1)):
+            sigue = _LISTA_QUE_SIGUE.match(texto[m.end():])
+            if sigue and _NOMBRE_PROPIO.search(sigue.group(1)):
+                trozos.append(_hasta_fin_de_renglon(sigue.group(1)))
             continue
         # un paréntesis sin un solo nombre es una nota sobre la lista, no la
         # lista: va la que sigue (1548, Liverpool: «banco probable por rol
