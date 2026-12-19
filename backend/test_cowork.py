@@ -2030,7 +2030,7 @@ def main():
              "parte_json": json.dumps({"equipos": {"a": _eq, "b": _eq}})}
     _foto = _p1467.efe_antes_del_once(_prev)
     check("1467: la foto se toma del depósito anterior al once de ESE lado, no del posterior",
-          _foto == {"a": {"B": [2, False]}}, _foto)
+          _foto == {"a": {"B": [2, False]}, "fuera": {"a": []}}, _foto)
     c.post(f"{A}/analisis/cowork", json=_parte(sin_ficha))
     _pb = _parte(sin_ficha)
     _pb["equipos"]["b"]["fuera"] = [{"nombre": f"B Jugador{n}", "estado": "descanso", "motivo": "rotación"}
@@ -2043,6 +2043,11 @@ def main():
     check("1068: en la otra dirección, los declarados fuera que la hoja pone en el once también lo piden",
           len(_rc) == 1 and set(_rc[0]["volvieron"]) == {"B Jugador3", "B Jugador4", "B Jugador5"}, _rc)
     c.post(f"{A}/analisis/cowork", json=_parte(sin_ficha))
+    # 1597 (19/12/2026, Beveren–Mechelen): sacarlos de `fuera` después del once, sin mover los
+    # puntajes, no es el recómputo: el EFE se puntuó sin ellos en el depósito anterior al once
+    _rc = _recomputo()
+    check("1597: sacar de `fuera` a los que la hoja pone en el once no calla la alerta sin recómputo",
+          len(_rc) == 1 and set(_rc[0]["volvieron"]) == {"B Jugador3", "B Jugador4", "B Jugador5"}, _rc)
     c.post(f"{A}/analisis/cowork/{sin_ficha}/xi", json={"b": {
         "once": [f"B Jugador{n}" for n in (2, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15)], "fuente": "rueda de prensa"}})
     _rc = _recomputo()
