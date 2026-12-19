@@ -3317,6 +3317,12 @@ def main():
     check("1566: en la nota real de Brentford el banco sigue siendo Carvalho y Jensen, sin Hickey ni Henry",
           any("Carvalho" in x for x in _n1566) and any("Jensen" in x for x in _n1566)
           and not any("Hickey" in x or "Henry" in x for x in _n1566), _n1566)
+    # 1606 (19/12/2026, Utrecht–Heerenveen 1552269): el paréntesis que dice quiénes van en el XI no es el banco
+    _n1606 = _ndb("banco de Utrecht (bancoProbable, fuente probable; Rivera, Hilgers, Amrabat, van den Berg y van "
+                  "Duijn van en el XI de referencia): Ángel Alarcón, A. Blake, M. Broholm y N. Vesterlund; y la contra")
+    check("1606: los que «van en el XI de referencia» no son banco y la lista que sigue sí (con «A. Blake» entero)",
+          not any(x in " ".join(_n1606) for x in ("Rivera", "Hilgers", "Amrabat", "Duijn"))
+          and {"Ángel Alarcón", "A. Blake", "M. Broholm", "N. Vesterlund"} <= set(_n1606), _n1606)
     # 1596 (19/12/2026, Excelsior–AZ 1552262): «X en el banco» en una cláusula que abre «si» no afirma el banco
     _n1596 = _ndb("rama «once alternativo»: Echteld ya rotó siete; si rota, Kovács por Meerdink y Mees de Wit por "
                   "Chávez (Sportsgambler 18/12, nivel C), con el mismo 4-2-3-1 y Meerdink y Chávez en el banco")
