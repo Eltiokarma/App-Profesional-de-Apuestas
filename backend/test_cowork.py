@@ -3292,6 +3292,12 @@ def main():
     check("1566: en la nota real de Brentford el banco sigue siendo Carvalho y Jensen, sin Hickey ni Henry",
           any("Carvalho" in x for x in _n1566) and any("Jensen" in x for x in _n1566)
           and not any("Hickey" in x or "Henry" in x for x in _n1566), _n1566)
+    # 1596 (19/12/2026, Excelsior–AZ 1552262): «X en el banco» en una cláusula que abre «si» no afirma el banco
+    _n1596 = _ndb("rama «once alternativo»: Echteld ya rotó siete; si rota, Kovács por Meerdink y Mees de Wit por "
+                  "Chávez (Sportsgambler 18/12, nivel C), con el mismo 4-2-3-1 y Meerdink y Chávez en el banco")
+    check("1596: en la rama condicional de AZ nadie queda de banco (Chávez, titular, tampoco)", _n1596 == [], _n1596)
+    check("1596: el condicional de OTRA cláusula no alcanza a la siguiente",
+          _ndb("si gana, sigue igual; Meerdink arranca en el banco") == ["Meerdink arranca en el banco"])
     # 1554 (03/12/2026, Bragantino–Fluminense 1492482): «Sales Ruan» del plantel es el «Ruan Sales Oliveira» de la hoja
     _h1554 = {"b": _hj([(10 + k, f"T{k}") for k in range(11)],
                        [(681309, "Ruan Sales Oliveira"), (41, "S1"), (42, "S2"), (43, "S3"), (44, "S4")])}

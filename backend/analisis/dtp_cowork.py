@@ -1717,7 +1717,13 @@ def nombrados_de_banco(texto: str) -> list[str]:
         else:
             trozos.append(_hasta_fin_de_renglon(re.split(r"[.;:]", texto[m.end():].lstrip(" :"), maxsplit=1)[0]))
     trozos += [m.group(1) for m in _BANCO_DE.finditer(texto)]
-    trozos += [m.group(0) for m in _EN_BANCO.finditer(texto)]
+    # «X en el banco» dentro de una cláusula que abre un condicional tampoco lo
+    # afirma (19/12/2026, incidencia 1596, Excelsior–AZ 1552262: «si rota, Kovács
+    # por Meerdink y Mees de Wit por Chávez, con el mismo 4-2-3-1 y Meerdink y
+    # Chávez en el banco» daba de suplente a Chávez, titular en la hoja): la
+    # cláusula va desde el último punto, punto y coma o salto de línea
+    trozos += [m.group(0) for m in _EN_BANCO.finditer(texto)
+               if not _CONDICIONAL.search(re.split(r"[.;\n]", texto[:m.start()])[-1])]
     out = []
     for t in trozos:
         # lo que va después de «sin» (o de una raya) es lo que NO está (03/12/2026,
