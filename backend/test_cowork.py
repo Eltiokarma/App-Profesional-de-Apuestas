@@ -814,6 +814,17 @@ def main():
     check("la discrepancia se delata en el bloque que la tiene",
           bool(bl[0].get("discrepancia")) and not bl[1].get("discrepancia"),
           [b.get("discrepancia") for b in bl])
+    check("1599: con los dos IE calculados, `faltan` no trae TDE-SIN-IE",
+          not [f for f in r.json()["faltan"] if f.get("codigo") == "TDE-SIN-IE"], r.json()["faltan"])
+    # 1599 (19/12/2026, Saint-Pierre Milizac–PSG): el IE que no sale se dice en el recibo, con el bloque
+    sin_c = {k: v for k, v in ind.items() if not k.startswith("C")}
+    r = c.post(f"{A}/analisis/cowork", json={**pel, "tde": {"bloques": [
+        {"equipo": "a", "ventana": "60-75'", "indicadores": sin_c},
+        {"equipo": "b", "ventana": "75-90'", "indicadores": ind}]}})
+    _f1599 = [f for f in r.json()["faltan"] if f.get("codigo") == "TDE-SIN-IE"]
+    check("1599: el lado sin ningún indicador del bloque C sale en `faltan` con TDE-SIN-IE y el bloque que falta",
+          len(_f1599) == 1 and "tde.bloques[a]" in _f1599[0]["bloque"] and "bloque C" in _f1599[0]["costara"],
+          _f1599)
     # UN ÍNDICE QUE NO SE PUEDE CALCULAR NO ES UN CERO (11/10/2026: Rennes–
     # Auxerre y San Lorenzo–Riestra salían «IE 0.0 · ISE 0.0» con el bloque S
     # sin puntuar: el riesgo más bajo de la escala sobre algo que nadie midió)

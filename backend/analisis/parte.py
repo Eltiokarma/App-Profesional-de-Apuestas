@@ -4236,6 +4236,28 @@ def guardar(payload: dict) -> dict:
                        "del otro no queda nada medible",
             "comoSeArregla": 'mandá los dos: {"bloques": [{"equipo": "a", …}, {"equipo": "b", …}]}',
         })
+    # EL IE QUE NO SALE SE DICE EN EL RECIBO (19/12/2026, incidencia 1599,
+    # Saint-Pierre Milizac–PSG y Lannion–Le Mans: el IE quedó null —F2 y C1 sin
+    # dato, liga fuera de la base— con `faltan` vacío; el porqué solo estaba en
+    # el GET, en `tde.bloques[].calculado.porque`). Se calcula como el GET (con
+    # la herencia del DTP) y el bloque del TDE sin indicadores se nombra.
+    try:
+        from backend.analisis import dtp_cowork as _dtp_her
+        for b in (_tde_calculado(parte.get("tde") or {}, _dtp_her.herencia_tde(parte.get("dtp") or {}))
+                  .get("bloques") or []):
+            c = b.get("calculado") or {}
+            if c.get("sinDato"):
+                faltan.append({
+                    "bloque": f"tde.bloques[{b.get('equipo') or '?'}].indicadores", "codigo": "TDE-SIN-IE",
+                    "costara": f"el IE del lado {b.get('equipo') or '?'!r} no se calcula ({c.get('porque')}): sin IE "
+                               "no hay banda del tramo final ni nivel de echada que el veredicto pueda medir (el "
+                               "ISE sale aparte, con los SOB)",
+                    "comoSeArregla": "puntuar al menos un indicador de cada bloque F, C y P (el S puede faltar: "
+                                     "el IE sale sobre los otros tres, marcado `sinS`); si de verdad no hay con qué, "
+                                     "decirlo en la nota del TDE con el indicador y la fuente que faltan",
+                })
+    except Exception:  # noqa: BLE001 — un aviso nunca tumba el depósito
+        pass
     # LA REASIGNACIÓN POR PRIMER GOL (disciplina 44) es obligatoria en PRE y
     # se cobra al cerrar: el veredicto dice qué rama jugó el partido
     sin_reasig = [b.get("equipo") or "?" for b in tde_bloques
