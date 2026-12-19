@@ -5011,6 +5011,12 @@ def efe_antes_del_once(previo) -> dict:
         capturado = ((xi.get(lado) or {}).get("capturadoEn") or "") if isinstance(xi, dict) else ""
         if (not capturado or dep <= capturado) and isinstance((antes.get("equipos") or {}).get(lado), dict):
             guardado[lado] = puntajes_efe(antes["equipos"][lado])
+            # …y a quién declaraba en `fuera` (19/12/2026, incidencia 1597,
+            # Beveren–Mechelen: sacar a Marsà de `fuera` cuando la hoja lo puso
+            # en el once callaba la alerta sin que el EFE se recomputara)
+            guardado.setdefault("fuera", {})[lado] = [
+                _txt(f.get("nombre")) for f in antes["equipos"][lado].get("fuera") or []
+                if isinstance(f, dict) and _txt(f.get("nombre"))]
     return guardado
 
 
@@ -5042,7 +5048,7 @@ def _once_alternativo(disp: dict, xi_lado: dict | None) -> dict | None:
 
 
 def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict | None = None,
-                         xi_lado: dict | None = None) -> dict | None:
+                         xi_lado: dict | None = None, fuera_antes: list | None = None) -> dict | None:
     """Pide rehacer el EFE de un lado cuando el once oficial ya resolvió el
     bloque F y (a) 3 o más titulares fijos (🔴 TF) de la tabla no arrancan y el
     parte no los declaró en `fuera`, o el parte declaró en `fuera` a titulares
@@ -5051,7 +5057,10 @@ def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict |
     calla cuando la nota del bloque B dice «recomputado con el once» Y los
     puntajes A–E se movieron respecto del último depósito anterior al once
     (`antes_once`, 1467): la frase con los mismos puntajes es el incumplimiento
-    que la rúbrica describe («no cambió B ni F con ≥ 3 rotados», EFE v1.11)."""
+    que la rúbrica describe («no cambió B ni F con ≥ 3 rotados», EFE v1.11).
+    El declarado en `fuera` se lee también en el último depósito anterior al
+    once (`fuera_antes`, 1597): el EFE se puntuó sin él, así que sacarlo de
+    `fuera` cuando la hoja lo pone en el once no es un recómputo."""
     disp = _once_alternativo(disp, xi_lado) or disp
     if not disp.get("resuelto"):
         return None
@@ -5067,16 +5076,19 @@ def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict |
     # quién de la tabla declaró el parte en `fuera`: el nombre exacto primero y,
     # si no, identidad.py SOLO cuando casa con una única fila (dos «Torres» de la
     # tabla no se dan por declarados con una sola línea)
-    declarados: set[int] = set()
-    for f in equipo.get("fuera") or []:
-        d = _txt(f.get("nombre")) if isinstance(f, dict) else ""
-        if not d:
-            continue
-        exactos = [i for i, j in enumerate(jugadores) if normalizar(_txt(j.get("nombre"))) == normalizar(d)]
-        parecidos = exactos or [i for i, j in enumerate(jugadores)
-                                if _identidad.mismo_jugador(_txt(j.get("nombre")), d)]
-        if len(parecidos) == 1:
-            declarados.add(parecidos[0])
+    def filas_de(nombres: list[str]) -> set[int]:
+        out: set[int] = set()
+        for d in nombres:
+            if not d:
+                continue
+            exactos = [i for i, j in enumerate(jugadores) if normalizar(_txt(j.get("nombre"))) == normalizar(d)]
+            parecidos = exactos or [i for i, j in enumerate(jugadores)
+                                    if _identidad.mismo_jugador(_txt(j.get("nombre")), d)]
+            if len(parecidos) == 1:
+                out.add(parecidos[0])
+        return out
+    declarados = filas_de([_txt(f.get("nombre")) if isinstance(f, dict) else "" for f in equipo.get("fuera") or []])
+    declarados_antes = declarados | filas_de([_txt(n) for n in fuera_antes or []])
 
     salieron, volvieron, arquero = [], [], ""
     for i, j in enumerate(jugadores):
@@ -5086,7 +5098,7 @@ def alerta_recomputo_efe(lado: str, equipo: dict, disp: dict, antes_once: dict |
             salieron.append(nombre)
             if (j.get("zona") or "").upper() == "GK":
                 arquero = nombre
-        elif rol in ("TF", "TH") and en_once and i in declarados:
+        elif rol in ("TF", "TH") and en_once and i in declarados_antes:
             volvieron.append(nombre)
     if len(salieron) + len(volvieron) < RECOMPUTO_MIN_TITULARES and not arquero:
         return None
@@ -5944,7 +5956,8 @@ def alertas_recomputo(fixture_id: int) -> dict | None:
             continue
         xi_lado = xi.get(lado) if isinstance(xi, dict) else None
         eq, disp = _equipo_con_once(fixture_id, eq, xi_lado, fx_lados, lado)
-        a = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado)
+        a = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado,
+                                 (efe_antes_once.get("fuera") or {}).get(lado))
         if a:
             alertas.append(a)
     return {"xi": xi, "alertas": alertas, "depositoPrevioEn": dep_previo}
@@ -6041,7 +6054,8 @@ def dto(fixture_id: int) -> dict | None:
                            "y F lo pide EFE-RECOMPUTO-PENDIENTE.",
                 "titulares": sin_fila,
             })
-        recomputo = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado)
+        recomputo = alerta_recomputo_efe(lado, eq, disp, efe_antes_once.get(lado), xi_lado,
+                                         (efe_antes_once.get("fuera") or {}).get(lado))
         if recomputo:
             alertas.append(recomputo)
         equipos[lado] = {**eq, **tot, "disponibilidad": disp}
