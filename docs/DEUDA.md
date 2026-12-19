@@ -781,7 +781,9 @@ conversación se pierde en la siguiente.
    ~0,30 USD por cada uno de sus 71 disparos diarios vacíos. Se rotaron las
    cuatro el 03/11 y desde entonces una rutina de esta sesión de trabajo
    («SAD · rotar sesiones fijas de las rutinas (v8)», `trig_01Lav5mJp3ym538484gN7KaK`,
-   03:17 de Lima TODOS los días; desde el 17/12 es la v11,
+   03:17 de Lima TODOS los días; desde el 19/12 es la v12,
+   `trig_01MGNEcaUZt8mjmcny79sTAG` en `session_01WwsfbVqKQPRdYUaQUuJ6hh` —la
+   v11 quedó desactivada al rotarse a sí misma con 211 mil—; desde el 17/12 fue la v11,
    `trig_015bzae8NnBNa6NNr9DQNHRj` en `session_01WwsfbUJTV8Tn8eGUzkTgYN` —la
    v10 quedó desactivada al rotarse a sí misma con 218 mil—; desde el 15/12 fue la v10,
    `trig_014VCE9GnXELBi7VKSzr9g89` en `session_01WwsfbSH3btWKf9E6LUFcGf` —la
@@ -809,7 +811,10 @@ conversación se pierde en la siguiente.
    la primera noche: una sesión nueva arranca en ~90 mil tokens (sistema,
    herramientas, CLAUDE.md); rehacer suma ~3.500 por disparo vacío (~250 mil
    por día) y cada disparo vacío costó ~0,10 USD con la sesión chica (antes
-   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (18/12 03:22 de Lima, rotación de la rutina:
+   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (19/12 03:25 de Lima, rotación de la rutina:
+   las cinco —partes 227 mil a v42, veredictos 214 mil a v43, mantenimiento 236
+   mil a v46, rehacer 677 mil a v47 y la de rotar 211 mil a v12—; las rutinas
+   reemplazadas quedan desactivadas. Antes, 18/12 03:22 de Lima, rotación de la rutina:
    las cuatro —partes 194 mil a v41, veredictos 200 mil a v42, mantenimiento 286
    mil a v45 y rehacer 679 mil a v46—; la de rotar (v11) sigue, recién estrenada;
    las rutinas reemplazadas quedan desactivadas. Antes, 17/12 03:23 de Lima, rotación de la rutina:
@@ -833,18 +838,18 @@ conversación se pierde en la siguiente.
    del usuario—. Rotadas las cinco: partes —159 mil—, veredictos —138 mil—,
    mantenimiento —156 mil—, rehacer —450 mil— y la de rotar —341 mil—; las
    reemplazadas quedan desactivadas):
-   - partes (v41): `session_01WwsfbUysL9GzZTNS7ZjwZa` · 04:47
-     `trig_01SNwpLpzTndTMysC2HpXhDZ`, 09:52 `trig_01BeHi3BxpgFXxXxG6Ypsk8J`,
-     14:56 `trig_01TD7uf37oLEWQW15sUBKVRv`;
-   - veredictos (v42): `session_01WwsfbWh1chQx5iRcD71GSG` · 20:12
-     `trig_0173NbtDficN2CnKAw8h9srm`;
-   - mantenimiento (v45): `session_01WwsfbT9qYNKUki3quRCNcj` · 12:23
-     `trig_01RP4q5RrdsyD7AKGMKtJNGa`, 17:41 `trig_01FizPBjnA7amsekfdcrWvxZ`,
-     21:47 `trig_01STrtep4koXthpU9xp3FTSW`;
-   - rehacer (v46): `session_01WwsfbTmp1JWvTNZzHyCGS2` · :02
-     `trig_01LkEMmdAoJbDboWHuioEk4Y`, :12 `trig_01A7LwCsw1yynU3uwTo8WacG`,
-     :22 `trig_01CvtLqCVaKH8U6e5yJpWn1B`, :42 `trig_011F6pQwJAaaVFPbiMdRt31B`,
-     :52 `trig_01EN9hXY8XUULcMmcEB8L5Nv` (:52 desde el 10/11, incidencia 1304).
+   - partes (v42): `session_01WwsfbTaqCephz9T69SiNDr` · 04:47
+     `trig_017eNfepmTCuLkJtpTq5w3kh`, 09:52 `trig_01NGgu8xHgki1brbjrbDNjrp`,
+     14:56 `trig_01KETgCNVD6MRxTFBrX2HTva`;
+   - veredictos (v43): `session_01WwsfbT89LzVpNUjGca9Vs5` · 20:12
+     `trig_019xWxom1QP4ixvUmtk6mvzj`;
+   - mantenimiento (v46): `session_01WwsfbVGoocpF87RFbW3qek` · 12:23
+     `trig_01JV17TZZtHCLeoy2cAt3jZ9`, 17:41 `trig_014LrQe71mbTF8JSUvx5NNWs`,
+     21:47 `trig_014PT7o6ahS53MN91MR5Pagy`;
+   - rehacer (v47): `session_01WwsfbTo9sWc4DUDjJNFVDq` · :02
+     `trig_015wGKF4R5G6eCbgxC9Cf7jW`, :12 `trig_01Bvo4BrMXqD3JwSXiy4mKBk`,
+     :22 `trig_01DFCEgmE4DZTyYzRSh9nMCM`, :42 `trig_01GgrD8kS5z7PYiTL7zqRVbK`,
+     :52 `trig_01Y7pDvVeTdqnTFcit85orRD` (:52 desde el 10/11, incidencia 1304).
    Medido el 03/11 con las sesiones nuevas: partes 117 USD (8 partes en el tramo
    3), veredictos 50 USD (18 veredictos), mantenimiento 29 USD por pasada,
    rehacer 41 USD en el día (hubo rehaceres reales). Las rutinas viejas quedaron desactivadas, no borradas. **Probado el mismo
