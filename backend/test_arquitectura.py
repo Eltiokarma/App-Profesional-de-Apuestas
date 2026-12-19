@@ -318,6 +318,16 @@ _aceptadas = set(re.findall(r'"(\w+)"', (_m_cj.group(1) if _m_cj else "") + (_m_
 check("eco: cada clave que con_filas_del_once agrega a una fila del plantel la acepta el POST",
       bool(_claves_filas) and _claves_filas <= _aceptadas, sorted(_claves_filas - _aceptadas))
 
+# 5-sexies-bis · lo que `_totales` calcula para un lado vuelve en el eco del GET y
+# el POST lo ignora en silencio (FALLAS.md clase 5; 1592: `pocosBloques` salía en
+# `rechazos` como «campo desconocido» al re-depositar el GET en el rehacer).
+_m_tot = re.search(r"def _totales\(.*?\n(?=def )", _src_parte, re.S)
+_claves_tot = set(re.findall(r'"(\w+)":', _m_tot.group(0))) - {"ponderado", "topePonderado"} if _m_tot else set()
+_m_ee = re.search(r"_ECO_EQUIPO = \{(.*?)\}", _src_parte, re.S)
+_eco_eq = set(re.findall(r'"(\w+)"', _m_ee.group(1))) if _m_ee else set()
+check("eco: cada clave que _totales devuelve para un lado está en _ECO_EQUIPO",
+      bool(_claves_tot) and _claves_tot <= _eco_eq, sorted(_claves_tot - _eco_eq))
+
 # 5-septies · el grid se lee como posiciones SOLO si es confiable (FALLAS.md
 # clase 11; 1413/1415: el grid revuelto de Nacional–Albion daba DEF al arquero y
 # «el central en el arco»). Los lectores de roles por la fila del grid pasan por

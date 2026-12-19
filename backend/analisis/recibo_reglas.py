@@ -372,12 +372,19 @@ def avisos_f3_nota(parte: dict, alertas: list[dict], nombres: dict | None = None
                  " y ".join(x for x, ok in (("la zona", con_zona), ("quién la cubre", con_quien)) if not ok))
         quien = (nombres or {}).get(lado, lado)
         out.append(_aviso(
-            "F3-NOTA-INCOMPLETA", "EFE-F3-quien-cubre", f"equipos.{lado}.notas",
+            # EL LUGAR QUE EL AVISO PIDE TIENE QUE ACEPTARLO EL POST (19/12/2026,
+            # incidencia 1595, Bournemouth–Coventry: decía `equipos.b.notas` y el
+            # rehacer la mandó como lista y con clave «F», que el POST rechaza
+            # —solo A-E—; la falta quedó abierta). La nota de la F3 va en la
+            # letra del bloque donde pesa (B, la disponibilidad)
+            "F3-NOTA-INCOMPLETA", "EFE-F3-quien-cubre", f"equipos.{lado}.notas.B",
             f"{quien} tiene F3{' (zona ' + '/'.join(sorted(zonas)) + ')' if zonas else ''} y falta {falta}: "
             "la F3 se lee por la zona que pierde, y una zona en rojo sin quien la cubre se lee como si faltara "
             "el equipo entero",
-            "una nota (en el bloque del EFE, en `sensibilidad` o en `notas`) que diga «F3», la zona "
-            "(GK/DEF/MID/ATK) y quién la cubre: de oficio, reconvertido, del filial o el recambio por su nombre",
+            f"una nota que diga «F3», la zona (GK/DEF/MID/ATK) y quién la cubre (de oficio, reconvertido, del "
+            f"filial o el recambio por su nombre): en `equipos.{lado}.notas` con la letra de un bloque de la A a la "
+            "E (la B, la disponibilidad; `notas` es un objeto y la «F» no es clave: el POST la rechaza), en "
+            f"`equipos.{lado}.sensibilidad` o en `notas` del parte",
             equipo=lado, zonas=sorted(zonas)))
     return out
 
