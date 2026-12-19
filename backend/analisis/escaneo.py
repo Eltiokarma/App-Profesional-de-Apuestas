@@ -509,6 +509,21 @@ def _recomputo_sin_atender(item: dict, d: dict, pitazo: datetime) -> list[dict]:
             continue
         if rehecho and rehecho >= capturado[:19].replace("T", " "):
             continue       # el rehacer depositó con este once en mano: atendido (#1586)
+        # SIN DISPARO ÚTIL NO HABÍA REHACER QUE CORRER (19/12/2026, mantenimiento de
+        # la tarde, #1607: Châteaubriant–Brest con el once a las 11:44 de Lima y el
+        # pitazo a las 12:00; el disparo de las 11:52 dejaba 3 min hasta la hora
+        # tope y el propio parte marcaba DTP-REHACER `tardio`). La misma regla que
+        # `parte.momento_rehacer`: algún disparo entre el once y la hora tope menos
+        # los minutos de trabajo. El hueco de la grilla es otra decisión (#1594).
+        try:
+            from backend.analisis import parte as _p
+            pit_utc = pitazo if pitazo.tzinfo else pitazo.replace(tzinfo=timezone.utc)
+            _, piso = _p.grilla_rehacer(once.replace(tzinfo=timezone.utc))
+            if not _p.disparo_entre(once.replace(tzinfo=timezone.utc),
+                                    pit_utc - timedelta(minutes=piso + _p.REHACER_TRABAJO_MIN)):
+                continue
+        except Exception:  # noqa: BLE001 — sin la grilla, el chequeo como estaba
+            pass
         out.append(_hallazgo(
             "recomputo-sin-atender", item,
             f"once de este lado capturado {antes} min antes del pitazo y el EFE sin recomputar. "

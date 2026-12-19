@@ -407,6 +407,16 @@ _sin_rehacer = escaneo._recomputo_sin_atender(_item1654374, {**_d1654374, "depos
                                               _pit1654374)
 check("#1586: el rehacer que depositó con el once en mano no es recomputo-sin-atender; el que no corrió, sí",
       _rehecho == [] and [h["lado"] for h in _sin_rehacer] == ["a", "b"], (_rehecho, _sin_rehacer))
+# #1607 (19/12/2026, Châteaubriant–Brest 1653652): once a las 16:44 UTC (11:44 Lima), pitazo 17:00;
+# el disparo de las 11:52 dejaba 3 min hasta la hora tope: sin disparo útil no se marca, como
+# `momento_rehacer` (tardío para la grilla). Lo mismo el once de las 09:10 Lima para las 09:30 (#1594)
+_d1607 = {"xi": {"b": {"capturadoEn": "2026-12-19 16:44:18"}},
+          "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "b", "detalle": "Zogbe, Lloris, Locko"}]}
+_d1575259 = {"xi": {"b": {"capturadoEn": "2026-12-19 14:10:00"}},
+             "alertas": [{"codigo": "EFE-RECOMPUTO-PENDIENTE", "equipo": "b", "detalle": "Atubolu"}]}
+check("#1607: el once sin ningún disparo útil antes de la hora tope no es recomputo-sin-atender",
+      escaneo._recomputo_sin_atender({"fixtureId": 1653652}, _d1607, datetime(2026, 12, 19, 17, 0)) == []
+      and escaneo._recomputo_sin_atender({"fixtureId": 1575259}, _d1575259, datetime(2026, 12, 19, 14, 30)) == [])
 _rec_real = _parte.alertas_recomputo
 _parte.alertas_recomputo = lambda fid: (
     {"xi": {"a": {"capturadoEn": "2026-10-25 20:00:00"}},
