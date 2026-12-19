@@ -428,3 +428,17 @@
   (`sanciones.roja_desmentida`). Se reporta si una roja falsa SIN ningún
   evento posterior del jugador mueve los tramos (la prensa la desmiente y la
   base no tiene con qué).
+  Y desde la pasada del 19/12 (tarde): **el mismo jugador con dos ids y DOS
+  APELLIDOS distintos en la base** (1605, Lommel–La Louvière: 544505 «M. Isah»
+  y 392187 «M. Ubandoma» son Mustapha Isah Ubandoma; la F1 los trae en dos
+  filas). Es la causa de 1174/1186/1191 (la app casa por id) y la regla de
+  identidad no los funde a propósito: sin el mismo apellido no hay fusión
+  segura (673). El parte los une en UNA fila con `idsAlternos` y lo dice en
+  notas; los chequeos contra la hoja casan por esos ids. Se reporta si, con
+  la fila y sus `idsAlternos` declarados, una alerta contra la hoja (FUERA-EN-LA-HOJA,
+  DTP-REHACER, EFE-RECOMPUTO-PENDIENTE) igual lo da por ausente.
+  Y el **`recomputo-sin-atender` del escaneo** ya no marca el once que llegó
+  sin un disparo útil de rehacer (#1607, PR #759: la misma regla que el
+  `momento` `tardio` de DTP-REHACER); el hueco de la grilla antes de las 10
+  de Lima es la decisión #1594: un partido de esas horas sin rehacer no se
+  reporta mientras esa siga en `usuario`.
