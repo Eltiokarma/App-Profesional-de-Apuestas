@@ -175,6 +175,22 @@ parte["equipos"]["a"]["bloques"] = {"F": {"nota": "Neymar juega: la sanción se 
 check("la nota que trata la sanción: no suena",
       not f1_base.alertas_sancion(parte, fx12, {"a": "Santos", "b": "Palmeiras"}))
 
+# 1615 (ABB–Mineros Potosí 1656987): el sancionado que es el DT del parte no va en `fuera`
+_s1615 = {"a": {"sancionados": []}, "b": {"sancionados": [
+    {"jugadorId": None, "nombre": "Alberto Illanes", "tipo": "roja", "fecha": "2026-12-16",
+     "detalle": "roja directa al 31' el 2026-12-16"}]}}
+_p1615 = {"equipos": {"a": {"fuera": []}, "b": {"fuera": [], "dt": {"nombre": "A. Illanes"}}}}
+_a1615 = f1_base.alertas_sancion(_p1615, {"id": 1}, {"a": "ABB", "b": "Mineros"}, _s1615)
+_p1615b = {"equipos": {"a": {"fuera": []}, "b": {"fuera": [], "dt": {
+    "nombre": "Alberto Illanes", "banco": {"motivo": "suspendido", "nombre": "su ayudante", "fuente": "prensa"}}}}}
+_p1615c = {"equipos": {"a": {"fuera": []}, "b": {"fuera": [], "dt": {"nombre": "Otro Señor"}}}}
+_c1615 = f1_base.alertas_sancion(_p1615c, {"id": 1}, {"a": "ABB", "b": "Mineros"}, _s1615)
+check("1615: el DT sancionado pide `dt.banco`, no `fuera`; con el banco declarado no suena; "
+      "si no es el DT del parte, sigue pidiendo `fuera`",
+      len(_a1615) == 1 and _a1615[0].get("esDt") and "dt.banco" in _a1615[0]["detalle"]
+      and f1_base.alertas_sancion(_p1615b, {"id": 1}, {"a": "ABB", "b": "Mineros"}, _s1615) == []
+      and len(_c1615) == 1 and not _c1615[0].get("esDt") and "`fuera`" in _c1615[0]["detalle"], (_a1615, _c1615))
+
 # el ejecutor de penales sancionado baja al final de la lista del DTP (772)
 from backend.analisis import dtp_cowork  # noqa: E402
 lados = {"a": {"penales": {"ejecutores": [{"nombre": "Neymar da Silva Santos Júnior", "jugadorId": 276,
