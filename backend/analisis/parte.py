@@ -2176,7 +2176,13 @@ def hoja_capturada(fixture_id: int, fx) -> dict:
             continue
         js = [{"id": f["player_id"], "nombre": limpiar_nombre(f["jugador"] or "") or "", "titular": bool(f["titular"])}
               for f in filas if f["jugador"]]
-        out[lado] = {"titulares": [j for j in js if j["titular"]], "banca": [j for j in js if not j["titular"]]}
+        banca = [j for j in js if not j["titular"]]
+        try:
+            from backend.analisis.banco import banca_completa
+            completa = banca_completa(tid, fixture_id, len(banca))   # 1609: contra la banca habitual
+        except Exception:  # noqa: BLE001 — sin la capa del banco, el mínimo fijo
+            completa = len(banca) >= BANCA_MIN_COMPLETA
+        out[lado] = {"titulares": [j for j in js if j["titular"]], "banca": banca, "bancaCompleta": completa}
     return out
 
 
@@ -2389,7 +2395,7 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
         # salió al 45'; noConvocado afirmó que no estaba en la hoja). Una hoja con
         # un titular de menos está incompleta: el que falta puede ser cualquiera.
         if len(h.get("titulares") or []) < TITULARES_HOJA_COMPLETA \
-                or len(h.get("banca") or []) < BANCA_MIN_COMPLETA:
+                or not h.get("bancaCompleta", len(h.get("banca") or []) >= BANCA_MIN_COMPLETA):
             continue
         rival = "b" if lado == "a" else "a"
         otros = [j["nombre"] for j in en_hoja] + \

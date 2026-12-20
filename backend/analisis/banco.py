@@ -80,6 +80,37 @@ def _q(sql: str, args: tuple) -> list[dict]:
         return []
 
 
+# LA BANCA COMPLETA SE MIDE CONTRA LA HABITUAL DEL EQUIPO (20/12/2026, incidencia
+# 1609, Sassuolo–Parma 1550244: la API publicó primero 6 suplentes y después 15;
+# con 6 pasaba `BANCA_MIN` y el banco salió «fuente hoja» sin Volpato —que ganó el
+# penal del 2-1— ni Skjellerup, y las ramas del TDE heredaron el recorte). Cinco
+# alcanzan en una liga de bancos de 7, no en la Serie A de 12 a 15: la banca de
+# hoy tiene que llegar a BANCA_FRACCION de la mediana de las últimas
+# BANCAS_MIRADAS hojas del equipo. Sin hojas previas, BANCA_MIN como siempre.
+BANCAS_MIRADAS = 5
+BANCA_FRACCION = 0.75
+
+
+def banca_habitual(team_id: int, fixture_id: int) -> int | None:
+    """La mediana de suplentes de las últimas hojas del equipo (sin este partido)."""
+    filas = _q("SELECT a.fixture_id, SUM(CASE WHEN a.titular = 1 THEN 0 ELSE 1 END) AS banca, "
+               "SUM(CASE WHEN a.titular = 1 THEN 1 ELSE 0 END) AS tit FROM alineaciones a "
+               "JOIN fixtures f ON f.id = a.fixture_id WHERE a.team_id = ? AND a.fixture_id <> ? "
+               "AND f.date < (SELECT date FROM fixtures WHERE id = ?) GROUP BY a.fixture_id "
+               f"HAVING tit >= {TITULARES_MIN} ORDER BY MAX(f.date) DESC LIMIT {BANCAS_MIRADAS}",
+               (team_id, fixture_id, fixture_id))
+    tam = sorted(int(f["banca"] or 0) for f in filas)
+    return tam[len(tam) // 2] if tam else None
+
+
+def banca_completa(team_id: int, fixture_id: int, n: int) -> bool:
+    """¿Una banca de `n` suplentes es la completa? (1427: BANCA_MIN; 1609: la habitual)"""
+    if n < BANCA_MIN:
+        return False
+    hab = banca_habitual(team_id, fixture_id)
+    return hab is None or n >= int(hab * BANCA_FRACCION)
+
+
 def _previos(team_id: int, fecha: str, fixture_id: int) -> list[int]:
     """Los últimos partidos jugados del equipo con hoja capturada, del más nuevo al más viejo."""
     marca = ",".join("?" * len(TERMINADOS))
@@ -168,7 +199,7 @@ def de_equipo(fixture_id: int, team_id: int, fecha: str) -> dict:
     titulares = [f for f in hoja if f["titular"]]
     banca = [f for f in hoja if not f["titular"]]
     vacio = {"titularidades": 0, "entradas": 0, "golesDesdeBanco": 0, "asistenciasDesdeBanco": 0, "lateral": False}
-    if len(titulares) >= TITULARES_MIN and len(banca) >= BANCA_MIN:
+    if len(titulares) >= TITULARES_MIN and banca_completa(team_id, fixture_id, len(banca)):
         lista = []
         for f in banca:
             h = hist.get(f["player_id"]) or {**vacio, "posicion": f["posicion"] or ""}
@@ -182,8 +213,10 @@ def de_equipo(fixture_id: int, team_id: int, fecha: str) -> dict:
                 "nota": "con el once oficial el banco es la hoja: estos son todos los suplentes publicados y "
                         "ninguno es titular. Nombrar a otro como banco es escribir sobre otro equipo"}
     if len(titulares) >= TITULARES_MIN:
-        aviso = (f"la hoja trae {len(banca)} suplente(s): la API publica primero una banca parcial; "
-                 "hasta la completa, el banco sigue siendo probable")
+        hab = banca_habitual(team_id, fixture_id)
+        aviso = (f"la hoja trae {len(banca)} suplente(s)"
+                 + (f" y el equipo suele publicar {hab}" if hab else "")
+                 + ": la API publica primero una banca parcial; hasta la completa, el banco sigue siendo probable")
     else:
         aviso = ""
     en_once = {f["player_id"] for f in titulares}
