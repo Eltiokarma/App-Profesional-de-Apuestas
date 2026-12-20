@@ -50,8 +50,9 @@ casi siempre no hay nada que hacer.
 > encuentra uno, leé `.claude/skills/<skill>/SKILL.md` con Read y decilo en la
 > respuesta final. Las fichas no se leen del `reglas.yaml` entero: después del
 > GET del parte, UNA llamada `GET $B/analisis/cowork/{id}/fichas` guardada en
-> `<scratchpad>/rehacer-{id}/fichas.json` (una dudosa, con
-> `?skill=<skill>&detalle=completo`; una citada acá que no vino, por su id en
+> `<scratchpad>/rehacer-{id}/fichas.json` (las del índice `aMedioSaber` que
+> apliquen o que un aviso del recibo nombre, con UNA llamada `?ids=<id>,<id>`;
+> una dudosa, con `?ids=<id>&detalle=completo`; una citada acá que no vino, por su id en
 > `.claude/skills/<skill>/reglas.yaml`). `HISTORIAL.md` nunca.
 >
 > 1. `GET $B/analisis/cowork/{id}` (el parte entero: lo vas a devolver

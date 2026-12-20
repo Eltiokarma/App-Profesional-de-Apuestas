@@ -194,3 +194,42 @@ que no filtran, no esa regla.
   Las tres cosas se resuelven repitiendo la medición con unos 300 partes
   cerrados sin copa nacional (a la cadencia de hoy, mediados de enero) y con
   una muestra de lecciones nuevas clasificada a ciegas.
+
+## 5. Lo que se hizo con la carga (20/12/2026, usuario: «atacá la carga de las fichas»)
+
+Antes de recortar se midió qué fracción de los partes llena cada campo que
+dispara fichas. Casi todos están entre el 90 y el 100 %: esas fichas aplican
+de verdad en todo partido, y mandarlas como índice no ahorraría nada, porque
+el analista las pediría igual. El recorte, entonces, va sobre lo que no
+aplica o no aporta. No se tocó el texto de ninguna regla:
+
+- **Índice `aMedioSaber`.** Una ficha que dispara solo un «sin dato» de
+  condición o de alerta viaja con id, título y cuándo aplica. Antes del parte,
+  la mayoría de esas fichas dependen de alertas que recién calcula el recibo,
+  y cada aviso del recibo ya trae los ids de sus fichas. Se abren con
+  `?ids=<id>,<id>`, un parámetro nuevo del GET. La ficha a medio saber se
+  sigue mandando (decisión del 15/12); lo que cambia es que se manda su
+  índice, no la regla entera.
+- **veredicto-sad**, solo con el partido jugado o pedido por `skill`.
+- **El `porQue`** que no dice nada («siempre», un campo, una ficha sin
+  `dispara`) queda fuera de la forma breve. `detalle=completo` lo sigue
+  trayendo.
+- **Un campo `veredicto.*` antes del final** cuenta como «no».
+- **El país de cada equipo** sale de la liga cuando la base no lo trae, salvo
+  en los torneos internacionales y en las ligas sin país.
+  `rival_internacional` y `club_peruano` dejan de dar siempre «sin dato».
+- **Las 61 fichas condicionales sin `dispara`**: 10 recibieron su disparo.
+  Las otras 51 valen de verdad en cualquier partido: su `aplica_cuando` dice
+  «siempre», o depende de algo que no está en la base (prensa, errores del
+  arquero, el vocabulario de un aviso).
+
+**El efecto, medido** sobre el GET de producción de 12 partidos sin parte,
+transformado con las reglas nuevas: la mediana baja de 298 K a 221 K
+caracteres (−26 %), con 373 fichas enteras y 140 en el índice. Con el
+prompt, los SKILL.md y el encargo, la carga por partido queda en unos 295 K,
+contra ~500 K antes de la reorganización.
+
+**El piso.** Bajar más ya no se consigue filtrando: unas 370 fichas aplican de
+verdad en cada partido. Hace falta acortar su texto (por ejemplo, una
+«regla corta» de una línea para la forma breve), y eso es una decisión sobre
+el contenido de los skills.

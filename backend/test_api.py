@@ -1446,10 +1446,18 @@ def main():
     check("cowork: puede disparar el cierre automático del once",
           c.post(A + "/analisis/cowork/xi/auto", headers=cw).status_code == 200)
     _fch = c.get(A + f"/analisis/cowork/{fx}/fichas", headers=cw)
-    check("cowork: lee las fichas que disparan (DEUDA 51), antes del parte, con principios, porQue y condiciones",
-          _fch.status_code == 200 and len(_fch.json()["skills"]) == 5
-          and all(s["principios"] and all(f["porQue"] for f in s["fichas"]) for s in _fch.json()["skills"])
+    check("cowork: lee las fichas que disparan (DEUDA 51), antes del parte, con principios, índice y condiciones "
+          "(sin veredicto-sad antes del final)",
+          _fch.status_code == 200 and [s["skill"] for s in _fch.json()["skills"]]
+          == ["teorema-del-echado", "diagnostico-tactico", "efe-clasificador", "sad-analysis"]
+          and all(s["principios"] and isinstance(s.get("aMedioSaber"), list) for s in _fch.json()["skills"])
           and isinstance(_fch.json()["condiciones"], dict), _fch.text[:300])
+    _idx = [f["id"] for s in _fch.json()["skills"] for f in s["aMedioSaber"]][:2] or ["VER-leer-antes"]
+    _abre = c.get(A + f"/analisis/cowork/{fx}/fichas?ids={','.join(_idx)}", headers=cw)
+    check("fichas: ?ids= abre las pedidas enteras, y un id que no existe da 422",
+          _abre.status_code == 200
+          and sorted(f["id"] for s in _abre.json()["skills"] for f in s["fichas"]) == sorted(_idx)
+          and c.get(A + f"/analisis/cowork/{fx}/fichas?ids=NO-EXISTE", headers=cw).status_code == 422, _abre.text[:300])
     _fch1 = c.get(A + f"/analisis/cowork/{fx}/fichas?skill=veredicto-sad", headers=cw).json()
     check("fichas: ?skill= filtra a un skill, y uno desconocido da 422 y un fixture ausente 404",
           [s["skill"] for s in _fch1["skills"]] == ["veredicto-sad"]

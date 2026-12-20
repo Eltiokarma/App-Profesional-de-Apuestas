@@ -762,9 +762,12 @@ viven en los skills del repo, en `.claude/skills/<skill>/`:
   sad-analysis (en el veredicto, además, veredicto-sad).
 - LAS FICHAS QUE VALEN PARA ESTE PARTIDO: `GET {base}/analisis/cowork/{fixtureId}/fichas`
   (por skill: principios y fichas que disparan, en forma breve —titulo, regla,
-  aplica_cuando, se_escribe_en, va_con, cede_ante—; `?skill=<skill>` para uno). Una
-  ficha dudosa se pide entera con `?detalle=completo` (ejemplo, contraejemplo,
-  chequeo). El `reglas.yaml` entero no se lee.
+  aplica_cuando, se_escribe_en, va_con, cede_ante—; `?skill=<skill>` para uno). En
+  `aMedioSaber`, el índice de las que dispara solo un «sin dato» (id, título,
+  cuándo aplica): la que aplique, o la que un aviso del recibo nombre, se abre con
+  `?ids=<id>,<id>`. Una ficha dudosa se pide entera con `?ids=<id>&detalle=completo`
+  (ejemplo, contraejemplo, chequeo). veredicto-sad viene solo con el partido
+  jugado. El `reglas.yaml` entero no se lee.
 - `calculos.md`: lo que calcula el backend. Se lee para saber qué número viene
   hecho; no se rehace ni se copia al parte.
 - `HISTORIAL.md` NO se carga para analizar.
@@ -1505,7 +1508,8 @@ veredicto-sad). HISTORIAL.md no se carga.
    mirar el objetivo (VER-leer-antes): lo que dijo, y `fichasDisparadas`, las
    fichas que regían al depositar, selladas por skill. Esas son las que se
    juzgan (VER-P-lista-cerrada); el texto de una se pide con
-   `GET /analisis/cowork/{fixtureId}/fichas?detalle=completo`. El marcador, el
+   `GET /analisis/cowork/{fixtureId}/fichas?ids=<id>,<id>` (`&detalle=completo`
+   para el ejemplo y el chequeo). El marcador, el
    acierto del 1X2, el Brier y la ventana del TDE los calcula la app
    (VER-P-calcula-app): NO los escribas, leelos de la respuesta del POST.
 

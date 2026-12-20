@@ -193,8 +193,9 @@ export interface SadDataSource {
    *  Es el camino barato: análisis escrito con la suscripción, cero créditos. */
   parteCowork(fixtureId: number): Promise<ParteCoworkDTO | null>
   /** Las fichas de los skills que disparan en el partido, con el porqué (DEUDA 51). */
-  /** `detalle`: breve (por defecto, lo que carga el analista) o completo. */
-  fichasCowork(fixtureId: number, skill?: string, detalle?: 'breve' | 'completo'): Promise<FichasPartidoDTO>
+  /** `detalle`: breve (por defecto, lo que carga el analista) o completo.
+   *  `ids`: esas fichas enteras, disparen o no (abre una del índice `aMedioSaber`). */
+  fichasCowork(fixtureId: number, skill?: string, detalle?: 'breve' | 'completo', ids?: string[]): Promise<FichasPartidoDTO>
   /** ¿Cuáles de estos partidos ya tienen parte? La marca al costado de cada
    *  tarjeta en la lista de partidos; solo vienen los que lo tienen. */
   marcasCowork(fixtureIds: number[]): Promise<MarcasCoworkDTO>
@@ -934,8 +935,8 @@ class MockDataSource implements SadDataSource {
     return p
   }
 
-  async fichasCowork(fixtureId: number, skill?: string, _detalle?: 'breve' | 'completo'): Promise<FichasPartidoDTO> {
-    return fichasCoworkDemo(fixtureId, skill)
+  async fichasCowork(fixtureId: number, skill?: string, _detalle?: 'breve' | 'completo', ids?: string[]): Promise<FichasPartidoDTO> {
+    return fichasCoworkDemo(fixtureId, skill, ids)
   }
 
   async marcasCowork(fixtureIds: number[]): Promise<MarcasCoworkDTO> {
@@ -1444,8 +1445,8 @@ class HttpDataSource implements SadDataSource {
       if (e instanceof ApiError && e.status === 404) return null
       throw e
     })
-  fichasCowork = (fixtureId: number, skill?: string, detalle?: 'breve' | 'completo') =>
-    SadApi.fichasCowork(fixtureId, skill, detalle)
+  fichasCowork = (fixtureId: number, skill?: string, detalle?: 'breve' | 'completo', ids?: string[]) =>
+    SadApi.fichasCowork(fixtureId, skill, detalle, ids)
   marcasCowork = (fixtureIds: number[]) =>
     fixtureIds.length ? SadApi.coworkMarcas(fixtureIds) : Promise.resolve({ partes: {}, total: 0 })
   resolverXi = (fixtureId: number, body: { a?: XiLadoDTO; b?: XiLadoDTO; desdeFicha?: boolean }) =>

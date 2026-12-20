@@ -3,7 +3,7 @@
 // de backend/analisis/disparo.py sobre .claude/skills/*/reglas.yaml.
 import type { FichasPartidoDTO } from '../api/types'
 
-export function fichasCoworkDemo(fixtureId: number, skill?: string): FichasPartidoDTO {
+export function fichasCoworkDemo(fixtureId: number, skill?: string, ids?: string[]): FichasPartidoDTO {
   const skills: FichasPartidoDTO['skills'] = [
     {
       skill: 'teorema-del-echado',
@@ -16,7 +16,11 @@ export function fichasCoworkDemo(fixtureId: number, skill?: string): FichasParti
         ejemplo: 'Partido de demo.', contraejemplo: null, va_con: [], cede_ante: [],
         porQue: ['dato sin `dispara`: vale siempre (falla hacia abierto)'],
       }],
-      total: 1,
+      aMedioSaber: [{
+        id: 'TDE-D16-expulsion-desdoble', titulo: 'La expulsión desdobla la lectura',
+        aplica_cuando: 'Hubo una roja en el último partido del equipo.',
+      }],
+      total: 2,
     },
     {
       skill: 'efe-clasificador',
@@ -29,9 +33,22 @@ export function fichasCoworkDemo(fixtureId: number, skill?: string): FichasParti
         ejemplo: null, contraejemplo: null, va_con: [], cede_ante: [],
         porQue: ['condición cambio_dt_reciente'],
       }],
+      aMedioSaber: [],
       total: 1,
     },
   ]
+  // ?ids=: las pedidas enteras, disparen o no (abre una ficha del índice)
+  if (ids && ids.length) {
+    const pedidas = new Set(ids)
+    return {
+      fixtureId, conParte: false, condiciones: {},
+      skills: skills
+        .map((s) => ({ ...s, principios: [], aMedioSaber: undefined,
+          fichas: [...s.fichas, ...(s.aMedioSaber ?? []).map((f) => ({ ...f, regla: f.titulo }))]
+            .filter((f) => pedidas.has(f.id)) }))
+        .filter((s) => s.fichas.length > 0),
+    }
+  }
   return {
     fixtureId,
     conParte: false,

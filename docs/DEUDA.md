@@ -1989,6 +1989,7 @@ conversación se pierde en la siguiente.
      - **La carga real es ~380 K por partido, no ~230 K.** El GET de fichas sin parte pesa ~306 K (539 fichas). Los tres motivos: 184 fichas por parte sin `dispara`; 82 por campo del parte, que antes del depósito siempre disparan; y 13 condiciones verdaderas en ≥ 95 % de los partidos. `rival_internacional` y `club_peruano` dan None siempre. **Pendiente**: decidir cómo filtrar esos tres grupos.
      - **Sin resolver**: los avisos del recibo con códigos que ya existían suben del 14 % al 31 % (skills o recibo más exigente, no se separa); «regla falló» cae en los cuatro skills (puede ser el instrumento: hace falta clasificar a ciegas una muestra); sad recibe 0,7 lecciones por partido (antes 1,5).
      - **Repetir** con ~300 cerrados sin copa nacional (mediados de enero), con los mismos scripts de `medicion/`.
+     - **La carga, atacada (20/12/2026)** (`VERIFICACION.md` §5): índice `aMedioSaber` + `?ids=`, veredicto-sad solo con el partido jugado, `porQue` sin ruido, `veredicto.*` antes del final es «no», el país sale de la liga y 10 de las 61 fichas sin `dispara` lo recibieron. El GET sin parte baja de 298 K a 221 K (−26 %, medido sobre 12 partidos reales); la carga por partido, a ~295 K. **Pendiente del usuario**: el piso son ~370 fichas que aplican siempre; bajar más pide acortar su texto (p. ej. una «regla corta» para la forma breve).
 
 ## Siguientes pasos (en orden)
 

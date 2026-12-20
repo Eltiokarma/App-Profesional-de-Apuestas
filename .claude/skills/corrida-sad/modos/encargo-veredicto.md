@@ -48,8 +48,9 @@ hace falta un cálculo; `HISTORIAL.md`, nunca.
 VER-P-lista-cerrada). La lista es `fichasDisparadas` del parte (`{skill:
 [ids]}`, sellada antes del pitazo). Sus textos, en UNA llamada después del
 expediente: `GET $B/analisis/cowork/{id}/fichas` (breve), guardada en
-`<scratchpad>/{id}/fichas.json`; una dudosa, con
-`?skill=<skill>&detalle=completo`. Si el parte es viejo y `fichasDisparadas`
+`<scratchpad>/{id}/fichas.json`. Una de `fichasDisparadas` que venga solo en
+el índice `aMedioSaber` (id, título y cuándo aplica) se abre entera con UNA
+llamada `?ids=<id>,<id>`; una dudosa, con `?ids=<id>&detalle=completo`. Si el parte es viejo y `fichasDisparadas`
 viene `null`, la lista es la de ese GET, y lo decís en `notas`. NO leas el
 `reglas.yaml` entero: una ficha que este encargo cita y no vino se busca por
 su id en `.claude/skills/<skill>/reglas.yaml`.

@@ -1,11 +1,11 @@
 {
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
-  "teorema-del-echado": "11ef0be23fb27f2d75fb331c62105a4c28c7b935bc2981551c7ae0e7b9046599",
-  "diagnostico-tactico": "a374d0bba35ea9ce7e1792fd9114c84f0b486b765ce19bbbad7a33471e57ec99",
+  "teorema-del-echado": "1a135756d63c7b6e0ad70d12d303f6e738dfda14944f16f5147e27f45e6739cc",
+  "diagnostico-tactico": "72509bfb27b22609bfa75541abfe70e9683da57280d39a76aefdfb29aea63dea",
   "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
   "sad-analysis": "b3938831a0f3c0470445e3ab386dab1a7b3c4f914c6cb4e0f981e80d4d078a3c",
-  "veredicto-sad": "dc4fb7aa04568b7daa43fb65c0a431181a60362ba20a4df98b44bde420176463"
+  "veredicto-sad": "588c1b5ee8236737999354a0f02ab6ec7c2c853f6df94b8d6e7dc763cb3bc7a2"
  },
  "skills": {
   "teorema-del-echado": {
@@ -1529,6 +1529,11 @@
      "regla": "El sesgo arbitral no se codifica como variable, porque un término de parcialidad asumido absorbe todos los fallos y vuelve el índice incalibrable. Solo se admite el test por árbitro, partido a partido, contra la media de su liga.",
      "aplica_cuando": "Se quiere explicar un gol o un añadido por el árbitro.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "prosa: lección del veredicto",
      "verifica": "criterio",
      "ejemplo": "TDE-023/024: el añadido perjudicó al que iba ganando y no se atribuyó al árbitro.",
@@ -2562,6 +2567,11 @@
      "regla": "Si el partido nunca presentó el escenario que la fila describía, el acierto se anota como no testeado y se excluye del acierto de banda.",
      "aplica_cuando": "Cierre: el escenario declarado no se dio.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "veredicto (acierto_no_testeado) / cobrable=false",
      "verifica": "dato",
      "chequeo": "el veredicto marca `cobrable = false` con roja previa o con el partido roto o resuelto",
@@ -2660,6 +2670,11 @@
      "regla": "Si un mecanismo nombrado antes del partido, sin casillero en la rúbrica, decide el partido, el cierre anota el candidato con su condición de activación y su umbral de revisión en el mismo turno, sin aplicarlo.",
      "aplica_cuando": "Cierre: el gol decisivo vino de un mecanismo nombrado y sin casillero.",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "partido_con_goles"
+      ]
+     },
      "se_escribe_en": "leccion del veredicto",
      "verifica": "criterio",
      "ejemplo": "TDE-047: la mala salida del arquero se había nombrado dos veces antes.",
@@ -3806,6 +3821,11 @@
      "regla": "Si el improvisado no concede porque tiene la pelota o cae por pelota parada, el cierre lo anota como no puesto a prueba, no como fallo de la clase.",
      "aplica_cuando": "En el cierre, bloque improvisado no atacado o caído por pelota parada",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "con_apertura_previa"
+      ]
+     },
      "se_escribe_en": "prosa del cierre (m5)",
      "verifica": "criterio",
      "ejemplo": "Fulham en Coventry.",
@@ -3984,6 +4004,12 @@
      "regla": "Si ninguna página abierta nombra el disparador o la secuencia, la categoría es «sin fuente», con lo que sí se sepa, y la vía queda vacía; la jugada nunca se deduce de la asistencia, del tipo de la ficha ni del puesto del autor.",
      "aplica_cuando": "Ninguna fuente abierta nombra la jugada",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "anterior_con_goles",
+       "goles_sin_fuente_en_cadena"
+      ]
+     },
      "se_escribe_en": "cierre.m4Goles[].via = \"\" (NUEVO: categoria «sin fuente»)",
      "verifica": "criterio",
      "ejemplo": "Un central que marca no es «pelota parada» sin fuente.",
@@ -4033,6 +4059,12 @@
      "regla": "Antes de escribir «sin fuente», el cierre abre al menos dos páginas de la lista de su liga y cita la URL abierta en la nota del gol; el resumen del buscador no es fuente.",
      "aplica_cuando": "Se va a escribir «sin fuente» en un gol",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "anterior_con_goles",
+       "goles_sin_fuente_en_cadena"
+      ]
+     },
      "se_escribe_en": "cierre.m4Goles[].disparador (URL citada)",
      "verifica": "recibo_posible",
      "chequeo": "propuesto: un gol «sin fuente» sin URL citada se avisa",
@@ -4418,6 +4450,11 @@
      "regla": "Si el partido contradijo la clase del bloque rival, el cierre anota qué pregunta del checklist se respondió mal, y no solo que la alerta falló.",
      "aplica_cuando": "El partido contradijo la clase",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "con_apertura_previa"
+      ]
+     },
      "se_escribe_en": "cierre.m5.preguntaChecklistFallida",
      "verifica": "criterio",
      "va_con": [
@@ -4667,6 +4704,11 @@
      "regla": "Candidatos abiertos (no regla): viven en `candidatos.yaml`, no mueven ningún número ni cambian lo que el parte escribe. El veredicto les suma el caso nuevo que vea, y un candidato sube a regla en una revisión del skill con su umbral de casos acreditables; la copa enseña, pero no acredita.",
      "aplica_cuando": "El cierre o el veredicto ven un caso que toca un candidato abierto",
      "disparo": "parte",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "candidatos.yaml (lo suma el veredicto; no se carga en los partes)",
      "verifica": "criterio",
      "ejemplo": "El seguro «sin» persiguiendo sumó su primer contraejemplo en Dinamarca–Noruega: Noruega persiguió 72 minutos con el seguro «sin» y generó 4,28 de xG contra 1,7",
@@ -11728,6 +11770,11 @@
      "aplica_cuando": "El expediente marca una alerta con posteriorAlParte o un desenlace con noEvaluable, o la ficha es posterior a la fecha del parte.",
      "disparo": "dato",
      "dato_disparo": "posteriorAlParte en una alerta o noEvaluable en el desenlace del TDE",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "prosa: porLado.<lado>.leccion",
      "verifica": "dato",
      "ejemplo": "ESPINA-SIGUE-EN-EXTREMO y EFE-EMPATE-TECNICO en partes anteriores al 26/10/2026: no se escribe «la incumplió».",
@@ -11848,6 +11895,11 @@
      "aplica_cuando": "El encargo marca prensa con su motivo; con «prensa: no» no se busca en internet, y sin crónica, notas dice «Prensa: sin crónica».",
      "disparo": "dato",
      "dato_disparo": "prensa del pendiente (backend/analisis/prensa.py)",
+     "dispara": {
+      "condicion": [
+       "partido_jugado"
+      ]
+     },
      "se_escribe_en": "notas",
      "verifica": "criterio",
      "ejemplo": "«Prensa (medio, fecha): …» con las ocasiones y su minuto, cómo nacieron los goles, el plan de cada DT, los cambios forzados y la expulsión, y la lista de fuentes al final.",

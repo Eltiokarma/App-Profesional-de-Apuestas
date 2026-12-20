@@ -1595,6 +1595,8 @@ fichas:
     media de su liga.
   aplica_cuando: Se quiere explicar un gol o un añadido por el árbitro.
   disparo: parte
+  dispara:
+    condicion: [partido_jugado]
   dato_disparo: null
   se_escribe_en: 'prosa: lección del veredicto'
   verifica: criterio
@@ -2646,6 +2648,8 @@ fichas:
     se excluye del acierto de banda.
   aplica_cuando: 'Cierre: el escenario declarado no se dio.'
   disparo: parte
+  dispara:
+    condicion: [partido_jugado]
   dato_disparo: null
   se_escribe_en: veredicto (acierto_no_testeado) / cobrable=false
   verifica: dato
@@ -2746,6 +2750,8 @@ fichas:
     el candidato con su condición de activación y su umbral de revisión en el mismo turno, sin aplicarlo.
   aplica_cuando: 'Cierre: el gol decisivo vino de un mecanismo nombrado y sin casillero.'
   disparo: parte
+  dispara:
+    condicion: [partido_con_goles]
   dato_disparo: null
   se_escribe_en: leccion del veredicto
   verifica: criterio

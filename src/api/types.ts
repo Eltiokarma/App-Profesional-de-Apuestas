@@ -2418,8 +2418,16 @@ export interface FichaDisparadaDTO {
   contraejemplo?: string | null
   va_con?: string[] | null
   cede_ante?: string[] | null
-  /** Qué la disparó: «siempre», «alerta X», «campo ruta», «condición nombre» o «… falla hacia abierto». */
-  porQue: string[]
+  /** Qué la disparó: «siempre», «alerta X», «campo ruta», «condición nombre» o «… falla hacia abierto».
+   *  En la forma breve solo viene si nombra una alerta o una condición (etapa 5). */
+  porQue?: string[]
+}
+
+/** Una ficha del índice: la dispara solo un «sin dato»; se abre con `ids`. */
+export interface FichaIndiceDTO {
+  id: string
+  titulo?: string | null
+  aplica_cuando?: string | null
 }
 
 /** GET /analisis/cowork/{id}/fichas: por skill, principios y fichas que disparan. */
@@ -2433,6 +2441,8 @@ export interface FichasPartidoDTO {
     skill: string
     principios: { id: string; texto: string | null }[]
     fichas: FichaDisparadaDTO[]
+    /** Solo en la forma breve: el índice de las fichas a medio saber. */
+    aMedioSaber?: FichaIndiceDTO[]
     /** Cuántas fichas tiene el skill, disparen o no. */
     total: number
   }[]

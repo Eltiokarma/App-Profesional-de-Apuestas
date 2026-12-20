@@ -735,12 +735,15 @@ paths:
         `dato`/`parte` sin `dispara` o con todo lo suyo sin dato: falla hacia
         ABIERTO, una regla no se pierde porque no se pudo evaluar. Funciona antes
         de que exista el parte (desde el expediente) y después. `condiciones`
-        trae el catálogo evaluado (null = sin dato). Abierto al token de Cowork
+        trae el catálogo evaluado (null = sin dato). veredicto-sad sale solo con
+        el partido jugado o pedido por `skill`, y un campo `veredicto.*` antes del
+        final es un «no» (DEUDA 51, etapa 5). Abierto al token de Cowork
         (GET bajo /analisis/cowork/). 0 tokens, 0 requests.
       parameters:
         - { name: fixtureId, in: path, required: true, schema: { type: integer } }
         - { name: skill, in: query, required: false, schema: { type: string }, description: 'solo ese skill (teorema-del-echado, diagnostico-tactico, efe-clasificador, sad-analysis, veredicto-sad)' }
-        - { name: detalle, in: query, required: false, schema: { type: string, enum: [breve, completo], default: breve }, description: 'breve (lo que carga el analista): por ficha solo titulo, regla, aplica_cuando, se_escribe_en, va_con y cede_ante, sin los vacíos. completo: también disparo, verifica, chequeo, ejemplo, contraejemplo y campo_nuevo' }
+        - { name: detalle, in: query, required: false, schema: { type: string, enum: [breve, completo], default: breve }, description: 'breve (lo que carga el analista): por ficha solo titulo, regla, aplica_cuando, se_escribe_en, va_con y cede_ante, sin los vacíos; el porQue solo si nombra una alerta o una condición; y en aMedioSaber el índice de las que dispara solo un «sin dato» de condición o alerta. completo: también disparo, verifica, chequeo, ejemplo, contraejemplo y campo_nuevo, el porQue entero y sin índice' }
+        - { name: ids, in: query, required: false, schema: { type: string }, description: 'ids de fichas separados por coma: las trae enteras (en la forma de detalle), disparen o no; así se abre una ficha del índice. Un id que no existe da 422' }
       responses:
         '200':
           description: OK
@@ -5876,7 +5879,7 @@ components:
       items: { type: string }
     FichaDisparada:
       type: object
-      required: [id, porQue]
+      required: [id]
       properties:
         id: { type: string }
         titulo: { type: string, nullable: true }
@@ -5892,7 +5895,7 @@ components:
         cede_ante: { type: array, nullable: true, items: { type: string } }
         porQue:
           type: array
-          description: 'qué la disparó: «siempre», «alerta X», «campo ruta», «condición nombre», o «… falla hacia abierto» si no hubo dato para decidir'
+          description: 'qué la disparó: «siempre», «alerta X», «campo ruta», «condición nombre», o «… falla hacia abierto» si no hubo dato para decidir. En la forma breve solo viene si nombra una alerta o una condición'
           items: { type: string }
     FichasPartido:
       type: object
@@ -5913,6 +5916,13 @@ components:
                   type: object
                   properties: { id: { type: string }, texto: { type: string, nullable: true } }
               fichas: { type: array, items: { $ref: '#/components/schemas/FichaDisparada' } }
+              aMedioSaber:
+                type: array
+                description: 'solo en la forma breve: las fichas que dispara solo un «sin dato» de condición o alerta, con id, titulo y aplica_cuando. Si aplica en el partido, se abre con ?ids='
+                items:
+                  type: object
+                  required: [id]
+                  properties: { id: { type: string }, titulo: { type: string, nullable: true }, aplica_cuando: { type: string, nullable: true } }
               total: { type: integer, description: 'cuántas fichas tiene el skill (disparen o no)' }
         condiciones:
           type: object
