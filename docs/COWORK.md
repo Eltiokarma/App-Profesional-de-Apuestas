@@ -986,6 +986,11 @@ EL PRONÓSTICO (sad-analysis, paso 10 del SKILL.md):
   lo retoca y no se ata a la cuota (eso es del número). Leé todo antes,
   también la voz del especialista donde la hay. Sin el bloque o sin porqué, el
   recibo lo pide en `faltan`; «con todo» con «no entraría», también.
+  Un parte del skill nuevo que salió sin ella NO se re-deposita para
+  agregarla: va a la reconstruida a ciegas (`GET …/conclusion-reconstruida/
+  pendientes`, `GET /analisis/cowork/{id}/a-ciegas`, `POST
+  /analisis/cowork/{id}/conclusion-reconstruida`), leyendo solo lo que da
+  `a-ciegas`, sin buscar el resultado.
 - `cadena.{a,b}.pronostico`: una frase refutable por equipo (SAD-1.6h-cadena).
 - Copa nacional: SAD-6E-*.
 

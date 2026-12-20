@@ -2333,6 +2333,8 @@ export interface MarcasCoworkDTO {
 
 export interface ParteCoworkDTO {
   fixtureId: number
+  /** la conclusión reconstruida a ciegas (20/12/2026), aparte de la del analista; null si no hay */
+  conclusionReconstruida?: ConclusionReconstruida | null
   estado: 'pendiente_xi' | 'confirmado'
   version: string
   partido: { equipoA: string; equipoB: string; fecha: string; equipoAId: number; equipoBId: number }
@@ -2935,6 +2937,8 @@ export type EstrategiaClave = 'proporcional' | 'metodoVerde' | 'metodoFueraMedio
   | 'metodoVerdeSinAlertasFueraMedioSinCierre'
   /** lo que dice la conclusión del parte (20/12/2026): gana X 1 u, con todo 2 u, X no gana a la doble, no ir nada */
   | 'conclusion'
+  /** lo mismo con la conclusión reconstruida a ciegas (20/12/2026), aparte */
+  | 'conclusionReconstruida'
 export type Resultado1x2 = 'local' | 'empate' | 'visita'
 
 /** El freno de un tramo de confianza del método, sobre sus últimos 50 partidos cerrados */
@@ -3014,6 +3018,8 @@ export interface ApuestaSimulada {
   goles?: { probMas: number | null; cuotaMas: number | null; total: number | null; nivelLargo: number | null }
   /** la conclusión del parte (20/12/2026); null antes del 20/12 o sin conclusión */
   conclusion?: (ConclusionParte & { contraNumero: boolean }) | null
+  /** la reconstruida a ciegas, donde el analista no dejó conclusión */
+  conclusionReconstruida?: (ConclusionParte & { contraNumero: boolean; jugado: boolean }) | null
   /** la doble oportunidad que se cobra, cuando se capturó */
   cuotasDc?: Partial<Record<'1X' | 'X2', number>>
   porEstrategia: Record<EstrategiaClave, { seleccion: Resultado1x2 | 'mas25' | '1X' | 'X2' | null; monto: number; ganancia: number | null; banca: number | null; linea: number | null; motivo: string }>
@@ -3069,6 +3075,17 @@ export interface ConclusionParte {
   porque: string
 }
 
+/** LA CONCLUSIÓN RECONSTRUIDA A CIEGAS (20/12/2026): la de un parte del skill nuevo que no
+ *  la traía, escrita después leyendo solo el parte de antes del pitazo. No es la del analista:
+ *  se muestra rotulada y se mide aparte. */
+export interface ConclusionReconstruida extends ConclusionParte {
+  fixtureId: number
+  /** el partido ya se había jugado al sellarla (el lector no vio el resultado) */
+  jugado: boolean
+  selladoEn: string
+  reconstruida: true
+}
+
 /** Un grupo de la tabla de la conclusión: cuántos, cuántos acertó, tasa 0-1 e intervalo de Wilson */
 export interface GrupoConclusion { n: number; aciertos: number; tasa: number | null; intervalo: [number, number] | null }
 
@@ -3084,6 +3101,8 @@ export interface ResumenConclusion {
   noIr: GrupoConclusion
   tropiezoFuera: GrupoConclusion
   contraNumero: { n: number; conclusion: number; numero: number }
+  /** solo en la reconstruida: cuántas se sellaron con el partido ya jugado */
+  jugadasAlSellar?: number
 }
 
 export interface LecturaListaPartido {
@@ -3375,6 +3394,8 @@ export interface SimulacionApuesta {
   cierreTorneo?: ResumenCierre
   /** la conclusión del parte por acierto (20/12/2026), solo desde el 20/12 */
   conclusion?: ResumenConclusion
+  /** la conclusión reconstruida a ciegas (20/12/2026), medida APARTE, desde el 15/12 */
+  conclusionReconstruida?: ResumenConclusion
   /** el 1X2 ciego contra la casa, por acierto (22/11/2026) */
   ciego?: ResumenCiego
   porVersion: { version: string; partidos: number; aciertos: number; estrategias: Partial<Record<EstrategiaClave, { apostado: number; ganancia: number; apuestas: number; roi: number | null }>> }[]

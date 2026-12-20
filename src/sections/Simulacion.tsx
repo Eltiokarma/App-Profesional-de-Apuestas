@@ -41,13 +41,14 @@ const COLOR: Record<Exclude<EstrategiaClave, 'kellyMedio' | 'kellyCuarto'>, stri
   golesMas25: 'var(--sim-goles-mas25)',
   // la conclusión del parte (20/12/2026): lo que dice el parte en claro, sin mirar el número
   conclusion: 'var(--sim-conclusion)',
+  conclusionReconstruida: 'var(--sim-conclusion-rec)',
 }
 const RES: Record<Resultado1x2 | 'mas25' | '1X' | 'X2', string> = { local: 'Local', empate: 'Empate', visita: 'Visita', mas25: 'más de 2,5', '1X': 'Local o empate', X2: 'Empate o visita' }
 const SKILL_CORTO: [string, string][] = [
   ['sad-analysis', 'sad'], ['efe-clasificador', 'EFE'], ['teorema-del-echado', 'TDE'], ['diagnostico-tactico', 'DTP'],
 ]
 const CORTO: Record<EstrategiaClave, string> = {
-  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', metodoVerdeSinAlertasFueraMedioSinCierre: '🟢 s/alertas 60 %+ s/cierre', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+', conclusion: 'Conclusión ➜',
+  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', metodoVerdeSinAlertasFueraMedioSinCierre: '🟢 s/alertas 60 %+ s/cierre', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+', conclusion: 'Conclusión ➜', conclusionReconstruida: 'Conclusión reconstr.',
 }
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
@@ -245,6 +246,8 @@ function ResumenSimulacion({ d, kelly, setKelly, isMobile }: { d: SimulacionResu
       </div>
 
       {d.conclusion && <TablaConclusion r={d.conclusion} isMobile={isMobile} />}
+
+      {d.conclusionReconstruida && <TablaConclusion r={d.conclusionReconstruida} isMobile={isMobile} reconstruida />}
 
       {d.ciego && <TablaCiego r={d.ciego} isMobile={isMobile} />}
 
@@ -1201,7 +1204,7 @@ function TablaCierreTorneo({ r, isMobile }: { r: ResumenCierre; isMobile: boolea
 }
 
 /** LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1): a dónde ir en claro, por acierto y solo desde hoy. */
-function TablaConclusion({ r, isMobile }: { r: ResumenConclusion; isMobile: boolean }) {
+function TablaConclusion({ r, isMobile, reconstruida = false }: { r: ResumenConclusion; isMobile: boolean; reconstruida?: boolean }) {
   const celda: React.CSSProperties = { padding: '5px 6px', textAlign: 'right', whiteSpace: 'nowrap' }
   const pct = (g: { n: number; aciertos: number; tasa: number | null }) => (g.n ? `${g.aciertos} de ${g.n} · ${num(100 * (g.tasa ?? 0), 0)} %` : '—')
   const ETIQUETA: Record<string, string> = {
@@ -1217,14 +1220,25 @@ function TablaConclusion({ r, isMobile }: { r: ResumenConclusion; isMobile: bool
   ]
   return (
     <div style={{ ...tarjeta, marginTop: 12 }}>
-      <div style={{ ...rotulo, marginBottom: 4 }}>La conclusión del parte · desde el {fecha(r.desde).split(' ').slice(0, 2).join(' ')}</div>
+      <div style={{ ...rotulo, marginBottom: 4 }}>
+        {reconstruida ? 'La conclusión reconstruida a ciegas' : 'La conclusión del parte'} · desde el {fecha(r.desde).split(' ').slice(0, 2).join(' ')}
+      </div>
+      {reconstruida ? (
+        <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 8, lineHeight: 1.45 }}>
+          Los partes del skill nuevo que no traían conclusión: se escribió después, el 20/12, leyendo solo el parte de antes del
+          pitazo, sin el resultado. No es la del analista y no se mezcla con ella.
+          {r.jugadasAlSellar ? ` ${r.jugadasAlSellar} de ${r.partidos} se sellaron con el partido ya jugado: tomalas con esa cautela.` : ''}
+          {' '}La serie «Plana por la conclusión reconstruida» la sigue con plata.
+        </div>
+      ) : (
       <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 8, lineHeight: 1.45 }}>
         Lo que el parte dice en claro, sin porcentaje: gana X (con todo o no), X no gana, o no ir. Se mide por acierto y solo desde
         el día en que empezó, sin partes de antes. «Con todo» tiene que acertar más que «gana» a secas, y en «no ir» el elegido del
         número tiene que tropezar más que donde sí se fue. La serie «Plana por la conclusión» la sigue con plata.
       </div>
+      )}
       {r.partidos === 0 ? (
-        <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)' }}>Todavía no hay partidos cerrados con conclusión.</div>
+        <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)' }}>Todavía no hay partidos cerrados con conclusión{reconstruida ? ' reconstruida' : ''}.</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)', gap: 12 }}>
           <div style={{ overflowX: 'auto' }}>

@@ -705,6 +705,105 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/ReciboParte' }
         '422': { description: 'fixtureId ausente o desconocido, o equipos vacíos' }
+  /analisis/cowork/conclusion-reconstruida/pendientes:
+    get:
+      summary: Los partes del skill nuevo que esperan su conclusión reconstruida a ciegas (abierto a Cowork)
+      description: >
+        LA CONCLUSIÓN RECONSTRUIDA A CIEGAS (20/12/2026, usuario: «reconstrúyelas a ciegas y muéstralas aparte…
+        todas las que no fueron analizadas»). Los partes depositados antes del pitazo desde que rige el skill
+        nuevo (sad-analysis v5.0, `desde`) que no traen la conclusión del analista, el pitazo más viejo primero,
+        y cuántos quedan fuera por motivo (cuarentena, sin depósito previo, ya con conclusión, generado después
+        del pitazo, copa nacional, ya sellada). No trae resultados: solo si el partido ya se jugó. 0 tokens.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  desde: { type: string }
+                  pendientes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        fixtureId: { type: integer }
+                        pitazo: { type: string, nullable: true, description: 'UTC' }
+                        local: { type: string }
+                        visita: { type: string }
+                        liga: { type: string }
+                        jugado: { type: boolean }
+                  fuera: { type: object, additionalProperties: { type: integer }, description: 'motivo → cuántos' }
+  /analisis/cowork/{fixtureId}/a-ciegas:
+    get:
+      summary: El parte tal como se depositó antes del pitazo, sin nada de después (abierto a Cowork)
+      description: >
+        Lo único que lee quien reconstruye la conclusión: lo que el analista escribió (equipos, alertas,
+        matchup, pronóstico sin la conclusión, matriz, lectura SAD, TDE, DTP, cadena, notas, documentos de antes)
+        y la voz del especialista escrita antes del pitazo. Sin veredicto, sin objetivo, sin la cronología
+        calculada ni documentos de después. 409 con el motivo si el parte no entra.
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fixtureId: { type: integer }
+                  partido:
+                    type: object
+                    properties:
+                      local: { type: string }
+                      visita: { type: string }
+                      liga: { type: string }
+                      pitazo: { type: string }
+                  parte: { type: object, additionalProperties: true }
+                  vozEspecialista:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        lado: { type: string }
+                        nombre: { type: string, nullable: true }
+                        texto: { type: string }
+                  nota: { type: string }
+        '404': { description: No hay parte para ese fixture }
+        '409': { description: 'El parte no entra a la reconstrucción (el motivo en `detail`)' }
+  /analisis/cowork/{fixtureId}/conclusion-reconstruida:
+    post:
+      summary: Sellar la conclusión reconstruida a ciegas (abierto a Cowork)
+      description: >
+        La conclusión de un parte del skill nuevo que no la trae, escrita leyendo solo `GET …/a-ciegas`.
+        Misma lista cerrada que `ConclusionParte`, con su porqué obligatorio. Se sella una vez y no se
+        reescribe (409 con la sellada): una segunda vuelta no puede buscar la que acierte. Guarda si el
+        partido ya se había jugado al sellar. Se muestra y se mide APARTE de la del analista
+        (`conclusionReconstruida` en el parte y en la simulación). 0 tokens.
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [valor, porque]
+              properties:
+                valor: { type: string, enum: [localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo] }
+                frase: { type: string }
+                porque: { type: string }
+      responses:
+        '200':
+          description: sellada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConclusionReconstruida' }
+        '404': { description: No hay parte para ese fixture }
+        '409': { description: 'Ya sellada: no se reescribe (la sellada en `detail.conclusionReconstruida`)' }
+        '422': { description: 'Valor fuera de la lista, sin porqué, o el parte no entra' }
   /analisis/cowork/{fixtureId}:
     get:
       summary: El parte con lo calculable ya calculado (lectura pura, cero créditos)
@@ -2593,7 +2692,7 @@ components:
           items:
             type: object
             properties:
-              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual, metodoVerdeSinAlertasFueraMedioSinCierre, conclusion], description: 'conclusion (20/12/2026) apuesta lo que dice la conclusión del parte, sin mirar el número: «gana X» 1 u a X, «con todo» 2 u, «X no gana» 1 u a la doble oportunidad contraria (seleccion 1X o X2), «no ir» no apuesta; cuenta desde el 20/12. las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
+              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual, metodoVerdeSinAlertasFueraMedioSinCierre, conclusion, conclusionReconstruida], description: 'conclusionReconstruida (20/12/2026) hace lo mismo con la conclusión reconstruida a ciegas, aparte. conclusion (20/12/2026) apuesta lo que dice la conclusión del parte, sin mirar el número: «gana X» 1 u a X, «con todo» 2 u, «X no gana» 1 u a la doble oportunidad contraria (seleccion 1X o X2), «no ir» no apuesta; cuenta desde el 20/12. las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
               nombre: { type: string }
               descripcion: { type: string }
               banca: { type: number }
@@ -2789,6 +2888,14 @@ components:
                 n: { type: integer }
                 conclusion: { type: integer, description: 'de esos, cuántos acertó la conclusión' }
                 numero: { type: integer, description: 'de esos, cuántos acertó el elegido del número' }
+        conclusionReconstruida:
+          type: object
+          description: 'la conclusión RECONSTRUIDA a ciegas (20/12/2026), con la misma forma que `conclusion` y medida APARTE, nunca mezclada: los partes del skill nuevo (desde `desde`, 15/12) que no la traían. `jugadasAlSellar`: cuántas se escribieron con el partido ya jugado (sin ver el resultado)'
+          additionalProperties: true
+          properties:
+            desde: { type: string }
+            jugadasAlSellar: { type: integer }
+            partidos: { type: integer }
         cierreTorneo:
           type: object
           description: 'el cierre de torneo en Sudamérica y México (02/12/2026, backend/analisis/cierre.py): señal de NO apostar. El elegido con ella (le quedan `fechas` partidos o menos de su torneo) contra sin ella (esas mismas ligas, fuera del cierre) y el resto de ligas aparte; en toda la historia y desde `desde` (la regla salió de los partidos anteriores)'
@@ -2931,6 +3038,16 @@ components:
                   frase: { type: string }
                   porque: { type: string }
                   contraNumero: { type: boolean, description: 'apunta distinto que el elegido del número' }
+              conclusionReconstruida:
+                type: object
+                nullable: true
+                description: 'la reconstruida a ciegas (20/12/2026) donde el analista no dejó conclusión; null si no hay'
+                properties:
+                  valor: { type: string, enum: [localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo] }
+                  frase: { type: string }
+                  porque: { type: string }
+                  jugado: { type: boolean }
+                  contraNumero: { type: boolean }
               cuotasDc:
                 type: object
                 description: 'la doble oportunidad que se cobra (media de las casas), cuando se capturó'
@@ -5359,6 +5476,20 @@ components:
           description: 'localConTodo/visitaConTodo = gana ese y es para ir con todo · local/visita = gana ese · noLocal/noVisita = ese no gana, por ahí no ir · noIr = no sé, no apostar'
         frase: { type: string, description: 'la conclusión en claro, una línea («Gana el Arsenal, con todo.»); vacía si no la escribió' }
         porque: { type: string, description: 'el hecho de ESTE partido que la sostiene' }
+    ConclusionReconstruida:
+      type: object
+      description: >
+        LA CONCLUSIÓN RECONSTRUIDA A CIEGAS (20/12/2026): la de un parte del skill nuevo que no traía la
+        conclusión, escrita después leyendo solo el parte de antes del pitazo. No es la del analista: se muestra
+        rotulada y se mide aparte.
+      properties:
+        fixtureId: { type: integer }
+        valor: { type: string, enum: [localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo] }
+        frase: { type: string }
+        porque: { type: string }
+        jugado: { type: boolean, description: 'el partido ya se había jugado al sellarla (aunque el lector no vio el resultado)' }
+        selladoEn: { type: string }
+        reconstruida: { type: boolean, enum: [true] }
     EntrarAnalista:
       type: object
       nullable: true
@@ -5598,6 +5729,10 @@ components:
       type: object
       required: [fixtureId, estado, partido, equipos]
       properties:
+        conclusionReconstruida:
+          allOf: [{ $ref: '#/components/schemas/ConclusionReconstruida' }]
+          nullable: true
+          description: 'la conclusión reconstruida a ciegas (20/12/2026), aparte de `pronostico.conclusion`; null si no hay'
         fixtureId: { type: integer }
         estado: { type: string, enum: [pendiente_xi, confirmado] }
         version: { type: string }

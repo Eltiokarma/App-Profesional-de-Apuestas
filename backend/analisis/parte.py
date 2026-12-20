@@ -413,7 +413,9 @@ _ECO_PARTE = {"partido", "estado", "creadoEn", "actualizadoEn", "xi", "veredicto
               # la voz del especialista (05/12/2026) va en su endpoint, aparte del parte
               "especialistas",
               # las fichas disparadas las sella el backend (disparo.py): eco, no se depositan
-              "fichasDisparadas", "fichasDisparadasEn"}
+              "fichasDisparadas", "fichasDisparadasEn",
+              # la conclusión reconstruida a ciegas (20/12/2026) va en su endpoint: eco, no se deposita
+              "conclusionReconstruida"}
 _ECO_EQUIPO = {"total", "maximoAlcanzable", "porcentaje", "clasificacion", "disponibilidad",
                "sinBloques", "bloquesSinDeclarar", "notaTotales",
                # 1592 (19/12/2026, rehacer de 1653657): `pocosBloques` lo calcula `_totales`

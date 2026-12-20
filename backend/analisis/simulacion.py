@@ -428,6 +428,12 @@ ESTRATEGIAS = (
      f"lo que dice la conclusión del parte, sin mirar el número: «gana X» {UNIDAD:g} u a X; «con todo» "
      f"{CONCLUSION_CON_TODO * UNIDAD:g} u; «X no gana» {UNIDAD:g} u a la doble oportunidad contraria (1X o X2) "
      "cuando hay su cuota; «no ir» no apuesta. Cuenta desde el 20/12, sin partes de antes"),
+    # LA RECONSTRUIDA A CIEGAS (20/12/2026, usuario: «reconstrúyelas a ciegas y muéstralas
+    # aparte»): la misma plana con la conclusión escrita después sobre el parte de antes del
+    # pitazo, para los partes del skill nuevo (desde el 15/12) que no la traían. Nunca se mezcla
+    ("conclusionReconstruida", "Plana por la conclusión reconstruida",
+     f"la misma plana por la conclusión, con la conclusión reconstruida a ciegas (escrita el 20/12 sobre el parte de "
+     "antes del pitazo, sin el resultado) en los partes del skill nuevo que no la traían. Va aparte de la del analista"),
     ("ganarFijoSinAlertas", "Ganar fijo verde sin alertas",
      f"ganar fijo (busca ganar el {100 * GANAR_FIJO:g} % de la banca, sin el medio, sin pasarse de la casa y con su "
      "freno por franja) y además sin DESCONFIAR sobre el elegido ni su burbuja en riesgo alto"),
@@ -762,29 +768,32 @@ def acierto_conclusion(valor: str, resultado: str) -> bool | None:
     return None
 
 
-def resumen_conclusion(cerradas: list[dict]) -> dict:
+def resumen_conclusion(cerradas: list[dict], clave: str = "conclusion") -> dict:
     """LA CONCLUSIÓN DEL PARTE, por acierto (20/12/2026). Solo los partidos con
     conclusión, que son los de desde `CONCLUSION_DESDE`. Por valor: cuántos y cuántos
     acertó; «con todo» contra «gana» a secas; «no ir» por cuántos tropiezos del
     elegido del número cazó (el elegido no ganó), contra la tasa de tropiezo del
     elegido en los otros; y la conclusión contra el número cuando apuntan distinto."""
     from backend.analisis.parte import CONCLUSION_VALORES
-    con = [f for f in cerradas if (f.get("conclusion") or {}).get("valor")]
+    con = [f for f in cerradas if (f.get(clave) or {}).get("valor")]
 
     def grupo(fs: list[dict], ok) -> dict:
         k = sum(1 for f in fs if ok(f))
         return {"n": len(fs), "aciertos": k, "tasa": round(k / len(fs), 4) if fs else None,
                 "intervalo": _wilson(k, len(fs))}
 
-    val = lambda f: f["conclusion"]["valor"]  # noqa: E731
+    val = lambda f: f[clave]["valor"]  # noqa: E731
     acierta = lambda f: acierto_conclusion(val(f), f["resultado"]) is True  # noqa: E731
     tropieza = lambda f: f["resultado"] != f["elegido"]  # noqa: E731
     por_valor = [{"valor": v, "dice": d, **grupo([f for f in con if val(f) == v],
                                                   tropieza if v == "noIr" else acierta)}
                  for v, d in CONCLUSION_VALORES.items()]
-    contra = [f for f in con if (f["conclusion"].get("contraNumero"))]
+    contra = [f for f in con if (f[clave].get("contraNumero"))]
+    from backend.analisis.reconstruida import DESDE as _DESDE_REC
     return {
-        "desde": CONCLUSION_DESDE,
+        "desde": CONCLUSION_DESDE if clave == "conclusion" else _DESDE_REC,
+        # la reconstruida: cuántas se sellaron con el partido ya jugado (el resto, antes del pitazo)
+        **({"jugadasAlSellar": sum(1 for f in con if f[clave].get("jugado"))} if clave != "conclusion" else {}),
         "partidos": len(con),
         # en «noIr», `aciertos` son los tropiezos del elegido del número que la conclusión evitó
         "porValor": por_valor,
@@ -1087,12 +1096,14 @@ def _cuota(fila: dict, seleccion: str) -> float:
     return fila["goles"]["cuotaMas"] if seleccion == SELECCION_MAS25 else fila["cuotas"][seleccion]
 
 
-def seleccion_conclusion(fila: dict) -> tuple[str | None, float, str]:
-    """(selección, unidades, motivo si no apuesta) de la serie por la conclusión."""
+def seleccion_conclusion(fila: dict, clave: str = "conclusion") -> tuple[str | None, float, str]:
+    """(selección, unidades, motivo si no apuesta) de la serie por la conclusión
+    (`clave`: la del analista o `conclusionReconstruida`)."""
     from backend.analisis.parte import CONCLUSION_DOBLE, CONCLUSION_LADO
-    c = (fila.get("conclusion") or {}).get("valor")
+    c = (fila.get(clave) or {}).get("valor")
     if not c:
-        return None, 0.0, "el parte no trae conclusión (o es de antes del 20/12)"
+        return None, 0.0, ("el parte no trae conclusión (o es de antes del 20/12)" if clave == "conclusion" else
+                           "sin conclusión reconstruida")
     if c in CONCLUSION_LADO:
         return CONCLUSION_LADO[c], (CONCLUSION_CON_TODO if c.endswith("ConTodo") else 1.0) * UNIDAD, ""
     if c in CONCLUSION_DOBLE:
@@ -1231,8 +1242,8 @@ def _apostar(e: dict, clave: str, fila: dict, t: datetime) -> None:
         sel = SELECCION_MAS25
         # la banca de AHORA (lo cobrado), como el método; sin freno: todavía no hay historia que lo calibre
         previsto = PROPORCION * e["banca"]
-    elif clave == "conclusion":
-        sel, previsto, motivo = seleccion_conclusion(fila)
+    elif clave in ("conclusion", "conclusionReconstruida"):
+        sel, previsto, motivo = seleccion_conclusion(fila, clave)
         if motivo:
             fila["porEstrategia"][clave] = {"seleccion": None, "monto": 0.0, "ganancia": None, "banca": None,
                                             "linea": None, "motivo": motivo}
@@ -1334,10 +1345,10 @@ def _fila_apuesta(a: dict) -> tuple[dict, float]:
     quedan = (a.get("cierre") or {}).get(elegido) if elegido != "empate" else None
     cierre_torneo = {"restan": quedan, "activo": quedan is not None and quedan <= _cierre.CIERRE_FECHAS}
     a = {k: v for k, v in a.items() if k != "cierre"}       # el insumo crudo no viaja: va `cierreTorneo`
-    if a.get("conclusion"):
-        from backend.analisis.parte import conclusion_contra_numero
-        a = {**a, "conclusion": {**a["conclusion"],
-                                 "contraNumero": conclusion_contra_numero(a["conclusion"], a["probabilidades"])}}
+    for k_ in ("conclusion", "conclusionReconstruida"):
+        if a.get(k_):
+            from backend.analisis.parte import conclusion_contra_numero
+            a = {**a, k_: {**a[k_], "contraNumero": conclusion_contra_numero(a[k_], a["probabilidades"])}}
     return ({**a, "costumbre": costumbre, "cierreTorneo": cierre_torneo, "semaforo": sem, "probabilidades": {k: round(100 * p[k], 1) for k in CLAVES},
              "mercado": mer, "enElMedio": en_el_medio(mer[elegido]), "elegido": elegido,
              "kelly": {"seleccion": sel_k, "fraccion": round(f, 4),
@@ -1465,6 +1476,8 @@ def simular(apuestas: list[dict]) -> dict:
         "ciego": _ciego.resumen(cerradas),
         # la conclusión del parte (20/12/2026): cada valor por su acierto, desde hoy
         "conclusion": resumen_conclusion(cerradas),
+        # la reconstruida a ciegas (20/12/2026): la misma tabla, aparte
+        "conclusionReconstruida": resumen_conclusion(cerradas, "conclusionReconstruida"),
         # lo más nuevo arriba en la pantalla
         "apuestas": list(reversed(filas)),
     }
@@ -1511,7 +1524,13 @@ def huella_simulacion() -> tuple:
                        f"WHERE fixture_id IN ({marcas})", tuple(ids)))
         except Exception:  # noqa: BLE001 — sin la tabla de cuotas la simulación tampoco las lee: la huella lo dice
             cu = ("sin cuotas",)
-    return (tuple(tuple(f) for f in partes), fx, cu)
+    try:
+        from backend.analisis import reconstruida as _rec
+        with _rec._conectar() as con:
+            rec = tuple(con.execute("SELECT COUNT(*), MAX(sellado_en) FROM conclusion_reconstruida").fetchone())
+    except Exception:  # noqa: BLE001 — sin la tabla la huella lo dice y la simulación tampoco las lee
+        rec = ("sin reconstruidas",)
+    return (tuple(tuple(f) for f in partes), fx, cu, rec)
 
 
 def _resultado_simulacion() -> dict:
@@ -1735,6 +1754,11 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
     # la costumbre de ser favorito de los dos equipos (01/12/2026), con lo anterior a cada partido
     costumbres = _cost.de_partidos({i: (fx[i]["home_team_id"], fx[i]["away_team_id"], str(fx[i]["date"])) for i in ids})
     ciegos = _ciego.de_varios(ids)
+    try:
+        from backend.analisis import reconstruida as _rec
+        reconstruidas = _rec.de_varios(ids)
+    except Exception:  # noqa: BLE001 — sin la tabla no hay reconstruidas: la serie aparte no apuesta
+        reconstruidas = {}
     apuestas, excluidos = [], []
     for f in filas:
         fid = f["fixture_id"]
@@ -1798,6 +1822,10 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
             "cuotasDc": {k: round(v, 3) for k, v in (m.get("cuotaDc") or {}).items()},
             # la conclusión del parte (20/12/2026): solo desde CONCLUSION_DESDE, nunca hacia atrás
             "conclusion": (_conclusion_de(parte) if _utc(candidato["pitazo"]) >= _utc(CONCLUSION_DESDE) else None),
+            # la reconstruida a ciegas (20/12/2026): solo donde el analista no la escribió
+            "conclusionReconstruida": (reconstruidas.get(fid)
+                                       if not ((parte.get("pronostico") or {}).get("conclusion") or {}).get("valor")
+                                       else None),
         })
     return apuestas, excluidos, fx
 

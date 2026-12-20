@@ -99,6 +99,10 @@ _COWORK_PERMITIDO = tuple(
         # EL 1X2 CIEGO (22/11/2026): la lectura propia, sellada ANTES de ver la
         # cuota. Escribe SOLO su tabla, una vez por partido: 0 tokens, 0 cuota
         ("POST", r"/analisis/cowork/\d+/ciego"),
+        # LA CONCLUSIÓN RECONSTRUIDA A CIEGAS (20/12/2026, pedido del usuario): la de los
+        # partes del skill nuevo que no la traen. Escribe SOLO su tabla, una vez por
+        # partido: 0 tokens, 0 cuota (backend/analisis/reconstruida.py)
+        ("POST", r"/analisis/cowork/\d+/conclusion-reconstruida"),
         # LA HISTORIA DEL ESPECIALISTA (02/12/2026): la entrada escrita de un equipo con
         # especialista sobre un partido ya jugado. Escribe SOLO su tabla: 0 cuota
         ("POST", r"/analisis/cowork/\d+/historia"),
@@ -3404,6 +3408,42 @@ def cowork_incidencia_estado(inc_id: int, body: dict = Body(...)):
         raise HTTPException(404, f"no hay incidencia {inc_id}")
 
 
+@app.get(API + "/analisis/cowork/conclusion-reconstruida/pendientes")
+def cowork_reconstruida_pendientes():
+    """Los partes del skill nuevo (desde el 15/12/2026) que esperan su conclusión
+    reconstruida a ciegas, y cuántos quedan fuera por motivo. No trae resultados. 0 tokens."""
+    from backend.analisis import reconstruida
+    return reconstruida.pendientes()
+
+
+@app.get(API + "/analisis/cowork/{fixture_id}/a-ciegas")
+def cowork_a_ciegas(fixture_id: int):
+    """El parte tal como se depositó antes del pitazo, sin el resultado ni nada de
+    después: lo único que lee quien reconstruye la conclusión. 409 si no entra."""
+    from backend.analisis import reconstruida
+    try:
+        return reconstruida.a_ciegas(fixture_id)
+    except KeyError:
+        raise HTTPException(404, f"no hay parte de Cowork para el fixture {fixture_id}")
+    except reconstruida.NoElegible as e:
+        raise HTTPException(409, str(e))
+
+
+@app.post(API + "/analisis/cowork/{fixture_id}/conclusion-reconstruida")
+def cowork_reconstruida(fixture_id: int, body: dict = Body(...)):
+    """Sella la conclusión reconstruida a ciegas ({valor, frase, porque}); una vez y no
+    se reescribe (409 con la sellada). Se mide aparte de la del analista."""
+    from backend.analisis import reconstruida
+    try:
+        return reconstruida.sellar(fixture_id, body)
+    except KeyError:
+        raise HTTPException(404, f"no hay parte de Cowork para el fixture {fixture_id}")
+    except reconstruida.YaSellada as e:
+        raise HTTPException(409, {"detail": str(e), "conclusionReconstruida": e.existente})
+    except (reconstruida.NoElegible, ValueError) as e:
+        raise HTTPException(422, str(e))
+
+
 @app.get(API + "/analisis/cowork/{fixture_id}")
 def cowork_parte(fixture_id: int):
     """El parte con lo calculable ya calculado (lectura pura, cero créditos)."""
@@ -3411,6 +3451,12 @@ def cowork_parte(fixture_id: int):
     dto = cowork.dto(fixture_id)
     if not dto:
         raise HTTPException(404, f"no hay parte de Cowork para el fixture {fixture_id}")
+    # la conclusión reconstruida a ciegas (20/12/2026), aparte de la del analista; null si no hay
+    try:
+        from backend.analisis import reconstruida
+        dto["conclusionReconstruida"] = reconstruida.de(fixture_id)
+    except Exception:  # noqa: BLE001 — sin la tabla el parte se sirve igual, sin la reconstruida
+        dto["conclusionReconstruida"] = None
     return dto
 
 
