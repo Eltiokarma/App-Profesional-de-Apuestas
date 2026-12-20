@@ -8379,6 +8379,17 @@ def main():
     _c1614 = _ath({"equipos": {"a": {"notas": {"A": "según la prensa (kicker.de) y bild.de. El DT; fuente "
                                                     "www.sport1.de: confirmado"}}}})
     check("1614: «(kicker.de)», «bild.de.» y «sport1.de:» no salen en TEXTO-CON-HUECO", _c1614 == [], _c1614)
+    # prevención del 20/12 (208 partes reales): lo que tampoco es un hueco ni un nombre repetido
+    _d1220 = _ath({"documentos": [{"cuerpo": "La matriz queda por debajo del mercado en Nacional por: arco nuevo, "
+                                             "T.54 en los dos"}]})
+    from backend.analisis.parte import avisos_nombre_repetido as _anr0
+    _e1220 = _anr0({"dtp": {"m1": {"minutosCompartidos": "Amarilla–Ortiz y Ortiz–Velázquez una sola vez; "
+                                                         "Cardozo–Mercado y Mercado–L. Sanchez juntos"}},
+                    "lecturaSad": {"reventon": "riesgo MUY ALTO o ALTO y ALERTA DE EXTREMO son cosas distintas"}})
+    _f1220 = _anr0({"dtp": {"m1": {"nota": "Moi de pivote en lugar de Moi; Lee y Lee"}}})
+    check("prevención 20/12: «por: lista», parejas «A–B y B–C» y «ALTO o ALTO» no suenan; «Lee y Lee» sí",
+          _d1220 == [] and _e1220 == [] and len(_f1220) == 1 and len(_f1220[0]["frases"]) == 2,
+          (_d1220, _e1220, _f1220))
     from backend.analisis.parte import avisos_nombre_repetido as _anr
     _p1507 = {"fixtureId": 1635625, "dtp": {"bloques": [{"equipo": "b", "apertura": {
         "m1": {"rolesReasignados": ["Moi de pivote en lugar de Moi", "Belko en el arco en lugar de Belko",
