@@ -8375,6 +8375,10 @@ def main():
     check("1612: «y y», «;,» y «Ruan y.» salen en TEXTO-CON-HUECO con su lugar; el «y,» de un inciso no",
           len(_a1612) == 1 and _a1612[0]["codigo"] == "TEXTO-CON-HUECO" and len(_a1612[0]["frases"]) == 3
           and _b1612 == [], (_a1612, _b1612))
+    # 1614 (Schalke–Gladbach 1575263): el dominio de una fuente alemana no es un «de» sin nombre
+    _c1614 = _ath({"equipos": {"a": {"notas": {"A": "según la prensa (kicker.de) y bild.de. El DT; fuente "
+                                                    "www.sport1.de: confirmado"}}}})
+    check("1614: «(kicker.de)», «bild.de.» y «sport1.de:» no salen en TEXTO-CON-HUECO", _c1614 == [], _c1614)
     from backend.analisis.parte import avisos_nombre_repetido as _anr
     _p1507 = {"fixtureId": 1635625, "dtp": {"bloques": [{"equipo": "b", "apertura": {
         "m1": {"rolesReasignados": ["Moi de pivote en lugar de Moi", "Belko en el arco en lugar de Belko",

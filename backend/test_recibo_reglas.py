@@ -85,6 +85,12 @@ def main() -> int:
           codigos(rr.avisos_falsador({"falsador": "(1X2) si la visita supera 1,5 de xG"})) == ["FALSADOR-VOLUMEN-1X2"]
           and codigos(rr.avisos_falsador({"falsador": "(1X2) si la visita tiene más remates y posesión"}))
           == ["FALSADOR-VOLUMEN-1X2"])
+    # 1613 (Nottingham Forest–Everton 1557525): «tiro libre» es la vía de gol, no volumen
+    check("1613: tiro libre, de esquina o penal en una cláusula (1X2) no es volumen; «más tiros» sí",
+          rr.avisos_falsador({"falsador": "(1X2) si Everton empata con un gol de tiro libre"}) == []
+          and rr.avisos_falsador({"falsador": "(1X2) si el local marca de tiro de esquina o de tiro penal"}) == []
+          and codigos(rr.avisos_falsador({"falsador": "(1X2) si la visita suma más tiros que el local"}))
+          == ["FALSADOR-VOLUMEN-1X2"])
     check("falsador: volumen en una cláusula (marcador) no se avisa; sin falsador, nada (lo pide parte.py)",
           rr.avisos_falsador({"falsador": "(marcador) si el local pasa 2 de xG"}) == []
           and rr.avisos_falsador({"falsador": ""}) == [])

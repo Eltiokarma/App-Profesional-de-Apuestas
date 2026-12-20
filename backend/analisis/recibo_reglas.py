@@ -148,6 +148,12 @@ _SEPARA = re.compile(r"\n+|;|\s·\s|•|\s\|\s")
 _A_Y_B = re.compile(r"\by\s+(si|ademas|tambien|a la vez|al mismo tiempo|encima)\b")
 # volumen: no separa el resultado (SAD-6C-no-volumen, SAD-6C-1-ficha)
 _VOLUMEN = re.compile(r"\b(xg|xga|goles esperados|remate|remates|tiro|tiros|posesion)\b")
+# LA PELOTA PARADA NO ES VOLUMEN (20/12/2026, incidencia 1613, Nottingham
+# Forest–Everton 1557525 y Arsenal–Manchester United 1557517: «gol de tiro
+# libre» sonaba como remates y el subagente reescribía «falta directa» para
+# callarlo). Un tiro libre, de esquina o penal es la VÍA de gol que la ficha
+# pide nombrar: se saca antes de buscar el volumen
+_PELOTA_PARADA = re.compile(r"\b(?:tiros?|remates?)\s+(?:libres?|de\s+esquina|penal(?:es)?|de\s+penal(?:es|ti|tis)?)\b")
 
 
 def clausulas(falsador: str) -> list[dict]:
@@ -202,7 +208,7 @@ def avisos_falsador(pron: dict) -> list[dict]:
             "tienen que darse las dos para sonar y casi nunca suena (Xerez–Cádiz 1644386)",
             "una condición por cláusula: dos vías son dos renglones, cada uno con su etiqueta",
             clausulas=atadas[:6]))
-    vol = [c["texto"] for c in cl if c["etiqueta"] == "1x2" and _VOLUMEN.search(_plano(c["texto"]))]
+    vol = [c["texto"] for c in cl if c["etiqueta"] == "1x2" and _VOLUMEN.search(_PELOTA_PARADA.sub(" ", _plano(c["texto"])))]
     if vol:
         out.append(_aviso(
             "FALSADOR-VOLUMEN-1X2", "SAD-6C-no-volumen", "pronostico.falsador",
