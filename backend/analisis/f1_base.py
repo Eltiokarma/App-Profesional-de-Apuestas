@@ -1251,6 +1251,12 @@ def alertas(parte: dict, fx, nombres: dict) -> list[dict]:
     return fuera
 
 
+def _nota_trata(x: dict, notas: str) -> bool:
+    """La nota del bloque nombra al sancionado (su apellido) y habla de la sanción."""
+    ape = (bloque_f._tokens(x.get("nombre") or "") or [""])[-1]
+    return bool(ape) and ape in bloque_f._tokens(notas) and "sancion" in normalizar_simple(notas)
+
+
 def alertas_sancion(parte: dict, fx, nombres: dict, sanc: dict | None = None) -> list[dict]:
     """SANCION-SIN-DECLARAR (30/10/2026, incidencias 772, 778 y 835): un
     sancionado de la base (`backend/sanciones.py`) que el parte no tiene en
@@ -1282,13 +1288,25 @@ def alertas_sancion(parte: dict, fx, nombres: dict, sanc: dict | None = None) ->
         notas = " ".join([str((b or {}).get("nota") or "") for b in (eq.get("bloques") or {}).values()
                           if isinstance(b, dict)]
                          + ([str(v or "") for v in nt.values()] if isinstance(nt, dict) else [str(nt or "")]))
+        # EL DT SUSPENDIDO NO ES UN JUGADOR DE BAJA (20/12/2026, incidencia 1615,
+        # ABB–Mineros Potosí 1656987: la roja de Alberto Illanes en la ida no se
+        # reconoció como del cuerpo técnico —sin plantel ni DT en la base— y la
+        # alerta pedía ponerlo en `fuera`, donde pesaría en el IP). Si el
+        # sancionado es el DT del parte, su lugar es `dt.banco`: con el banco
+        # declarado no suena; sin él, lo pide ahí y no en `fuera`
+        dt = eq.get("dt") if isinstance(eq.get("dt"), dict) else {}
+        dt_nombre = str(dt.get("nombre") or "")
+        dt_sin = []
         sin = []
         for x in (sanc.get(lado) or {}).get("sancionados") or []:
             if x.get("jugadorId") in ids_fuera or any(mismo_jugador(x.get("nombre") or "", f.get("nombre") or "")
                                                        for f in fuera):
                 continue
-            ape = (bloque_f._tokens(x.get("nombre") or "") or [""])[-1]
-            if ape and ape in bloque_f._tokens(notas) and "sancion" in normalizar_simple(notas):
+            if dt_nombre and x.get("nombre") and _id.mismo_dt(x.get("nombre") or "", dt_nombre):
+                if not dt.get("banco") and not _nota_trata(x, notas):
+                    dt_sin.append(x)
+                continue
+            if _nota_trata(x, notas):
                 continue        # la nota lo trata: «X juega, la sanción se apeló»
             sin.append(x)
         if sin:
@@ -1301,6 +1319,17 @@ def alertas_sancion(parte: dict, fx, nombres: dict, sanc: dict | None = None) ->
                              "(EFE-F1-amarillas); o la nota dice por qué juegan, con la fuente. Lista en "
                              "GET /analisis/cowork/f1/{id} → `sancionados`.",
                 "sancionados": [{k: x.get(k) for k in ("jugadorId", "nombre", "tipo", "fecha")} for x in sin],
+            })
+        if dt_sin:
+            out.append({
+                "codigo": "SANCION-SIN-DECLARAR", "equipo": lado, "tipo": "dato",
+                "detalle": f"La base dice que en {nombres.get(lado, lado)} "
+                           + "; ".join(f"{x['nombre']} ({x['detalle']})" for x in dt_sin)
+                           + ", y es el DT del parte: no va en `fuera` (no pesa en el IP). Si no se sienta, "
+                             "`dt.banco` con motivo «suspendido», quién dirige y la fuente; o la nota dice por "
+                             "qué se sienta.",
+                "sancionados": [{k: x.get(k) for k in ("jugadorId", "nombre", "tipo", "fecha")} for x in dt_sin],
+                "esDt": True,
             })
     return out
 
