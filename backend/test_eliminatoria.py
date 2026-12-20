@@ -91,6 +91,10 @@ def montar():
         (15352, "2026-11-29 01:00:00", "FT", 262, "Quarter-finals", X, Y, 2, 0, 2, 0, None, None, None, None),
         (15353, "2026-12-10 01:00:00", "FT", 262, "Final", OTRO, PAL, 1, 0, 1, 0, None, None, None, None),
         (15354, "2026-12-14 01:00:00", "FT", 262, "Final", PAL, OTRO, 1, 0, 1, 0, None, None, None, None),
+        # 1608: Coupe de France (66), 32avos 1-1 directo a penales con el alargue rellenado 0-0 por la API;
+        # y la final de la misma copa sí va a prórroga
+        (1608, "2026-12-19 17:00:00", "PEN", 66, "Round of 64", X, Y, 1, 1, 1, 1, 0, 0, 3, 1),
+        (16081, "2027-05-20 19:00:00", "PEN", 66, "Final", X, Y, 1, 1, 1, 1, 0, 0, 3, 1),
         # fase de grupos: nunca es una llave
         (1009, "2026-10-05 20:00:00", "FT", LIB, "Group Stage - 3", PAL, OTRO, 2, 0, 2, 0, None, None, None, None),
     ]
@@ -148,6 +152,11 @@ check("1384: el «alargue» que copia el 1-1 de los 90 sin sumarlo al total no e
       eliminatoria.desenlace(1017))
 check("1384: un 1-1 en el alargue que SÍ suma al total (2-2) es prórroga de verdad",
       eliminatoria.desenlace(1019)["prorroga"] is True, eliminatoria.desenlace(1019))
+check("1608: Coupe de France, el empate de 32avos va directo a penales (sin prórroga) aunque la API rellene el alargue",
+      eliminatoria.desenlace(1608)["prorroga"] is False and eliminatoria.desenlace(1608)["avanza"] == X,
+      eliminatoria.desenlace(1608))
+check("1608: la final de la Coupe de France sí tiene prórroga",
+      eliminatoria.desenlace(16081)["prorroga"] is True, eliminatoria.desenlace(16081))
 check("1485: Liga Profesional Argentina, octavos a partido único resueltos a 90': avanza Barracas (la visita)",
       eliminatoria.desenlace(1485)["avanza"] == Y, eliminatoria.desenlace(1485))
 check("1485: una fecha de la fase regular de la misma liga no es una llave",
