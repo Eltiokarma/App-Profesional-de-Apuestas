@@ -12,7 +12,7 @@
 // del pantallazo que el usuario pega aquí— el bloque se cierra al instante.
 import { GolesAcotadosPartido } from './GolesAcotados'
 import { SemaforoChip } from './SemaforoChip'
-import { MOTIVO_ENTRAR, titleEntrar } from './LecturaListaChips'
+import { MOTIVO_ENTRAR, colorConclusion, textoConclusion, titleEntrar } from './LecturaListaChips'
 import { getDataSource } from '../services/datasource'
 import { useEffect, useMemo, useState } from 'react'
 import type { MatrizParte,
@@ -1508,6 +1508,16 @@ export function ParteCowork({ parte, matchId, equipoAKey, equipoBKey, onParte, i
                   {p.entrar.motivos.length > 0 && ` · ${p.entrar.motivos.map((m) => MOTIVO_ENTRAR[m] ?? m).join(' · ')}`}
                 </span>
                 {p.entrar.porque && <span style={{ font: '500 11.5px var(--sans)', color: 'var(--t1)' }}> — {p.entrar.porque}</span>}
+              </div>
+            )}
+            {/* LA CONCLUSIÓN DEL PARTE (20/12/2026, v5.1): a dónde ir en claro, sin porcentaje */}
+            {p.conclusion && (
+              <div style={{ marginTop: 10, padding: '12px 14px', borderRadius: 12, background: `color-mix(in oklch, ${colorConclusion(p.conclusion.valor)}, var(--bg3) 86%)`, border: `1px solid color-mix(in oklch, ${colorConclusion(p.conclusion.valor)}, transparent 50%)` }}>
+                <div style={{ font: '700 9.5px var(--mono)', color: colorConclusion(p.conclusion.valor), letterSpacing: '.5px', marginBottom: 4 }}>CONCLUSIÓN DEL PARTE</div>
+                <div style={{ font: '800 16px var(--sans)', color: 'var(--t1)', lineHeight: 1.3 }}>
+                  {p.conclusion.frase || textoConclusion(p.conclusion.valor, parte.partido.equipoA, parte.partido.equipoB)}
+                </div>
+                {p.conclusion.porque && <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)', marginTop: 5, lineHeight: 1.45 }}>{p.conclusion.porque}</div>}
               </div>
             )}
           </section>

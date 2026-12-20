@@ -185,7 +185,7 @@ for _sk, _antes, _despues in (("sad-analysis", "v4.4", "v4.5"), ("teorema-del-ec
 
 # 8) el armado desde la base corre sobre la demo (sin partes desde el 28/10: vacío, no un error)
 out = sim.simulacion()
-check("simulacion() responde con las veinticinco estrategias (las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 25, out.keys())
+check("simulacion() responde con las veintiséis estrategias (la plana por la conclusión del parte, las dos planas de la costumbre de favorito, con el método, en verde, fuera del medio, las martingalas ajustadas, la cuidada, ganar fijo, las cuatro verde sin alertas, el método 55 %+ con y sin alertas y más de 2,5 goles)", len(out["estrategias"]) == 26, out.keys())
 check("simulacion() trae desde y nota", out["desde"] == sim.DESDE and out["nota"])
 
 # 9) de punta a punta: un parte de verdad en la base, depositado antes del pitazo
@@ -939,6 +939,35 @@ _rt = _oi["cierreTorneo"]
 check("cierre: la tabla separa en cierre, fuera del cierre y el resto, y «nuevo» cuenta desde el 03/12",
       _rt["todo"]["enCierre"]["n"] == 2 and _rt["todo"]["enCierre"]["aciertos"] == 1 and _rt["todo"]["fueraDelCierre"]["n"] == 1
       and _rt["todo"]["otrasLigas"]["n"] == 1 and _rt["nuevo"]["enCierre"]["n"] == 1 and _rt["desde"] == sim.CIERRE_DESDE, _rt)
+
+# LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1): la serie y la tabla, por acierto, desde hoy
+def _cc(fid, valor, resultado, probs=(60, 25, 15), dc=None):
+    return {"fixtureId": fid, "pitazo": f"2026-12-2{fid} 20:00:00",
+            "probabilidades": dict(zip(("local", "empate", "visita"), probs)),
+            "cuotas": {"local": 1.6, "empate": 3.8, "visita": 5.5}, "resultado": resultado,
+            "cuotasDc": dc or {}, "conclusion": {"valor": valor, "frase": "", "porque": "x"} if valor else None}
+
+
+_oc = sim.simular([_cc(1, "localConTodo", "local"), _cc(2, "local", "empate"), _cc(3, "noLocal", "empate", dc={"X2": 2.4}),
+                   _cc(4, "noIr", "visita"), _cc(5, "noVisita", "visita"), _cc(6, None, "local"),
+                   _cc(7, "visita", "visita")])
+_pc = {a["fixtureId"]: a["porEstrategia"]["conclusion"] for a in _oc["apuestas"]}
+check("conclusión: «con todo» va 2 u al lado, «gana» 1 u, «X no gana» 1 u a la doble oportunidad contraria",
+      _pc[1]["seleccion"] == "local" and _pc[1]["monto"] == 2 and _pc[2]["monto"] == 1
+      and _pc[3]["seleccion"] == "X2" and _pc[3]["monto"] == 1 and abs(_pc[3]["ganancia"] - 1.4) < 1e-6, _pc)
+check("conclusión: «no ir», sin cuota de la doble y sin conclusión no apuestan, con su motivo",
+      _pc[4]["monto"] == 0 and "no ir" in _pc[4]["motivo"] and _pc[5]["monto"] == 0 and "sin cuota" in _pc[5]["motivo"]
+      and _pc[6]["monto"] == 0 and "no trae conclusión" in _pc[6]["motivo"], (_pc[4], _pc[5], _pc[6]))
+_rc = _oc["conclusion"]
+_pv = {v["valor"]: v for v in _rc["porValor"]}
+check("conclusión: la tabla cuenta por valor solo los partidos con conclusión, y «no ir» por los tropiezos que cazó",
+      _rc["partidos"] == 6 and _pv["localConTodo"]["aciertos"] == 1 and _pv["local"]["aciertos"] == 0
+      and _pv["noLocal"]["aciertos"] == 1 and _pv["noVisita"]["aciertos"] == 0 and _pv["noIr"]["aciertos"] == 1
+      and _rc["conTodo"]["n"] == 1 and _rc["gana"]["n"] == 2 and _rc["gana"]["aciertos"] == 1, _rc)
+check("conclusión: contra el número cuenta los que apuntan distinto y quién acertó",
+      _rc["contraNumero"] == {"n": 2, "conclusion": 2, "numero": 0}, _rc["contraNumero"])
+check("conclusión: la apuesta dice si iba contra el número",
+      next(a for a in _oc["apuestas"] if a["fixtureId"] == 7)["conclusion"]["contraNumero"] is True)
 
 print("\nTODO OK" if not fallas else f"\n{fallas} FALLA(S)")
 sys.exit(1 if fallas else 0)

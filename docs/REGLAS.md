@@ -370,6 +370,20 @@
   se tapa igual. Se mide por acierto contra el publicado y el favorito de la
   casa en los mismos partidos (`ciego` de `/analisis/simulacion`). Test:
   `backend/test_ciego.py`.
+- **La conclusión del parte** (20/12/2026, usuario: «la cosa no era indicar
+  un porcentaje, sino que el parte nos diga él gana o él no gana, o no sé por
+  quién apostar, así en claro… una conclusión así fija»; sad-analysis v5.1,
+  SAD-6G-*). El parte cierra con `pronostico.conclusion {valor, frase,
+  porque}`: localConTodo · local · noLocal · noIr · noVisita · visita ·
+  visitaConTodo. No lleva porcentaje, no sale del número ni lo retoca y no se
+  ata a la cuota (la regla de seguir al mercado es del número, que sigue
+  igual para la simulación y el ciego). Si va contra el número, quedan los
+  dos y la Simulación cuenta quién acertó. El recibo la pide en `faltan` (sin
+  ella, sin porqué, o «con todo» con «no entraría»); un valor fuera de la
+  lista se rechaza. Se ve en la caja del parte, en un chip de Partidos y en
+  la Simulación (tabla y serie «Plana por la conclusión»). **Se mide por
+  acierto solo desde el 20/12/2026** (`simulacion.CONCLUSION_DESDE`; usuario:
+  «no lo vamos a hacer desde atrás… solamente desde hoy es la medición»).
 - **Simulación de apuesta** (28/10/2026, pedido del usuario;
   `backend/analisis/simulacion.py`, `GET /analisis/simulacion`, sección
   **Simulación**): una banca de 100 unidades sobre los 1X2 declarados en los

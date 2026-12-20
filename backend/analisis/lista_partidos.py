@@ -12,6 +12,9 @@ Dos cosas por partido con parte, calculadas, para la tarjeta de Partidos:
 - **entrar** (21/11/2026, sad-analysis v4.8): el juicio propio del analista
   —entraría, dudo o no entraría, con sus motivos de la lista cerrada y su
   porqué—, tal cual lo escribió en `pronostico.entrar`; null si no lo dijo.
+- **conclusion** (20/12/2026, sad-analysis v5.1): a dónde ir en claro —gana X
+  (con todo o no), X no gana, o no ir—, tal cual la escribió en
+  `pronostico.conclusion`; null si no la dijo.
 - **marcadores**: los tres marcadores más probables del modelo de goles
   calibrado (`goles.acotar_fixture`, REVENTON §17), con su probabilidad. Es
   lectura del marcador, no una señal de apuesta; `porVentana` avisa cuando el
@@ -75,7 +78,7 @@ def _desconfiar(fx, parte: dict, mercado: dict | None) -> dict | None:
 
 
 def de_partidos(ids) -> dict[int, dict]:
-    """{fixtureId: {desconfiar, marcadores, entrar}} de los partidos con parte."""
+    """{fixtureId: {desconfiar, marcadores, entrar, conclusion}} de los partidos con parte."""
     from backend import db as saddb
     from backend.analisis.lecciones import cuotas_mercado
     from backend.analisis.parte import _conectar
@@ -112,8 +115,10 @@ def de_partidos(ids) -> dict[int, dict]:
         except Exception:  # noqa: BLE001 — sin la alerta la tarjeta no la pinta; los marcadores siguen
             desc = None
         ent = (parte.get("pronostico") or {}).get("entrar")
+        con = (parte.get("pronostico") or {}).get("conclusion")
         out[f["fixture_id"]] = {"desconfiar": desc, "marcadores": _marcadores(fx),
-                                "entrar": ent if isinstance(ent, dict) and ent.get("decision") else None}
+                                "entrar": ent if isinstance(ent, dict) and ent.get("decision") else None,
+                                "conclusion": con if isinstance(con, dict) and con.get("valor") else None}
     return out
 
 

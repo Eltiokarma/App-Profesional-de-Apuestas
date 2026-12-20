@@ -128,6 +128,40 @@ def main():
     check("«entraria» no pide motivo",
           not any(f.get("bloque") == "pronostico.entrar" for f in rec.get("faltan") or []), rec.get("faltan"))
 
+    # ── LA CONCLUSIÓN del parte (20/12/2026, sad-analysis v5.1): a dónde ir, sin porcentaje ──
+    p["pronostico"].pop("conclusion", None)
+    rec = c.post(f"{A}/analisis/cowork", json=p).json()
+    check("sin `pronostico.conclusion`, el recibo la pide en `faltan` y la lista la trae en null",
+          any(f.get("bloque") == "pronostico.conclusion" for f in rec.get("faltan") or [])
+          and c.get(f"{A}/analisis/lista-partidos", params={"ids": str(fid)}).json()["partes"][str(fid)]["conclusion"] is None,
+          rec.get("faltan"))
+    p["pronostico"]["conclusion"] = {"valor": "quizasLocal", "porque": "x"}
+    rec = c.post(f"{A}/analisis/cowork", json=p).json()
+    check("un valor fuera de la lista se rechaza y no se guarda",
+          any(r.get("donde") == "pronostico.conclusion.valor" for r in rec.get("rechazos") or [])
+          and c.get(f"{A}/analisis/cowork/{fid}").json()["pronostico"].get("conclusion") is None, rec.get("rechazos"))
+    p["pronostico"]["conclusion"] = {"valor": "visita"}
+    rec = c.post(f"{A}/analisis/cowork", json=p).json()
+    check("sin porqué entra, pero el recibo lo pide",
+          any(f.get("bloque") == "pronostico.conclusion" for f in rec.get("faltan") or []), rec.get("faltan"))
+    p["pronostico"]["entrar"] = {"decision": "noEntraria", "motivos": ["ONCE-INCIERTO"], "porque": "el once no se sabe"}
+    p["pronostico"]["conclusion"] = {"valor": "localConTodo", "frase": "Gana el local, con todo.",
+                                     "porque": "el visitante llega sin sus dos centrales"}
+    rec = c.post(f"{A}/analisis/cowork", json=p).json()
+    check("«con todo» con «no entraría» se avisa en `faltan`",
+          any(f.get("bloque") == "pronostico.conclusion" and "con todo" in f.get("costara", "")
+              for f in rec.get("faltan") or []), rec.get("faltan"))
+    p["pronostico"]["entrar"] = {"decision": "entraria"}
+    rec = c.post(f"{A}/analisis/cowork", json=p).json()
+    check("con valor y porqué ya no falta",
+          not any(f.get("bloque") == "pronostico.conclusion" for f in rec.get("faltan") or []), rec.get("faltan"))
+    check("el parte la guarda tal cual",
+          c.get(f"{A}/analisis/cowork/{fid}").json()["pronostico"].get("conclusion")
+          == {"valor": "localConTodo", "frase": "Gana el local, con todo.",
+              "porque": "el visitante llega sin sus dos centrales"})
+    cl = c.get(f"{A}/analisis/lista-partidos", params={"ids": str(fid)}).json()["partes"][str(fid)]["conclusion"]
+    check("la lista de Partidos la trae para pintarla", cl and cl["valor"] == "localConTodo", cl)
+
     # ── las ligas que analizamos: las que tuvieron parte en los últimos días ──
     liga = dbmod.query_one("sad", "SELECT league_id FROM fixtures WHERE id=?", (fid,))["league_id"]
     from backend.analisis.parte import _conectar

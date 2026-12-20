@@ -1696,6 +1696,25 @@ anteriores, así que no se convierte en regla. Para el redactor queda como
 contexto: desde diciembre, el partido europeo deja de proteger al favorito.
 Lo que sí funcionó es el freno por tramo.
 
+### La conclusión del parte, desde el 20/12/2026
+
+El usuario, el 20/12: el porcentaje del parte se acomoda a la cuota (por regla:
+el número del favorito sigue al mercado), y lo que hacía falta era que el parte
+dijera en claro a dónde ir. Desde sad-analysis v5.1 el parte cierra con
+`pronostico.conclusion`: gana X (con todo o no), X no gana, o no ir. No es una
+señal calculada: es la lectura del analista, sin porcentaje.
+
+- **La tabla** (Simulación, «La conclusión del parte»): por valor, cuántos y
+  cuántos acertó; «con todo» contra «gana» a secas; en «no ir», cuántas veces
+  tropezó el elegido del número, contra donde sí se fue; y, cuando la
+  conclusión apunta a otro lado que el número, quién acertó.
+- **La serie** «Plana por la conclusión»: «gana X» 1 u a X, «con todo» 2 u,
+  «X no gana» 1 u a la doble oportunidad contraria (1X o X2, a la media de las
+  casas, solo si se capturó), «no ir» no apuesta.
+- **Cuenta desde el 20/12/2026, sin partes de antes** (`CONCLUSION_DESDE`): un
+  parte viejo re-depositado con conclusión tampoco entra. Se juzga por
+  acierto: 30 partidos cerrados para mirar, 60 para decidir.
+
 ## Qué falta
 
 - Volver a medirlo con un mes de datos y sin huecos (se perdieron los datos

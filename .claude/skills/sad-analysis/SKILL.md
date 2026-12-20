@@ -1,6 +1,6 @@
 ---
 name: sad-analysis
-description: Síntesis del sistema SAD para el análisis pre-partido. Lee las K y las burbujas de cada equipo (la espina y el reventón), la Regresión al Nivel y el mercado, y arma el 1X2 ciego, el pronóstico con sus tres fuentes, el marcador, el falsador y el juicio de entrar.
+description: Síntesis del sistema SAD para el análisis pre-partido. Lee las K y las burbujas de cada equipo (la espina y el reventón), la Regresión al Nivel y el mercado, y arma el 1X2 ciego, el pronóstico con sus tres fuentes, el marcador, el falsador, el juicio de entrar y la conclusión del parte.
 ---
 
 # sad-analysis
@@ -11,8 +11,8 @@ Es el skill de la síntesis. El EFE, el TDE y el DTP describen el partido; este
 skill lee las constantes K de cada equipo (la espina y el reventón de su
 burbuja), la Regresión al Nivel y el mercado, y con eso escribe la lectura SAD y
 el pronóstico del parte: el 1X2 ciego antes de la cuota, las dos lecturas del
-1X2 con sus tres fuentes a la vista, el marcador, el falsador y el juicio de
-entrar. Se busca acertar más con el elegido y saber cuándo no apostar, nunca
+1X2 con sus tres fuentes a la vista, el marcador, el falsador, el juicio de
+entrar y la conclusión: a dónde ir, dicho en claro y sin porcentaje. Se busca acertar más con el elegido y saber cuándo no apostar, nunca
 sacarle valor a la casa. Las reglas están en `reglas.yaml` como fichas con id:
 este archivo dice en qué orden se consultan y no repite su texto. Lo que calcula
 la app está en `calculos.md`, y `HISTORIAL.md` no se carga para analizar.
@@ -104,7 +104,11 @@ campo.
       cada equipo (SAD-6D-espina-reventon), y el ensayo (CW-5-ensayo);
     - la copa nacional, si toca (SAD-6E-*);
     - el juicio de entrar (SAD-6F-*), sin usar lo medido que no es motivo
-      (SAD-PRO-nomotivo y sus elementos).
+      (SAD-PRO-nomotivo y sus elementos);
+    - la conclusión del parte (SAD-6G-*), lo último: gana X (con todo o no),
+      X no gana, o no ir. Sin porcentaje, sin salir del número ni atarse a la
+      cuota (SAD-6G-no-numero); si va contra el número, quedan los dos
+      (SAD-6G-contra-numero).
 
 11. **Auditoría 2** (SAD-M-aud2). Antes de concluir se responden sus diez
     preguntas: posición cómoda, todas las constantes, marcador en el acotado,

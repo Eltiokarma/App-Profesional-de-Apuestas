@@ -4,7 +4,7 @@
   "teorema-del-echado": "11ef0be23fb27f2d75fb331c62105a4c28c7b935bc2981551c7ae0e7b9046599",
   "diagnostico-tactico": "a374d0bba35ea9ce7e1792fd9114c84f0b486b765ce19bbbad7a33471e57ec99",
   "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
-  "sad-analysis": "b3938831a0f3c0470445e3ab386dab1a7b3c4f914c6cb4e0f981e80d4d078a3c",
+  "sad-analysis": "da676d9c31de7856ab6bda8da30bfeeeff8acaf4a1995c408464d661655bdf3e",
   "veredicto-sad": "dc4fb7aa04568b7daa43fb65c0a431181a60362ba20a4df98b44bde420176463"
  },
  "skills": {
@@ -11163,6 +11163,92 @@
      "chequeo": "Propuesto: con ONCE-INCIERTO y el once oficial capturado, pedir de nuevo pronostico.entrar.",
      "va_con": [
       "SAD-1.6g-once-oficial"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "SAD-6G-conclusion",
+     "titulo": "La conclusión del parte, en claro y sin porcentaje",
+     "regla": "Lo último que se escribe es pronostico.conclusion {valor, frase, porque}: a dónde ir, de la lista cerrada localConTodo | local | noLocal | noIr | noVisita | visita | visitaConTodo. La frase lo dice en una línea y con el nombre del equipo («Gana el Arsenal, con todo.», «El Madrid no gana en Getafe.», «No sé: no apostar.»); el porqué nombra el hecho de ESTE partido que la sostiene. Se escribe después del falsador, del ¿entrarías? y de la voz del especialista, con todo lo leído: los skills, la cadena, el contexto y, donde la hay, la voz del especialista.",
+     "aplica_cuando": "siempre que hay 1X2",
+     "disparo": "siempre",
+     "se_escribe_en": "pronostico.conclusion",
+     "verifica": "recibo",
+     "chequeo": "faltan pronostico.conclusion (falta, o sin porqué) y rechazos pronostico.conclusion.valor",
+     "ejemplo": "«Gana el Arsenal, con todo.» porque Brentford llega sin sus dos centrales titulares",
+     "contraejemplo": "«Gana el local con un 64 %»: la conclusión no lleva porcentaje",
+     "va_con": [
+      "SAD-6F-entrar"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "SAD-6G-no-numero",
+     "titulo": "La conclusión no sale del número ni lo mueve",
+     "regla": "La conclusión no se deduce del 1X2 (no hay «60 % o más es con todo») y no lo retoca; tampoco se ata a la cuota: la regla de seguir al mercado es del número (SAD-6B-favorito-mercado), no de la conclusión. Es la lectura de alguien que analizó al equipo, el parte y el contexto, dicha en claro. El número sigue igual para la simulación y el 1X2 ciego.",
+     "aplica_cuando": "siempre",
+     "disparo": "siempre",
+     "se_escribe_en": "pronostico.conclusion",
+     "verifica": "criterio",
+     "contraejemplo": "Acomodar la conclusión a lo que dice la cuota porque el número ya está pegado a ella",
+     "va_con": [
+      "SAD-P-disciplina33"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "SAD-6G-contra-numero",
+     "titulo": "Si la conclusión va contra el número, quedan los dos",
+     "regla": "Si la conclusión apunta a otro lado que el elegido del número (gana X con el número en otro lado, o «X no gana» con X elegido), no se mueve ninguno para que cuadren: quedan los dos a la vista y el porqué de la conclusión nombra el hecho que la separa. La app marca el caso y lo mide (contraNumero).",
+     "aplica_cuando": "la conclusión apunta distinto que el elegido del número",
+     "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.conclusion"
+      ]
+     },
+     "se_escribe_en": "pronostico.conclusion.porque",
+     "verifica": "criterio",
+     "va_con": [
+      "SAD-P-disciplina33",
+      "SAD-6G-no-numero"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "SAD-6G-con-todo",
+     "titulo": "«Con todo» es para cuando el partido se lee claro",
+     "regla": "«Con todo» (localConTodo, visitaConTodo) se dice cuando la lectura es clara por los dos lados y nada de lo leído la discute; no se dice con un «no entraría». Se mide si acierta más que «gana» a secas: si no, deja de significar algo.",
+     "aplica_cuando": "valor localConTodo o visitaConTodo",
+     "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.conclusion"
+      ]
+     },
+     "se_escribe_en": "pronostico.conclusion",
+     "verifica": "recibo",
+     "chequeo": "faltan pronostico.conclusion («con todo» junto a entrar noEntraria)",
+     "va_con": [
+      "SAD-6F-entrar"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "SAD-6G-no-ir",
+     "titulo": "«No gana» y «no ir» son conclusiones, no refugios",
+     "regla": "«X no gana» (noLocal, noVisita) dice hacia dónde no ir; «noIr» dice que no se sabe y no se apuesta. Son lecturas honestas, no una forma de cubrirse: se miden por acierto (X no ganó) y por los tropiezos del elegido del número que cazan, contra los partidos donde sí se fue.",
+     "aplica_cuando": "valor noLocal, noVisita o noIr",
+     "disparo": "parte",
+     "dispara": {
+      "campo": [
+       "pronostico.conclusion"
+      ]
+     },
+     "se_escribe_en": "pronostico.conclusion",
+     "verifica": "criterio",
+     "va_con": [
+      "SAD-6F-honesto"
      ],
      "cede_ante": []
     },
