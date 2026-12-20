@@ -2396,9 +2396,16 @@ def alertas_fuera_en_la_hoja(parte: dict, hoja: dict, nombres: dict) -> list[dic
                 [j["nombre"] for k in ("titulares", "banca") for j in (hoja.get(rival) or {}).get(k) or []]
         # ausente es que NADIE de la hoja pueda ser él (`puede_ser`, 1549: «Manin»
         # del plantel es el «Manin Gonzaga» del banco de la hoja)
+        # …y el que el parte YA declara en `fuera` tampoco (20/12/2026, incidencia
+        # 1611, Brentford–Newcastle 1557519: la nota B decía «Hickey, Henry, Collins
+        # y Schuster están fuera», los cuatro en `fuera`, y noConvocado afirmó que el
+        # parte los contaba de banco): el parte y la hoja dicen lo mismo
+        declarados_fuera = [_txt(f.get("nombre")) for f in (eqs.get(lado) or {}).get("fuera") or []
+                            if isinstance(f, dict) and _txt(f.get("nombre"))]
         ausentes = [j for j in (eqs.get(lado) or {}).get("plantel") or [] if isinstance(j, dict) and _txt(j.get("nombre"))
                     and not any(_identidad.puede_ser(_txt(j.get("nombre")), j.get("jugadorId"),
-                                                     x["nombre"], x.get("id")) for x in en_hoja)]
+                                                     x["nombre"], x.get("id")) for x in en_hoja)
+                    and not any(_identidad.mismo_jugador(_txt(j.get("nombre")), n) for n in declarados_fuera)]
         hallados, vistos = [], set()
         for foco, donde, texto in textos + textos_tde:
             for trozo in _dtp.nombrados_de_banco(_txt(texto)):

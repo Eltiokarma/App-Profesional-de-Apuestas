@@ -3336,6 +3336,18 @@ def main():
               "dtp": {"bloques": [{"equipo": "b", "apertura": {"m2": {"viasGol": {"foco": ["banco: Ruan Sales"]}}}}]}}
     check("1554: el nombre del plantel en otro orden («Sales Ruan» / «Ruan Sales Oliveira») no es noConvocado",
           not [a for a in _feh(_p1554, _h1554, {}) if a.get("caso") == "noConvocado"])
+    # 1611 (20/12/2026, Brentford–Newcastle 1557519): «… están fuera» no es el banco, y el que el
+    # parte declara en `fuera` no es noConvocado aunque una frase lo nombre cerca de «banco»
+    _n1611 = _ndb("Un punto menos porque la defensa no tiene recambio de oficio: Hickey, Henry, Collins y "
+                  "Schuster están fuera y el único central del banco es Diouf.")
+    check("1611: la lista que dice «están fuera» no da a nadie de banco; Diouf sí sigue",
+          not any(x in " ".join(_n1611) for x in ("Hickey", "Henry", "Collins", "Schuster"))
+          and any("Diouf" in x for x in _n1611), _n1611)
+    _p1611 = {"equipos": {"b": {"plantel": [{"nombre": "A. Hickey"}, {"nombre": "R. Henry"}],
+                                "fuera": [{"nombre": "A. Hickey"}, {"nombre": "R. Henry"}]}},
+              "dtp": {"bloques": [{"equipo": "b", "apertura": {"m2": {"viasGol": {"foco": ["banco: Hickey y Henry"]}}}}]}}
+    check("1611: el declarado en `fuera` no es noConvocado",
+          not [a for a in _feh(_p1611, _h1554, {}) if a.get("caso") == "noConvocado"])
     # 1559 (03/12/2026, Grêmio–Mirassol 1492485): el recibo nombra el bloque de donde salió la mención
     from backend.analisis.parte import _donde_fuera_en_la_hoja as _dfh
     _b1559, _c1559 = _dfh(_a1548[0])
