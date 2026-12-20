@@ -190,9 +190,9 @@ SUBIDA_VERSION = {
     ("diagnostico-tactico", "v2.0"): "2026-12-15 03:18:00",
     ("efe-clasificador", "v2.0"): "2026-12-15 03:18:00",
     ("sad-analysis", "v5.0"): "2026-12-15 03:18:00",
-    # sad v5.1 (la conclusión del parte, SAD-6G) rige desde que llega a main: la hora
-    # se ajusta a la del merge; lo depositado antes corrió con la v5.0
-    ("sad-analysis", "v5.1"): "2026-12-20 14:00:00",
+    # sad v5.1 (la conclusión del parte, SAD-6G) entró con el merge a main del 20/12
+    # hacia las 08:20 de Lima: lo depositado antes corrió con la v5.0
+    ("sad-analysis", "v5.1"): "2026-12-20 13:20:00",
 }
 
 # EL MEDIO: lo que la casa (sin margen) le da al elegido, en % [desde, hasta)

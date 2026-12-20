@@ -2004,7 +2004,7 @@ conversación se pierde en la siguiente.
    **Pendiente**: con 30 partidos cerrados con conclusión, mirar si «con todo»
    acierta más que «gana» y si en «no ir» el elegido del número tropieza más
    que donde sí se fue; con 60, decidir. Por acierto, nunca contra la casa.
-   Ajustar `SUBIDA_VERSION` de sad v5.1 a la hora real del merge a `main`.
+   Entró a `main` el 20/12 hacia las 08:20 de Lima (`SUBIDA_VERSION`).
 
 ## Siguientes pasos (en orden)
 
