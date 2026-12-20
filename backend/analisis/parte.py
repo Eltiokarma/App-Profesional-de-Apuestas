@@ -4824,7 +4824,10 @@ def cierres_modificados(antes: dict, ahora: dict, originales: dict | None = None
 # ilegible para el veredicto. El recibo lo dice con la frase y dónde está.
 _NOMBRE_TXT = r"(?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]+(?:\s+[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]+){0,2}"
 _NOMBRE_REPETIDO = re.compile(
-    rf"(?<![\wÀ-ÿ.])({_NOMBRE_TXT})"
+    # (20/12/2026, prevención sobre 208 partes reales: «Amarilla–Ortiz y
+    # Ortiz–Velázquez» son dos PAREJAS de minutos compartidos, no un reemplazo;
+    # «riesgo MUY ALTO o ALTO» es una etiqueta en mayúsculas, no un nombre)
+    rf"(?<![\wÀ-ÿ.–—-])(?![A-ZÁÉÍÓÚÑÜ]{{2,}}(?![\wÀ-ÿ]))({_NOMBRE_TXT})"
     r"(?:\s+(?:o|y|e|por|en lugar de|en vez de)\s+\1|\s*\(\s*o\s+\1"
     # «Moi de pivote en lugar de Moi»: el rol en minúsculas entre los dos (con
     # «por» no: «a nombre de Yamal y errado por Yamal» es prosa buena)
@@ -4839,7 +4842,7 @@ _NOMBRE_REPETIDO = re.compile(
     # Roef ataja» separan frases
     r"|\s*,\s*\1(?=\s*(?:$|[,.;:)·]|\s(?:y|o|e)\s)))"
     # el segundo no sigue con otra palabra en mayúscula: «El Diario y Diario Correo»
-    r"(?![\wÀ-ÿ'’-])(?!\s+[A-ZÁÉÍÓÚÑÜ])")
+    r"(?![\wÀ-ÿ'’–—-])(?!\s+[A-ZÁÉÍÓÚÑÜ])")
 # no se miran: la entrada del timeline (eventos, no prosa del analista), las
 # alertas y el recibo (los escribe la app), el `cierre` del DTP (la autopsia
 # del partido anterior, con los nombres de ese día: 1258) y el veredicto (se
@@ -4890,7 +4893,10 @@ _TEXTO_CON_HUECO = re.compile(
     # inciso bueno («y, si no arranca, Willemsen»)
     # (1614, Schalke–Gladbach 1575263: «(kicker.de)», «bild.de.» no son un «de»
     # que perdió el nombre: el dominio de una fuente lleva un punto antes)
-    r"|(?<![\wÀ-ÿ./@])(?:y|e|con|por|de)\s*(?:[;:)]|\.(?=\s|$))"
+    # (prevención del 20/12 sobre 208 partes: «por debajo en Nacional por: arco
+    # nuevo, T.54…» es un «por» que abre una lista, no uno que perdió el nombre;
+    # los dos puntos no cierran)
+    r"|(?<![\wÀ-ÿ./@])(?:y|e|con|por|de)\s*(?:[;)]|\.(?=\s|$))"
     r"|[,;]\s*[,;]|:\s*,|\(\s*\)")                     # «delanteros;, volante» · «(probable):, Ben Ali»
 
 
