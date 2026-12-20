@@ -1660,6 +1660,10 @@ _ARRANCAN_TODOS = re.compile(r"\b(?:arrancan|son\s+titulares|de\s+titulares|"
                              # 1606: «(… van en el XI de referencia)», «están en el once»
                              r"(?:van|est[áa]n|siguen|quedan)\s+en\s+el\s+(?:xi|once)|"
                              r"en\s+el\s+(?:xi|once)\s+de\s+referencia)\b", re.I)
+# 1611: «recambio de oficio: Hickey, Henry, Collins y Schuster están fuera»: la
+# cláusula (desde el último punto, punto y coma, dos puntos o paréntesis) dice quiénes NO están
+_ESTAN_FUERA = re.compile(r"[^.;:()]*\b(?:est[áa]n|quedan|siguen|van)\s+(?:fuera|afuera|de\s+baja|lesionados?)\b",
+                          re.I)
 # la lista que sigue a un paréntesis que no es la lista (iniciales «A.» incluidas)
 _LISTA_QUE_SIGUE = re.compile(r"\s*:?\s*((?:(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÑÜ]\.|[^.;])+)")
 # 1566: la cláusula que abre la lista dice que FALTAN («faltan los recambios de lateral (Hickey, Henry)»)
@@ -1695,7 +1699,9 @@ def nombrados_de_banco(texto: str) -> list[str]:
     el texto no afirma dónde está) ni el que sale («entra X por Y»). Quién es
     cada trozo lo decide `identidad.menciona` (incidencia 1225: Leipzig–City
     nombraba «banco ofensivo: Ndiaye, Anderson, O'Reilly», titulares los tres)."""
-    texto = sin_salientes(texto or "")
+    # lo que la cláusula dice que está fuera no es el banco (1611); se borra
+    # antes de `sin_salientes`, que corta en «fuera» y dejaba los nombres
+    texto = sin_salientes(_ESTAN_FUERA.sub(" ", texto or ""))
     # la lista de «banco: …» termina donde termina su renglón: en « · », « | » o
     # un salto, y en el «)» que cierra el paréntesis que la abrió (02/12/2026,
     # incidencia 1547, Barcelona–Atlético 1570555: tras «(banco: …)» de una vía
