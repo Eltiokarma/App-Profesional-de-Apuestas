@@ -2005,6 +2005,21 @@ conversación se pierde en la siguiente.
    acierta más que «gana» y si en «no ir» el elegido del número tropieza más
    que donde sí se fue; con 60, decidir. Por acierto, nunca contra la casa.
    Entró a `main` el 20/12 hacia las 08:20 de Lima (`SUBIDA_VERSION`).
+   **La reconstruida a ciegas** (20/12, usuario: «quiero que se aplique para
+   los partidos desde que usamos el nuevo skill… reconstrúyelas a ciegas y
+   muéstralas aparte… tendrían que ser las de hoy también, todas las que no
+   fueron analizadas»): `backend/analisis/reconstruida.py`. Los partes
+   depositados antes del pitazo desde v5.0 (15/12, `reconstruida.DESDE`) sin
+   la conclusión del analista reciben una escrita después leyendo solo
+   `GET …/a-ciegas` (sin veredicto, sin objetivo, sin cronología calculada,
+   sin documentos de después). Se sella una vez, guarda si el partido ya se
+   había jugado, y se ve y se mide APARTE: caja punteada en el parte, tabla
+   «La conclusión reconstruida a ciegas» y serie «Plana por la conclusión
+   reconstruida». Nunca entra a la tabla del analista. Límite: un parte
+   re-depositado entero después del pitazo no deja marca (se filtra por
+   `generadoEn`); y el lector es un modelo que puede conocer resultados de
+   su entrenamiento solo si el partido es anterior a su corte, que no es el
+   caso de diciembre de 2026.
 
 ## Siguientes pasos (en orden)
 

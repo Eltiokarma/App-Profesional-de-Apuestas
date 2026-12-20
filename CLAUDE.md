@@ -137,7 +137,9 @@ se carga en cada paso de cada agente). Leé la sección del área en
 - **La conclusión del parte** (`pronostico.conclusion`, sad v5.1, SAD-6G): a
   dónde ir en claro (gana X con todo o no, X no gana, no ir), sin porcentaje;
   no sale del número ni lo mueve. Se mide por acierto solo desde el 20/12/2026
-  (`simulacion.CONCLUSION_DESDE`), nunca hacia atrás.
+  (`simulacion.CONCLUSION_DESDE`), nunca hacia atrás. Los partes del skill
+  nuevo que salieron sin ella: la reconstruida a ciegas
+  (`backend/analisis/reconstruida.py`), aparte y nunca mezclada.
 - **El 1X2 ciego** (`backend/analisis/ciego.py`): el analista sella su 1X2
   ANTES de ver la cuota; con el token de Cowork la cuota de un partido por
   jugarse se abre después del sello. Se mide por acierto contra la casa.

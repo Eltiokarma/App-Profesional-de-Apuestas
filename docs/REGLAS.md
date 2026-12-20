@@ -384,6 +384,10 @@
   la Simulación (tabla y serie «Plana por la conclusión»). **Se mide por
   acierto solo desde el 20/12/2026** (`simulacion.CONCLUSION_DESDE`; usuario:
   «no lo vamos a hacer desde atrás… solamente desde hoy es la medición»).
+  Los partes del skill nuevo (desde el 15/12) que salieron sin ella tienen la
+  **reconstruida a ciegas** (`backend/analisis/reconstruida.py`): escrita
+  después leyendo solo `GET /analisis/cowork/{id}/a-ciegas`, sellada una vez,
+  y mostrada y medida APARTE (nunca mezclada con la del analista).
 - **Simulación de apuesta** (28/10/2026, pedido del usuario;
   `backend/analisis/simulacion.py`, `GET /analisis/simulacion`, sección
   **Simulación**): una banca de 100 unidades sobre los 1X2 declarados en los

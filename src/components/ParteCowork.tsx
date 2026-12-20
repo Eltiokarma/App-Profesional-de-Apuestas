@@ -1520,6 +1520,24 @@ export function ParteCowork({ parte, matchId, equipoAKey, equipoBKey, onParte, i
                 {p.conclusion.porque && <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)', marginTop: 5, lineHeight: 1.45 }}>{p.conclusion.porque}</div>}
               </div>
             )}
+            {/* LA RECONSTRUIDA A CIEGAS (20/12/2026): solo donde el analista no la escribió, rotulada aparte */}
+            {!p.conclusion && parte.conclusionReconstruida && (() => {
+              const c = parte.conclusionReconstruida
+              const col = colorConclusion(c.valor)
+              return (
+                <div style={{ marginTop: 10, padding: '12px 14px', borderRadius: 12, background: 'var(--bg3)', border: `1px dashed color-mix(in oklch, ${col}, transparent 40%)` }}>
+                  <div style={{ font: '700 9.5px var(--mono)', color: col, letterSpacing: '.5px', marginBottom: 4 }}>CONCLUSIÓN RECONSTRUIDA A CIEGAS</div>
+                  <div style={{ font: '800 15px var(--sans)', color: 'var(--t1)', lineHeight: 1.3 }}>
+                    {c.frase || textoConclusion(c.valor, parte.partido.equipoA, parte.partido.equipoB)}
+                  </div>
+                  {c.porque && <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)', marginTop: 5, lineHeight: 1.45 }}>{c.porque}</div>}
+                  <div style={{ font: '500 10.5px var(--sans)', color: 'var(--t3)', marginTop: 6, lineHeight: 1.4 }}>
+                    No es del analista: el parte salió sin conclusión y se escribió después leyendo solo el parte, sin el resultado
+                    {c.jugado ? ' (el partido ya se había jugado)' : ''}. Se mide aparte.
+                  </div>
+                </div>
+              )
+            })()}
           </section>
 
           {/* CAJA DE SENSIBILIDAD: el hueco declarado, con cuánto movería */}

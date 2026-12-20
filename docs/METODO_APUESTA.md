@@ -1714,6 +1714,14 @@ señal calculada: es la lectura del analista, sin porcentaje.
 - **Cuenta desde el 20/12/2026, sin partes de antes** (`CONCLUSION_DESDE`): un
   parte viejo re-depositado con conclusión tampoco entra. Se juzga por
   acierto: 30 partidos cerrados para mirar, 60 para decidir.
+- **La reconstruida a ciegas, aparte** (20/12/2026, pedido del usuario): los
+  partes del skill nuevo (desde el 15/12) que salieron sin conclusión la
+  recibieron después, escrita leyendo solo el parte de antes del pitazo
+  (`backend/analisis/reconstruida.py`). Tiene su tabla («La conclusión
+  reconstruida a ciegas», con cuántas se sellaron con el partido ya jugado) y
+  su serie («Plana por la conclusión reconstruida»). No se suma a la del
+  analista: es otra lectura, escrita con el partido a veces ya jugado, y se
+  mira con esa cautela.
 
 ## Qué falta
 

@@ -47,6 +47,13 @@ APUESTAS = [
      (50.0, 28.0, 22.0), (1.95, 3.4, 4.2), (49.5, 28.4, 22.1), "empate", "1-0", ("negativa", "positiva")),
     (900011, "2026-11-12 20:00:00", "Napoli", "Roma", "Serie A", "2026-11-12 10:30:00",
      (47.0, 28.0, 25.0), (2.05, 3.35, 3.9), (46.4, 28.4, 24.4), None, "1-0", ("positiva", "negativa")),
+    # del 15 al 19/12/2026: skill nuevo sin conclusión → la reconstruida a ciegas (20/12)
+    (900019, "2026-12-16 20:00:00", "Inter", "Bologna", "Serie A", "2026-12-16 11:00:00",
+     (58.0, 24.0, 18.0), (1.6, 4.0, 5.8), (58.5, 24.0, 17.5), "local", "2-0", ("positiva", "negativa")),
+    (900020, "2026-12-17 20:00:00", "Lyon", "Lille", "Ligue 1", "2026-12-17 10:30:00",
+     (44.0, 28.0, 28.0), (2.2, 3.3, 3.4), (43.8, 29.2, 27.0), "empate", "1-0", ("cero", "positiva")),
+    (900021, "2026-12-18 19:30:00", "Leverkusen", "Mainz", "Bundesliga", "2026-12-18 09:50:00",
+     (61.0, 22.0, 17.0), (1.55, 4.3, 5.9), (61.4, 22.3, 16.3), "visita", "2-1", ("positiva", "cero")),
     # desde el 20/12/2026: con la conclusión del parte
     (900014, "2026-12-20 15:00:00", "Arsenal", "Brentford", "Premier League", "2026-12-20 09:40:00",
      (68.0, 19.0, 13.0), (1.42, 4.8, 7.5), (67.5, 19.9, 12.6), "local", "2-0", ("positiva", "negativa")),
@@ -66,6 +73,12 @@ CONCLUSION = {
     900016: ("visita", "Gana el Villa.", "Newcastle sin Isak ni Guimarães; el Villa viene de cuatro victorias"),
     900017: ("noIr", "No sé: no apostar.", "dos cambios de once sin confirmar en el Sevilla"),
     900018: ("local", "Gana el City.", "el Everton no le hizo gol a nadie de arriba en la temporada"),
+}
+# LA RECONSTRUIDA A CIEGAS (20/12/2026): los partes del 15 al 19/12 que no la traían
+RECONSTRUIDA = {
+    900019: ("local", "Gana el Inter.", "el Bologna llega con la defensa de suplentes"),
+    900020: ("noIr", "No sé: no apostar.", "dos equipos parejos y el Lyon sin su nueve"),
+    900021: ("localConTodo", "Gana el Leverkusen, con todo.", "el Mainz suma cinco partidos sin ganar fuera"),
 }
 # la doble oportunidad que se cobra (media de las casas)
 DOBLE = {900015: {"1X": 1.95, "X2": 1.18}, 900016: {"1X": 1.32, "X2": 1.72}}
@@ -119,6 +132,9 @@ def armar() -> list[dict]:
             "cuotasDc": DOBLE.get(fid, {}),
             "conclusion": ({"valor": CONCLUSION[fid][0], "frase": CONCLUSION[fid][1], "porque": CONCLUSION[fid][2]}
                            if fid in CONCLUSION else None),
+            "conclusionReconstruida": ({"valor": RECONSTRUIDA[fid][0], "frase": RECONSTRUIDA[fid][1],
+                                        "porque": RECONSTRUIDA[fid][2], "jugado": True}
+                                       if fid in RECONSTRUIDA else None),
             "goles": sim.datos_goles({"probMas": GOLES[fid][0], "cuotaMas": GOLES[fid][1]} if fid in GOLES else None,
                                      GOLES[fid][2] if fid in GOLES else None, GOLES[fid][3] if fid in GOLES else None),
         })

@@ -132,6 +132,8 @@ jobs:
         run: python -m backend.test_semaforo
       - name: El 1X2 ciego (sellado antes de ver la cuota, las cuotas tapadas a Cowork hasta el sello, medido contra la casa por acierto)
         run: python -m backend.test_ciego
+      - name: La conclusión reconstruida a ciegas (los partes del skill nuevo sin conclusión, sin resultado a la vista, sellada una vez, medida aparte)
+        run: python -m backend.test_reconstruida
       - name: La calibración de las dos lecturas contra los resultados (corrige al que comprime, no inventa una corrección)
         run: python -m backend.test_backtest_calibracion_lecturas
       - name: La lectura de la tarjeta en Partidos (DESCONFIAR con la regla del parte y los marcadores más probables)
