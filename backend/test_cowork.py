@@ -8363,6 +8363,16 @@ def main():
 
     # 1507 (rehaceres del 25/11, Atlético–Viking 1635625 e Inter–Stuttgart
     # 1635673): el reemplazo de nombres dejó al mismo jugador a los dos lados
+    # 1612 (20/12/2026, Galatasaray–Alanyaspor 1584505): el nombre comido deja un conector sin nombre
+    from backend.analisis.parte import avisos_texto_con_hueco as _ath
+    _a1612 = _ath({"matriz": {"b": {"ganar": {"reloj": "Ben Ali y y del banco (bancoProbable)"}}},
+                   "lecturaSad": {"unXDos": {"texto": "el falsador (Ben Ali y, delanteros;, volante) frena"}},
+                   "tde": {"notas": "Torreira solo ante la contra de Ruan y. Ventana 75-90'"}})
+    _b1612 = _ath({"dtp": {"m2": "centros al área y, con ventaja, bloque medio; H. Petrov y, si no arranca, "
+                                 "M. Willemsen; banco (probable): Ben Ali y Bikoue"}})
+    check("1612: «y y», «;,» y «Ruan y.» salen en TEXTO-CON-HUECO con su lugar; el «y,» de un inciso no",
+          len(_a1612) == 1 and _a1612[0]["codigo"] == "TEXTO-CON-HUECO" and len(_a1612[0]["frases"]) == 3
+          and _b1612 == [], (_a1612, _b1612))
     from backend.analisis.parte import avisos_nombre_repetido as _anr
     _p1507 = {"fixtureId": 1635625, "dtp": {"bloques": [{"equipo": "b", "apertura": {
         "m1": {"rolesReasignados": ["Moi de pivote en lugar de Moi", "Belko en el arco en lugar de Belko",
