@@ -1,6 +1,6 @@
 # sad-analysis · Historial
 
-Versión vigente: **v5.0 (15.12.2026)**, la reorganización en fichas (DEUDA 51). Entró a producción con el push a `main` del 14/12/2026 a las 22:17 de Lima; la corrida la carga del repo, sin zip.
+Versión vigente: **v5.1 (20.12.2026)**, la conclusión del parte (SAD-6G-*). Rige desde que llega a `main` (la hora va en `simulacion.SUBIDA_VERSION`); la corrida la carga del repo, sin zip. La anterior, v5.0 (15.12.2026), fue la reorganización en fichas (DEUDA 51).
 
 Este archivo no se carga en los partes. Guarda las versiones, los casos que
 fundaron las reglas, las mediciones y lo que se retiró con su motivo. Las notas
@@ -9,6 +9,7 @@ completas de cada versión hasta la v4.8 siguen en
 
 ## Versiones
 
+- **v5.1 (20/12/2026).** Entra la conclusión del parte (`pronostico.conclusion`, fichas SAD-6G-*): a dónde ir en claro (gana X con todo o no, X no gana, no ir), sin porcentaje. Usuario, 20/12: «muchas veces el parte al final, como no puede sacar un porcentaje, se acomoda a lo que dice la cuota… la cosa no era indicar un porcentaje, sino que el parte nos diga él gana o él no gana, o no sé por quién apostar, así en claro… una conclusión así fija». El número del 1X2 queda como estaba (sigue al mercado y sirve a la simulación). Se mide por acierto solo desde el 20/12/2026, sin partes de antes («los skills han cambiado mucho y la narrativa a veces pudo haber estado bugueada»), en la tabla de la conclusión y la serie «Plana por la conclusión» de la Simulación.
 - **v4.8 (21/11/2026).** Entra el juicio de entrar (`pronostico.entrar`) y el cierre de las otras burbujas en el veredicto.
 - **v4.7 (21/11/2026).** El perfil del rival, el margen apretado y la lista de lo medido que no es motivo, desde el caso Bayern 1-1 Köln (1575221).
 - **v4.6 (17/11/2026).** DESCONFIAR, el falsador dice qué hace imposible el pronóstico, y las notas de versión salen del cuerpo del skill.

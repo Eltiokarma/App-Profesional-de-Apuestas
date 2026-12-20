@@ -671,15 +671,21 @@ def cuotas_mercado(ids: list[int]) -> dict[int, dict]:
     nombre = {"1": "local", "X": "empate", "2": "visita"}
     for fid, fs in por_fx.items():
         acc: dict[str, list[float]] = {}
+        dc: dict[str, list[float]] = {}
         for f in sin_dc_incoherente(fs):
             if f["mercado"] == "1x2" and f["seleccion"] in nombre and f["cuota"] > 1:
                 acc.setdefault(nombre[f["seleccion"]], []).append(f["cuota"])
+            elif f["mercado"] == "dc" and f["seleccion"] in ("1X", "X2") and f["cuota"] > 1:
+                dc.setdefault(f["seleccion"], []).append(f["cuota"])
         if len(acc) == 3:
             inv = {k: 1 / (sum(v) / len(v)) for k, v in acc.items()}
             tot = sum(inv.values())
             fuera[fid] = {"prob": {k: 100 * x / tot for k, x in inv.items()},
                           "cuota": {k: sum(v) / len(v) for k, v in acc.items()},
-                          "casas": max(len(v) for v in acc.values())}
+                          "casas": max(len(v) for v in acc.values()),
+                          # la doble oportunidad que se cobra (media de las casas), cuando la hay
+                          # (20/12/2026: la conclusión «X no gana» se simula a 1X o X2)
+                          "cuotaDc": {k: sum(v) / len(v) for k, v in dc.items()}}
     return fuera
 
 
@@ -1635,7 +1641,7 @@ class LeccionInvalida(ValueError):
 CORTE_VERSION = {
     "diagnostico-tactico": [("v1.4", "2026-10-21"), ("v1.5", "2026-10-25"), ("v1.6", "2026-10-26"), ("v1.7", "2026-11-01"), ("v1.8", "2026-11-10"), ("v1.9", "2026-11-17"), ("v1.10", "2026-11-24"), ("v2.0", "2026-12-09")],
     "efe-clasificador": [("v1.6", "2026-10-21"), ("v1.7", "2026-10-25"), ("v1.8", "2026-10-28"), ("v1.9", "2026-11-01"), ("v1.10", "2026-11-10"), ("v1.11", "2026-11-17"), ("v1.12", "2026-11-24"), ("v2.0", "2026-12-09")],
-    "sad-analysis": [("v4.0", "2026-10-21"), ("v4.1", "2026-10-25"), ("v4.2", "2026-10-28"), ("v4.3", "2026-10-30"), ("v4.4", "2026-11-01"), ("v4.5", "2026-11-10"), ("v4.6", "2026-11-17"), ("v4.7", "2026-11-21"), ("v4.8", "2026-11-21"), ("v5.0", "2026-12-09")],
+    "sad-analysis": [("v4.0", "2026-10-21"), ("v4.1", "2026-10-25"), ("v4.2", "2026-10-28"), ("v4.3", "2026-10-30"), ("v4.4", "2026-11-01"), ("v4.5", "2026-11-10"), ("v4.6", "2026-11-17"), ("v4.7", "2026-11-21"), ("v4.8", "2026-11-21"), ("v5.0", "2026-12-09"), ("v5.1", "2026-12-20")],
     "teorema-del-echado": [("v0.1.22", "2026-10-22"), ("v0.1.23", "2026-10-25"), ("v0.1.24", "2026-10-26"), ("v0.1.25", "2026-11-01"), ("v0.1.26", "2026-11-10"), ("v0.1.27", "2026-11-17"), ("v0.1.28", "2026-11-24"), ("v0.2.0", "2026-12-09")],
 }
 

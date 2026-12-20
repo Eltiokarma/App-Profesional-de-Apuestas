@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ApuestaSimulada, EstrategiaClave, EstrategiaSimulada, FrenoTramo, GrupoAlerta, GrupoSemaforo, Resultado1x2, ResumenAlerta, ResumenCiego, ResumenCierre, ResumenCostumbre, ResumenMarcador, ResumenMedio, ResumenSemaforo, SimulacionResumen, TablaCierre, TablaCostumbre, TrasFallos } from '../api/types'
+import type { ApuestaSimulada, EstrategiaClave, EstrategiaSimulada, FrenoTramo, GrupoAlerta, GrupoSemaforo, Resultado1x2, ResumenAlerta, ResumenCiego, ResumenCierre, ResumenConclusion, ResumenCostumbre, ResumenMarcador, ResumenMedio, ResumenSemaforo, SimulacionResumen, TablaCierre, TablaCostumbre, TrasFallos } from '../api/types'
 import { SemaforoChip } from '../components/SemaforoChip'
 import { getDataSource } from '../services/datasource'
 import { useAsync } from '../services/useAsync'
@@ -39,13 +39,15 @@ const COLOR: Record<Exclude<EstrategiaClave, 'kellyMedio' | 'kellyCuarto'>, stri
   metodoVerdeSinAlertasFueraMedioSinCierre: 'var(--sim-verde-sin-cierre)',
   // la primera serie de goles (25/11/2026): más de 2,5 con la casa en 60 %+, sin parejo ni equipos flojos
   golesMas25: 'var(--sim-goles-mas25)',
+  // la conclusión del parte (20/12/2026): lo que dice el parte en claro, sin mirar el número
+  conclusion: 'var(--sim-conclusion)',
 }
-const RES: Record<Resultado1x2 | 'mas25', string> = { local: 'Local', empate: 'Empate', visita: 'Visita', mas25: 'más de 2,5' }
+const RES: Record<Resultado1x2 | 'mas25' | '1X' | 'X2', string> = { local: 'Local', empate: 'Empate', visita: 'Visita', mas25: 'más de 2,5', '1X': 'Local o empate', X2: 'Empate o visita' }
 const SKILL_CORTO: [string, string][] = [
   ['sad-analysis', 'sad'], ['efe-clasificador', 'EFE'], ['teorema-del-echado', 'TDE'], ['diagnostico-tactico', 'DTP'],
 ]
 const CORTO: Record<EstrategiaClave, string> = {
-  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', metodoVerdeSinAlertasFueraMedioSinCierre: '🟢 s/alertas 60 %+ s/cierre', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+',
+  proporcional: 'Método', metodoVerde: 'Método 🟢', metodoFueraMedio: 'Método sin medio', martingala60Ajustada: 'Martin. 60 %+ aj.', martingalaFueraMedio: 'Martin. sin medio ⅓', martingalaCuidada: 'Martin. cuidada', mixtaFueraMedio: 'Mixta sin medio', ganarFijo: 'Ganar fijo', metodoVerdeSinAlertas: 'Método 🟢 sin alertas', metodoVerdeSinAlertasFueraMedio: 'Método 🟢 sin alertas sin medio', martingalaCuidadaSinAlertas: 'Martin. cuidada 🟢 sin alertas', ganarFijoSinAlertas: 'Ganar fijo 🟢 sin alertas', metodo55: 'Método 55 %+', metodo55SinAlertas: 'Método 55 %+ sin alertas', golesMas25: 'Más de 2,5', plana: 'Plana', plana60: 'Plana 60 %+', planaSinOcasional: 'Plana sin ocasional', planaHabitual: 'Plana habitual', metodoVerdeSinAlertasFueraMedioSinCierre: '🟢 s/alertas 60 %+ s/cierre', kelly: 'Kelly', kellyMedio: 'Kelly ½', kellyCuarto: 'Kelly ¼', martingala: 'Martingala', martingala60: 'Martin. 60 %+', conclusion: 'Conclusión ➜',
 }
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
@@ -241,6 +243,8 @@ function ResumenSimulacion({ d, kelly, setKelly, isMobile }: { d: SimulacionResu
           </div>
         )}
       </div>
+
+      {d.conclusion && <TablaConclusion r={d.conclusion} isMobile={isMobile} />}
 
       {d.ciego && <TablaCiego r={d.ciego} isMobile={isMobile} />}
 
@@ -1192,6 +1196,73 @@ function TablaCierreTorneo({ r, isMobile }: { r: ResumenCierre; isMobile: boolea
           ))}
         </table>
       </div>
+    </div>
+  )
+}
+
+/** LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1): a dónde ir en claro, por acierto y solo desde hoy. */
+function TablaConclusion({ r, isMobile }: { r: ResumenConclusion; isMobile: boolean }) {
+  const celda: React.CSSProperties = { padding: '5px 6px', textAlign: 'right', whiteSpace: 'nowrap' }
+  const pct = (g: { n: number; aciertos: number; tasa: number | null }) => (g.n ? `${g.aciertos} de ${g.n} · ${num(100 * (g.tasa ?? 0), 0)} %` : '—')
+  const ETIQUETA: Record<string, string> = {
+    localConTodo: 'gana el local, con todo', local: 'gana el local', noLocal: 'el local no gana', noIr: 'no ir',
+    noVisita: 'el visitante no gana', visita: 'gana el visitante', visitaConTodo: 'gana el visitante, con todo',
+  }
+  const grupos: [string, string, { n: number; aciertos: number; tasa: number | null }][] = [
+    ['«con todo»', 'acertó', r.conTodo],
+    ['«gana» a secas', 'acertó', r.gana],
+    ['«no gana»', 'acertó (ese no ganó)', r.noGana],
+    ['«no ir»', 'el elegido del número tropezó', r.noIr],
+    ['donde sí se fue', 'el elegido del número tropezó', r.tropiezoFuera],
+  ]
+  return (
+    <div style={{ ...tarjeta, marginTop: 12 }}>
+      <div style={{ ...rotulo, marginBottom: 4 }}>La conclusión del parte · desde el {fecha(r.desde).split(' ').slice(0, 2).join(' ')}</div>
+      <div style={{ font: '500 11px var(--sans)', color: 'var(--t3)', marginBottom: 8, lineHeight: 1.45 }}>
+        Lo que el parte dice en claro, sin porcentaje: gana X (con todo o no), X no gana, o no ir. Se mide por acierto y solo desde
+        el día en que empezó, sin partes de antes. «Con todo» tiene que acertar más que «gana» a secas, y en «no ir» el elegido del
+        número tiene que tropezar más que donde sí se fue. La serie «Plana por la conclusión» la sigue con plata.
+      </div>
+      {r.partidos === 0 ? (
+        <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)' }}>Todavía no hay partidos cerrados con conclusión.</div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)', gap: 12 }}>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ borderCollapse: 'collapse', width: '100%', font: isMobile ? '500 10px var(--mono)' : '500 11px var(--mono)', color: 'var(--t2)', fontVariantNumeric: 'tabular-nums' }}>
+              <thead>
+                <tr style={{ color: 'var(--t3)' }}>
+                  <th style={{ ...celda, textAlign: 'left', fontWeight: 600 }}>dijo</th>
+                  <th style={{ ...celda, fontWeight: 600 }}>acertó</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.porValor.filter((v) => v.n > 0).map((v) => (
+                  <tr key={v.valor} style={{ borderTop: '1px solid var(--line)' }}>
+                    <td style={{ ...celda, textAlign: 'left', whiteSpace: 'normal' }}>{ETIQUETA[v.valor] ?? v.valor}</td>
+                    <td style={celda}>{v.valor === 'noIr' ? `tropezó ${pct(v)}` : pct(v)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ borderCollapse: 'collapse', width: '100%', font: isMobile ? '500 10px var(--mono)' : '500 11px var(--mono)', color: 'var(--t2)', fontVariantNumeric: 'tabular-nums' }}>
+              <tbody>
+                {grupos.map(([nombre, que, g]) => (
+                  <tr key={nombre} style={{ borderTop: '1px solid var(--line)' }}>
+                    <td style={{ ...celda, textAlign: 'left', whiteSpace: 'normal' }}>{nombre} <span style={{ color: 'var(--t3)' }}>· {que}</span></td>
+                    <td style={celda}>{pct(g)}</td>
+                  </tr>
+                ))}
+                <tr style={{ borderTop: '1px solid var(--line)' }}>
+                  <td style={{ ...celda, textAlign: 'left', whiteSpace: 'normal' }}>contra el número <span style={{ color: 'var(--t3)' }}>· acertó la conclusión / el número</span></td>
+                  <td style={celda}>{r.contraNumero.n ? `${r.contraNumero.conclusion} / ${r.contraNumero.numero} de ${r.contraNumero.n}` : '—'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

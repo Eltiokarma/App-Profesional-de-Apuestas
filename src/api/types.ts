@@ -2368,6 +2368,8 @@ export interface ParteCoworkDTO {
     descarte?: string
     /** ¿entraría? el juicio propio del analista (21/11/2026, sad-analysis v4.8); null si no lo dijo */
     entrar?: EntrarAnalista | null
+    /** la conclusión del parte (20/12/2026, sad-analysis v5.1): a dónde ir, sin porcentaje; null si no la dijo */
+    conclusion?: ConclusionParte | null
   }
   /** La matriz de escenarios por equipo (vacía en partes anteriores al 15/10/2026). */
   matriz?: MatrizParte
@@ -2931,6 +2933,8 @@ export type EstrategiaClave = 'proporcional' | 'metodoVerde' | 'metodoFueraMedio
   | 'planaSinOcasional' | 'planaHabitual'
   /** la mejor serie sin el cierre de torneo de Sudamérica y México (02/12/2026) */
   | 'metodoVerdeSinAlertasFueraMedioSinCierre'
+  /** lo que dice la conclusión del parte (20/12/2026): gana X 1 u, con todo 2 u, X no gana a la doble, no ir nada */
+  | 'conclusion'
 export type Resultado1x2 = 'local' | 'empate' | 'visita'
 
 /** El freno de un tramo de confianza del método, sobre sus últimos 50 partidos cerrados */
@@ -3008,7 +3012,11 @@ export interface ApuestaSimulada {
   marcador?: { masProbable: string; prob: number; signo: Resultado1x2 | null; alineado: boolean } | null
   /** lo que lee la serie de más de 2,5 (25/11/2026); cada campo null si no hay */
   goles?: { probMas: number | null; cuotaMas: number | null; total: number | null; nivelLargo: number | null }
-  porEstrategia: Record<EstrategiaClave, { seleccion: Resultado1x2 | 'mas25' | null; monto: number; ganancia: number | null; banca: number | null; linea: number | null; motivo: string }>
+  /** la conclusión del parte (20/12/2026); null antes del 20/12 o sin conclusión */
+  conclusion?: (ConclusionParte & { contraNumero: boolean }) | null
+  /** la doble oportunidad que se cobra, cuando se capturó */
+  cuotasDc?: Partial<Record<'1X' | 'X2', number>>
+  porEstrategia: Record<EstrategiaClave, { seleccion: Resultado1x2 | 'mas25' | '1X' | 'X2' | null; monto: number; ganancia: number | null; banca: number | null; linea: number | null; motivo: string }>
 }
 
 /** Acierto del elegido justo después de k fallos seguidos (criterio de contacto, 04/11/2026) */
@@ -3050,6 +3058,34 @@ export interface EntrarAnalista {
   porque: string
 }
 
+/** LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1, `pronostico.conclusion`): a dónde
+ *  ir en claro, de una lista cerrada y sin porcentaje. No sale del número ni lo mueve; se
+ *  mide por acierto desde el 20/12/2026. */
+export type ValorConclusion = 'localConTodo' | 'local' | 'noLocal' | 'noIr' | 'noVisita' | 'visita' | 'visitaConTodo'
+export interface ConclusionParte {
+  valor: ValorConclusion
+  /** la conclusión en claro, una línea; vacía si no la escribió */
+  frase: string
+  porque: string
+}
+
+/** Un grupo de la tabla de la conclusión: cuántos, cuántos acertó, tasa 0-1 e intervalo de Wilson */
+export interface GrupoConclusion { n: number; aciertos: number; tasa: number | null; intervalo: [number, number] | null }
+
+/** La conclusión por acierto (20/12/2026), solo desde `desde`. En noIr, `aciertos` son
+ *  los tropiezos del elegido del número que evitó. */
+export interface ResumenConclusion {
+  desde: string
+  partidos: number
+  porValor: (GrupoConclusion & { valor: ValorConclusion; dice: string })[]
+  conTodo: GrupoConclusion
+  gana: GrupoConclusion
+  noGana: GrupoConclusion
+  noIr: GrupoConclusion
+  tropiezoFuera: GrupoConclusion
+  contraNumero: { n: number; conclusion: number; numero: number }
+}
+
 export interface LecturaListaPartido {
   /** null sin 1X2 completo en el parte */
   desconfiar: (AlertaConfianza & { elegido: Resultado1x2; lectura: string | null }) | null
@@ -3057,6 +3093,8 @@ export interface LecturaListaPartido {
   marcadores: { masProbables: { marcador: string; prob: number }[]; porVentana: boolean } | null
   /** el juicio propio del analista (v4.8), tal cual lo escribió; null si no lo dijo */
   entrar: EntrarAnalista | null
+  /** la conclusión del parte (v5.1), tal cual la escribió; null si no la dijo */
+  conclusion?: ConclusionParte | null
 }
 
 /** Las ligas que analizamos normalmente (13/11/2026, GET /analisis/ligas-analizadas):
@@ -3335,6 +3373,8 @@ export interface SimulacionApuesta {
   medio?: ResumenMedio
   costumbre?: ResumenCostumbre
   cierreTorneo?: ResumenCierre
+  /** la conclusión del parte por acierto (20/12/2026), solo desde el 20/12 */
+  conclusion?: ResumenConclusion
   /** el 1X2 ciego contra la casa, por acierto (22/11/2026) */
   ciego?: ResumenCiego
   porVersion: { version: string; partidos: number; aciertos: number; estrategias: Partial<Record<EstrategiaClave, { apostado: number; ganancia: number; apuestas: number; roi: number | null }>> }[]

@@ -1,4 +1,4 @@
-import type { EntrarAnalista, LecturaListaPartido, MotivoEntrar } from '../api/types'
+import type { ConclusionParte, EntrarAnalista, LecturaListaPartido, MotivoEntrar, ValorConclusion } from '../api/types'
 
 /** LA LECTURA EN LA TARJETA DE PARTIDOS (13/11/2026, usuario: «tendría que estar
  *  al costado del semáforo… y los dos marcadores más probables, tres si nos da el
@@ -83,6 +83,42 @@ export function AnalistaChip({ e, corta = false }: { e?: EntrarAnalista | null; 
     <span title={t} aria-label={t}
       style={{ display: 'inline-flex', alignItems: 'center', gap: 3, padding: corta ? '1px 4px' : '1px 6px', borderRadius: 6, background: `color-mix(in oklch, ${color}, transparent 88%)`, border: `1px solid color-mix(in oklch, ${color}, transparent 55%)`, font: `700 ${corta ? 8.5 : 9.5}px var(--sans)`, color, whiteSpace: 'nowrap', lineHeight: 1.3 }}>
       ✋{!corta && (no ? ' analista: no entra' : ' analista: duda')}
+    </span>
+  )
+}
+
+/** LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1): a dónde ir en claro, sin
+ *  porcentaje. `local`/`visita` son los nombres de los equipos cuando se conocen. */
+export function textoConclusion(v: ValorConclusion, local = 'el local', visita = 'el visitante'): string {
+  switch (v) {
+    case 'localConTodo': return `Gana ${local}, con todo`
+    case 'local': return `Gana ${local}`
+    case 'noLocal': return `${local} no gana: por ahí no ir`
+    case 'noIr': return 'No sé: no apostar'
+    case 'noVisita': return `${visita} no gana: por ahí no ir`
+    case 'visita': return `Gana ${visita}`
+    case 'visitaConTodo': return `Gana ${visita}, con todo`
+  }
+}
+
+/** el color de la conclusión: ir (verde, más fuerte con todo), no ir por un lado (ámbar), no ir (gris) */
+export function colorConclusion(v: ValorConclusion): string {
+  return v.endsWith('ConTodo') ? 'var(--up)' : v === 'local' || v === 'visita' ? 'var(--up)' : v === 'noIr' ? 'var(--t3)' : 'var(--mark)'
+}
+
+const CORTA: Record<ValorConclusion, string> = {
+  localConTodo: 'L con todo', local: 'gana L', noLocal: 'L no gana', noIr: 'no ir', noVisita: 'V no gana', visita: 'gana V', visitaConTodo: 'V con todo',
+}
+
+export function ConclusionChip({ c, corta = false }: { c?: ConclusionParte | null; corta?: boolean }) {
+  if (!c) return null
+  const color = colorConclusion(c.valor)
+  const t = `Conclusión del parte: ${c.frase || textoConclusion(c.valor)}${c.porque ? `. ${c.porque}` : ''}. Sin porcentaje; no mueve el 1X2.`
+  const fuerte = c.valor.endsWith('ConTodo')
+  return (
+    <span title={t} aria-label={t}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 3, padding: corta ? '1px 4px' : '1px 6px', borderRadius: 6, background: `color-mix(in oklch, ${color}, transparent ${fuerte ? 75 : 88}%)`, border: `1px solid color-mix(in oklch, ${color}, transparent 55%)`, font: `700 ${corta ? 8.5 : 9.5}px var(--sans)`, color, whiteSpace: 'nowrap', lineHeight: 1.3 }}>
+      ➜ {CORTA[c.valor]}
     </span>
   )
 }

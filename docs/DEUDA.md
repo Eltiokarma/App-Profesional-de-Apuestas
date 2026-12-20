@@ -1985,6 +1985,27 @@ conversación se pierde en la siguiente.
      - **Corregido al juntar**: DTP-M5-rehacer-tardio decía 15 minutos (el código dice 5, `REHACER_DESDE_MIN`); `se_escribe_en` de cinco fichas apuntaba a «prosa»/«NUEVO» con el campo ya existente; COWORK l. ~702 decía que el viaje y la altitud suben F2 a mano (TDE-D21-f2-motor lo prohíbe).
      - **Pendiente**: `posesion.arriba` lo pide DTP-POS-ramas y no está en el openapi; el estudio de reventones no acepta `reglaId`; `encargo-historia.md` sigue con el escribano de la cuenta (no es skill de análisis). Nada de esto está en producción hasta el merge a `main`, y conviene pasarlo junto (si no, la corrida vería los skills viejos y los nuevos a la vez).
 
+52. **La conclusión del parte** (20/12/2026, usuario: «muchas veces el parte al
+   final, como no puede sacar un porcentaje, se acomoda a lo que dice la
+   cuota… la cosa no era indicar un porcentaje, sino que el parte nos diga él
+   gana o él no gana, o no sé por quién apostar, así en claro… una conclusión
+   así fija»). **Hecho**: sad-analysis v5.1, fichas SAD-6G-*;
+   `pronostico.conclusion {valor, frase, porque}` con siete valores
+   (localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo). El
+   número del 1X2 queda como estaba (sigue al mercado y sirve a la simulación
+   y al ciego). El «¿entrarías?» sigue aparte para no cortarle la serie al
+   semáforo; «con todo» con «no entraría» lo avisa el recibo. Se ve en la caja
+   del parte, en un chip de Partidos (`lista-partidos`) y en la Simulación: la
+   tabla de la conclusión y la serie «Plana por la conclusión» (gana 1 u, con
+   todo 2 u, «X no gana» 1 u a la doble oportunidad contraria, no ir nada).
+   **Se mide solo desde el 20/12/2026** (usuario: «no lo vamos a hacer desde
+   atrás… los skills han cambiado mucho y la narrativa a veces pudo haber
+   estado bugueada»): `simulacion.CONCLUSION_DESDE`.
+   **Pendiente**: con 30 partidos cerrados con conclusión, mirar si «con todo»
+   acierta más que «gana» y si en «no ir» el elegido del número tropieza más
+   que donde sí se fue; con 60, decidir. Por acierto, nunca contra la casa.
+   Ajustar `SUBIDA_VERSION` de sad v5.1 a la hora real del merge a `main`.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel

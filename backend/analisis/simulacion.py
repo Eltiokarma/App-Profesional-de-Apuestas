@@ -190,6 +190,9 @@ SUBIDA_VERSION = {
     ("diagnostico-tactico", "v2.0"): "2026-12-15 03:18:00",
     ("efe-clasificador", "v2.0"): "2026-12-15 03:18:00",
     ("sad-analysis", "v5.0"): "2026-12-15 03:18:00",
+    # sad v5.1 (la conclusión del parte, SAD-6G) rige desde que llega a main: la hora
+    # se ajusta a la del merge; lo depositado antes corrió con la v5.0
+    ("sad-analysis", "v5.1"): "2026-12-20 14:00:00",
 }
 
 # EL MEDIO: lo que la casa (sin margen) le da al elegido, en % [desde, hasta)
@@ -298,6 +301,15 @@ CIERRE_DESDE = "2026-12-03 05:00:00"       # 00:00 de Lima del 03/12/2026
 COSTUMBRE_OCASIONAL = 20.0
 COSTUMBRE_HABITUAL = 50.0
 COSTUMBRE_DESDE = "2026-12-02 05:00:00"    # 00:00 de Lima del 02/12/2026
+# LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1; usuario: «que el parte nos diga él gana o
+# él no gana, o no sé… no con un porcentaje»). `pronostico.conclusion` de la lista cerrada de
+# `parte.CONCLUSION_VALORES`. Se mide SOLO DESDE HOY (usuario: «no lo vamos a hacer desde atrás…
+# los skills han cambiado mucho y la narrativa a veces pudo haber estado bugueada»): un parte de
+# antes no tiene conclusión, y aunque un re-depósito se la ponga, no cuenta. Por acierto, nunca
+# contra la casa: «con todo» tiene que acertar más que «gana», «X no gana» acierta si X no gana y
+# «no ir» se juzga por los tropiezos del elegido del número que caza.
+CONCLUSION_DESDE = "2026-12-20 05:00:00"    # 00:00 de Lima del 20/12/2026
+CONCLUSION_CON_TODO = 2.0                   # «con todo» va con el doble de la unidad
 TOPE_GANAR_FIJO = 2.0              # la apuesta no pasa de 2 × eso (5 % de la banca; pega con cuota < 1,50)
 FRANJAS_GANAR_FIJO = ("sorpresa", "favorito")
 
@@ -412,6 +424,10 @@ ESTRATEGIAS = (
      f"sin pasar del {100 * GANAR_FIJO * TOPE_GANAR_FIJO:g} %. No apuesta cuando la casa le da al elegido entre "
      f"{MEDIO[0]:g} % y {MEDIO[1]:g} %, ni cuando le damos más de 2 puntos sobre la casa, ni con el semáforo fuera de verde; sorpresas y favoritos se "
      f"pausan por separado si en sus últimos {FRENO_VENTANA} partidos acertaron menos de lo que pedía la cuota"),
+    ("conclusion", "Plana por la conclusión",
+     f"lo que dice la conclusión del parte, sin mirar el número: «gana X» {UNIDAD:g} u a X; «con todo» "
+     f"{CONCLUSION_CON_TODO * UNIDAD:g} u; «X no gana» {UNIDAD:g} u a la doble oportunidad contraria (1X o X2) "
+     "cuando hay su cuota; «no ir» no apuesta. Cuenta desde el 20/12, sin partes de antes"),
     ("ganarFijoSinAlertas", "Ganar fijo verde sin alertas",
      f"ganar fijo (busca ganar el {100 * GANAR_FIJO:g} % de la banca, sin el medio, sin pasarse de la casa y con su "
      "freno por franja) y además sin DESCONFIAR sobre el elegido ni su burbuja en riesgo alto"),
@@ -730,6 +746,61 @@ def resumen_costumbre(cerradas: list[dict]) -> dict:
             "todo": tabla(cerradas), "nuevo": tabla([f for f in cerradas if _utc(f["pitazo"]) >= inicio])}
 
 
+def _conclusion_de(parte: dict) -> dict | None:
+    c = (parte.get("pronostico") or {}).get("conclusion")
+    return {"valor": c["valor"], "frase": c.get("frase") or "", "porque": c.get("porque") or ""} \
+        if isinstance(c, dict) and c.get("valor") else None
+
+
+def acierto_conclusion(valor: str, resultado: str) -> bool | None:
+    """¿Acertó la conclusión? None para «no ir» (no apuesta: se juzga aparte)."""
+    from backend.analisis.parte import CONCLUSION_DOBLE, CONCLUSION_LADO
+    if valor in CONCLUSION_LADO:
+        return resultado == CONCLUSION_LADO[valor]
+    if valor in CONCLUSION_DOBLE:
+        return resultado in _DOBLE[CONCLUSION_DOBLE[valor]]
+    return None
+
+
+def resumen_conclusion(cerradas: list[dict]) -> dict:
+    """LA CONCLUSIÓN DEL PARTE, por acierto (20/12/2026). Solo los partidos con
+    conclusión, que son los de desde `CONCLUSION_DESDE`. Por valor: cuántos y cuántos
+    acertó; «con todo» contra «gana» a secas; «no ir» por cuántos tropiezos del
+    elegido del número cazó (el elegido no ganó), contra la tasa de tropiezo del
+    elegido en los otros; y la conclusión contra el número cuando apuntan distinto."""
+    from backend.analisis.parte import CONCLUSION_VALORES
+    con = [f for f in cerradas if (f.get("conclusion") or {}).get("valor")]
+
+    def grupo(fs: list[dict], ok) -> dict:
+        k = sum(1 for f in fs if ok(f))
+        return {"n": len(fs), "aciertos": k, "tasa": round(k / len(fs), 4) if fs else None,
+                "intervalo": _wilson(k, len(fs))}
+
+    val = lambda f: f["conclusion"]["valor"]  # noqa: E731
+    acierta = lambda f: acierto_conclusion(val(f), f["resultado"]) is True  # noqa: E731
+    tropieza = lambda f: f["resultado"] != f["elegido"]  # noqa: E731
+    por_valor = [{"valor": v, "dice": d, **grupo([f for f in con if val(f) == v],
+                                                  tropieza if v == "noIr" else acierta)}
+                 for v, d in CONCLUSION_VALORES.items()]
+    contra = [f for f in con if (f["conclusion"].get("contraNumero"))]
+    return {
+        "desde": CONCLUSION_DESDE,
+        "partidos": len(con),
+        # en «noIr», `aciertos` son los tropiezos del elegido del número que la conclusión evitó
+        "porValor": por_valor,
+        "conTodo": grupo([f for f in con if val(f).endswith("ConTodo")], acierta),
+        "gana": grupo([f for f in con if val(f) in ("local", "visita")], acierta),
+        "noGana": grupo([f for f in con if val(f) in ("noLocal", "noVisita")], acierta),
+        "noIr": grupo([f for f in con if val(f) == "noIr"], tropieza),
+        # la base: cuánto tropieza el elegido del número donde la conclusión SÍ fue
+        "tropiezoFuera": grupo([f for f in con if val(f) != "noIr"], tropieza),
+        # cuando la conclusión apunta distinto que el número: ¿quién acertó?
+        "contraNumero": {"n": len(contra),
+                         "conclusion": sum(1 for f in contra if acierta(f)),
+                         "numero": sum(1 for f in contra if f["resultado"] == f["elegido"])},
+    }
+
+
 def en_el_medio(mercado_elegido: float | None) -> bool:
     return mercado_elegido is not None and MEDIO[0] <= float(mercado_elegido) < MEDIO[1]
 
@@ -999,14 +1070,37 @@ def bloqueo_goles(fila: dict) -> str:
     return ""
 
 
+_DOBLE = {"1X": ("local", "empate"), "X2": ("empate", "visita")}
+
+
 def _gano(fila: dict, seleccion: str) -> bool:
     if seleccion == SELECCION_MAS25:
         return ((fila.get("goles") or {}).get("total") or 0) > 2
+    if seleccion in _DOBLE:
+        return fila["resultado"] in _DOBLE[seleccion]
     return fila["resultado"] == seleccion
 
 
 def _cuota(fila: dict, seleccion: str) -> float:
+    if seleccion in _DOBLE:
+        return fila["cuotasDc"][seleccion]
     return fila["goles"]["cuotaMas"] if seleccion == SELECCION_MAS25 else fila["cuotas"][seleccion]
+
+
+def seleccion_conclusion(fila: dict) -> tuple[str | None, float, str]:
+    """(selección, unidades, motivo si no apuesta) de la serie por la conclusión."""
+    from backend.analisis.parte import CONCLUSION_DOBLE, CONCLUSION_LADO
+    c = (fila.get("conclusion") or {}).get("valor")
+    if not c:
+        return None, 0.0, "el parte no trae conclusión (o es de antes del 20/12)"
+    if c in CONCLUSION_LADO:
+        return CONCLUSION_LADO[c], (CONCLUSION_CON_TODO if c.endswith("ConTodo") else 1.0) * UNIDAD, ""
+    if c in CONCLUSION_DOBLE:
+        d = CONCLUSION_DOBLE[c]
+        if not (fila.get("cuotasDc") or {}).get(d):
+            return None, 0.0, f"«{c}»: sin cuota de la doble oportunidad {d}"
+        return d, UNIDAD, ""
+    return None, 0.0, "la conclusión dice no ir"
 
 
 def _apostar(e: dict, clave: str, fila: dict, t: datetime) -> None:
@@ -1137,6 +1231,12 @@ def _apostar(e: dict, clave: str, fila: dict, t: datetime) -> None:
         sel = SELECCION_MAS25
         # la banca de AHORA (lo cobrado), como el método; sin freno: todavía no hay historia que lo calibre
         previsto = PROPORCION * e["banca"]
+    elif clave == "conclusion":
+        sel, previsto, motivo = seleccion_conclusion(fila)
+        if motivo:
+            fila["porEstrategia"][clave] = {"seleccion": None, "monto": 0.0, "ganancia": None, "banca": None,
+                                            "linea": None, "motivo": motivo}
+            return
     elif clave == "plana60":
         sel = fila["elegido"]
         previsto = UNIDAD if fila["probabilidades"][sel] >= CONFIANZA_ALTA else 0.0
@@ -1234,6 +1334,10 @@ def _fila_apuesta(a: dict) -> tuple[dict, float]:
     quedan = (a.get("cierre") or {}).get(elegido) if elegido != "empate" else None
     cierre_torneo = {"restan": quedan, "activo": quedan is not None and quedan <= _cierre.CIERRE_FECHAS}
     a = {k: v for k, v in a.items() if k != "cierre"}       # el insumo crudo no viaja: va `cierreTorneo`
+    if a.get("conclusion"):
+        from backend.analisis.parte import conclusion_contra_numero
+        a = {**a, "conclusion": {**a["conclusion"],
+                                 "contraNumero": conclusion_contra_numero(a["conclusion"], a["probabilidades"])}}
     return ({**a, "costumbre": costumbre, "cierreTorneo": cierre_torneo, "semaforo": sem, "probabilidades": {k: round(100 * p[k], 1) for k in CLAVES},
              "mercado": mer, "enElMedio": en_el_medio(mer[elegido]), "elegido": elegido,
              "kelly": {"seleccion": sel_k, "fraccion": round(f, 4),
@@ -1359,6 +1463,8 @@ def simular(apuestas: list[dict]) -> dict:
         "cierreTorneo": resumen_cierre(cerradas),
         # el 1X2 CIEGO (22/11/2026): la lectura sin la casa contra la casa, por acierto
         "ciego": _ciego.resumen(cerradas),
+        # la conclusión del parte (20/12/2026): cada valor por su acierto, desde hoy
+        "conclusion": resumen_conclusion(cerradas),
         # lo más nuevo arriba en la pantalla
         "apuestas": list(reversed(filas)),
     }
@@ -1388,7 +1494,9 @@ def huella_simulacion() -> tuple:
             "CASE WHEN json_valid(parte_json) THEN json_extract(parte_json, '$.version') END AS vparte, "
             "CASE WHEN json_valid(parte_json) THEN json_extract(parte_json, '$.pronostico.marcador') END AS marcador, "
             # el semáforo sale de las espinas (13/11/2026): una espina re-declarada cambia la huella
-            "CASE WHEN json_valid(parte_json) THEN json_extract(parte_json, '$.lecturaSad.espina') END AS espinas "
+            "CASE WHEN json_valid(parte_json) THEN json_extract(parte_json, '$.lecturaSad.espina') END AS espinas, "
+            # la conclusión (20/12/2026): una re-declarada cambia la serie por la conclusión
+            "CASE WHEN json_valid(parte_json) THEN json_extract(parte_json, '$.pronostico.conclusion') END AS conclusion "
             "FROM parte_cowork WHERE fecha >= ? ORDER BY fixture_id", (DESDE[:10],)).fetchall()
     ids = [f["fixture_id"] for f in partes]
     fx, cu = (), ()
@@ -1686,6 +1794,10 @@ def _insumos(*, q: str | None = None, desde: date | None = None, hasta: date | N
             "goles": datos_goles(goles_casa.get(fid), goles.get(fid), largos.get(fid)),
             "costumbre": costumbres.get(fid),
             "cierre": cierres.get(fid),
+            # la doble oportunidad que se cobra, cuando la hay (la usa la serie por la conclusión)
+            "cuotasDc": {k: round(v, 3) for k, v in (m.get("cuotaDc") or {}).items()},
+            # la conclusión del parte (20/12/2026): solo desde CONCLUSION_DESDE, nunca hacia atrás
+            "conclusion": (_conclusion_de(parte) if _utc(candidato["pitazo"]) >= _utc(CONCLUSION_DESDE) else None),
         })
     return apuestas, excluidos, fx
 
