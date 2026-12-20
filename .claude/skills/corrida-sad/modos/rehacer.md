@@ -102,6 +102,11 @@ casi siempre no hay nada que hacer.
 >    Atlético–Viking: «Moi de pivote en lugar de Moi», «Belko (o Belko)»):
 >    donde la frase ya nombraba al que entra, re-escribila entera. Si el
 >    recibo trae NOMBRE-REPETIDO, corregí cada frase que nombra y re-depositá.
+>    **Ni borrar el nombre dejando el hueco** (19/12/2026, incidencia 1612,
+>    Galatasaray–Alanyaspor: «Ben Ali y y del banco», «(probable):, Ben Ali»,
+>    «la contra de Ruan y.»): el que sale se reemplaza por quien lo cubre o la
+>    frase se re-escribe; nunca se borra con un reemplazo de texto. Si el recibo
+>    trae TEXTO-CON-HUECO, completá cada frase que nombra y re-depositá.
 >    **El TDE hereda del DTP, y al rehacer el que se mueve es el TDE**:
 >    ENC-R-herencia (SOB2 y C1 del `tde.bloques[]` de ese equipo).
 >    **Y si al moverlos suena TIPOLOGIA-VS-INDICES**: cargá
