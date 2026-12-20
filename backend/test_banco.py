@@ -158,6 +158,25 @@ def main():
 
     check("un fixture que no está en la base devuelve None", banco.banco_probable(999999) is None)
 
+    # 1609 (20/12/2026, Sassuolo–Parma 1550244): la banca parcial se mide contra la habitual del equipo
+    check("1609: la banca habitual es la mediana de las últimas hojas (aquí 6: 12-16 y el 18 en las primeras)",
+          banco.banca_habitual(EQ, HOY) == 6, banco.banca_habitual(EQ, HOY))
+    _hab = banco.banca_habitual
+    try:
+        banco.banca_habitual = lambda t, f: 15
+        hoja_de_hoy(range(1, 12), (12, 13, 14, 15, 16, 17))
+        _p1609 = banco.banco_probable(HOY)["a"]
+        _c = (banco.banca_completa(EQ, HOY, 6), banco.banca_completa(EQ, HOY, 12))
+        banco.banca_habitual = lambda t, f: None
+        _sin = banco.banca_completa(EQ, HOY, 6)
+    finally:
+        banco.banca_habitual = _hab
+        hoja_de_hoy([], [])
+    check("1609: con 6 suplentes en un equipo que publica 15 la hoja es parcial: el banco sigue probable y lo dice",
+          _p1609["fuente"] == "probable" and "suele publicar 15" in _p1609["nota"], _p1609.get("nota"))
+    check("1609: 12 de 15 es completa; sin hojas previas manda BANCA_MIN", _c == (False, True) and _sin is True,
+          (_c, _sin))
+
     print("\nTODO OK" if not fallos else f"\n{fallos} FALLAS")
     sys.exit(1 if fallos else 0)
 
