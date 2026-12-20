@@ -4189,6 +4189,8 @@ def guardar(payload: dict) -> dict:
     faltan.extend(_dtp.avisos_veredicto_ramas(parte.get("dtp") or {}, {"a": fx["home_name"], "b": fx["away_name"]}))
     # el mismo jugador a los dos lados del cambio tras un reemplazo de nombres (1507)
     faltan.extend(avisos_nombre_repetido(parte))
+    # …y el que dejó el hueco del nombre borrado (1612)
+    faltan.extend(avisos_texto_con_hueco(parte))
     # una pieza del M2 que el mismo parte tiene en `fuera` (1170)
     faltan.extend(_dtp.avisos_piezas_fuera(parte.get("dtp") or {}, parte.get("equipos") or {},
                                            {"a": fx["home_name"], "b": fx["away_name"]}))
@@ -4778,6 +4780,50 @@ def avisos_nombre_repetido(parte: dict, limite: int = 8) -> list[dict]:
                         "ya estaba): " + "; ".join(f"«{h['frase']}» ({h['donde']})" for h in hallados),
              "comoSeArregla": "re-escribir cada frase con el once oficial (quién entra, por quién y en qué rol) "
                               "y re-depositar el parte entero",
+             "frases": hallados}]
+
+
+# EL TEXTO CON EL NOMBRE COMIDO (20/12/2026, incidencia 1612, Galatasaray–
+# Alanyaspor 1584505: «Ben Ali y y del banco», «(probable):, Ben Ali», «Ben Ali
+# y, delanteros;, volante»). La app guarda la prosa como llega: el reemplazo de
+# nombres del rehacer (como en la 1507) dejó el hueco del que borró. El recibo
+# lo dice con la frase y su lugar: un conector sin nombre al lado.
+_TEXTO_CON_HUECO = re.compile(
+    r"(?<![\wÀ-ÿ])(?:y|e)\s+(?:y|e)(?=\s)"            # «Ben Ali y y del banco»
+    # «de Ben Ali y.», «(Ruan y)»: el conector que cierra; «y,» no, que abre un
+    # inciso bueno («y, si no arranca, Willemsen»)
+    r"|(?<![\wÀ-ÿ])(?:y|e|con|por|de)\s*(?:[;:)]|\.(?=\s|$))"
+    r"|[,;]\s*[,;]|:\s*,|\(\s*\)")                     # «delanteros;, volante» · «(probable):, Ben Ali»
+
+
+def avisos_texto_con_hueco(parte: dict, limite: int = 8) -> list[dict]:
+    """TEXTO-CON-HUECO (1612): la prosa del parte con un conector sin el nombre
+    que lo seguía. Aviso del recibo, sin rechazo: frase y lugar."""
+    hallados = []
+
+    def recorrer(x, ruta: str):
+        if len(hallados) >= limite:
+            return
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k not in _SIN_PROSA:
+                    recorrer(v, f"{ruta}.{k}" if ruta else k)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                recorrer(v, f"{ruta}[{i}]")
+        elif isinstance(x, str) and len(x) > 4:
+            for m in _TEXTO_CON_HUECO.finditer(x):
+                if len(hallados) < limite:
+                    hallados.append({"donde": ruta, "frase": x[max(0, m.start() - 40):m.end() + 40].strip()})
+
+    recorrer({k: v for k, v in (parte or {}).items() if k not in _SIN_PROSA}, "")
+    if not hallados:
+        return []
+    return [{"bloque": hallados[0]["donde"].split(".")[0].split("[")[0], "codigo": "TEXTO-CON-HUECO",
+             "costara": "frases con un conector sin el nombre que lo seguía (un reemplazo de nombres que borró "
+                        "al jugador): " + "; ".join(f"«…{h['frase']}…» ({h['donde']})" for h in hallados),
+             "comoSeArregla": "re-escribir cada frase con el nombre que falta (el de la hoja o la tabla F1) y "
+                              "re-depositar el parte entero",
              "frases": hallados}]
 
 
