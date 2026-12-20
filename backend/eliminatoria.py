@@ -198,6 +198,15 @@ def _ronda_unica(f) -> bool:
     return not (liga in SEMIS_IDA_Y_VUELTA and _SEMI.search(_g(f, "league_round") or ""))
 
 
+# COPAS SIN PRÓRROGA: EL EMPATE VA DIRECTO A PENALES, SALVO LA FINAL (20/12/2026,
+# incidencia 1608, Coupe de France de 32avos del 19/12: St-Pryvé 1-1 Orléans,
+# Limonest 1-1 Annecy y Union Cosnoise 0-0 Auxerre salían `prorroga: true` y
+# fueron directo a penales, confirmado en France 3, el sitio del FC Annecy y
+# Ouest-France). La API rellena el alargue y un 0-0 copiado no se distingue de
+# uno jugado (`_alargue_copiado`): la regla de la competición manda.
+SIN_PRORROGA = {66: "Coupe de France: el empate a 90' va directo a penales, salvo en la final"}
+
+
 def _alargue_copiado(f, et) -> bool:
     """EL «MARCADOR DEL ALARGUE» QUE ES EL DE LOS 90 (11/11/2026, incidencia
     1384, Liverpool 1-1 Juventud de la Copa AUF: fue directo a penales y la API
@@ -252,7 +261,9 @@ def desenlace(fixture_id: int) -> dict | None:
         # la EFL Cup: va directo a penales y salía «prorroga: true» por el PEN)
         "marcador": f"{tot[0]}-{tot[1]}",
         "prorroga": (_g(f, "status_short") == "AET"
-                     or (_g(f, "status_short") == "PEN" and None not in et and not _alargue_copiado(f, et))),
+                     or (_g(f, "status_short") == "PEN" and None not in et and not _alargue_copiado(f, et)
+                         and not (_g(f, "league_id") in SIN_PRORROGA
+                                  and not _final_unica(_g(f, "league_round"))))),
         "penales": f"{pen[0]}-{pen[1]}" if pen else None,
         "global": f"{glob[0]}-{glob[1]}" if glob else None,
         "ida": ida["id"] if ida is not None else None,
