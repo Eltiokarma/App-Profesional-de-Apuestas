@@ -982,6 +982,13 @@ EL PRONÓSTICO (sad-analysis, paso 10 del SKILL.md):
   (SAD-6B-nodato-motor-bajo).
 - Falsador: SAD-6C-*. Descarte: SAD-6B-descarte. ¿Entrarías?: SAD-6F-entrar y
   SAD-6F-motivos (sin el bloque, el recibo lo pide en `faltan`).
+- LA CONCLUSIÓN, lo último del parte (SAD-6G-*, v5.1, 20/12/2026):
+  `pronostico.conclusion {"valor": localConTodo | local | noLocal | noIr |
+  noVisita | visita | visitaConTodo, "frase": "Gana el Arsenal, con todo.",
+  "porque": "…"}`. A dónde ir en claro, SIN porcentaje: no sale del número, no
+  lo retoca y no se ata a la cuota (eso es del número). Leé todo antes,
+  también la voz del especialista donde la hay. Sin el bloque o sin porqué, el
+  recibo lo pide en `faltan`; «con todo» con «no entraría», también.
 - `cadena.{a,b}.pronostico`: una frase refutable por equipo (SAD-1.6h-cadena).
 - Copa nacional: SAD-6E-*.
 

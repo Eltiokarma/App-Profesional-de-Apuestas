@@ -66,7 +66,8 @@ def _parte(fixture_id: int, nombre_a: str = "", nombre_b: str = "") -> dict:
         "pronostico": {"motor": "gap §5 a favor de A", "matriz": "55/25/20", "mercado": "1.85 / 3.4 / 4.2",
                        "probabilidades": {"local": 52, "empate": 26, "visita": 22},
                        "marcador": "2-1", "falsador": "si B abre el marcador antes del 20'",
-                       "entrar": {"decision": "entraria", "motivos": [], "porque": ""}},
+                       "entrar": {"decision": "entraria", "motivos": [], "porque": ""},
+                       "conclusion": {"valor": "local", "frase": "Gana A.", "porque": "B llega con DT interino"}},
         "matriz": {
             "a": {"ganar": {"tactica": "presión alta los primeros 25'", "pelota_parada": "córner al primer palo",
                             "gestionReloj": "doble pivote desde el 70'", "base": "Lago-Peñas 2014"},
@@ -1800,7 +1801,8 @@ def main():
                            "falsador": "(1X2) si el visitante empata o gana con un gol de pelota parada",
                            # completo también para las fichas (recibo_reglas, DEUDA 51 etapa 3)
                            "descarte": "la visita no gana: sin su 9 no tiene vía contra el bloque bajo",
-                           "entrar": {"decision": "entraria"}}
+                           "entrar": {"decision": "entraria"},
+                           "conclusion": {"valor": "local", "porque": "el visitante sin su 9 no tiene vía"}}
     rec0 = c.post(f"{A}/analisis/cowork", json=lleno).json()
     # el aviso del 1X2 CIEGO (22/11/2026) se prueba en backend/test_ciego.py: este
     # partido ya tenía parte y su ciego no se puede sellar

@@ -47,7 +47,28 @@ APUESTAS = [
      (50.0, 28.0, 22.0), (1.95, 3.4, 4.2), (49.5, 28.4, 22.1), "empate", "1-0", ("negativa", "positiva")),
     (900011, "2026-11-12 20:00:00", "Napoli", "Roma", "Serie A", "2026-11-12 10:30:00",
      (47.0, 28.0, 25.0), (2.05, 3.35, 3.9), (46.4, 28.4, 24.4), None, "1-0", ("positiva", "negativa")),
+    # desde el 20/12/2026: con la conclusión del parte
+    (900014, "2026-12-20 15:00:00", "Arsenal", "Brentford", "Premier League", "2026-12-20 09:40:00",
+     (68.0, 19.0, 13.0), (1.42, 4.8, 7.5), (67.5, 19.9, 12.6), "local", "2-0", ("positiva", "negativa")),
+    (900015, "2026-12-20 17:30:00", "Getafe", "Real Madrid", "LaLiga", "2026-12-20 10:05:00",
+     (18.0, 25.0, 57.0), (5.2, 3.8, 1.65), (18.4, 25.3, 56.3), "empate", "0-1", ("cero", "positiva")),
+    (900016, "2026-12-20 20:00:00", "Newcastle", "Aston Villa", "Premier League", "2026-12-20 11:20:00",
+     (47.0, 26.0, 27.0), (2.05, 3.6, 3.5), (46.2, 26.3, 27.5), "visita", "2-1", ("cero", "positiva")),
+    (900017, "2026-12-21 15:00:00", "Sevilla FC", "Girona", "LaLiga", "2026-12-21 09:10:00",
+     (45.0, 28.0, 27.0), (2.15, 3.3, 3.6), (44.4, 28.9, 26.7), "local", "1-0", ("positiva", "cero")),
+    (900018, "2026-12-21 20:00:00", "Man City", "Everton", "Premier League", "2026-12-21 12:30:00",
+     (72.0, 17.0, 11.0), (1.33, 5.4, 9.0), (71.9, 17.7, 10.4), "local", "3-0", ("positiva", "negativa")),
 ]
+# LA CONCLUSIÓN DEL PARTE (20/12/2026): solo los partidos desde el 20/12 la traen
+CONCLUSION = {
+    900014: ("localConTodo", "Gana el Arsenal, con todo.", "Brentford llega sin sus dos centrales titulares"),
+    900015: ("noVisita", "El Madrid no gana en Getafe.", "rota a seis titulares antes de la Champions"),
+    900016: ("visita", "Gana el Villa.", "Newcastle sin Isak ni Guimarães; el Villa viene de cuatro victorias"),
+    900017: ("noIr", "No sé: no apostar.", "dos cambios de once sin confirmar en el Sevilla"),
+    900018: ("local", "Gana el City.", "el Everton no le hizo gol a nadie de arriba en la temporada"),
+}
+# la doble oportunidad que se cobra (media de las casas)
+DOBLE = {900015: {"1X": 1.95, "X2": 1.18}, 900016: {"1X": 1.32, "X2": 1.72}}
 # el marcador más probable del modelo de goles de cada partido (13/11/2026): el
 # que decide las series «con el marcador» (alineado con el elegido o no)
 MAS_PROBABLE = {900001: ("1-1", 0.121), 900002: ("1-0", 0.118), 900003: ("1-1", 0.124), 900004: ("1-0", 0.115),
@@ -95,6 +116,9 @@ def armar() -> list[dict]:
             "costumbre": _costumbre(fid, mercado),
             # inventado pero fijo: uno de cada tres partidos es de una liga con cierre, y de esos la mitad está en cierre
             "cierre": {"local": fid % 6, "visita": (fid + 2) % 6} if fid % 3 == 0 else None,
+            "cuotasDc": DOBLE.get(fid, {}),
+            "conclusion": ({"valor": CONCLUSION[fid][0], "frase": CONCLUSION[fid][1], "porque": CONCLUSION[fid][2]}
+                           if fid in CONCLUSION else None),
             "goles": sim.datos_goles({"probMas": GOLES[fid][0], "cuotaMas": GOLES[fid][1]} if fid in GOLES else None,
                                      GOLES[fid][2] if fid in GOLES else None, GOLES[fid][3] if fid in GOLES else None),
         })

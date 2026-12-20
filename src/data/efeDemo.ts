@@ -333,6 +333,9 @@ export function parteCoworkDemo(fixtureId: number, equipoA: string, equipoB: str
       motor: 'gap §5 a favor del local (+0.34)', matriz: '54 / 26 / 20', mercado: '1.80 / 3.50 / 4.40',
       probabilidades: { local: 54, empate: 26, visita: 20 }, marcador: '2-1',
       falsador: 'si el visitante abre el marcador antes del minuto 20, la lectura de bloque bajo queda fallada.',
+      entrar: { decision: 'entraria', motivos: [], porque: '' },
+      // la conclusión del parte (20/12/2026, v5.1): a dónde ir en claro, sin porcentaje
+      conclusion: { valor: 'local', frase: `Gana ${equipoA}.`, porque: `${equipoB} no le gana a un bloque bajo fuera de casa desde septiembre, y llega sin su 9 titular` },
     },
     vsMercado: {
       estado: 'sin ventaja' as const, pick: 'local' as const, puntosPick: 2.0, mejorValor: null, casas: 1,

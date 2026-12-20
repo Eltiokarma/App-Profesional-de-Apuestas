@@ -1991,6 +1991,27 @@ conversación se pierde en la siguiente.
      - **Repetir** con ~300 cerrados sin copa nacional (mediados de enero), con los mismos scripts de `medicion/`.
      - **La carga, atacada (20/12/2026)** (`VERIFICACION.md` §5): índice `aMedioSaber` + `?ids=`, veredicto-sad solo con el partido jugado, `porQue` sin ruido, `veredicto.*` antes del final es «no», el país sale de la liga y 10 de las 61 fichas sin `dispara` lo recibieron. El GET sin parte baja de 298 K a 221 K (−26 %, medido sobre 12 partidos reales); la carga por partido, a ~295 K. **Pendiente del usuario**: el piso son ~370 fichas que aplican siempre; bajar más pide acortar su texto (p. ej. una «regla corta» para la forma breve).
 
+52. **La conclusión del parte** (20/12/2026, usuario: «muchas veces el parte al
+   final, como no puede sacar un porcentaje, se acomoda a lo que dice la
+   cuota… la cosa no era indicar un porcentaje, sino que el parte nos diga él
+   gana o él no gana, o no sé por quién apostar, así en claro… una conclusión
+   así fija»). **Hecho**: sad-analysis v5.1, fichas SAD-6G-*;
+   `pronostico.conclusion {valor, frase, porque}` con siete valores
+   (localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo). El
+   número del 1X2 queda como estaba (sigue al mercado y sirve a la simulación
+   y al ciego). El «¿entrarías?» sigue aparte para no cortarle la serie al
+   semáforo; «con todo» con «no entraría» lo avisa el recibo. Se ve en la caja
+   del parte, en un chip de Partidos (`lista-partidos`) y en la Simulación: la
+   tabla de la conclusión y la serie «Plana por la conclusión» (gana 1 u, con
+   todo 2 u, «X no gana» 1 u a la doble oportunidad contraria, no ir nada).
+   **Se mide solo desde el 20/12/2026** (usuario: «no lo vamos a hacer desde
+   atrás… los skills han cambiado mucho y la narrativa a veces pudo haber
+   estado bugueada»): `simulacion.CONCLUSION_DESDE`.
+   **Pendiente**: con 30 partidos cerrados con conclusión, mirar si «con todo»
+   acierta más que «gana» y si en «no ir» el elegido del número tropieza más
+   que donde sí se fue; con 60, decidir. Por acierto, nunca contra la casa.
+   Entró a `main` el 20/12 hacia las 08:20 de Lima (`SUBIDA_VERSION`).
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel

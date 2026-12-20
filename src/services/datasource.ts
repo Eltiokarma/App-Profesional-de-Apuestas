@@ -1005,6 +1005,13 @@ class MockDataSource implements SadDataSource {
         entrar: fid % 4 === 1 ? { decision: 'noEntraria', motivos: ['ONCE-INCIERTO'], porque: 'el once depende de tres dudas sin confirmar' }
           : fid % 4 === 2 ? { decision: 'dudo', motivos: ['NADA-EN-JUEGO'], porque: 'el local ya está clasificado y puede rotar' }
           : { decision: 'entraria', motivos: [], porque: '' },
+        // la conclusión del parte (v5.1): a dónde ir, sin porcentaje
+        conclusion: ([
+          { valor: 'localConTodo', frase: 'Gana el local, con todo.', porque: 'el visitante llega sin sus dos centrales' },
+          { valor: 'noIr', frase: 'No sé: no apostar.', porque: 'el once depende de tres dudas sin confirmar' },
+          { valor: 'noVisita', frase: 'La visita no gana.', porque: 'el local ya está clasificado, pero no rota atrás' },
+          { valor: 'local', frase: 'Gana el local.', porque: 'el visitante no gana fuera desde septiembre' },
+        ] as const)[fid % 4],
       }
     }
     return out

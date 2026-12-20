@@ -837,6 +837,68 @@ def _entrar(v, rechazos: list) -> dict | None:
     return {"decision": d, "motivos": motivos, "porque": _txt(v.get("porque"))}
 
 
+# LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1; usuario: «la cosa no era
+# indicar un porcentaje, sino que el parte nos diga él gana o él no gana, o no sé por
+# quién apostar, así en claro… una conclusión así fija»). El número del 1X2 sigue al
+# mercado por regla (SAD-6B-favorito-mercado) y sigue sirviendo a la simulación; la
+# conclusión es la lectura en claro, de una lista cerrada, sin porcentaje y sin
+# atarse a la casa. Se escribe al final (después del falsador, de ¿entrarías? y de la
+# voz del especialista) y se mide por acierto desde el 20/12/2026, nunca hacia atrás.
+CONCLUSION_VALORES = {
+    "localConTodo": "gana el local, y es para ir con todo",
+    "local": "gana el local",
+    "noLocal": "el local no gana: por ahí no ir",
+    "noIr": "no sé: no apostar",
+    "noVisita": "el visitante no gana: por ahí no ir",
+    "visita": "gana el visitante",
+    "visitaConTodo": "gana el visitante, y es para ir con todo",
+}
+# a qué resultado del 1X2 apunta cada valor y con cuánto (None: no apuesta)
+CONCLUSION_LADO = {"localConTodo": "local", "local": "local", "visita": "visita", "visitaConTodo": "visita"}
+CONCLUSION_DOBLE = {"noLocal": "X2", "noVisita": "1X"}
+CONCLUSION_ESPERADO = ('{"valor": "localConTodo" | "local" | "noLocal" | "noIr" | "noVisita" | "visita" | '
+                       '"visitaConTodo", "frase": "Gana el Arsenal, con todo.", "porque": "…el hecho de este partido"}')
+
+
+def _conclusion(v, rechazos: list) -> dict | None:
+    """`pronostico.conclusion` normalizada, o None si no vino (o vino rota, con su rechazo)."""
+    if v is None:
+        return None
+    if isinstance(v, str):
+        v = {"valor": v}
+    if not isinstance(v, dict):
+        rechazos.append({"donde": "pronostico.conclusion",
+                         "porque": f"tiene que ser un objeto, llegó {type(v).__name__}",
+                         "esperado": CONCLUSION_ESPERADO})
+        return None
+    valor = _txt(v.get("valor"))
+    if valor not in CONCLUSION_VALORES:
+        rechazos.append({"donde": "pronostico.conclusion.valor",
+                         "porque": f"«{valor}» no es una conclusión: " + " · ".join(CONCLUSION_VALORES),
+                         "esperado": CONCLUSION_ESPERADO})
+        return None
+    return {"valor": valor, "frase": _txt(v.get("frase")), "porque": _txt(v.get("porque"))}
+
+
+def conclusion_contra_numero(conclusion: dict | None, probs: dict | None) -> bool:
+    """¿La conclusión va contra el elegido del número? Gana X con el número en otro
+    lado, o «X no gana» con X elegido. noIr no va contra nada."""
+    if not conclusion or not probs:
+        return False
+    vals = {k: probs.get(k) for k in ("local", "empate", "visita")}
+    if any(not isinstance(x, (int, float)) for x in vals.values()):
+        return False
+    elegido = max(vals, key=lambda k: vals[k])
+    c = conclusion["valor"]
+    if c in CONCLUSION_LADO:
+        return CONCLUSION_LADO[c] != elegido
+    if c == "noLocal":
+        return elegido == "local"
+    if c == "noVisita":
+        return elegido == "visita"
+    return False
+
+
 def _dict(v, rechazos: list, donde: str, esperado: str = "{…}") -> dict:
     """Lo que tiene que ser un objeto y no lo es se DICE, no revienta.
 
@@ -3945,6 +4007,8 @@ def normalizar_parte(payload: dict) -> dict:
         "descarte": _txt(p.get("descarte")),
         # ¿ENTRARÍA? (21/11/2026, v4.8): el juicio propio del analista; None si no vino
         "entrar": _entrar(p.get("entrar"), rechazos),
+        # LA CONCLUSIÓN (20/12/2026, v5.1): a dónde ir en claro, sin porcentaje; None si no vino
+        "conclusion": _conclusion(p.get("conclusion"), rechazos),
     }
     return parte
 
@@ -4448,6 +4512,30 @@ def guardar(payload: dict) -> dict:
                 "comoSeArregla": "al menos un motivo de " + " · ".join(ENTRAR_MOTIVOS)
                                  + " y una frase con el hecho de este partido",
             })
+    # LA CONCLUSIÓN (20/12/2026, v5.1): a dónde ir en claro, de la lista cerrada
+    con = pron.get("conclusion")
+    if any(v is not None for v in (pron.get("probabilidades") or {}).values()):
+        if not con:
+            faltan.append({
+                "bloque": "pronostico.conclusion",
+                "costara": "sin conclusión el parte no dice a dónde ir: la pantalla no la muestra y no se puede "
+                           "medir si «con todo» acierta más que «gana» ni si «no ir» caza los tropiezos",
+                "comoSeArregla": '"conclusion": ' + CONCLUSION_ESPERADO
+                                 + " — tu lectura en claro, sin porcentaje y sin atarte a la cuota",
+            })
+        else:
+            if not con["porque"]:
+                faltan.append({
+                    "bloque": "pronostico.conclusion",
+                    "costara": "una conclusión sin porqué no se puede auditar en el veredicto",
+                    "comoSeArregla": "una frase con el hecho de ESTE partido que la sostiene",
+                })
+            if con["valor"].endswith("ConTodo") and (ent or {}).get("decision") == "noEntraria":
+                faltan.append({
+                    "bloque": "pronostico.conclusion",
+                    "costara": "«con todo» y «no entraría» a la vez: o el partido se lee o no se lee",
+                    "comoSeArregla": "bajá la conclusión a «local»/«visita» (o «noIr»), o cambiá el «¿entrarías?»",
+                })
     # la matriz por equipo: un lado sin escenarios es una narrativa a medias
     m_ = parte.get("matriz") or {}
     lados_sin = [l for l in LADOS if not m_.get(l)]

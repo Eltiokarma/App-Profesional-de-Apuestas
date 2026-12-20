@@ -2390,6 +2390,10 @@ components:
           allOf: [{ $ref: '#/components/schemas/EntrarAnalista' }]
           nullable: true
           description: 'el juicio propio del analista (21/11/2026, v4.8), tal cual lo escribió en `pronostico.entrar`; null si no lo dijo'
+        conclusion:
+          allOf: [{ $ref: '#/components/schemas/ConclusionParte' }]
+          nullable: true
+          description: 'la conclusión del parte (20/12/2026, sad-analysis v5.1), tal cual la escribió en `pronostico.conclusion`; null si no la dijo'
     SemaforoElegido:
       type: object
       description: >
@@ -2466,6 +2470,14 @@ components:
         peso: { type: number, description: '> 0 pesa contra el elegido; < 0, a favor' }
     GrupoAcierto:
       type: object
+      properties:
+        n: { type: integer }
+        aciertos: { type: integer }
+        tasa: { type: number, nullable: true }
+        intervalo: { type: array, nullable: true, items: { type: number } }
+    GrupoConclusion:
+      type: object
+      description: 'un grupo de la tabla de la conclusión (20/12/2026): cuántos, cuántos acertó, la tasa y su intervalo de Wilson al 95 %'
       properties:
         n: { type: integer }
         aciertos: { type: integer }
@@ -2584,7 +2596,7 @@ components:
           items:
             type: object
             properties:
-              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual, metodoVerdeSinAlertasFueraMedioSinCierre], description: 'las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
+              clave: { type: string, enum: [proporcional, metodoVerde, metodoFueraMedio, plana, plana60, kelly, kellyMedio, kellyCuarto, martingala, martingala60, martingala60Ajustada, martingalaFueraMedio, martingalaCuidada, mixtaFueraMedio, ganarFijo, metodoVerdeSinAlertas, metodoVerdeSinAlertasFueraMedio, martingalaCuidadaSinAlertas, ganarFijoSinAlertas, metodo55, metodo55SinAlertas, golesMas25, planaSinOcasional, planaHabitual, metodoVerdeSinAlertasFueraMedioSinCierre, conclusion], description: 'conclusion (20/12/2026) apuesta lo que dice la conclusión del parte, sin mirar el número: «gana X» 1 u a X, «con todo» 2 u, «X no gana» 1 u a la doble oportunidad contraria (seleccion 1X o X2), «no ir» no apuesta; cuenta desde el 20/12. las cuatro «SinAlertas» (24/11/2026) no apuestan fuera del verde, con DESCONFIAR sobre el elegido ni con su burbuja en riesgo alto; la regla salió de los partidos hasta el 24/11 y vale lo que pase desde el 25/11. metodo55 y metodo55SinAlertas (25/11/2026) apuestan por el número (55 %+), no por el color. golesMas25 (25/11/2026) apuesta a más de 2,5 goles (casa 60 %+, salvo parejo y equipos flojos por el nivel de 3 años): su `seleccion` es mas25' }
               nombre: { type: string }
               descripcion: { type: string }
               banca: { type: number }
@@ -2752,6 +2764,34 @@ components:
                 estado: { type: string, enum: [en_observacion, prometedor, no_se_sostiene, confirmado, sin_contacto] }
                 texto: { type: string }
             nota: { type: string }
+        conclusion:
+          type: object
+          description: 'la conclusión del parte (20/12/2026, sad-analysis v5.1), por ACIERTO y solo desde `desde` (usuario: «solamente desde hoy es la medición»). Por valor: cuántos y cuántos acertó (en noIr, `aciertos` son los tropiezos del elegido del número que evitó). «con todo» contra «gana» a secas; «no ir» contra el tropiezo del elegido donde sí se fue; y cuando la conclusión apunta distinto que el número, quién acertó. Nunca contra la casa'
+          properties:
+            desde: { type: string }
+            partidos: { type: integer }
+            porValor:
+              type: array
+              items:
+                type: object
+                properties:
+                  valor: { type: string, enum: [localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo] }
+                  dice: { type: string }
+                  n: { type: integer }
+                  aciertos: { type: integer }
+                  tasa: { type: number, nullable: true }
+                  intervalo: { type: array, nullable: true, items: { type: number } }
+            conTodo: { $ref: '#/components/schemas/GrupoConclusion' }
+            gana: { $ref: '#/components/schemas/GrupoConclusion' }
+            noGana: { $ref: '#/components/schemas/GrupoConclusion' }
+            noIr: { $ref: '#/components/schemas/GrupoConclusion' }
+            tropiezoFuera: { $ref: '#/components/schemas/GrupoConclusion' }
+            contraNumero:
+              type: object
+              properties:
+                n: { type: integer }
+                conclusion: { type: integer, description: 'de esos, cuántos acertó la conclusión' }
+                numero: { type: integer, description: 'de esos, cuántos acertó el elegido del número' }
         cierreTorneo:
           type: object
           description: 'el cierre de torneo en Sudamérica y México (02/12/2026, backend/analisis/cierre.py): señal de NO apostar. El elegido con ella (le quedan `fechas` partidos o menos de su torneo) contra sin ella (esas mismas ligas, fuera del cierre) y el resto de ligas aparte; en toda la historia y desde `desde` (la regla salió de los partidos anteriores)'
@@ -2885,6 +2925,21 @@ components:
                 nullable: true
                 description: 'el 1X2 ciego del partido (22/11/2026), null si no hay'
               enElMedio: { type: boolean, description: 'la casa (sin margen) le da al elegido entre 45 % y 60 % (13/11/2026)' }
+              conclusion:
+                type: object
+                nullable: true
+                description: 'la conclusión del parte (20/12/2026); null en los partidos de antes del 20/12 o sin conclusión'
+                properties:
+                  valor: { type: string, enum: [localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo] }
+                  frase: { type: string }
+                  porque: { type: string }
+                  contraNumero: { type: boolean, description: 'apunta distinto que el elegido del número' }
+              cuotasDc:
+                type: object
+                description: 'la doble oportunidad que se cobra (media de las casas), cuando se capturó'
+                properties:
+                  1X: { type: number }
+                  X2: { type: number }
               cierreTorneo:
                 type: object
                 description: 'lo que le queda al elegido de su torneo (02/12/2026), solo en ligas de Sudamérica y México; `restan` null fuera de ellas o con el empate elegido'
@@ -2927,7 +2982,7 @@ components:
                 additionalProperties:
                   type: object
                   properties:
-                    seleccion: { type: string, nullable: true, description: "null = no apostó; local · empate · visita, o 'mas25' en golesMas25" }
+                    seleccion: { type: string, nullable: true, description: "null = no apostó; local · empate · visita, 'mas25' en golesMas25, o '1X'/'X2' (doble oportunidad) en conclusion" }
                     monto: { type: number }
                     linea: { type: integer, nullable: true, description: 'solo martingala: en qué línea entró' }
                     motivo: { type: string, description: "sin apuesta: 'sin ventaja' · 'sin plata libre' · 'bajo 60 %'" }
@@ -5287,6 +5342,26 @@ components:
         falsador: { type: string, description: 'la condición observable que declara fallado el pronóstico' }
         descarte: { type: string, description: 'la frase que sostiene el descarte (17/11/2026, sad-analysis v4.6, 6-B): el resultado descartado lo calcula la app (`desconfianza.descarte`, el menos probable del 1X2) y el parte escribe solo por qué, con un hecho de este partido. Opcional; vacío si no viene' }
         entrar: { $ref: '#/components/schemas/EntrarAnalista' }
+        conclusion: { $ref: '#/components/schemas/ConclusionParte' }
+    ConclusionParte:
+      type: object
+      nullable: true
+      description: >
+        LA CONCLUSIÓN DEL PARTE (20/12/2026, sad-analysis v5.1, ficha SAD-6G; usuario: «la cosa no era indicar
+        un porcentaje, sino que el parte nos diga él gana o él no gana, o no sé por quién apostar, así en
+        claro»). A dónde ir, de una lista cerrada y sin porcentaje: no sale del número del 1X2 ni lo mueve, y no
+        se ata a la cuota (eso es del número, que sigue para la simulación). Con 1X2 declarado y sin este bloque,
+        o sin porqué, el recibo lo pide en `faltan`; «con todo» junto a «no entraría» también. Un valor fuera de
+        la lista se rechaza y el bloque no se guarda. Se mide por acierto desde el 20/12/2026, nunca hacia atrás.
+        null si no vino. Se puede mandar como texto suelto (`"conclusion": "local"`).
+      required: [valor, frase, porque]
+      properties:
+        valor:
+          type: string
+          enum: [localConTodo, local, noLocal, noIr, noVisita, visita, visitaConTodo]
+          description: 'localConTodo/visitaConTodo = gana ese y es para ir con todo · local/visita = gana ese · noLocal/noVisita = ese no gana, por ahí no ir · noIr = no sé, no apostar'
+        frase: { type: string, description: 'la conclusión en claro, una línea («Gana el Arsenal, con todo.»); vacía si no la escribió' }
+        porque: { type: string, description: 'el hecho de ESTE partido que la sostiene' }
     EntrarAnalista:
       type: object
       nullable: true

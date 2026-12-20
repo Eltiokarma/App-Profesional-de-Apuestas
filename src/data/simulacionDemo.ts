@@ -6,32 +6,32 @@ import type { SimulacionApuesta } from '../api/types'
 export const SIMULACION_DEMO: SimulacionApuesta = {
  "trasFallos": {
   "base": {
-   "n": 11,
-   "aciertos": 6,
-   "tasa": 0.5455,
+   "n": 16,
+   "aciertos": 9,
+   "tasa": 0.5625,
    "intervalo": [
-    0.2801,
-    0.7873
+    0.3318,
+    0.769
    ]
   },
   "porK": [
    {
     "k": 1,
-    "n": 4,
-    "aciertos": 3,
-    "tasa": 0.75,
+    "n": 7,
+    "aciertos": 5,
+    "tasa": 0.7143,
     "intervalo": [
-     0.3006,
-     0.9544
+     0.3589,
+     0.9178
     ]
    },
    {
     "k": 2,
-    "n": 1,
-    "aciertos": 1,
+    "n": 2,
+    "aciertos": 2,
     "tasa": 1.0,
     "intervalo": [
-     0.2065,
+     0.3424,
      1.0
     ]
    },
@@ -66,21 +66,21 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
  "desde": "2026-10-28 05:00:00",
  "bancaInicial": 100.0,
  "unidad": 1.0,
- "cerradas": 11,
+ "cerradas": 16,
  "pendientes": 1,
- "aciertos": 6,
+ "aciertos": 9,
  "estrategias": [
   {
    "clave": "proporcional",
    "nombre": "Proporcional con freno",
    "descripcion": "1 % de la banca a nuestro elegido; un tramo de confianza se pausa si en sus últimos 50 partidos acertó menos de lo que pedía la cuota, y vuelve cuando se recupera",
-   "banca": 100.75,
-   "ganancia": 0.75,
-   "apostado": 11.08,
-   "apuestas": 11,
-   "ganadas": 6,
-   "roi": 0.0678,
-   "caidaMaxima": 0.0199,
+   "banca": 100.63,
+   "ganancia": 0.63,
+   "apostado": 16.09,
+   "apuestas": 16,
+   "ganadas": 9,
+   "roi": 0.0393,
+   "caidaMaxima": 0.0344,
    "quebro": null,
    "exposicionMaxima": 3.02,
    "montoMaximo": 1.03,
@@ -97,29 +97,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -183,6 +183,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 100.75
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 101.17
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.16
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.16
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.3
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.63
     }
    ]
   },
@@ -190,15 +215,15 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodoVerde",
    "nombre": "Método solo en verde",
    "descripcion": "el método (1 % de la banca y el mismo freno por tramo) apostando solo cuando el semáforo del elegido está en verde: la espina del elegido lo acompaña y la del rival no dice que siga",
-   "banca": 103.62,
-   "ganancia": 3.62,
-   "apostado": 6.12,
-   "apuestas": 6,
-   "ganadas": 5,
-   "roi": 0.5911,
+   "banca": 104.4,
+   "ganancia": 4.4,
+   "apostado": 8.2,
+   "apuestas": 8,
+   "ganadas": 7,
+   "roi": 0.5363,
    "caidaMaxima": 0.01,
    "quebro": null,
-   "exposicionMaxima": 2.05,
+   "exposicionMaxima": 2.07,
    "montoMaximo": 1.04,
    "lineas": null,
    "tramos": [
@@ -213,29 +238,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -299,6 +324,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 103.62
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 104.4
     }
    ]
   },
@@ -306,13 +356,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodo55",
    "nombre": "Método 55 %+",
    "descripcion": "el método (1 % de la banca y el mismo freno por tramo) apostando solo cuando le damos al elegido 55 % o más: guiado por el número, no por el color",
-   "banca": 98.42,
-   "ganancia": -1.58,
-   "apostado": 4.95,
-   "apuestas": 5,
-   "ganadas": 2,
-   "roi": -0.3186,
-   "caidaMaxima": 0.0199,
+   "banca": 98.17,
+   "ganancia": -1.83,
+   "apostado": 7.9,
+   "apuestas": 8,
+   "ganadas": 4,
+   "roi": -0.2315,
+   "caidaMaxima": 0.0215,
    "quebro": null,
    "exposicionMaxima": 1.0,
    "montoMaximo": 1.0,
@@ -329,29 +379,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -415,6 +465,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.42
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 98.84
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 97.85
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 97.85
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 97.85
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 98.17
     }
    ]
   },
@@ -422,13 +497,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodo55SinAlertas",
    "nombre": "Método 55 %+ sin alertas",
    "descripcion": "el método 55 %+ y además sin la alerta DESCONFIAR sobre el elegido ni su burbuja en riesgo alto: las alertas del verde sin alertas, sin mirar el color",
-   "banca": 98.42,
-   "ganancia": -1.58,
-   "apostado": 4.95,
-   "apuestas": 5,
-   "ganadas": 2,
-   "roi": -0.3186,
-   "caidaMaxima": 0.0199,
+   "banca": 98.17,
+   "ganancia": -1.83,
+   "apostado": 7.9,
+   "apuestas": 8,
+   "ganadas": 4,
+   "roi": -0.2315,
+   "caidaMaxima": 0.0215,
    "quebro": null,
    "exposicionMaxima": 1.0,
    "montoMaximo": 1.0,
@@ -445,29 +520,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -531,6 +606,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.42
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 98.84
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 97.85
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 97.85
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 97.85
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 98.17
     }
    ]
   },
@@ -610,6 +710,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 100.46
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 100.46
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.46
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 100.46
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.46
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.46
     }
    ]
   },
@@ -617,12 +742,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodoFueraMedio",
    "nombre": "Método fuera del medio",
    "descripcion": "el método (1 % de la banca y el mismo freno por tramo) sin apostar cuando la casa le da al elegido entre 45 % y 60 % (sin margen): ahí no le sacamos nada a la cuota",
-   "banca": 99.19,
-   "ganancia": -0.81,
-   "apostado": 3.01,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.27,
+   "banca": 101.08,
+   "ganancia": 1.08,
+   "apostado": 6.01,
+   "apuestas": 6,
+   "ganadas": 4,
+   "roi": 0.1798,
    "caidaMaxima": 0.0199,
    "quebro": null,
    "exposicionMaxima": 1.01,
@@ -640,29 +765,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -726,6 +851,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 99.19
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.6
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.6
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.6
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.75
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 101.08
     }
    ]
   },
@@ -733,13 +883,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "plana",
    "nombre": "Apuesta plana (control)",
    "descripcion": "1 unidad a nuestro elegido en cada partido",
-   "banca": 100.78,
-   "ganancia": 0.78,
-   "apostado": 11.0,
-   "apuestas": 11,
-   "ganadas": 6,
-   "roi": 0.0709,
-   "caidaMaxima": 0.0195,
+   "banca": 100.68,
+   "ganancia": 0.68,
+   "apostado": 16.0,
+   "apuestas": 16,
+   "ganadas": 9,
+   "roi": 0.0425,
+   "caidaMaxima": 0.0339,
    "quebro": null,
    "exposicionMaxima": 3.0,
    "montoMaximo": 1.0,
@@ -805,6 +955,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 100.78
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 101.2
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.2
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.2
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.35
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.68
     }
    ]
   },
@@ -812,12 +987,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "plana60",
    "nombre": "Plana solo 60 %+",
    "descripcion": "1 unidad a nuestro elegido solo cuando le damos 60 % o más",
-   "banca": 98.75,
-   "ganancia": -1.25,
-   "apostado": 3.0,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.4167,
+   "banca": 99.5,
+   "ganancia": -0.5,
+   "apostado": 5.0,
+   "apuestas": 5,
+   "ganadas": 3,
+   "roi": -0.1,
    "caidaMaxima": 0.0125,
    "quebro": null,
    "exposicionMaxima": 1.0,
@@ -884,6 +1059,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.75
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.17
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.17
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.17
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 99.17
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 99.5
     }
    ]
   },
@@ -891,13 +1091,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "planaSinOcasional",
    "nombre": "Plana sin favorito ocasional",
    "descripcion": "1 unidad a nuestro elegido salvo cuando fue favorito por nivel en menos del 20 % de sus 40 partidos de liga anteriores. El corte salió de 5 años de partidos: vale lo que pase desde el 02/12",
-   "banca": 100.78,
-   "ganancia": 0.78,
-   "apostado": 11.0,
-   "apuestas": 11,
-   "ganadas": 6,
-   "roi": 0.0709,
-   "caidaMaxima": 0.0195,
+   "banca": 100.68,
+   "ganancia": 0.68,
+   "apostado": 16.0,
+   "apuestas": 16,
+   "ganadas": 9,
+   "roi": 0.0425,
+   "caidaMaxima": 0.0339,
    "quebro": null,
    "exposicionMaxima": 3.0,
    "montoMaximo": 1.0,
@@ -963,6 +1163,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 100.78
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 101.2
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.2
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.2
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.35
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.68
     }
    ]
   },
@@ -970,13 +1195,13 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "planaHabitual",
    "nombre": "Plana solo favorito habitual",
    "descripcion": "1 unidad a nuestro elegido solo cuando fue favorito por nivel en el 50 % o más de sus 40 partidos de liga anteriores. El corte salió de 5 años de partidos: vale lo que pase desde el 02/12",
-   "banca": 98.63,
-   "ganancia": -1.37,
-   "apostado": 7.0,
-   "apuestas": 7,
-   "ganadas": 3,
-   "roi": -0.1957,
-   "caidaMaxima": 0.02,
+   "banca": 99.53,
+   "ganancia": -0.47,
+   "apostado": 11.0,
+   "apuestas": 11,
+   "ganadas": 6,
+   "roi": -0.0427,
+   "caidaMaxima": 0.0256,
    "quebro": null,
    "exposicionMaxima": 2.0,
    "montoMaximo": 1.0,
@@ -1042,6 +1267,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.63
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.05
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.05
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 98.05
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 99.2
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 99.53
     }
    ]
   },
@@ -1120,6 +1370,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
+     "banca": 103.88
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 103.88
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 103.88
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 103.88
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 103.88
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
      "banca": 103.88
     }
    ]
@@ -1200,6 +1475,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 101.94
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 101.94
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 101.94
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 101.94
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 101.94
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 101.94
     }
    ]
   },
@@ -1279,6 +1579,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 100.97
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 100.97
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.97
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 100.97
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.97
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.97
     }
    ]
   },
@@ -1286,19 +1611,19 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "martingala",
    "nombre": "Martingala",
    "descripcion": "por líneas: cada línea va 1 unidad a nuestro elegido, se duplica tras perder y vuelve a 1 al ganar; con todas en juego se abre otra",
-   "banca": 104.48,
-   "ganancia": 4.48,
-   "apostado": 16.0,
-   "apuestas": 11,
-   "ganadas": 6,
-   "roi": 0.28,
-   "caidaMaxima": 0.0198,
+   "banca": 107.16,
+   "ganancia": 7.16,
+   "apostado": 26.0,
+   "apuestas": 16,
+   "ganadas": 9,
+   "roi": 0.2754,
+   "caidaMaxima": 0.0339,
    "quebro": null,
-   "exposicionMaxima": 5.0,
+   "exposicionMaxima": 6.0,
    "montoMaximo": 4.0,
    "lineas": {
     "abiertas": 3,
-    "perdiendo": 2,
+    "perdiendo": 1,
     "proximoMayor": 2.0
    },
    "tramos": null,
@@ -1362,6 +1687,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 104.48
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 104.9
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 102.9
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 101.9
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 106.5
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 107.16
     }
    ]
   },
@@ -1369,20 +1719,20 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "martingala60",
    "nombre": "Martingala 60 %+",
    "descripcion": "la misma martingala por líneas, solo cuando nuestro elegido tiene 60 % o más",
-   "banca": 99.5,
-   "ganancia": -0.5,
-   "apostado": 4.0,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.125,
+   "banca": 100.67,
+   "ganancia": 0.67,
+   "apostado": 7.0,
+   "apuestas": 5,
+   "ganadas": 3,
+   "roi": 0.0957,
    "caidaMaxima": 0.01,
    "quebro": null,
    "exposicionMaxima": 2.0,
    "montoMaximo": 2.0,
    "lineas": {
     "abiertas": 1,
-    "perdiendo": 1,
-    "proximoMayor": 2.0
+    "perdiendo": 0,
+    "proximoMayor": 1.0
    },
    "tramos": null,
    "serie": [
@@ -1445,6 +1795,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 99.5
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 100.34
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.34
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 100.34
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 100.34
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.67
     }
    ]
   },
@@ -1452,21 +1827,21 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "martingala60Ajustada",
    "nombre": "Martingala 60 %+ ajustada",
    "descripcion": "por líneas, solo con nuestro elegido a 60 % o más; tras perder apuesta 1 + lo perdido en la línea / (cuota − 1): recupera todo y gana lo de 1 u, con cualquier cuota",
-   "banca": 99.75,
-   "ganancia": -0.25,
-   "apostado": 4.33,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.0577,
+   "banca": 101.5,
+   "ganancia": 1.5,
+   "apostado": 8.71,
+   "apuestas": 5,
+   "ganadas": 3,
+   "roi": 0.1721,
    "caidaMaxima": 0.01,
    "quebro": null,
-   "exposicionMaxima": 2.33,
-   "montoMaximo": 2.33,
+   "exposicionMaxima": 3.38,
+   "montoMaximo": 3.38,
    "lineas": {
     "abiertas": 1,
-    "perdiendo": 1,
+    "perdiendo": 0,
     "proximoMayor": 1.0,
-    "perdidaMayor": 1.0
+    "perdidaMayor": 0.0
    },
    "tramos": null,
    "serie": [
@@ -1529,6 +1904,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 99.75
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 101.17
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 101.17
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 101.17
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 101.17
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 101.5
     }
    ]
   },
@@ -1536,21 +1936,21 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "martingalaFueraMedio",
    "nombre": "Martingala fuera del medio, recupera ⅓",
    "descripcion": "por líneas, sin apostar cuando la casa le da al elegido entre 45 % y 60 %; tras perder apuesta 1 + (lo perdido en la línea / 3) / (cuota − 1): cada acierto descuenta lo que gana de la deuda",
-   "banca": 98.99,
-   "ganancia": -1.01,
-   "apostado": 3.21,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.3143,
+   "banca": 101.98,
+   "ganancia": 1.98,
+   "apostado": 8.27,
+   "apuestas": 6,
+   "ganadas": 4,
+   "roi": 0.2394,
    "caidaMaxima": 0.0218,
    "quebro": null,
-   "exposicionMaxima": 1.21,
-   "montoMaximo": 1.21,
+   "exposicionMaxima": 2.75,
+   "montoMaximo": 2.75,
    "lineas": {
     "abiertas": 1,
-    "perdiendo": 1,
+    "perdiendo": 0,
     "proximoMayor": 1.0,
-    "perdidaMayor": 2.21
+    "perdidaMayor": 0.0
    },
    "tramos": null,
    "serie": [
@@ -1613,6 +2013,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.99
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 100.15
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 100.15
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 100.15
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 101.65
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 101.98
     }
    ]
   },
@@ -1620,20 +2045,20 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "martingalaCuidada",
    "nombre": "Martingala cuidada",
    "descripcion": "por líneas, sin apostar cuando la casa le da al elegido entre 45 % y 60 %; cada ciclo de la línea empieza con el 1 % de la banca, se duplica tras perder y tras 3 derrotas seguidas acepta la pérdida y vuelve a empezar",
-   "banca": 98.16,
-   "ganancia": -1.84,
-   "apostado": 4.04,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.4549,
+   "banca": 101.35,
+   "ganancia": 1.35,
+   "apostado": 10.09,
+   "apuestas": 6,
+   "ganadas": 4,
+   "roi": 0.1334,
    "caidaMaxima": 0.03,
    "quebro": null,
-   "exposicionMaxima": 2.02,
-   "montoMaximo": 2.02,
+   "exposicionMaxima": 4.05,
+   "montoMaximo": 4.05,
    "lineas": {
     "abiertas": 1,
-    "perdiendo": 1,
-    "proximoMayor": 4.05,
+    "perdiendo": 0,
+    "proximoMayor": 0.0,
     "cortes": 0
    },
    "tramos": null,
@@ -1697,6 +2122,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.16
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.86
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.86
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.86
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 101.01
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 101.35
     }
    ]
   },
@@ -1704,12 +2154,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "mixtaFueraMedio",
    "nombre": "Mixta fuera del medio al 3 %",
    "descripcion": "al favorito (cuota hasta 2) el 3 % de la banca; a la sorpresa, lo que gana ese 3 %: 3 % / (cuota − 1). Sin apostar cuando la casa le da entre 45 % y 60 % y sin freno: no mira lo que pasó antes, así que no depende del orden",
-   "banca": 98.04,
-   "ganancia": -1.96,
-   "apostado": 7.46,
-   "apuestas": 3,
-   "ganadas": 1,
-   "roi": -0.2631,
+   "banca": 103.26,
+   "ganancia": 3.26,
+   "apostado": 16.06,
+   "apuestas": 6,
+   "ganadas": 4,
+   "roi": 0.2031,
    "caidaMaxima": 0.0482,
    "quebro": null,
    "exposicionMaxima": 3.09,
@@ -1776,6 +2226,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 98.04
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.27
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.27
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.27
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 102.25
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 103.26
     }
    ]
   },
@@ -1783,15 +2258,15 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodoVerdeSinAlertas",
    "nombre": "Método verde sin alertas",
    "descripcion": "el método (1 % de la banca y el mismo freno por tramo) apostando solo en verde, sin la alerta DESCONFIAR sobre el elegido y sin su burbuja en riesgo alto. La regla salió de los partidos hasta el 24/11: vale lo que pase desde el 25/11",
-   "banca": 103.62,
-   "ganancia": 3.62,
-   "apostado": 6.12,
-   "apuestas": 6,
-   "ganadas": 5,
-   "roi": 0.5911,
+   "banca": 104.4,
+   "ganancia": 4.4,
+   "apostado": 8.2,
+   "apuestas": 8,
+   "ganadas": 7,
+   "roi": 0.5363,
    "caidaMaxima": 0.01,
    "quebro": null,
-   "exposicionMaxima": 2.05,
+   "exposicionMaxima": 2.07,
    "montoMaximo": 1.04,
    "lineas": null,
    "tramos": [
@@ -1806,29 +2281,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -1892,6 +2367,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 103.62
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 104.05
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 104.4
     }
    ]
   },
@@ -1899,12 +2399,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodoVerdeSinAlertasFueraMedio",
    "nombre": "Método verde sin alertas fuera del medio",
    "descripcion": "el método verde sin alertas, y además sin apostar cuando la casa le da al elegido entre 45 % y 60 %. La regla salió de los partidos hasta el 24/11: vale lo que pase desde el 25/11",
-   "banca": 99.0,
-   "ganancia": -1.0,
-   "apostado": 1.0,
-   "apuestas": 1,
-   "ganadas": 0,
-   "roi": -1.0,
+   "banca": 99.74,
+   "ganancia": -0.26,
+   "apostado": 2.98,
+   "apuestas": 3,
+   "ganadas": 2,
+   "roi": -0.0858,
    "caidaMaxima": 0.01,
    "quebro": null,
    "exposicionMaxima": 1.0,
@@ -1922,29 +2422,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -2008,6 +2508,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 99.0
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 99.74
     }
    ]
   },
@@ -2015,12 +2540,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "metodoVerdeSinAlertasFueraMedioSinCierre",
    "nombre": "Método verde sin alertas, casa 60 %+, sin cierre americano",
    "descripcion": "el método verde sin alertas apostando solo cuando la casa le da al elegido 60 % o más (ni el medio ni el elegido bajo 45 %), y sin apostar cuando al elegido le quedan 3 partidos o menos de su torneo en una liga de Sudamérica o México. Busca acierto: las reglas salieron de los partidos hasta el 30/11 y vale lo que pase desde el 03/12",
-   "banca": 99.0,
-   "ganancia": -1.0,
-   "apostado": 1.0,
-   "apuestas": 1,
-   "ganadas": 0,
-   "roi": -1.0,
+   "banca": 99.42,
+   "ganancia": -0.58,
+   "apostado": 1.99,
+   "apuestas": 2,
+   "ganadas": 1,
+   "roi": -0.2936,
    "caidaMaxima": 0.01,
    "quebro": null,
    "exposicionMaxima": 1.0,
@@ -2038,29 +2563,29 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "tramo": "40-49",
-     "n": 3,
-     "aciertos": 3,
-     "tasa": 1.0,
-     "pide": 0.4728,
-     "z": 1.83,
+     "n": 5,
+     "aciertos": 4,
+     "tasa": 0.8,
+     "pide": 0.4743,
+     "z": 1.46,
      "pausado": false
     },
     {
      "tramo": "50-59",
-     "n": 4,
+     "n": 5,
      "aciertos": 2,
-     "tasa": 0.5,
-     "pide": 0.5449,
-     "z": -0.18,
+     "tasa": 0.4,
+     "pide": 0.5571,
+     "z": -0.71,
      "pausado": false
     },
     {
      "tramo": "60+",
-     "n": 3,
-     "aciertos": 1,
-     "tasa": 0.3333,
-     "pide": 0.6155,
-     "z": -1.0,
+     "n": 5,
+     "aciertos": 3,
+     "tasa": 0.6,
+     "pide": 0.6605,
+     "z": -0.29,
      "pausado": false
     }
    ],
@@ -2124,6 +2649,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 99.0
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 99.42
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 99.42
     }
    ]
   },
@@ -2131,20 +2681,20 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "martingalaCuidadaSinAlertas",
    "nombre": "Martingala cuidada verde sin alertas",
    "descripcion": "la martingala cuidada (1 % de la banca por ciclo, duplica y corta a 3 derrotas, sin el medio) apostando solo en verde, sin DESCONFIAR y sin la burbuja del elegido en riesgo alto: una derrota filtrada no abre ni carga una línea",
-   "banca": 99.0,
-   "ganancia": -1.0,
-   "apostado": 1.0,
-   "apuestas": 1,
-   "ganadas": 0,
-   "roi": -1.0,
+   "banca": 100.17,
+   "ganancia": 0.17,
+   "apostado": 4.0,
+   "apuestas": 3,
+   "ganadas": 2,
+   "roi": 0.0424,
    "caidaMaxima": 0.01,
    "quebro": null,
-   "exposicionMaxima": 1.0,
-   "montoMaximo": 1.0,
+   "exposicionMaxima": 2.0,
+   "montoMaximo": 2.0,
    "lineas": {
     "abiertas": 1,
-    "perdiendo": 1,
-    "proximoMayor": 2.0,
+    "perdiendo": 0,
+    "proximoMayor": 0.0,
     "cortes": 0
    },
    "tramos": null,
@@ -2208,6 +2758,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 99.0
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 99.84
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 99.84
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 99.84
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 99.84
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 100.17
     }
    ]
   },
@@ -2215,34 +2790,34 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "ganarFijo",
    "nombre": "Ganar fijo",
    "descripcion": "cada apuesta busca ganar el 2.5 % de la banca: apuesta 2.5 % / (cuota − 1), sin pasar del 5 %. No apuesta cuando la casa le da al elegido entre 45 % y 60 %, ni cuando le damos más de 2 puntos sobre la casa, ni con el semáforo fuera de verde; sorpresas y favoritos se pausan por separado si en sus últimos 50 partidos acertaron menos de lo que pedía la cuota",
-   "banca": 95.19,
-   "ganancia": -4.81,
-   "apostado": 4.81,
-   "apuestas": 1,
-   "ganadas": 0,
-   "roi": -1.0,
+   "banca": 98.8,
+   "ganancia": -1.2,
+   "apostado": 14.43,
+   "apuestas": 3,
+   "ganadas": 2,
+   "roi": -0.0835,
    "caidaMaxima": 0.0481,
    "quebro": null,
-   "exposicionMaxima": 4.81,
-   "montoMaximo": 4.81,
+   "exposicionMaxima": 4.86,
+   "montoMaximo": 4.86,
    "lineas": null,
    "tramos": [
     {
      "tramo": "sorpresa",
-     "n": 2,
-     "aciertos": 1,
-     "tasa": 0.5,
-     "pide": 0.4196,
-     "z": 0.23,
+     "n": 3,
+     "aciertos": 2,
+     "tasa": 0.6667,
+     "pide": 0.4348,
+     "z": 0.81,
      "pausado": false
     },
     {
      "tramo": "favorito",
-     "n": 1,
-     "aciertos": 0,
-     "tasa": 0.0,
-     "pide": 0.6579,
-     "z": -1.39,
+     "n": 3,
+     "aciertos": 2,
+     "tasa": 0.6667,
+     "pide": 0.7047,
+     "z": -0.14,
      "pausado": false
     }
    ],
@@ -2306,6 +2881,135 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 95.19
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 98.8
+    }
+   ]
+  },
+  {
+   "clave": "conclusion",
+   "nombre": "Plana por la conclusión",
+   "descripcion": "lo que dice la conclusión del parte, sin mirar el número: «gana X» 1 u a X; «con todo» 2 u; «X no gana» 1 u a la doble oportunidad contraria (1X o X2) cuando hay su cuota; «no ir» no apuesta. Cuenta desde el 20/12, sin partes de antes",
+   "banca": 104.62,
+   "ganancia": 4.62,
+   "apostado": 5.0,
+   "apuestas": 4,
+   "ganadas": 4,
+   "roi": 0.924,
+   "caidaMaxima": 0.0,
+   "quebro": null,
+   "exposicionMaxima": 2.0,
+   "montoMaximo": 2.0,
+   "lineas": null,
+   "tramos": null,
+   "serie": [
+    {
+     "fixtureId": null,
+     "pitazo": null,
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900001,
+     "pitazo": "2026-10-28 15:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900002,
+     "pitazo": "2026-10-28 15:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900003,
+     "pitazo": "2026-10-28 19:45:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900004,
+     "pitazo": "2026-10-28 20:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900005,
+     "pitazo": "2026-10-29 19:30:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900006,
+     "pitazo": "2026-10-29 20:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900007,
+     "pitazo": "2026-11-11 19:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900008,
+     "pitazo": "2026-11-11 21:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900009,
+     "pitazo": "2026-11-12 01:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900012,
+     "pitazo": "2026-11-13 19:45:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900013,
+     "pitazo": "2026-11-13 21:00:00",
+     "banca": 100.0
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 100.84
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 101.79
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 104.29
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 104.29
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 104.62
     }
    ]
   },
@@ -2313,34 +3017,34 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
    "clave": "ganarFijoSinAlertas",
    "nombre": "Ganar fijo verde sin alertas",
    "descripcion": "ganar fijo (busca ganar el 2.5 % de la banca, sin el medio, sin pasarse de la casa y con su freno por franja) y además sin DESCONFIAR sobre el elegido ni su burbuja en riesgo alto",
-   "banca": 95.19,
-   "ganancia": -4.81,
-   "apostado": 4.81,
-   "apuestas": 1,
-   "ganadas": 0,
-   "roi": -1.0,
+   "banca": 98.8,
+   "ganancia": -1.2,
+   "apostado": 14.43,
+   "apuestas": 3,
+   "ganadas": 2,
+   "roi": -0.0835,
    "caidaMaxima": 0.0481,
    "quebro": null,
-   "exposicionMaxima": 4.81,
-   "montoMaximo": 4.81,
+   "exposicionMaxima": 4.86,
+   "montoMaximo": 4.86,
    "lineas": null,
    "tramos": [
     {
      "tramo": "sorpresa",
-     "n": 2,
-     "aciertos": 1,
-     "tasa": 0.5,
-     "pide": 0.4196,
-     "z": 0.23,
+     "n": 3,
+     "aciertos": 2,
+     "tasa": 0.6667,
+     "pide": 0.4348,
+     "z": 0.81,
      "pausado": false
     },
     {
      "tramo": "favorito",
-     "n": 1,
-     "aciertos": 0,
-     "tasa": 0.0,
-     "pide": 0.6579,
-     "z": -1.39,
+     "n": 3,
+     "aciertos": 2,
+     "tasa": 0.6667,
+     "pide": 0.7047,
+     "z": -0.14,
      "pausado": false
     }
    ],
@@ -2404,6 +3108,31 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "fixtureId": 900013,
      "pitazo": "2026-11-13 21:00:00",
      "banca": 95.19
+    },
+    {
+     "fixtureId": 900014,
+     "pitazo": "2026-12-20 15:00:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900015,
+     "pitazo": "2026-12-20 17:30:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900016,
+     "pitazo": "2026-12-20 20:00:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900017,
+     "pitazo": "2026-12-21 15:00:00",
+     "banca": 97.19
+    },
+    {
+     "fixtureId": 900018,
+     "pitazo": "2026-12-21 20:00:00",
+     "banca": 98.8
     }
    ]
   }
@@ -2553,6 +3282,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "roi": null
     },
     "ganarFijo": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
+    "conclusion": {
      "apostado": 0.0,
      "ganancia": 0.0,
      "apuestas": 0,
@@ -2715,6 +3450,12 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 0,
      "roi": null
     },
+    "conclusion": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
     "ganarFijoSinAlertas": {
      "apostado": 0.0,
      "ganancia": 0.0,
@@ -2872,11 +3613,180 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "apuestas": 1,
      "roi": -1.0
     },
+    "conclusion": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
     "ganarFijoSinAlertas": {
      "apostado": 4.8077,
      "ganancia": -4.8077,
      "apuestas": 1,
      "roi": -1.0
+    }
+   }
+  },
+  {
+   "version": "v5.0",
+   "partidos": 5,
+   "aciertos": 3,
+   "estrategias": {
+    "proporcional": {
+     "apostado": 5.0154,
+     "ganancia": -0.1189,
+     "apuestas": 5,
+     "roi": -0.0237
+    },
+    "metodoVerde": {
+     "apostado": 2.0767,
+     "ganancia": 0.7786,
+     "apuestas": 2,
+     "roi": 0.3749
+    },
+    "metodo55": {
+     "apostado": 2.9511,
+     "ganancia": -0.2521,
+     "apuestas": 3,
+     "roi": -0.0854
+    },
+    "metodo55SinAlertas": {
+     "apostado": 2.9511,
+     "ganancia": -0.2521,
+     "apuestas": 3,
+     "roi": -0.0854
+    },
+    "golesMas25": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
+    "metodoFueraMedio": {
+     "apostado": 2.9954,
+     "ganancia": 1.8945,
+     "apuestas": 3,
+     "roi": 0.6325
+    },
+    "plana": {
+     "apostado": 5.0,
+     "ganancia": -0.1,
+     "apuestas": 5,
+     "roi": -0.02
+    },
+    "plana60": {
+     "apostado": 2.0,
+     "ganancia": 0.75,
+     "apuestas": 2,
+     "roi": 0.375
+    },
+    "planaSinOcasional": {
+     "apostado": 5.0,
+     "ganancia": -0.1,
+     "apuestas": 5,
+     "roi": -0.02
+    },
+    "planaHabitual": {
+     "apostado": 4.0,
+     "ganancia": 0.9,
+     "apuestas": 4,
+     "roi": 0.225
+    },
+    "kelly": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
+    "kellyMedio": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
+    "kellyCuarto": {
+     "apostado": 0.0,
+     "ganancia": 0.0,
+     "apuestas": 0,
+     "roi": null
+    },
+    "martingala": {
+     "apostado": 10.0,
+     "ganancia": 2.68,
+     "apuestas": 5,
+     "roi": 0.268
+    },
+    "martingala60": {
+     "apostado": 3.0,
+     "ganancia": 1.17,
+     "apuestas": 2,
+     "roi": 0.39
+    },
+    "martingala60Ajustada": {
+     "apostado": 4.381,
+     "ganancia": 1.75,
+     "apuestas": 2,
+     "roi": 0.3995
+    },
+    "martingalaFueraMedio": {
+     "apostado": 5.0576,
+     "ganancia": 2.9868,
+     "apuestas": 3,
+     "roi": 0.5906
+    },
+    "martingalaCuidada": {
+     "apostado": 6.0567,
+     "ganancia": 3.1819,
+     "apuestas": 3,
+     "roi": 0.5254
+    },
+    "mixtaFueraMedio": {
+     "apostado": 8.5983,
+     "ganancia": 5.2258,
+     "apuestas": 3,
+     "roi": 0.6078
+    },
+    "metodoVerdeSinAlertas": {
+     "apostado": 2.0767,
+     "ganancia": 0.7786,
+     "apuestas": 2,
+     "roi": 0.3749
+    },
+    "metodoVerdeSinAlertasFueraMedio": {
+     "apostado": 1.9842,
+     "ganancia": 0.7439,
+     "apuestas": 2,
+     "roi": 0.3749
+    },
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "apostado": 0.99,
+     "ganancia": 0.4158,
+     "apuestas": 1,
+     "roi": 0.42
+    },
+    "martingalaCuidadaSinAlertas": {
+     "apostado": 2.9984,
+     "ganancia": 1.1695,
+     "apuestas": 2,
+     "roi": 0.39
+    },
+    "ganarFijo": {
+     "apostado": 9.6192,
+     "ganancia": 3.6027,
+     "apuestas": 2,
+     "roi": 0.3745
+    },
+    "conclusion": {
+     "apostado": 5.0,
+     "ganancia": 4.62,
+     "apuestas": 4,
+     "roi": 0.924
+    },
+    "ganarFijoSinAlertas": {
+     "apostado": 9.6192,
+     "ganancia": 3.6027,
+     "apuestas": 2,
+     "roi": 0.3745
     }
    }
   }
@@ -2911,28 +3821,28 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   "regla": "espinas",
   "todo": {
    "verde": {
-    "n": 6,
-    "aciertos": 5,
-    "tasa": 0.8333,
+    "n": 8,
+    "aciertos": 7,
+    "tasa": 0.875,
     "intervalo": [
-     0.4365,
-     0.9699
+     0.5291,
+     0.9776
     ],
-    "pide": 0.5481,
-    "ventaja": 0.2852,
-    "roiPlano": 0.5967
+    "pide": 0.5931,
+    "ventaja": 0.2819,
+    "roiPlano": 0.5413
    },
    "amarillo": {
-    "n": 3,
-    "aciertos": 1,
+    "n": 6,
+    "aciertos": 2,
     "tasa": 0.3333,
     "intervalo": [
-     0.0615,
-     0.7923
+     0.0968,
+     0.7
     ],
-    "pide": 0.5478,
-    "ventaja": -0.2144,
-    "roiPlano": -0.2667
+    "pide": 0.5337,
+    "ventaja": -0.2004,
+    "roiPlano": -0.275
    },
    "rojo": {
     "n": 2,
@@ -2958,25 +3868,28 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   },
   "nuevo": {
    "verde": {
-    "n": 1,
-    "aciertos": 1,
+    "n": 3,
+    "aciertos": 3,
     "tasa": 1.0,
     "intervalo": [
-     0.2065,
+     0.4385,
      1.0
     ],
-    "pide": 0.4762,
-    "ventaja": 0.5238,
-    "roiPlano": 1.1
+    "pide": 0.6441,
+    "ventaja": 0.3559,
+    "roiPlano": 0.6167
    },
    "amarillo": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 3,
+    "aciertos": 1,
+    "tasa": 0.3333,
+    "intervalo": [
+     0.0615,
+     0.7923
+    ],
+    "pide": 0.5197,
+    "ventaja": -0.1863,
+    "roiPlano": -0.2833
    },
    "rojo": {
     "n": 1,
@@ -3007,27 +3920,27 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     30,
     60
    ],
-   "faltan": 29,
-   "n": 1,
+   "faltan": 26,
+   "n": 4,
    "verdes": {
-    "n": 1,
+    "n": 3,
     "tasa": 1.0
    },
    "noVerdes": {
-    "n": 1,
-    "tasa": 0.0,
+    "n": 4,
+    "tasa": 0.25,
     "intervalo": [
-     0.0,
-     0.7935
+     0.0456,
+     0.6994
     ]
    },
-   "separacion": 1.0,
+   "separacion": 0.75,
    "nMinimo": 60,
    "separacionMinima": 0.1,
    "noVerdesDebajo": true,
    "cumple": false,
    "estado": "en_observacion",
-   "texto": "en observación: 1 amarillos o rojos nuevos, el elegido gana 100.0 % en verde (1) y 0.0 % en amarillo o rojo (1, IC 0-79 %): +100.0 pts · faltan 29 no-verdes para el escalón 30"
+   "texto": "en observación: 4 amarillos o rojos nuevos, el elegido gana 100.0 % en verde (3) y 25.0 % en amarillo o rojo (4, IC 5-70 %): +75.0 pts · faltan 26 no-verdes para el escalón 30"
   },
   "nota": "verde = la espina del elegido lo acompaña y la del rival no dice que siga; amarillo = la espina del elegido dice empate o la del rival dice que gana o empata; rojo = la espina del elegido dice que pierde (no apostar). Sale de las espinas del parte, no de la cuota. Calculado, nunca declarado, y fuera de la vista del analista (no va al recibo ni a un endpoint del token de Cowork). El criterio cuenta solo los partidos desde el 13/11/2026"
  },
@@ -3059,13 +3972,16 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "roiPlano": 0.25
    },
    "sinMarcador": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 5,
+    "aciertos": 3,
+    "tasa": 0.6,
+    "intervalo": [
+     0.2307,
+     0.8824
+    ],
+    "pide": 0.603,
+    "ventaja": -0.003,
+    "roiPlano": -0.02
    },
    "verdeAlineado": {
     "n": 4,
@@ -3100,13 +4016,16 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "roiPlano": null
    },
    "sinMarcador": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 5,
+    "aciertos": 3,
+    "tasa": 0.6,
+    "intervalo": [
+     0.2307,
+     0.8824
+    ],
+    "pide": 0.603,
+    "ventaja": -0.003,
+    "roiPlano": -0.02
    },
    "verdeAlineado": {
     "n": 0,
@@ -3154,90 +4073,102 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   ],
   "todo": {
    "puntaBaja": {
-    "n": 2,
-    "aciertos": 1,
-    "tasa": 0.5,
+    "n": 3,
+    "aciertos": 2,
+    "tasa": 0.6667,
     "intervalo": [
-     0.0945,
-     0.9055
+     0.2077,
+     0.9385
     ],
-    "pide": 0.4196,
-    "ventaja": 0.0804,
-    "roiPlano": 0.1
+    "pide": 0.4348,
+    "ventaja": 0.2319,
+    "roiPlano": 0.45
    },
    "medio": {
-    "n": 8,
+    "n": 10,
     "aciertos": 5,
-    "tasa": 0.625,
+    "tasa": 0.5,
     "intervalo": [
-     0.3057,
-     0.8632
+     0.2366,
+     0.7634
     ],
-    "pide": 0.5415,
-    "ventaja": 0.0835,
-    "roiPlano": 0.1975
+    "pide": 0.5426,
+    "ventaja": -0.0426,
+    "roiPlano": -0.042
    },
    "puntaAlta": {
-    "n": 1,
-    "aciertos": 0,
-    "tasa": 0.0,
+    "n": 3,
+    "aciertos": 2,
+    "tasa": 0.6667,
     "intervalo": [
-     0.0,
-     0.7935
+     0.2077,
+     0.9385
     ],
-    "pide": 0.6579,
-    "ventaja": -0.6579,
-    "roiPlano": -1.0
+    "pide": 0.7047,
+    "ventaja": -0.038,
+    "roiPlano": -0.0833
    },
    "puntas": {
-    "n": 3,
-    "aciertos": 1,
-    "tasa": 0.3333,
+    "n": 6,
+    "aciertos": 4,
+    "tasa": 0.6667,
     "intervalo": [
-     0.0615,
-     0.7923
+     0.3,
+     0.9032
     ],
-    "pide": 0.499,
-    "ventaja": -0.1657,
-    "roiPlano": -0.2667
+    "pide": 0.5697,
+    "ventaja": 0.097,
+    "roiPlano": 0.1833
    }
   },
   "nuevo": {
    "puntaBaja": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 1,
+    "aciertos": 1,
+    "tasa": 1.0,
+    "intervalo": [
+     0.2065,
+     1.0
+    ],
+    "pide": 0.4651,
+    "ventaja": 0.5349,
+    "roiPlano": 1.15
    },
    "medio": {
-    "n": 0,
+    "n": 2,
     "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "tasa": 0.0,
+    "intervalo": [
+     0.0,
+     0.6576
+    ],
+    "pide": 0.5469,
+    "ventaja": -0.5469,
+    "roiPlano": -1.0
    },
    "puntaAlta": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 2,
+    "aciertos": 2,
+    "tasa": 1.0,
+    "intervalo": [
+     0.3424,
+     1.0
+    ],
+    "pide": 0.7281,
+    "ventaja": 0.2719,
+    "roiPlano": 0.375
    },
    "puntas": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null,
-    "pide": null,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 3,
+    "aciertos": 3,
+    "tasa": 1.0,
+    "intervalo": [
+     0.4385,
+     1.0
+    ],
+    "pide": 0.6404,
+    "ventaja": 0.3596,
+    "roiPlano": 0.6333
    }
   },
   "criterio": {
@@ -3247,24 +4178,24 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     30,
     60
    ],
-   "faltan": 30,
-   "n": 0,
+   "faltan": 28,
+   "n": 2,
    "puntas": {
-    "n": 0,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 3,
+    "ventaja": 0.3596,
+    "roiPlano": 0.6333
    },
    "medio": {
-    "n": 0,
-    "ventaja": null,
-    "roiPlano": null
+    "n": 2,
+    "ventaja": -0.5469,
+    "roiPlano": -1.0
    },
-   "separacion": null,
+   "separacion": 0.9065,
    "nMinimo": 60,
    "separacionMinima": 0.05,
    "cumple": false,
    "estado": "en_observacion",
-   "texto": "en observación: 0 partidos nuevos del medio · faltan 30 partidos del medio para el escalón 30"
+   "texto": "en observación: 2 partidos nuevos del medio, la ventaja sobre la cuota es +36.0 pts en las puntas (3, plana +63.3 %) y -54.7 pts en el medio (2, plana -100.0 %): +90.7 pts · faltan 28 partidos del medio para el escalón 30"
   },
   "nota": "lo que la casa le da al elegido, sin margen. La ventaja es el acierto menos lo que pedía la cuota: acá el criterio SÍ mira la cuota, porque el hallazgo es dónde le sacamos algo"
  },
@@ -3297,25 +4228,25 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "banda": "40-60",
-     "n": 8,
-     "aciertos": 5,
-     "tasa": 0.625,
+     "n": 11,
+     "aciertos": 6,
+     "tasa": 0.5455,
      "intervalo": [
-      0.3057,
-      0.8632
+      0.2801,
+      0.7873
      ],
-     "casa": 50.4
+     "casa": 50.0
     },
     {
      "banda": "60-100",
-     "n": 2,
-     "aciertos": 1,
-     "tasa": 0.5,
+     "n": 4,
+     "aciertos": 3,
+     "tasa": 0.75,
      "intervalo": [
-      0.0945,
-      0.9055
+      0.3006,
+      0.9544
      ],
-     "casa": 60.3
+     "casa": 65.0
     }
    ],
    "sinNumero": 0
@@ -3340,19 +4271,25 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     },
     {
      "banda": "40-60",
-     "n": 0,
-     "aciertos": 0,
-     "tasa": null,
-     "intervalo": null,
-     "casa": null
+     "n": 3,
+     "aciertos": 1,
+     "tasa": 0.3333,
+     "intervalo": [
+      0.0615,
+      0.7923
+     ],
+     "casa": 49.0
     },
     {
      "banda": "60-100",
-     "n": 0,
-     "aciertos": 0,
-     "tasa": null,
-     "intervalo": null,
-     "casa": null
+     "n": 2,
+     "aciertos": 2,
+     "tasa": 1.0,
+     "intervalo": [
+      0.3424,
+      1.0
+     ],
+     "casa": 69.7
     }
    ],
    "sinNumero": 0
@@ -3363,55 +4300,67 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   "fechas": 3,
   "todo": {
    "enCierre": {
-    "n": 4,
-    "aciertos": 3,
-    "tasa": 0.75,
+    "n": 5,
+    "aciertos": 4,
+    "tasa": 0.8,
     "intervalo": [
-     0.3006,
-     0.9544
+     0.3755,
+     0.9638
     ]
    },
    "fueraDelCierre": {
-    "n": 0,
+    "n": 1,
     "aciertos": 0,
-    "tasa": null,
-    "intervalo": null
+    "tasa": 0.0,
+    "intervalo": [
+     0.0,
+     0.7935
+    ]
    },
    "otrasLigas": {
-    "n": 7,
-    "aciertos": 3,
-    "tasa": 0.4286,
+    "n": 10,
+    "aciertos": 5,
+    "tasa": 0.5,
     "intervalo": [
-     0.1582,
-     0.7495
+     0.2366,
+     0.7634
     ]
    }
   },
   "nuevo": {
    "enCierre": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null
+    "n": 1,
+    "aciertos": 1,
+    "tasa": 1.0,
+    "intervalo": [
+     0.2065,
+     1.0
+    ]
    },
    "fueraDelCierre": {
-    "n": 0,
+    "n": 1,
     "aciertos": 0,
-    "tasa": null,
-    "intervalo": null
+    "tasa": 0.0,
+    "intervalo": [
+     0.0,
+     0.7935
+    ]
    },
    "otrasLigas": {
-    "n": 0,
-    "aciertos": 0,
-    "tasa": null,
-    "intervalo": null
+    "n": 3,
+    "aciertos": 2,
+    "tasa": 0.6667,
+    "intervalo": [
+     0.2077,
+     0.9385
+    ]
    }
   }
  },
  "ciego": {
   "desde": "2026-11-22 05:00:00",
   "n": 0,
-  "sinCiego": 0,
+  "sinCiego": 5,
   "ciego": {
    "n": 0,
    "aciertos": 0,
@@ -3482,7 +4431,1604 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
   ],
   "texto": "Todavía no hay partidos cerrados con 1X2 ciego: cuenta desde los del 22/11/2026. Se juzga por acierto contra la casa en los mismos partidos."
  },
+ "conclusion": {
+  "desde": "2026-12-20 05:00:00",
+  "partidos": 5,
+  "porValor": [
+   {
+    "valor": "localConTodo",
+    "dice": "gana el local, y es para ir con todo",
+    "n": 1,
+    "aciertos": 1,
+    "tasa": 1.0,
+    "intervalo": [
+     0.2065,
+     1.0
+    ]
+   },
+   {
+    "valor": "local",
+    "dice": "gana el local",
+    "n": 1,
+    "aciertos": 1,
+    "tasa": 1.0,
+    "intervalo": [
+     0.2065,
+     1.0
+    ]
+   },
+   {
+    "valor": "noLocal",
+    "dice": "el local no gana: por ahí no ir",
+    "n": 0,
+    "aciertos": 0,
+    "tasa": null,
+    "intervalo": null
+   },
+   {
+    "valor": "noIr",
+    "dice": "no sé: no apostar",
+    "n": 1,
+    "aciertos": 0,
+    "tasa": 0.0,
+    "intervalo": [
+     0.0,
+     0.7935
+    ]
+   },
+   {
+    "valor": "noVisita",
+    "dice": "el visitante no gana: por ahí no ir",
+    "n": 1,
+    "aciertos": 1,
+    "tasa": 1.0,
+    "intervalo": [
+     0.2065,
+     1.0
+    ]
+   },
+   {
+    "valor": "visita",
+    "dice": "gana el visitante",
+    "n": 1,
+    "aciertos": 1,
+    "tasa": 1.0,
+    "intervalo": [
+     0.2065,
+     1.0
+    ]
+   },
+   {
+    "valor": "visitaConTodo",
+    "dice": "gana el visitante, y es para ir con todo",
+    "n": 0,
+    "aciertos": 0,
+    "tasa": null,
+    "intervalo": null
+   }
+  ],
+  "conTodo": {
+   "n": 1,
+   "aciertos": 1,
+   "tasa": 1.0,
+   "intervalo": [
+    0.2065,
+    1.0
+   ]
+  },
+  "gana": {
+   "n": 2,
+   "aciertos": 2,
+   "tasa": 1.0,
+   "intervalo": [
+    0.3424,
+    1.0
+   ]
+  },
+  "noGana": {
+   "n": 1,
+   "aciertos": 1,
+   "tasa": 1.0,
+   "intervalo": [
+    0.2065,
+    1.0
+   ]
+  },
+  "noIr": {
+   "n": 1,
+   "aciertos": 0,
+   "tasa": 0.0,
+   "intervalo": [
+    0.0,
+    0.7935
+   ]
+  },
+  "tropiezoFuera": {
+   "n": 4,
+   "aciertos": 2,
+   "tasa": 0.5,
+   "intervalo": [
+    0.15,
+    0.85
+   ]
+  },
+  "contraNumero": {
+   "n": 2,
+   "conclusion": 2,
+   "numero": 0
+  }
+ },
  "apuestas": [
+  {
+   "fixtureId": 900018,
+   "pitazo": "2026-12-21 20:00:00",
+   "partido": {
+    "local": "Man City",
+    "visita": "Everton",
+    "liga": "Premier League"
+   },
+   "depositadoEn": "2026-12-21 12:30:00",
+   "versiones": {
+    "sad-analysis": "v5.0",
+    "efe-clasificador": "v2.0",
+    "teorema-del-echado": "v0.2.0",
+    "diagnostico-tactico": "v2.0"
+   },
+   "versionPrompt": "v2.5",
+   "probabilidades": {
+    "local": 72.0,
+    "empate": 17.0,
+    "visita": 11.0
+   },
+   "cuotas": {
+    "local": 1.33,
+    "empate": 5.4,
+    "visita": 9.0
+   },
+   "mercado": {
+    "local": 71.9,
+    "empate": 17.7,
+    "visita": 10.4
+   },
+   "resultado": "local",
+   "semaforo": {
+    "estado": "confirma",
+    "motivos": [],
+    "elegido": "local",
+    "regla": "espinas",
+    "espinaElegido": "positiva",
+    "espinaRival": "negativa",
+    "espinas": {
+     "a": "positiva",
+     "b": "negativa"
+    },
+    "distancia": 0.7,
+    "marcadorSigno": "local"
+   },
+   "marcador": null,
+   "costumbre": {
+    "elegido": 62.5,
+    "rival": 7.5,
+    "partidos": 40,
+    "banda": "60-100"
+   },
+   "cuotasDc": {},
+   "conclusion": {
+    "valor": "local",
+    "frase": "Gana el City.",
+    "porque": "el Everton no le hizo gol a nadie de arriba en la temporada",
+    "contraNumero": false
+   },
+   "goles": {
+    "probMas": null,
+    "cuotaMas": null,
+    "total": null,
+    "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": 0,
+    "activo": true
+   },
+   "enElMedio": false,
+   "elegido": "local",
+   "kelly": {
+    "seleccion": "visita",
+    "fraccion": -0.0013,
+    "valor": -0.01
+   },
+   "estado": "cerrada",
+   "porEstrategia": {
+    "proporcional": {
+     "seleccion": "local",
+     "monto": 1.003,
+     "ganancia": 0.331,
+     "banca": 100.63,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerde": {
+     "seleccion": "local",
+     "monto": 1.0405,
+     "ganancia": 0.3434,
+     "banca": 104.4,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodo55": {
+     "seleccion": "local",
+     "monto": 0.9785,
+     "ganancia": 0.3229,
+     "banca": 98.17,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodo55SinAlertas": {
+     "seleccion": "local",
+     "monto": 0.9785,
+     "ganancia": 0.3229,
+     "banca": 98.17,
+     "linea": null,
+     "motivo": ""
+    },
+    "golesMas25": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.46,
+     "linea": null,
+     "motivo": "sin la cuota de más/menos 2,5 capturada"
+    },
+    "metodoFueraMedio": {
+     "seleccion": "local",
+     "monto": 1.0075,
+     "ganancia": 0.3325,
+     "banca": 101.08,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 100.68,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana60": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 99.5,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 100.68,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 99.53,
+     "linea": null,
+     "motivo": ""
+    },
+    "kelly": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 103.88,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.94,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyCuarto": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.97,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "martingala": {
+     "seleccion": "local",
+     "monto": 2.0,
+     "ganancia": 0.66,
+     "banca": 107.16,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingala60": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 100.67,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingala60Ajustada": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 101.5,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingalaFueraMedio": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 101.98,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingalaCuidada": {
+     "seleccion": "local",
+     "monto": 1.0101,
+     "ganancia": 0.3333,
+     "banca": 101.35,
+     "linea": 1,
+     "motivo": ""
+    },
+    "mixtaFueraMedio": {
+     "seleccion": "local",
+     "monto": 3.0675,
+     "ganancia": 1.0123,
+     "banca": 103.26,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertas": {
+     "seleccion": "local",
+     "monto": 1.0405,
+     "ganancia": 0.3434,
+     "banca": 104.4,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertasFueraMedio": {
+     "seleccion": "local",
+     "monto": 0.9942,
+     "ganancia": 0.3281,
+     "banca": 99.74,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "cierre de torneo: al elegido le quedan 0 partidos"
+    },
+    "martingalaCuidadaSinAlertas": {
+     "seleccion": "local",
+     "monto": 0.9984,
+     "ganancia": 0.3295,
+     "banca": 100.17,
+     "linea": 1,
+     "motivo": ""
+    },
+    "ganarFijo": {
+     "seleccion": "local",
+     "monto": 4.8596,
+     "ganancia": 1.6037,
+     "banca": 98.8,
+     "linea": null,
+     "motivo": ""
+    },
+    "conclusion": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.33,
+     "banca": 104.62,
+     "linea": null,
+     "motivo": ""
+    },
+    "ganarFijoSinAlertas": {
+     "seleccion": "local",
+     "monto": 4.8596,
+     "ganancia": 1.6037,
+     "banca": 98.8,
+     "linea": null,
+     "motivo": ""
+    }
+   }
+  },
+  {
+   "fixtureId": 900017,
+   "pitazo": "2026-12-21 15:00:00",
+   "partido": {
+    "local": "Sevilla FC",
+    "visita": "Girona",
+    "liga": "LaLiga"
+   },
+   "depositadoEn": "2026-12-21 09:10:00",
+   "versiones": {
+    "sad-analysis": "v5.0",
+    "efe-clasificador": "v2.0",
+    "teorema-del-echado": "v0.2.0",
+    "diagnostico-tactico": "v2.0"
+   },
+   "versionPrompt": "v2.5",
+   "probabilidades": {
+    "local": 45.0,
+    "empate": 28.0,
+    "visita": 27.0
+   },
+   "cuotas": {
+    "local": 2.15,
+    "empate": 3.3,
+    "visita": 3.6
+   },
+   "mercado": {
+    "local": 44.4,
+    "empate": 28.9,
+    "visita": 26.7
+   },
+   "resultado": "local",
+   "semaforo": {
+    "estado": "duda",
+    "motivos": [
+     {
+      "codigo": "ESPINA-RIVAL-SIGUE",
+      "detalle": "la espina del rival dice cero: que no pierde"
+     }
+    ],
+    "elegido": "local",
+    "regla": "espinas",
+    "espinaElegido": "positiva",
+    "espinaRival": "cero",
+    "espinas": {
+     "a": "positiva",
+     "b": "cero"
+    },
+    "distancia": 0.9,
+    "marcadorSigno": "local"
+   },
+   "marcador": null,
+   "costumbre": {
+    "elegido": 55.0,
+    "rival": 22.5,
+    "partidos": 40,
+    "banda": "40-60"
+   },
+   "cuotasDc": {},
+   "conclusion": {
+    "valor": "noIr",
+    "frase": "No sé: no apostar.",
+    "porque": "dos cambios de once sin confirmar en el Sevilla",
+    "contraNumero": false
+   },
+   "goles": {
+    "probMas": null,
+    "cuotaMas": null,
+    "total": null,
+    "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
+   },
+   "enElMedio": false,
+   "elegido": "local",
+   "kelly": {
+    "seleccion": "visita",
+    "fraccion": -0.0108,
+    "valor": -0.028
+   },
+   "estado": "cerrada",
+   "porEstrategia": {
+    "proporcional": {
+     "seleccion": "local",
+     "monto": 0.9916,
+     "ganancia": 1.1403,
+     "banca": 100.3,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerde": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodo55": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.85,
+     "linea": null,
+     "motivo": "le damos 45 % al elegido: bajo 55 %"
+    },
+    "metodo55SinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.85,
+     "linea": null,
+     "motivo": "le damos 45 % al elegido: bajo 55 %"
+    },
+    "golesMas25": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.46,
+     "linea": null,
+     "motivo": "sin la cuota de más/menos 2,5 capturada"
+    },
+    "metodoFueraMedio": {
+     "seleccion": "local",
+     "monto": 0.996,
+     "ganancia": 1.1454,
+     "banca": 100.75,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.15,
+     "banca": 100.35,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana60": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.17,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.15,
+     "banca": 100.35,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 1.15,
+     "banca": 99.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "kelly": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 103.88,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.94,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyCuarto": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.97,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "martingala": {
+     "seleccion": "local",
+     "monto": 4.0,
+     "ganancia": 4.6,
+     "banca": 106.5,
+     "linea": 3,
+     "motivo": ""
+    },
+    "martingala60": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.34,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "martingala60Ajustada": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.17,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "martingalaFueraMedio": {
+     "seleccion": "local",
+     "monto": 1.305,
+     "ganancia": 1.5007,
+     "banca": 101.65,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingalaCuidada": {
+     "seleccion": "local",
+     "monto": 0.9986,
+     "ganancia": 1.1484,
+     "banca": 101.01,
+     "linea": 1,
+     "motivo": ""
+    },
+    "mixtaFueraMedio": {
+     "seleccion": "local",
+     "monto": 2.5897,
+     "ganancia": 2.9782,
+     "banca": 102.25,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodoVerdeSinAlertasFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "martingalaCuidadaSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.84,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "ganarFijo": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.29,
+     "linea": null,
+     "motivo": "la conclusión dice no ir"
+    },
+    "ganarFijoSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    }
+   }
+  },
+  {
+   "fixtureId": 900016,
+   "pitazo": "2026-12-20 20:00:00",
+   "partido": {
+    "local": "Newcastle",
+    "visita": "Aston Villa",
+    "liga": "Premier League"
+   },
+   "depositadoEn": "2026-12-20 11:20:00",
+   "versiones": {
+    "sad-analysis": "v5.0",
+    "efe-clasificador": "v2.0",
+    "teorema-del-echado": "v0.2.0",
+    "diagnostico-tactico": "v2.0"
+   },
+   "versionPrompt": "v2.5",
+   "probabilidades": {
+    "local": 47.0,
+    "empate": 26.0,
+    "visita": 27.0
+   },
+   "cuotas": {
+    "local": 2.05,
+    "empate": 3.6,
+    "visita": 3.5
+   },
+   "mercado": {
+    "local": 46.2,
+    "empate": 26.3,
+    "visita": 27.5
+   },
+   "resultado": "visita",
+   "semaforo": {
+    "estado": "duda",
+    "motivos": [
+     {
+      "codigo": "ESPINA-ELEGIDO-EMPATA",
+      "detalle": "la espina del elegido (local) dice empate, no que gane"
+     },
+     {
+      "codigo": "ESPINA-RIVAL-SIGUE",
+      "detalle": "la espina del rival dice positiva: que gana"
+     }
+    ],
+    "elegido": "local",
+    "regla": "espinas",
+    "espinaElegido": "cero",
+    "espinaRival": "positiva",
+    "espinas": {
+     "a": "cero",
+     "b": "positiva"
+    },
+    "distancia": 0.8,
+    "marcadorSigno": "local"
+   },
+   "marcador": null,
+   "costumbre": {
+    "elegido": 52.5,
+    "rival": 20.0,
+    "partidos": 40,
+    "banda": "40-60"
+   },
+   "cuotasDc": {
+    "1X": 1.32,
+    "X2": 1.72
+   },
+   "conclusion": {
+    "valor": "visita",
+    "frase": "Gana el Villa.",
+    "porque": "Newcastle sin Isak ni Guimarães; el Villa viene de cuatro victorias",
+    "contraNumero": true
+   },
+   "goles": {
+    "probMas": null,
+    "cuotaMas": null,
+    "total": null,
+    "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
+   },
+   "enElMedio": true,
+   "elegido": "local",
+   "kelly": {
+    "seleccion": "visita",
+    "fraccion": -0.022,
+    "valor": -0.055
+   },
+   "estado": "cerrada",
+   "porEstrategia": {
+    "proporcional": {
+     "seleccion": "local",
+     "monto": 1.0016,
+     "ganancia": -1.0016,
+     "banca": 99.16,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerde": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodo55": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.85,
+     "linea": null,
+     "motivo": "le damos 47 % al elegido: bajo 55 %"
+    },
+    "metodo55SinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.85,
+     "linea": null,
+     "motivo": "le damos 47 % al elegido: bajo 55 %"
+    },
+    "golesMas25": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.46,
+     "linea": null,
+     "motivo": "sin la cuota de más/menos 2,5 capturada"
+    },
+    "metodoFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.6,
+     "linea": null,
+     "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
+    },
+    "plana": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 99.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana60": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.17,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 99.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 98.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "kelly": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 103.88,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.94,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyCuarto": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.97,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "martingala": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 101.9,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingala60": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.34,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "martingala60Ajustada": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.17,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "martingalaFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.15,
+     "linea": null,
+     "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
+    },
+    "martingalaCuidada": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.86,
+     "linea": null,
+     "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
+    },
+    "mixtaFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.27,
+     "linea": null,
+     "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
+    },
+    "metodoVerdeSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodoVerdeSinAlertasFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "martingalaCuidadaSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.84,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "ganarFijo": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
+    },
+    "conclusion": {
+     "seleccion": "visita",
+     "monto": 1.0,
+     "ganancia": 2.5,
+     "banca": 104.29,
+     "linea": null,
+     "motivo": ""
+    },
+    "ganarFijoSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    }
+   }
+  },
+  {
+   "fixtureId": 900015,
+   "pitazo": "2026-12-20 17:30:00",
+   "partido": {
+    "local": "Getafe",
+    "visita": "Real Madrid",
+    "liga": "LaLiga"
+   },
+   "depositadoEn": "2026-12-20 10:05:00",
+   "versiones": {
+    "sad-analysis": "v5.0",
+    "efe-clasificador": "v2.0",
+    "teorema-del-echado": "v0.2.0",
+    "diagnostico-tactico": "v2.0"
+   },
+   "versionPrompt": "v2.5",
+   "probabilidades": {
+    "local": 18.0,
+    "empate": 25.0,
+    "visita": 57.0
+   },
+   "cuotas": {
+    "local": 5.2,
+    "empate": 3.8,
+    "visita": 1.65
+   },
+   "mercado": {
+    "local": 18.4,
+    "empate": 25.3,
+    "visita": 56.3
+   },
+   "resultado": "empate",
+   "semaforo": {
+    "estado": "duda",
+    "motivos": [
+     {
+      "codigo": "ESPINA-RIVAL-SIGUE",
+      "detalle": "la espina del rival dice cero: que no pierde"
+     }
+    ],
+    "elegido": "visita",
+    "regla": "espinas",
+    "espinaElegido": "positiva",
+    "espinaRival": "cero",
+    "espinas": {
+     "a": "cero",
+     "b": "positiva"
+    },
+    "distancia": 0.7,
+    "marcadorSigno": "visita"
+   },
+   "marcador": null,
+   "costumbre": {
+    "elegido": 47.5,
+    "rival": 22.5,
+    "partidos": 40,
+    "banda": "40-60"
+   },
+   "cuotasDc": {
+    "1X": 1.95,
+    "X2": 1.18
+   },
+   "conclusion": {
+    "valor": "noVisita",
+    "frase": "El Madrid no gana en Getafe.",
+    "porque": "rota a seis titulares antes de la Champions",
+    "contraNumero": true
+   },
+   "goles": {
+    "probMas": null,
+    "cuotaMas": null,
+    "total": null,
+    "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": 5,
+    "activo": false
+   },
+   "enElMedio": true,
+   "elegido": "visita",
+   "kelly": {
+    "seleccion": "local",
+    "fraccion": -0.0152,
+    "valor": -0.064
+   },
+   "estado": "cerrada",
+   "porEstrategia": {
+    "proporcional": {
+     "seleccion": "visita",
+     "monto": 1.0117,
+     "ganancia": -1.0117,
+     "banca": 100.16,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerde": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodo55": {
+     "seleccion": "visita",
+     "monto": 0.9884,
+     "ganancia": -0.9884,
+     "banca": 97.85,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodo55SinAlertas": {
+     "seleccion": "visita",
+     "monto": 0.9884,
+     "ganancia": -0.9884,
+     "banca": 97.85,
+     "linea": null,
+     "motivo": ""
+    },
+    "golesMas25": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.46,
+     "linea": null,
+     "motivo": "sin la cuota de más/menos 2,5 capturada"
+    },
+    "metodoFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.6,
+     "linea": null,
+     "motivo": "la casa le da 56 % al elegido: en el medio (45-60 %)"
+    },
+    "plana": {
+     "seleccion": "visita",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 100.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana60": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.17,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "planaSinOcasional": {
+     "seleccion": "visita",
+     "monto": 1.0,
+     "ganancia": -1.0,
+     "banca": 100.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.05,
+     "linea": null,
+     "motivo": "no es favorito habitual: fue favorito en el 48 % de sus anteriores, bajo 50 %"
+    },
+    "kelly": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 103.88,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.94,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyCuarto": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.97,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "martingala": {
+     "seleccion": "visita",
+     "monto": 2.0,
+     "ganancia": -2.0,
+     "banca": 102.9,
+     "linea": 3,
+     "motivo": ""
+    },
+    "martingala60": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.34,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "martingala60Ajustada": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.17,
+     "linea": null,
+     "motivo": "bajo 60 %"
+    },
+    "martingalaFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.15,
+     "linea": null,
+     "motivo": "la casa le da 56 % al elegido: en el medio (45-60 %)"
+    },
+    "martingalaCuidada": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.86,
+     "linea": null,
+     "motivo": "la casa le da 56 % al elegido: en el medio (45-60 %)"
+    },
+    "mixtaFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.27,
+     "linea": null,
+     "motivo": "la casa le da 56 % al elegido: en el medio (45-60 %)"
+    },
+    "metodoVerdeSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodoVerdeSinAlertasFueraMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "martingalaCuidadaSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 99.84,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    },
+    "ganarFijo": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": "la casa le da 56 % al elegido: en el medio (45-60 %)"
+    },
+    "conclusion": {
+     "seleccion": "1X",
+     "monto": 1.0,
+     "ganancia": 0.95,
+     "banca": 101.79,
+     "linea": null,
+     "motivo": ""
+    },
+    "ganarFijoSinAlertas": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": "semáforo en amarillo"
+    }
+   }
+  },
+  {
+   "fixtureId": 900014,
+   "pitazo": "2026-12-20 15:00:00",
+   "partido": {
+    "local": "Arsenal",
+    "visita": "Brentford",
+    "liga": "Premier League"
+   },
+   "depositadoEn": "2026-12-20 09:40:00",
+   "versiones": {
+    "sad-analysis": "v5.0",
+    "efe-clasificador": "v2.0",
+    "teorema-del-echado": "v0.2.0",
+    "diagnostico-tactico": "v2.0"
+   },
+   "versionPrompt": "v2.5",
+   "probabilidades": {
+    "local": 68.0,
+    "empate": 19.0,
+    "visita": 13.0
+   },
+   "cuotas": {
+    "local": 1.42,
+    "empate": 4.8,
+    "visita": 7.5
+   },
+   "mercado": {
+    "local": 67.5,
+    "empate": 19.9,
+    "visita": 12.6
+   },
+   "resultado": "local",
+   "semaforo": {
+    "estado": "confirma",
+    "motivos": [],
+    "elegido": "local",
+    "regla": "espinas",
+    "espinaElegido": "positiva",
+    "espinaRival": "negativa",
+    "espinas": {
+     "a": "positiva",
+     "b": "negativa"
+    },
+    "distancia": 0.9,
+    "marcadorSigno": "local"
+   },
+   "marcador": null,
+   "costumbre": {
+    "elegido": 70.0,
+    "rival": 22.5,
+    "partidos": 40,
+    "banda": "60-100"
+   },
+   "cuotasDc": {},
+   "conclusion": {
+    "valor": "localConTodo",
+    "frase": "Gana el Arsenal, con todo.",
+    "porque": "Brentford llega sin sus dos centrales titulares",
+    "contraNumero": false
+   },
+   "goles": {
+    "probMas": null,
+    "cuotaMas": null,
+    "total": null,
+    "nivelLargo": null
+   },
+   "cierreTorneo": {
+    "restan": null,
+    "activo": false
+   },
+   "enElMedio": false,
+   "elegido": "local",
+   "kelly": {
+    "seleccion": "visita",
+    "fraccion": -0.0038,
+    "valor": -0.025
+   },
+   "estado": "cerrada",
+   "porEstrategia": {
+    "proporcional": {
+     "seleccion": "local",
+     "monto": 1.0075,
+     "ganancia": 0.4231,
+     "banca": 101.17,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerde": {
+     "seleccion": "local",
+     "monto": 1.0362,
+     "ganancia": 0.4352,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodo55": {
+     "seleccion": "local",
+     "monto": 0.9842,
+     "ganancia": 0.4134,
+     "banca": 98.84,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodo55SinAlertas": {
+     "seleccion": "local",
+     "monto": 0.9842,
+     "ganancia": 0.4134,
+     "banca": 98.84,
+     "linea": null,
+     "motivo": ""
+    },
+    "golesMas25": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.46,
+     "linea": null,
+     "motivo": "sin la cuota de más/menos 2,5 capturada"
+    },
+    "metodoFueraMedio": {
+     "seleccion": "local",
+     "monto": 0.9919,
+     "ganancia": 0.4166,
+     "banca": 99.6,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.42,
+     "banca": 101.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "plana60": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.42,
+     "banca": 99.17,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaSinOcasional": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.42,
+     "banca": 101.2,
+     "linea": null,
+     "motivo": ""
+    },
+    "planaHabitual": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.42,
+     "banca": 99.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "kelly": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 103.88,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyMedio": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 101.94,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "kellyCuarto": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.97,
+     "linea": null,
+     "motivo": "sin ventaja"
+    },
+    "martingala": {
+     "seleccion": "local",
+     "monto": 1.0,
+     "ganancia": 0.42,
+     "banca": 104.9,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingala60": {
+     "seleccion": "local",
+     "monto": 2.0,
+     "ganancia": 0.84,
+     "banca": 100.34,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingala60Ajustada": {
+     "seleccion": "local",
+     "monto": 3.381,
+     "ganancia": 1.42,
+     "banca": 101.17,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingalaFueraMedio": {
+     "seleccion": "local",
+     "monto": 2.7526,
+     "ganancia": 1.1561,
+     "banca": 100.15,
+     "linea": 1,
+     "motivo": ""
+    },
+    "martingalaCuidada": {
+     "seleccion": "local",
+     "monto": 4.048,
+     "ganancia": 1.7002,
+     "banca": 99.86,
+     "linea": 1,
+     "motivo": ""
+    },
+    "mixtaFueraMedio": {
+     "seleccion": "local",
+     "monto": 2.9411,
+     "ganancia": 1.2353,
+     "banca": 99.27,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertas": {
+     "seleccion": "local",
+     "monto": 1.0362,
+     "ganancia": 0.4352,
+     "banca": 104.05,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertasFueraMedio": {
+     "seleccion": "local",
+     "monto": 0.99,
+     "ganancia": 0.4158,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": ""
+    },
+    "metodoVerdeSinAlertasFueraMedioSinCierre": {
+     "seleccion": "local",
+     "monto": 0.99,
+     "ganancia": 0.4158,
+     "banca": 99.42,
+     "linea": null,
+     "motivo": ""
+    },
+    "martingalaCuidadaSinAlertas": {
+     "seleccion": "local",
+     "monto": 2.0,
+     "ganancia": 0.84,
+     "banca": 99.84,
+     "linea": 1,
+     "motivo": ""
+    },
+    "ganarFijo": {
+     "seleccion": "local",
+     "monto": 4.7596,
+     "ganancia": 1.999,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": ""
+    },
+    "conclusion": {
+     "seleccion": "local",
+     "monto": 2.0,
+     "ganancia": 0.84,
+     "banca": 100.84,
+     "linea": null,
+     "motivo": ""
+    },
+    "ganarFijoSinAlertas": {
+     "seleccion": "local",
+     "monto": 4.7596,
+     "ganancia": 1.999,
+     "banca": 97.19,
+     "linea": null,
+     "motivo": ""
+    }
+   }
+  },
   {
    "fixtureId": 900013,
    "pitazo": "2026-11-13 21:00:00",
@@ -3550,6 +6096,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -3761,6 +6309,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 50 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -3829,6 +6385,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -4040,6 +6598,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -4108,6 +6674,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 65.0,
     "cuotaMas": 1.52,
@@ -4319,6 +6887,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 46 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": null,
+     "banca": null,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -4396,6 +6972,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "20-40"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -4607,6 +7185,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en rojo: no apostar"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -4675,6 +7261,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "60-100"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 66.0,
     "cuotaMas": 1.5,
@@ -4886,6 +7474,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": ""
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": "local",
      "monto": 4.8077,
@@ -4954,6 +7550,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "60-100"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 70.0,
     "cuotaMas": 1.42,
@@ -5165,6 +7763,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 57 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -5242,6 +7848,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": null,
     "cuotaMas": null,
@@ -5453,6 +8061,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "semáforo en amarillo"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -5521,6 +8137,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 62.0,
     "cuotaMas": 1.6,
@@ -5732,6 +8350,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 55 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -5805,6 +8431,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 61.0,
     "cuotaMas": 1.62,
@@ -6016,6 +8644,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 55 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -6084,6 +8720,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 63.0,
     "cuotaMas": 1.58,
@@ -6295,6 +8933,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 48 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -6368,6 +9014,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 64.0,
     "cuotaMas": 1.55,
@@ -6579,6 +9227,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "linea": null,
      "motivo": "la casa le da 59 % al elegido: en el medio (45-60 %)"
     },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
+    },
     "ganarFijoSinAlertas": {
      "seleccion": null,
      "monto": 0.0,
@@ -6647,6 +9303,8 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
     "partidos": 40,
     "banda": "40-60"
    },
+   "cuotasDc": {},
+   "conclusion": null,
    "goles": {
     "probMas": 52.0,
     "cuotaMas": 1.9,
@@ -6857,6 +9515,14 @@ export const SIMULACION_DEMO: SimulacionApuesta = {
      "banca": 100.0,
      "linea": null,
      "motivo": "la casa le da 47 % al elegido: en el medio (45-60 %)"
+    },
+    "conclusion": {
+     "seleccion": null,
+     "monto": 0.0,
+     "ganancia": 0.0,
+     "banca": 100.0,
+     "linea": null,
+     "motivo": "el parte no trae conclusión (o es de antes del 20/12)"
     },
     "ganarFijoSinAlertas": {
      "seleccion": null,
