@@ -4888,7 +4888,9 @@ _TEXTO_CON_HUECO = re.compile(
     r"(?<![\wÀ-ÿ])(?:y|e)\s+(?:y|e)(?=\s)"            # «Ben Ali y y del banco»
     # «de Ben Ali y.», «(Ruan y)»: el conector que cierra; «y,» no, que abre un
     # inciso bueno («y, si no arranca, Willemsen»)
-    r"|(?<![\wÀ-ÿ])(?:y|e|con|por|de)\s*(?:[;:)]|\.(?=\s|$))"
+    # (1614, Schalke–Gladbach 1575263: «(kicker.de)», «bild.de.» no son un «de»
+    # que perdió el nombre: el dominio de una fuente lleva un punto antes)
+    r"|(?<![\wÀ-ÿ./@])(?:y|e|con|por|de)\s*(?:[;:)]|\.(?=\s|$))"
     r"|[,;]\s*[,;]|:\s*,|\(\s*\)")                     # «delanteros;, volante» · «(probable):, Ben Ali»
 
 
