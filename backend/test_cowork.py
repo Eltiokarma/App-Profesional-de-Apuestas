@@ -8358,6 +8358,22 @@ def main():
               len(_e1600) == 1 and _e1600[0]["equipo"] == "b" and "defensa" in _e1600[0]["detalle"], _e1600)
         check("1600: declarada la EJE-DEBUTANTE de esa línea, no se pide", _d1600 == [], _d1600)
 
+    # 1617 (20/12/2026, OFI–Kalamata 1593390): la hoja de los dos llegó y el banco del parte siguió «probable»
+    from backend.analisis.parte import banco_probable_con_hoja as _bpch
+    _hoja2 = {"a": {"fuente": "hoja", "lista": []}, "b": {"fuente": "hoja", "lista": []}}
+    _p1617 = {"dtp": {"bloques": [{"equipo": "a", "apertura": {"m2": {"viasGol": [
+        "banco probable (bancoProbable, fuente: probable): Kodro y Theodosoulakis"]}}}]},
+        "tde": [{"equipo": "b", "ramas": {"siLeEmpatan": {"nota": "el banco propio"}}}]}
+    _a1617 = _bpch(1, _p1617, _hoja2)
+    _b1617 = _bpch(1, _p1617, {"a": {"fuente": "hoja"}, "b": {"fuente": "probable"}})
+    _c1617 = _bpch(1, {"dtp": {"bloques": [{"apertura": {"m2": {"viasGol": ["banco (bancoProbable, fuente: hoja): "
+                                                                          "Leya, Borja González"]}}}]}}, _hoja2)
+    check("1617: con la hoja de los dos y el parte con «fuente: probable», BANCO-PROBABLE-CON-HOJA dice dónde; "
+          "con un solo lado con hoja o el banco ya de la hoja, nada",
+          len(_a1617) == 1 and _a1617[0]["codigo"] == "BANCO-PROBABLE-CON-HOJA"
+          and _a1617[0]["donde"] == ["dtp.bloques[0].apertura.m2.viasGol[0]"] and _b1617 == [] and _c1617 == [],
+          (_a1617, _b1617, _c1617))
+
     # TDE v0.1.24 · DISCIPLINA 66: la ventaja por el minuto del primer gol, de la base y antes del partido
     from backend.analisis.tde import ventaja_por_minuto as _vpm, _VENTAJA_CACHE
     _VENTAJA_CACHE.clear()

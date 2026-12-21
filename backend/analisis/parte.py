@@ -8438,6 +8438,53 @@ def eje_sin_declarar_con_once(fixture_id: int, parte: dict) -> list[dict]:
              **({"lineas": a["lineas"]} if a.get("lineas") else {})} for a in avisos]
 
 
+# EL BANCO «PROBABLE» CON LA HOJA YA CAPTURADA (20/12/2026, incidencia 1617,
+# OFI–Kalamata 1593390: parte de las 10:49 con el banco «bancoProbable, fuente:
+# probable»; la hoja completa llegó a las 16:09 con Leya Iseka y Borja González
+# en el banco, los dos entraron (73', 88') y el parte nunca los nombró: el once
+# coincidía con el declarado, DTP-REHACER no sonó y nadie volvió a las listas de
+# banco que ENC-R-banco-hoja manda reescribir con la hoja). Con la hoja de LOS
+# DOS lados (`bancoProbable[].fuente: hoja`) y el DTP o el TDE del parte todavía
+# con «fuente: probable», el parte entra al rehacer. Con un solo lado no: el
+# lado sin hoja sigue «probable» por la misma regla y la alerta no se callaría.
+_FUENTE_PROBABLE = re.compile(r"fuente\s*:?\s*probable", re.I)
+
+
+def banco_probable_con_hoja(fixture_id: int, parte: dict, banco_prob: dict | None = None) -> list[dict]:
+    """BANCO-PROBABLE-CON-HOJA (1617): pendiente del rehacer cuando los dos
+    bancos ya son la hoja y el parte sigue escribiendo el «probable»."""
+    if banco_prob is None:
+        try:
+            from backend.analisis import banco as _banco
+            banco_prob = _banco.banco_probable(fixture_id)
+        except Exception:  # noqa: BLE001 — sin la base de alineaciones no hay hoja que comparar
+            return []
+    if not isinstance(banco_prob, dict) or not all(
+            isinstance(banco_prob.get(l), dict) and banco_prob[l].get("fuente") == "hoja" for l in ("a", "b")):
+        return []
+    donde = []
+
+    def recorrer(x, ruta: str):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k not in ("calculado", "cierre"):
+                    recorrer(v, f"{ruta}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                recorrer(v, f"{ruta}[{i}]")
+        elif isinstance(x, str) and _FUENTE_PROBABLE.search(x) and len(donde) < 6:
+            donde.append(ruta)
+    for clave in ("dtp", "tde"):
+        recorrer((parte or {}).get(clave), clave)
+    if not donde:
+        return []
+    return [{"codigo": "BANCO-PROBABLE-CON-HOJA", "tipo": "dato", "equipo": "global", "donde": donde,
+             "detalle": "la hoja de los dos equipos ya está capturada (bancoProbable con fuente: hoja) y el parte "
+                        "sigue escribiendo el banco «probable» en " + ", ".join(donde)
+                        + ": reescribir esas listas de banco con la hoja (ENC-R-banco-hoja), por rol y con todos "
+                          "los suplentes que pueden entrar, y re-depositar el parte entero"}]
+
+
 # LAS ALERTAS QUE METEN UN PARTE EN EL REHACER. Hasta el 17/11/2026 eran solo
 # DTP-REHACER y DT-VS-BANCO: FUERA-EN-LA-HOJA (un titular nombrado de banco, una
 # baja que está en la hoja) y ONCE-SIN-FILA-F1 sonaban en la tira y nadie volvía
@@ -8488,6 +8535,7 @@ def rehacer_pendientes(desde_min: int = REHACER_DESDE_MIN, hasta_min: int = REHA
                                        "con la semana nueva (si no, cae en cuarentena al cerrar el veredicto)"})
         rehacer.extend(alertas_condicionales_con_once(f["fixture_id"], d.get("alertas") or []))
         rehacer.extend(eje_sin_declarar_con_once(f["fixture_id"], d))   # 1600
+        rehacer.extend(banco_probable_con_hoja(f["fixture_id"], d))     # 1617
         if rehacer:
             pendientes.append({**item, "alertas": rehacer})
     return {"ahora": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"), "ventanaMin": [desde_min, hasta_min],
