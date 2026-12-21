@@ -400,5 +400,16 @@ check("1591: «Elias Charalambous» es el DT del banco «I. Charalambous», y al
       and idn.mismo_dt("Elias Charalambous", "Ilias Charalambous")
       and not idn.mismo_dt("Andreas Charalambous", "I. Charalambous"))
 
+# 1619 (Famalicão–Porto 1575576, 21/12/2026): un lugar que empieza por el apellido no nombra al jugador
+check("1619: «en Moreira de Cónegos» no menciona a Paulo Moreira; «Moreira de recambio» y «Moreira, de "
+      "Famalicão» sí",
+      not idn.menciona("Paulo Moreira", "el 2-2 en Moreira de Cónegos, de recambio")
+      and idn.menciona("Paulo Moreira", "Moreira de recambio")
+      and idn.menciona("Paulo Moreira", "Moreira, de Famalicão, entra"))
+# 1618 (Chelsea–Aston Villa 1557521, 21/12/2026): la tolerancia de una letra, solo con la palabra en mayúscula
+check("1618: con_mayuscula da las palabras con mayúscula («Quenda», no «queda»); None si el texto no usa mayúsculas",
+      idn.con_mayuscula("El rest defense queda con Quenda") == {"el", "quenda"}
+      and idn.con_mayuscula("entra quenda") is None)
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)

@@ -851,7 +851,7 @@ def _suplentes_nombrados(banca: list[str], titulares: list[str], texto: str, cru
     out = []
     ap_tit = set().union(*(set(_apellidos(t)) for t in titulares)) if titulares else set()
     for n in banca:
-        if not _apellidos(n) or not _en_referencia(n, texto):
+        if not _apellidos(n) or not _en_referencia(n, texto, crudo):
             continue
         # el titular del mismo apellido tapa al suplente solo si TAMBIÉN casa
         # con la inicial: «J. Castillo» en el texto es el suplente aunque E.
@@ -1548,7 +1548,10 @@ def _en_referencia(nombre: str, ref: str, crudo: str = "", estricto: bool = Fals
     aps = _apellidos(nombre)
     if any(f" {a} " in f" {ref} " and (a == aps[-1] or a not in pilas) for a in aps):
         return True
-    palabras = [p for p in ref.split() if p not in pilas]
+    # la tolerancia, solo con la palabra que el texto escribe con mayúscula: «queda»
+    # no es Quenda (1618; la regla vive en identidad.py)
+    nombres = _identidad.con_mayuscula(crudo)
+    palabras = [p for p in ref.split() if p not in pilas and (nombres is None or p in nombres)]
     return any(_casi(a, p) for a in _apellidos(nombre) for p in palabras)
 
 
@@ -1674,6 +1677,8 @@ _ESTAN_FUERA = re.compile(r"[^.;:()]*\b(?:est[áa]n|quedan|siguen|van)\s+(?:fuer
 # 21/12/2026 (prevención): «banco, Makengo y Cadiou (…)» trae la lista ANTES del
 # paréntesis, y «banco (renglón 9), y concede…» sigue con la frase, no con la lista
 _LISTA_ANTES = re.compile(r",\s*(?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ]")
+_VERBO_SINGULAR = re.compile(r"\s(?:arranca|empieza|inicia|comienza|queda|sale|va|parte)\s", re.I)
+_SOLO_EL_ULTIMO = re.compile(r"\s+(?:y|e)\s+")
 _PROSA_SIGUE = re.compile(r"\s*,\s*[a-záéíóúñü]")
 _RENGLON = re.compile(r"\s*(?:(?:rival|renglón|renglon|vía|via)\s+)?\d{1,2}(?:\s+del\s+rival)?\s*", re.I)
 # la nota de cada jugador de la lista («Zeqiri (delantero, 1 g entrando, asistió a
@@ -1780,7 +1785,12 @@ def nombrados_de_banco(texto: str) -> list[str]:
     # por Meerdink y Mees de Wit por Chávez, con el mismo 4-2-3-1 y Meerdink y
     # Chávez en el banco» daba de suplente a Chávez, titular en la hoja): la
     # cláusula va desde el último punto, punto y coma o salto de línea
-    trozos += [m.group(0) for m in _EN_BANCO.finditer(texto)
+    # EL VERBO EN SINGULAR VA CON EL ÚLTIMO NOMBRE (21/12/2026, incidencia 1620,
+    # Famalicão–Porto 1575576: «arranca Borja Sainz y William va al banco» daba de
+    # suplente a Borja Sainz, titular): «A y B va al banco» es B; «A y B en el
+    # banco», los dos
+    trozos += [_SOLO_EL_ULTIMO.split(m.group(0))[-1] if _VERBO_SINGULAR.search(m.group(0)) else m.group(0)
+               for m in _EN_BANCO.finditer(texto)
                if not _CONDICIONAL.search(re.split(r"[.;\n]", texto[:m.start()])[-1])]
     out = []
     for t in trozos:
