@@ -1,4 +1,5 @@
-import sys,json,os; sys.path.insert(0,'.')
+import sys,json,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+os.makedirs('partes',exist_ok=True)
 from api import get
 from concurrent.futures import ThreadPoolExecutor
 ids=json.load(open('ids.json'))

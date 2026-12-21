@@ -481,8 +481,9 @@ def _club_peruano(c):
     if not c.fx:
         return None
     def lado(l):
-        p = c.fx.get("home_pais" if l == "a" else "away_pais")
-        return None if not p else str(p).strip().lower() in ("peru", "perú")
+        from backend.analisis.disparo import pais_equipo
+        p = pais_equipo(c, l)   # el del equipo o, si falta, el de la liga
+        return None if not p else p in ("peru", "perú")
     return _por_lado(lado)
 
 

@@ -215,7 +215,13 @@ def main():
 
     # ── competición y etiquetas ──────────────────────────────────────────────
     trio("copa", ctx(fx_over={"league_id": 143, "liga": "Copa del Rey"}), ctx(), ctx(fx_over=False))
-    trio("club_peruano", ctx(fx_over={"home_pais": "Peru"}), ctx(), ctx(fx_over={"home_pais": None, "away_pais": None}))
+    trio("club_peruano", ctx(fx_over={"home_pais": "Peru"}), ctx(),
+         ctx(fx_over={"home_pais": None, "away_pais": None, "pais_liga": None}))
+    # en producción `teams.country` viene vacío: el país sale de la liga (etapa 5)
+    check("club_peruano: sin país del equipo, el de la liga (Liga 1 de Perú → True)",
+          ev("club_peruano", ctx(fx_over={"home_pais": None, "away_pais": None, "pais_liga": "Peru"})) is True)
+    check("club_peruano: una liga sin país (World) no se adivina",
+          ev("club_peruano", ctx(fx_over={"home_pais": None, "away_pais": None, "pais_liga": "World"})) is None)
 
     et = lambda *cs: [{"codigo": c} for c in cs]  # noqa: E731
     # dos hojas más con el mismo DT: hay formación dominante y la etiqueta ausente es un no

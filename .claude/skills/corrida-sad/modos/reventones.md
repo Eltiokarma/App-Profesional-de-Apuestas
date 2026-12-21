@@ -35,7 +35,8 @@ nuestras probabilidades, no de la casa.
 >    entero: UNA llamada `GET $B/analisis/cowork/{fixtureId}/fichas` guardada
 >    en `<scratchpad>/{fixtureId}-{equipoId}/fichas.json` (es la lista de
 >    reglas que aplican, no una señal previa: no la cites como «visible
->    antes»); una ficha que necesites y no vino, por su id en
+>    antes»; las del índice `aMedioSaber` que apliquen, con UNA llamada
+>    `?ids=<id>,<id>`); una ficha que necesites y no vino, por su id en
 >    `.claude/skills/<skill>/reglas.yaml`. `HISTORIAL.md` nunca. Aplicá:
 >    - **TDE a los DOS equipos**, con lo que se sabía antes (IE/ISE por bloques,
 >      tipología, ventana) y contra lo que pasó (¿quién se echó, quién se

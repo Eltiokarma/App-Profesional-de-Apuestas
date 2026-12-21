@@ -1155,6 +1155,9 @@ fichas:
     puesto a prueba, no como fallo de la clase.
   aplica_cuando: En el cierre, bloque improvisado no atacado o caído por pelota parada
   disparo: parte
+  dispara:
+    condicion:
+    - con_apertura_previa
   se_escribe_en: prosa del cierre (m5)
   verifica: criterio
   ejemplo: Fulham en Coventry.
@@ -1361,6 +1364,10 @@ fichas:
     del autor.
   aplica_cuando: Ninguna fuente abierta nombra la jugada
   disparo: parte
+  dispara:
+    condicion:
+    - anterior_con_goles
+    - goles_sin_fuente_en_cadena
   se_escribe_en: 'cierre.m4Goles[].via = "" (NUEVO: categoria «sin fuente»)'
   verifica: criterio
   ejemplo: Un central que marca no es «pelota parada» sin fuente.
@@ -1413,6 +1420,10 @@ fichas:
     abierta en la nota del gol; el resumen del buscador no es fuente.
   aplica_cuando: Se va a escribir «sin fuente» en un gol
   disparo: parte
+  dispara:
+    condicion:
+    - anterior_con_goles
+    - goles_sin_fuente_en_cadena
   se_escribe_en: cierre.m4Goles[].disparador (URL citada)
   verifica: recibo_posible
   chequeo: 'propuesto: un gol «sin fuente» sin URL citada se avisa'
@@ -1806,6 +1817,9 @@ fichas:
     mal, y no solo que la alerta falló.
   aplica_cuando: El partido contradijo la clase
   disparo: parte
+  dispara:
+    condicion:
+    - con_apertura_previa
   se_escribe_en: cierre.m5.preguntaChecklistFallida
   verifica: criterio
   ejemplo: null
@@ -2073,6 +2087,9 @@ fichas:
     skill con su umbral de casos acreditables; la copa enseña, pero no acredita.'
   aplica_cuando: El cierre o el veredicto ven un caso que toca un candidato abierto
   disparo: parte
+  dispara:
+    condicion:
+    - partido_jugado
   se_escribe_en: candidatos.yaml (lo suma el veredicto; no se carga en los partes)
   verifica: criterio
   ejemplo: 'El seguro «sin» persiguiendo sumó su primer contraejemplo en Dinamarca–Noruega: Noruega persiguió 72

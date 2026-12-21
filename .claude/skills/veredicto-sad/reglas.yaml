@@ -365,6 +365,8 @@ fichas:
       El expediente marca una alerta con posteriorAlParte o un desenlace con
       noEvaluable, o la ficha es posterior a la fecha del parte.
     disparo: dato
+    dispara:
+      condicion: [partido_jugado]
     dato_disparo: posteriorAlParte en una alerta o noEvaluable en el desenlace del TDE
     se_escribe_en: "prosa: porLado.<lado>.leccion"
     verifica: dato
@@ -525,6 +527,8 @@ fichas:
       El encargo marca prensa con su motivo; con «prensa: no» no se busca en
       internet, y sin crónica, notas dice «Prensa: sin crónica».
     disparo: dato
+    dispara:
+      condicion: [partido_jugado]
     dato_disparo: prensa del pendiente (backend/analisis/prensa.py)
     se_escribe_en: notas
     verifica: criterio

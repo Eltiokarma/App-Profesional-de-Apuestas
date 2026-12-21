@@ -27,8 +27,12 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
 - **Las fichas, UNA llamada después del expediente**: `GET
   $B/analisis/cowork/{id}/fichas` (forma breve: por skill, los principios y
   las fichas que disparan en este partido), guardada en
-  `<scratchpad>/<fixtureId>/fichas.json`. Una ficha dudosa, con
-  `?skill=<skill>&detalle=completo` (ejemplo, contraejemplo, chequeo). NO
+  `<scratchpad>/<fixtureId>/fichas.json`. `aMedioSaber` de cada skill es el
+  índice de las fichas que dispara solo un «sin dato» (id, título, cuándo
+  aplica): si su «aplica cuando» se da en tu partido, o un aviso del recibo
+  la nombra en su `fichas`, abrila con UNA llamada `?ids=<id>,<id>` (enteras,
+  disparen o no). veredicto-sad no viene antes del final. Una ficha dudosa,
+  con `?ids=<id>&detalle=completo` (ejemplo, contraejemplo, chequeo). NO
   leas el `reglas.yaml` entero; una ficha que este encargo o el prompt citan
   por id y no vino en `fichas.json` se busca por su id en
   `.claude/skills/<skill>/reglas.yaml`. `calculos.md` de un skill, solo cuando

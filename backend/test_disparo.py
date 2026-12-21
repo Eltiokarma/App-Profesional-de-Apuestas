@@ -162,6 +162,51 @@ def main():
           disparo.sellar(payload | {"fixtureId": fx}, {}, antes_del_pitazo=False) is None
           and cowork.dto(fx)["fichasDisparadas"] == antes)
 
+    # ── la forma breve adelgazada (etapa 5, 20/12/2026) ──────────────────────
+    nuevo = dbmod.query_one("sad", "SELECT id FROM fixtures WHERE status_short='NS' AND id<>? ORDER BY date DESC LIMIT 1",
+                            (fx,))["id"]
+    r = disparo.respuesta(nuevo)
+    sk = {b["skill"]: b for b in r["skills"]}
+    check("breve antes del final: sin veredicto-sad", "veredicto-sad" not in sk, list(sk))
+    check("breve: pedido por skill, veredicto-sad sale igual",
+          [b["skill"] for b in disparo.respuesta(nuevo, "veredicto-sad")["skills"]] == ["veredicto-sad"])
+    check("breve: cada skill trae su índice aMedioSaber", all("aMedioSaber" in b for b in r["skills"]))
+    enteras = [f for b in r["skills"] for f in b["fichas"]]
+    indice = [f for b in r["skills"] for f in b["aMedioSaber"]]
+    check("breve: el índice trae solo id, título y cuándo aplica",
+          indice and all(set(f) <= {"id", "titulo", "aplica_cuando"} for f in indice), indice[:2])
+    check("breve: ninguna ficha está entera y en el índice a la vez",
+          not ({f["id"] for f in enteras} & {f["id"] for f in indice}))
+    check("breve: el porqué que no dice nada (siempre, campo, sin dispara) no viaja",
+          all(not any(m == "siempre" or m.startswith("campo ") or "sin `dispara`" in m for m in f.get("porQue", []))
+              for f in enteras))
+    d_n = disparo.disparadas(nuevo)
+    check("breve: entre enteras e índice están todas las que disparan (sin veredicto-sad)",
+          {f["id"] for f in enteras} | {f["id"] for f in indice}
+          == {i for s, l in d_n["skills"].items() if s != "veredicto-sad" for i in l})
+    c = disparo.respuesta(nuevo, detalle="completo")
+    check("completo: sin índice y con el porqué entero",
+          all("aMedioSaber" not in b for b in c["skills"]) and all("porQue" in f for b in c["skills"] for f in b["fichas"]))
+    abrir = [indice[0]["id"]] if indice else []
+    otra = next(f["id"] for f in fichas.catalogo().values() if f.get("skill") == "veredicto-sad" and f.get("regla"))
+    a = disparo.respuesta(nuevo, ids=abrir + [otra])
+    abiertas = {f["id"]: f for b in a["skills"] for f in b["fichas"]}
+    check("ids: trae enteras las pedidas, disparen o no, y nada más",
+          set(abiertas) == set(abrir + [otra]) and all(f.get("regla") for f in abiertas.values()), list(abiertas))
+
+    # el campo del veredicto antes del final es un «no», no un «sin dato»
+    f_v = {"id": "X-ver", "disparo": "parte", "dispara": {"campo": ["veredicto.objetivo.algo"]}}
+    check("campo del veredicto antes del final: no dispara",
+          disparo._motivos(f_v, disparo.Contexto(nuevo, None), set(), False, set()) == [])
+
+    # el país del equipo: el de la base, o el de la liga si falta
+    cp = disparo.Contexto(nuevo, None)
+    cp._cache["fx"] = {**cp.fx, "home_pais": None, "away_pais": "Chile", "pais_liga": "Peru"}
+    check("pais_equipo: sin país del equipo, el de la liga; con país, el suyo",
+          disparo.pais_equipo(cp, "a") == "peru" and disparo.pais_equipo(cp, "b") == "chile")
+    check("rival_internacional: con el país de la liga de un lado y otro país del otro, True",
+          disparo._evaluar("rival_internacional", cp) is True)
+
     print("\nTODO OK" if not fallos else f"\n{fallos} FALLAS")
     sys.exit(1 if fallos else 0)
 

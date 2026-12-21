@@ -196,10 +196,35 @@ def _rival_internacional(c: Contexto):
     from backend.analisis.parte import _internacionales_de_clubes
     if c.fx.get("league_id") in _internacionales_de_clubes():
         return True
-    pa, pb = c.fx.get("home_pais"), c.fx.get("away_pais")
+    pa, pb = pais_equipo(c, "a"), pais_equipo(c, "b")
     if not pa or not pb:
         return None
-    return str(pa).strip().lower() != str(pb).strip().lower()
+    return pa != pb
+
+
+# Países que no son un país: la liga de los amistosos de clubes y las de
+# selecciones vienen así de API-Football, y ahí la liga no dice de dónde es cada uno.
+_PAIS_NO_PAIS = {"world", "europe", "south-america", "south america", "africa", "asia", "oceania",
+                 "north-america", "north america", "central america"}
+
+
+def pais_equipo(c: Contexto, lado: str) -> str | None:
+    """El país del equipo `lado`, en minúsculas. Primero el del equipo en la
+    base; si la ingesta no lo guardó (en producción `teams.country` viene vacío:
+    `rival_internacional` y `club_peruano` daban None en los 112 partes de la
+    etapa 5), el de la liga, salvo en un torneo internacional de clubes o en una
+    liga sin país: ahí no se adivina."""
+    fx = c.fx
+    if not fx:
+        return None
+    p = fx.get("home_pais" if lado == "a" else "away_pais")
+    if p and str(p).strip():
+        return str(p).strip().lower()
+    from backend.analisis.parte import _internacionales_de_clubes
+    if fx.get("league_id") in _internacionales_de_clubes():
+        return None
+    pl = str(fx.get("pais_liga") or "").strip().lower()
+    return pl if pl and pl not in _PAIS_NO_PAIS else None
 
 
 # ── el once ──────────────────────────────────────────────────────────────────
@@ -638,6 +663,11 @@ def de_cierre_que_disparan(fixture_id: int) -> set[str]:
     return {i for ids in d["skills"].values() for i in ids if es_de_cierre(cat.get(i) or {})}
 
 
+# Rutas que solo existen después del partido (el veredicto): antes del final
+# cuentan como «no», no como «sin dato» (etapa 5, 20/12/2026).
+CAMPOS_DEL_VEREDICTO = ("veredicto.",)
+
+
 def _motivos(f: dict, ctx: Contexto, presentes: set[str], con_parte: bool, usadas: set[str]) -> list[str]:
     """Por qué vale la ficha ([] si no vale)."""
     if f.get("disparo") == "siempre":
@@ -654,7 +684,9 @@ def _motivos(f: dict, ctx: Contexto, presentes: set[str], con_parte: bool, usada
         else:
             sin_dato.append(f"alerta {cod}")
     for ruta in d.get("campo") or []:
-        if not con_parte:
+        if ruta.startswith(CAMPOS_DEL_VEREDICTO) and _evaluar("partido_jugado", ctx) is not True:
+            no += 1   # el veredicto se escribe con el partido jugado: antes no hay nada que esperar
+        elif not con_parte:
             sin_dato.append(f"campo {ruta}")
         elif campo_lleno(ctx.parte, ruta):
             si.append(f"campo {ruta}")
@@ -821,27 +853,89 @@ CAMPOS_TEXTO = ("titulo", "regla", "aplica_cuando", "disparo", "se_escribe_en", 
 CAMPOS_BREVE = ("titulo", "regla", "aplica_cuando", "se_escribe_en", "va_con", "cede_ante")
 
 
-def respuesta(fixture_id: int, skill: str | None = None, detalle: str = "breve") -> dict:
+# El porqué que no le dice nada al analista: «siempre», la ficha sin `dispara`
+# y el campo (es donde se escribe, ya viene en `se_escribe_en`). Fuera de la
+# forma breve (~12 K caracteres por partido en la etapa 5); `completo` lo trae.
+def _porque_util(motivos: list[str]) -> list[str]:
+    return [m for m in motivos if m != "siempre" and "sin `dispara`" not in m and not m.startswith("campo ")]
+
+
+def _a_medio_saber(motivos: list[str]) -> bool:
+    """Solo la dispara un «sin dato» de condición o de alerta: no se sabe si
+    aplica. Si el «sin dato» es un campo del parte, el analista lo va a escribir
+    (en la etapa 5 casi todos los campos se llenan en el 90-100 % de los partes):
+    esa va entera."""
+    return (len(motivos) == 1 and motivos[0].startswith("sin dato (")
+            and "campo " not in motivos[0])
+
+
+# Lo que viaja de una ficha a medio saber en la forma breve: para decidir si
+# aplica, no para aplicarla. La entera se pide con `?ids=` (etapa 5, 20/12/2026).
+CAMPOS_INDICE = ("titulo", "aplica_cuando")
+
+
+def _skills_de_la_respuesta(skill: str | None, ctx: Contexto) -> list[str]:
+    """veredicto-sad juzga un partido jugado: antes del final no se manda
+    (~14 K caracteres por partido en los modos partes y rehacer). Pedido por
+    `skill`, sale siempre."""
+    if skill:
+        return [skill]
+    jugado = _evaluar("partido_jugado", ctx) is True
+    return [s for s in _fichas.skills() if s != "veredicto-sad" or jugado]
+
+
+def respuesta(fixture_id: int, skill: str | None = None, detalle: str = "breve",
+              ids: list[str] | None = None) -> dict:
     """GET /analisis/cowork/{id}/fichas: por skill, los principios y las fichas
-    que disparan, con su texto y el porqué. `detalle=breve` (por defecto) trae
-    solo la regla, cuándo aplica y dónde se escribe; `completo`, todo."""
+    que disparan, con su texto y el porqué.
+
+    `detalle=breve` (por defecto) es lo que carga el analista: la regla, cuándo
+    aplica y dónde se escribe, el porqué solo si dice algo (una alerta, una
+    condición), y en `aMedioSaber` el índice de las fichas que dispara solo un
+    «sin dato» (id, título y cuándo aplica). `completo` trae todo, sin índice.
+    `ids` trae esas fichas enteras (forma breve), disparen o no: es como se abre
+    una ficha del índice."""
     ctx = Contexto(fixture_id, _parte_guardado(fixture_id))
     d = disparadas(fixture_id, ctx.parte, None, ctx)
     ctx_conds = {n: _evaluar(n, ctx) for n in CONDICIONES}
+    completo = detalle == "completo"
+    campos = CAMPOS_TEXTO if completo else CAMPOS_BREVE
+    pedidas = set(ids or [])
     salida = []
-    for s in _fichas.skills():
-        if skill and s != skill:
-            continue
+    for s in (_skills_de_la_respuesta(skill, ctx) if not pedidas else _fichas.skills()):
         crudo = _fichas._datos()["skills"][s]
         por_id = {f["id"]: f for f in crudo["fichas"]}
-        salida.append({
+
+        def forma(fid: str, cs=campos) -> dict:
+            return {"id": fid, **{k: por_id[fid].get(k) for k in cs
+                                  if completo or por_id[fid].get(k) not in (None, [], "")}}
+
+        if pedidas:
+            elegidas = [fid for fid in por_id if fid in pedidas]
+            if not elegidas:
+                continue
+            salida.append({"skill": s, "principios": [], "total": len(crudo["fichas"]),
+                           "fichas": [{**forma(fid), "porQue": d["porQue"].get(fid, [])} for fid in elegidas]})
+            continue
+        enteras, indice = [], []
+        for fid in d["skills"].get(s, []):
+            motivos = d["porQue"].get(fid, [])
+            if completo:
+                enteras.append({**forma(fid), "porQue": motivos})
+            elif _a_medio_saber(motivos):
+                indice.append(forma(fid, CAMPOS_INDICE))
+            else:
+                util = _porque_util(motivos)
+                enteras.append({**forma(fid), **({"porQue": util} if util else {})})
+        bloque = {
             "skill": s,
             "principios": [{"id": p["id"], "texto": p.get("texto")} for p in crudo["principios"]],
-            "fichas": [{"id": fid, **{k: por_id[fid].get(k) for k in (CAMPOS_TEXTO if detalle == "completo" else CAMPOS_BREVE)
-                                        if detalle == "completo" or por_id[fid].get(k) not in (None, [], "")},
-                        "porQue": d["porQue"].get(fid, [])} for fid in d["skills"].get(s, [])],
+            "fichas": enteras,
             "total": len(crudo["fichas"]),
-        })
+        }
+        if not completo:
+            bloque["aMedioSaber"] = indice
+        salida.append(bloque)
     return {"fixtureId": int(fixture_id), "conParte": d["conParte"], "detalle": detalle, "skills": salida,
             "condiciones": ctx_conds,
             "condicionesSinDato": sorted(set(d["condicionesSinDato"]) | {n for n, v in ctx_conds.items() if v is None}),
