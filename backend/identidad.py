@@ -436,6 +436,28 @@ def pilas_enteras_distintas(nombres_uno, nombres_otro) -> bool:
                for a in pu for b in po)
 
 
+# UN LUGAR QUE EMPIEZA POR UN APELLIDO NO NOMBRA AL JUGADOR (21/12/2026,
+# incidencia 1619, Famalicão–Porto 1575576: «el 2-2 en Moreira de Cónegos» se
+# leía como Paulo Moreira, de `fuera`, y sonaba de recambio). Cuando el apellido
+# va DESPUÉS («Paços de Ferreira», «Lomas de Zamora») ya lo tapa la pila de otro;
+# este es el caso del apellido primero, que no se distingue por la forma de «X de
+# <su club>»: por eso va con nombre, uno por lugar, en minúsculas y sin tildes.
+TOPONIMOS = ("moreira de conegos", "oliveira de azemeis", "oliveira do hospital", "oliveira do bairro",
+             "ferreira do zezere", "campos dos goytacazes", "villanueva de la serena")
+
+
+def con_mayuscula(crudo: str):
+    """Las palabras (planas) que el texto escribe con mayúscula, o None si el
+    texto no usa mayúsculas (ahí no se puede decir cuál es un nombre). La misma
+    regla que `menciona` (1546), para quien compara por la letra de tolerancia
+    (21/12/2026, incidencia 1618, Chelsea–Aston Villa 1557521: «el rest defense
+    queda…» casaba con Quenda, suplente, por una letra)."""
+    palabras = re.findall(r"[^\W_][\w'’]*", limpiar_nombre(crudo or "") or "")
+    if not any(w[:1].isupper() for w in palabras):
+        return None
+    return {plano(w).replace(" ", "") for w in palabras if w[:1].isupper()}
+
+
 def menciona(nombre: str, frase: str, nombre_suelto: bool = False) -> bool:
     """¿La frase nombra a ESTE jugador? Una mención de su apellido (4 letras o
     más) que no vaya pegada a la inicial o la pila de OTRO: «N. da Silva» no
@@ -465,6 +487,8 @@ def menciona(nombre: str, frase: str, nombre_suelto: bool = False) -> bool:
             continue
         if con_mayusculas and not crudo[k][:1].isupper():
             continue
+        if any(palabras[k:k + len(lugar.split())] == lugar.split() for lugar in TOPONIMOS):
+            continue        # 1619: «Moreira de Cónegos» es el lugar
         # la mitad de un apellido con guion de OTRO no lo nombra (1466:
         # «Thomas-Asante entra» no es «B. Thomas»)
         i0, i1 = k, k

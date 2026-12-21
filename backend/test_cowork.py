@@ -3345,6 +3345,19 @@ def main():
           and not any("Abid" in x for x in _p5) and all(any(n in x for x in _p5) for n in ("Nguene", "Zeqiri", "Nsimba"))
           and {"G. García", "Kevin", "César Palacios"} <= set(_p6)
           and {"Ismael Álvarez", "Yoshimura", "Neco Celorio"} <= set(_p7), (_p1, _p2, _p3, _p4, _p5, _p6, _p7))
+    # 1620 (21/12/2026, Famalicão–Porto 1575576): «arranca A y B va al banco» pone en el banco a B, no a A
+    _n1620 = _ndb("arranca Borja Sainz y William va al banco")
+    _m1620 = _ndb("con Meerdink y Chávez en el banco")
+    check("1620: con el verbo en singular el banco es el último nombre; sin verbo, todos",
+          not any("Sainz" in x for x in _n1620) and any("William" in x for x in _n1620)
+          and any("Meerdink" in x for x in _m1620) and any("Chávez" in x for x in _m1620), (_n1620, _m1620))
+    # 1618 (21/12/2026, Chelsea–Aston Villa 1557521): «queda» no es Quenda, suplente, por la letra de tolerancia
+    from backend.analisis.dtp_cowork import _suplentes_nombrados as _sn, _plano as _pl
+    _c1618 = "El rest defense queda con Chalobah y Fofana atrás"
+    check("1618: una palabra común en minúscula no casa con un suplente por una letra; el apellido con mayúscula sí",
+          _sn(["Geovany Tcherno Quenda"], ["T. Chalobah"], _pl(_c1618), _c1618) == []
+          and _sn(["Geovany Tcherno Quenda"], ["T. Chalobah"], _pl("Entra Quenda"), "Entra Quenda")
+          == ["Geovany Tcherno Quenda"])
     # 1606 (19/12/2026, Utrecht–Heerenveen 1552269): el paréntesis que dice quiénes van en el XI no es el banco
     _n1606 = _ndb("banco de Utrecht (bancoProbable, fuente probable; Rivera, Hilgers, Amrabat, van den Berg y van "
                   "Duijn van en el XI de referencia): Ángel Alarcón, A. Blake, M. Broholm y N. Vesterlund; y la contra")
