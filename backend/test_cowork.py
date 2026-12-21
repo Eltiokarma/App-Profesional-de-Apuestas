@@ -3325,6 +3325,26 @@ def main():
     check("1616: «suplente de <Nombre>» dice a quién reemplaza, no el banco; «X, suplente», «suplentes (…)» y "
           "«banco de …: …» siguen siendo banco",
           _n1616 == [] and {"Soumaré", "Blas", "Marchán", "Kodro", "Lilo"} <= set(_m1616), (_n1616, _m1616))
+    # Prevención del 21/12/2026: el detector pasado por 143 partes reales (11-21/12) dio
+    # 13 falsos positivos de FUERA-EN-LA-HOJA en 8 partes, de cuatro formas
+    _p1 = _ndb("renglones 1 y 2 con Abi o Goprou del banco (renglón 9), y concede la transición de Mbappé y Diaoune")
+    _p2 = _ndb("Marseille carga con el banco de titulares (rival 9), los centros (rival 1) y la pelota parada de "
+               "Abdelli (rival 2)")
+    _p3 = _ndb("persigue sin 9 de área: centros (1), pelota parada (2) y el banco (9) contra un bloque bajo con "
+               "Milon en forma; concede la contra (3 del rival)")
+    _p4 = _ndb("Bernardeau, Mbamba y Jensen desde la medialuna; con el banco, Makengo y Cadiou (G. Bernardeau, "
+               "N. Mbamba, I. Jensen, J. Makengo, N. Cadiou)")
+    _p5 = _ndb("banco, en todas las ramas: banco PROBABLE (bancoProbable, fuente probable), por rol: Nguene "
+               "(extremo, 1 g entrando), Zeqiri (delantero, 1 g entrando, asistió a Abid en Zulte), Nsimba (9)")
+    _p6 = _ndb("banco de Fulham: G. García (9, sin goles entrando), Kevin (extremo) y César Palacios (mediapunta)")
+    _p7 = _ndb("banco, Calçada (9), Ismael Álvarez (delantero), Yoshimura y Neco Celorio (extremos)")
+    check("prevención 21/12: «banco (renglón 9), y concede…» y «el banco (9) contra…» no siguen con la lista; "
+          "«banco, A y B (lista de la vía)» es A y B; la nota de un jugador no parte la lista ni la corta con su «sin»",
+          not any("Mbappé" in x or "Diaoune" in x for x in _p1) and not any("Abdelli" in x for x in _p2)
+          and not any("Milon" in x for x in _p3) and _p4 == ["Makengo", "Cadiou"]
+          and not any("Abid" in x for x in _p5) and all(any(n in x for x in _p5) for n in ("Nguene", "Zeqiri", "Nsimba"))
+          and {"G. García", "Kevin", "César Palacios"} <= set(_p6)
+          and {"Ismael Álvarez", "Yoshimura", "Neco Celorio"} <= set(_p7), (_p1, _p2, _p3, _p4, _p5, _p6, _p7))
     # 1606 (19/12/2026, Utrecht–Heerenveen 1552269): el paréntesis que dice quiénes van en el XI no es el banco
     _n1606 = _ndb("banco de Utrecht (bancoProbable, fuente probable; Rivera, Hilgers, Amrabat, van den Berg y van "
                   "Duijn van en el XI de referencia): Ángel Alarcón, A. Blake, M. Broholm y N. Vesterlund; y la contra")

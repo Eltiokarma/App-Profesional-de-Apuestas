@@ -1671,6 +1671,14 @@ _ARRANCAN_TODOS = re.compile(r"\b(?:arrancan|son\s+titulares|de\s+titulares|"
 # cláusula (desde el último punto, punto y coma, dos puntos o paréntesis) dice quiénes NO están
 _ESTAN_FUERA = re.compile(r"[^.;:()]*\b(?:est[áa]n|quedan|siguen|van)\s+(?:fuera|afuera|de\s+baja|lesionados?)\b",
                           re.I)
+# 21/12/2026 (prevención): «banco, Makengo y Cadiou (…)» trae la lista ANTES del
+# paréntesis, y «banco (renglón 9), y concede…» sigue con la frase, no con la lista
+_LISTA_ANTES = re.compile(r",\s*(?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ]")
+_PROSA_SIGUE = re.compile(r"\s*,\s*[a-záéíóúñü]")
+_RENGLON = re.compile(r"\s*(?:(?:rival|renglón|renglon|vía|via)\s+)?\d{1,2}(?:\s+del\s+rival)?\s*", re.I)
+# la nota de cada jugador de la lista («Zeqiri (delantero, 1 g entrando, asistió a
+# Abid)»): sus comas no separan jugadores y su «sin» no cierra la lista
+_NOTA = re.compile(r"\([^()]*\)|\([^()]*$")
 # la lista que sigue a un paréntesis que no es la lista (iniciales «A.» incluidas)
 _LISTA_QUE_SIGUE = re.compile(r"\s*:?\s*((?:(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÑÜ]\.|[^.;])+)")
 # 1566: la cláusula que abre la lista dice que FALTAN («faltan los recambios de lateral (Hickey, Henry)»)
@@ -1744,7 +1752,26 @@ def nombrados_de_banco(texto: str) -> list[str]:
         # lista: va la que sigue (1548, Liverpool: «banco probable por rol
         # (bancoProbable, fuente probable) Ngumoha (extremo, …), Isak (9, …)»)
         if _NOMBRE_PROPIO.search(m.group(1)):
-            trozos.append(m.group(1))
+            # LA LISTA YA ESTABA ANTES DEL PARÉNTESIS (21/12/2026, prevención,
+            # Lorient–Bastia 1653675: «Bernardeau, Mbamba y Jensen desde la
+            # medialuna; con el banco, Makengo y Cadiou (G. Bernardeau, N. Mbamba,
+            # I. Jensen, J. Makengo, N. Cadiou)» daba de suplentes a los tres
+            # titulares de la vía: el paréntesis es la lista de jugadores de la vía,
+            # no el banco). «banco, A y B (…)»: el banco es A y B
+            antes = _LISTA_ANTES.search(texto[m.start():m.start(1) - 1])
+            trozos.append(texto[m.start() + antes.start():m.start(1) - 1].lstrip(" ,") if antes else m.group(1))
+        elif _PROSA_SIGUE.match(texto, m.end()) or (
+                _RENGLON.fullmatch(m.group(1)) and not _NOMBRE_PROPIO.search(texto[m.start():m.start(1)])):
+            # EL PARÉNTESIS SIN NOMBRES QUE CIERRA LA MENCIÓN (21/12/2026,
+            # prevención, Le Mans–PSG 1653679: «Abi o Goprou del banco (renglón 9),
+            # y concede la transición de Mbappé y Diaoune» daba de suplente a
+            # Mbappé, titular; Bastia–Marseille 1653678: «el banco de titulares
+            # (rival 9), los centros (rival 1) y la pelota parada de Abdelli»). Lo
+            # que sigue con coma y minúscula es la frase, no la lista del banco. Y
+            # «el banco (9)» sin nombres es la referencia al renglón: lo que sigue
+            # tampoco es la lista (Quevilly 1653652: «y el banco (9) contra un bloque
+            # bajo con Milon en forma» daba de suplente a Milon, titular)
+            continue
         else:
             trozos.append(_hasta_fin_de_renglon(re.split(r"[.;:]", texto[m.end():].lstrip(" :"), maxsplit=1)[0]))
     trozos += [m.group(1) for m in _BANCO_DE.finditer(texto)]
@@ -1760,7 +1787,13 @@ def nombrados_de_banco(texto: str) -> list[str]:
         # lo que va después de «sin» (o de una raya) es lo que NO está (03/12/2026,
         # incidencia 1556, Paranaense–São Paulo: «banco: … — sin Calleri, Luciano,
         # Lucas Moura ni Artur, que no viajaron» daba de suplentes a los ausentes)
-        t = _SIN_EN_LISTA.split(t, maxsplit=1)[0]
+        # LA NOTA DE CADA JUGADOR NO ES LA LISTA (21/12/2026, prevención,
+        # Standard–Anderlecht 1558713: «banco PROBABLE …: Nguene (extremo, 1 g
+        # entrando), Zeqiri (delantero, 1 g entrando, asistió a Abid en Zulte)»
+        # partía la nota en la coma y daba de suplente a Abid, titular; y
+        # «G. García (9, sin goles entrando), Kevin (extremo)» cortaba la lista en
+        # el «sin» de la nota y perdía a Kevin): fuera los paréntesis antes de partir
+        t = _SIN_EN_LISTA.split(_NOTA.sub(" ", t), maxsplit=1)[0]
         # «banco por rol (Gyökeres, Eze y Merino arrancan de titulares)» dice quiénes
         # NO son el banco: la lista entera, no solo el último nombre (1566, Arsenal)
         if _ARRANCAN_TODOS.search(t):
