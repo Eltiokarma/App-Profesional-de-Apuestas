@@ -1621,7 +1621,8 @@ _EN_BANCO = re.compile(r"(?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ][\wÀ-�
                        # daba de banco; con la coma no casaba y FUERA-EN-LA-HOJA no sonó). Solo
                        # «del» y «desde el»: «Rosario, en el banco Varela» nombra a dos
                        r"|\s*,\s*(?:del banco|desde el banco|desde la banca)"
-                       r"|\s*\((?:en el )?banco\)|\s*,\s*suplente\b)", re.I)
+                       # «Sow, suplente DE Genard» es el que lo reemplaza y juega (1616), no el banco
+                       r"|\s*\((?:en el )?banco\)|\s*,\s*suplente\b(?!\s+de\s+[A-ZÁÉÍÓÚÑÜ]))", re.I)
 
 
 # «En el banco del 25/10: Pinos, Laurino, J. Quiñónez, Cabezas, Bolaños y Naula»
@@ -1650,6 +1651,12 @@ _BANCO_DOS_PUNTOS = re.compile(r"\b(?i:banco|banca|suplentes?|recambios?)\b[^:.;
 _BANCO_PARENTESIS = re.compile(r"\b(?i:banco|banca|suplentes?|recambios?)\b[^().;:]{0,30}\(([^)]*)\)")
 _BANCO_DE = re.compile(r"\b(?i:banco) de ((?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]*)")
 _CONDICIONAL = re.compile(r"\bsi\b", re.I)
+# «SUPLENTE DE Genard» NO ES EL ROTULO DEL BANCO (20/12/2026, incidencia 1616,
+# Sablé–Rennes 1653671: «pelota sucia del área: Lepaul y Dia al rebote ante Sow,
+# suplente de Genard (E. Lepaul, B. Dia)»; Sow es el arquero que reemplaza a
+# Genard y el paréntesis, los jugadores de la vía: Lepaul, titular, salía de
+# banco con FUERA-EN-LA-HOJA). «suplente de» + un nombre dice a quién reemplaza
+_SUPLENTE_DE = re.compile(r"(?i:suplentes?)\s+de\s+(?:[A-ZÁÉÍÓÚÑÜ]\.\s*)?[A-ZÁÉÍÓÚÑÜ]")
 _NOMBRE_PROPIO = re.compile(r"(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÑÜ][\wÀ-ÿ'’-]{2,}")
 _FIN_RENGLON = re.compile(r"\s[·|•]\s|\n")
 _BANCO_DE_ANTES = re.compile(r"\b\w{3,}(?:ó|aron|ieron)\b", re.I)   # 1558: un verbo en pasado
@@ -1708,8 +1715,11 @@ def nombrados_de_banco(texto: str) -> list[str]:
     # del TDE el detector siguió con «· 7. media distancia: Raphinha, Olmo y
     # Pedri» y los dio de suplentes, titulares los tres)
     trozos = [_hasta_fin_de_renglon(m.group(1)) for m in _BANCO_DOS_PUNTOS.finditer(texto)
-              if not _BANCO_DE_ANTES.search(texto[m.start():m.start(1)]) and not _clausula_falta(texto, m.start(1))]
+              if not _BANCO_DE_ANTES.search(texto[m.start():m.start(1)]) and not _clausula_falta(texto, m.start(1))
+              and not _SUPLENTE_DE.match(texto, m.start())]
     for m in _BANCO_PARENTESIS.finditer(texto):
+        if _SUPLENTE_DE.match(texto, m.start()):
+            continue        # 1616: «suplente de Genard (…)» dice a quién reemplaza
         # lo que FALTA no es el banco (04/12/2026, incidencia 1566, Brentford–Arsenal
         # 1557489: «en defensa faltan los recambios de lateral (Hickey, Henry)» los
         # daba de suplentes, y noConvocado pedía rehacer por dos que nadie contaba)
