@@ -3319,6 +3319,12 @@ def main():
     check("1566: en la nota real de Brentford el banco sigue siendo Carvalho y Jensen, sin Hickey ni Henry",
           any("Carvalho" in x for x in _n1566) and any("Jensen" in x for x in _n1566)
           and not any("Hickey" in x or "Henry" in x for x in _n1566), _n1566)
+    # 1616 (20/12/2026, Sablé–Rennes 1653671): «Sow, suplente de Genard (E. Lepaul, B. Dia)» no pone a nadie en el banco
+    _n1616 = _ndb("pelota sucia del área: Lepaul y Dia al rebote ante Sow, suplente de Genard (E. Lepaul, B. Dia)")
+    _m1616 = _ndb("banco de Rennes: Nordin (delantero), Soumaré y Blas · Marchán, suplente · suplentes (Kodro, Lilo)")
+    check("1616: «suplente de <Nombre>» dice a quién reemplaza, no el banco; «X, suplente», «suplentes (…)» y "
+          "«banco de …: …» siguen siendo banco",
+          _n1616 == [] and {"Soumaré", "Blas", "Marchán", "Kodro", "Lilo"} <= set(_m1616), (_n1616, _m1616))
     # 1606 (19/12/2026, Utrecht–Heerenveen 1552269): el paréntesis que dice quiénes van en el XI no es el banco
     _n1606 = _ndb("banco de Utrecht (bancoProbable, fuente probable; Rivera, Hilgers, Amrabat, van den Berg y van "
                   "Duijn van en el XI de referencia): Ángel Alarcón, A. Blake, M. Broholm y N. Vesterlund; y la contra")
