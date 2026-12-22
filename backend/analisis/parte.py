@@ -4263,6 +4263,8 @@ def guardar(payload: dict) -> dict:
     faltan.extend(avisos_nombre_repetido(parte))
     # …y el que dejó el hueco del nombre borrado (1612)
     faltan.extend(avisos_texto_con_hueco(parte))
+    # …y la frase pegada en bloque en muchos campos (1621)
+    faltan.extend(avisos_prosa_clonada(parte))
     # una pieza del M2 que el mismo parte tiene en `fuera` (1170)
     faltan.extend(_dtp.avisos_piezas_fuera(parte.get("dtp") or {}, parte.get("equipos") or {},
                                            {"a": fx["home_name"], "b": fx["away_name"]}))
@@ -4929,6 +4931,59 @@ def avisos_texto_con_hueco(parte: dict, limite: int = 8) -> list[dict]:
              "comoSeArregla": "re-escribir cada frase con el nombre que falta (el de la hoja o la tabla F1) y "
                               "re-depositar el parte entero",
              "frases": hallados}]
+
+
+# LA FRASE PEGADA EN TODO EL PARTE (22/12/2026, incidencia 1621, Trabzonspor–
+# Kocaelispor 1584510): el rehacer reemplazó en bloque y la misma frase del once
+# oficial («Con el once oficial (4-2-3-1 de la hoja) Trabzonspor juega con…»)
+# quedó en 18 campos, y en varios en lugar de lo que decían: el falsador y el
+# detalle de la sobreexposición de Kocaelispor, los porqueDesenlace, su
+# vulnerabilidad. Medido sobre 143 partes reales (11-21/12): la frase larga más
+# repetida de un parte bueno (la lista del banco en las ramas, con el espejo del
+# M2) aparece en PROSA_CLONADA_LEGIT campos; el umbral queda por encima.
+PROSA_CLONADA_MIN_LARGO = 100
+PROSA_CLONADA_LEGIT = 9          # el máximo medido en los partes buenos (Getafe–Espanyol 1570496: la lista del banco)
+PROSA_CLONADA_UMBRAL = 12
+_FRASES = re.compile(r"(?<=[.;])\s+")
+# lo que la app copia de un campo a otro (las bajas a `disponibilidad`, la tabla
+# F1 al plantel, las vías del M2 a sus `renglones`): repetirse ahí no es un pegado
+_COPIAS_DE_LA_APP = {"disponibilidad", "plantel", "fuera", "f1", "renglones", "calculado"}
+
+
+def avisos_prosa_clonada(parte: dict) -> list[dict]:
+    """PROSA-CLONADA (1621): una misma frase larga pegada en muchos campos del
+    parte (un reemplazo en bloque del rehacer). Aviso del recibo, sin rechazo:
+    la frase y los campos, para re-escribir cada uno con lo que tiene que decir."""
+    donde: dict[str, list[str]] = {}
+
+    def recorrer(x, ruta: str):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k not in _SIN_PROSA and k not in _COPIAS_DE_LA_APP:
+                    recorrer(v, f"{ruta}.{k}" if ruta else k)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                recorrer(v, f"{ruta}[{i}]")
+        elif isinstance(x, str) and len(x) >= PROSA_CLONADA_MIN_LARGO:
+            for f in {f.strip(" ;.") for f in _FRASES.split(" ".join(x.split()))}:
+                if len(f) >= PROSA_CLONADA_MIN_LARGO:
+                    donde.setdefault(f, []).append(ruta)
+
+    recorrer({k: v for k, v in (parte or {}).items() if k not in _SIN_PROSA}, "")
+    clonadas = sorted(((len(set(r)), f, r) for f, r in donde.items() if len(set(r)) >= PROSA_CLONADA_UMBRAL),
+                      reverse=True)
+    if not clonadas:
+        return []
+    n, frase, rutas = clonadas[0]
+    rutas = list(dict.fromkeys(rutas))
+    return [{"bloque": rutas[0].split(".")[0].split("[")[0], "codigo": "PROSA-CLONADA",
+             "costara": f"la misma frase pegada en {n} campos (un reemplazo en bloque, que en algunos borró lo "
+                        f"que decían): «{frase[:160]}…» en " + ", ".join(rutas[:12])
+                        + (f" y {len(rutas) - 12} más" if len(rutas) > 12 else ""),
+             "comoSeArregla": "re-escribir cada campo con lo suyo (el falsador, la vulnerabilidad, el porqué de "
+                              "la rama) sobre el once oficial; la frase del once va una vez, donde corresponde, y "
+                              "re-depositar el parte entero",
+             "frase": frase, "campos": rutas}]
 
 
 def nombres_vs_id(parte: dict, nombres: dict) -> list[dict]:
