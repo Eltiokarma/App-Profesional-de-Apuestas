@@ -442,3 +442,13 @@
   `momento` `tardio` de DTP-REHACER); el hueco de la grilla antes de las 10
   de Lima es la decisión #1594: un partido de esas horas sin rehacer no se
   reporta mientras esa siga en `usuario`.
+  Y desde la pasada del 21/12 (noche): **la ventana del TDE que cobra un gol
+  recibido yendo arriba por uno o por dos, o en empate** (familia 147: 1463,
+  1622, Charleroi 2-3 Genk): es la disciplina 24 en
+  `veredicto.clase_ventana` (#1137): la rama se abandona solo con 3 de
+  diferencia, con el foco ya roto (3 recibidos) o, en una ECHADA, con el foco
+  ya perdiendo. Qué mecanismo fue el gol (echada con ventaja o
+  sobreexposición) es la lectura del cierre y va como lección del veredicto;
+  la ventana no tipifica el gol por la vía. Cambiar eso es una revisión del
+  TDE (del usuario). Se reporta si la ventana cobra con 3 de diferencia o
+  con el foco ya en 3 recibidos.
