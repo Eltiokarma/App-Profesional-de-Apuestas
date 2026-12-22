@@ -8414,6 +8414,31 @@ def main():
     check("1612: «y y», «;,» y «Ruan y.» salen en TEXTO-CON-HUECO con su lugar; el «y,» de un inciso no",
           len(_a1612) == 1 and _a1612[0]["codigo"] == "TEXTO-CON-HUECO" and len(_a1612[0]["frases"]) == 3
           and _b1612 == [], (_a1612, _b1612))
+    # 1621 (22/12/2026, Trabzonspor–Kocaelispor 1584510): la frase del once pegada en bloque en muchos campos
+    from backend.analisis.parte import avisos_prosa_clonada as _apc, PROSA_CLONADA_UMBRAL as _U, \
+        PROSA_CLONADA_LEGIT as _L
+    _f1621 = ("Con el once oficial (4-2-3-1 de la hoja) Trabzonspor juega con Habeşoğlu de 9, Tufan de enganche, "
+              "Şimşir por izquierda y Salah por derecha; Onuachu y Saviolo arrancan en el banco")
+    _p1621 = {"equipos": {"a": {"perfil": {"fortaleza": _f1621}}, "b": {"perfil": {"vulnerabilidad": _f1621}}},
+              "matchup": {"razon": _f1621},
+              "tde": {"bloques": [{"equipo": "b", "vias": [{"detalle": _f1621, "falsador": _f1621}],
+                                   "reasignacion": {r: {"nota": "si pasa, administra; " + _f1621,
+                                                        "porqueDesenlace": _f1621}
+                                                    for r in ("siMarcaPrimero", "siRecibePrimero", "siIguala",
+                                                              "siLeEmpatan", "siExpulsion")}}]}}
+    _a1621 = _apc(_p1621)
+    # la lista del banco repetida en las ramas y en el espejo del M2 (hasta 9 campos en 143 partes buenos), y lo
+    # que la app copia de `fuera` a `disponibilidad`, no es un pegado
+    _banco = ("banco de Getafe (bancoProbable, probable): Swedberg (extremo), Javi Galán (carrilero), Marcos Alonso "
+              "(central o carrilero), Borja Mayoral (9)")
+    _b1621 = _apc({"tde": {"bloques": [{"reasignacion": {f"r{i}": {"nota": _banco} for i in range(_L)}}]},
+                   "equipos": {"a": {"fuera": [{"motivo": _banco}] * 6,
+                                     "disponibilidad": {"fuera": [{"motivo": _banco}] * 6}}}})
+    check("1621: la frase del once pegada en 15 campos sale en PROSA-CLONADA con los campos; la lista del banco "
+          "en las ramas (el máximo de los partes buenos) y las copias de la app no",
+          len(_a1621) == 1 and _a1621[0]["codigo"] == "PROSA-CLONADA" and len(_a1621[0]["campos"]) >= _U
+          and "tde.bloques[0].vias[0].falsador" in _a1621[0]["campos"] and _b1621 == [] and _L < _U,
+          (_a1621, _b1621))
     # 1614 (Schalke–Gladbach 1575263): el dominio de una fuente alemana no es un «de» sin nombre
     _c1614 = _ath({"equipos": {"a": {"notas": {"A": "según la prensa (kicker.de) y bild.de. El DT; fuente "
                                                     "www.sport1.de: confirmado"}}}})
