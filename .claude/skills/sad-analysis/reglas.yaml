@@ -3345,18 +3345,18 @@ fichas:
 
 - id: SAD-6F-once-oficial
   titulo: Con el once oficial, el motivo del once se rehace
-  regla: Si el motivo de entrar era el once, la decisión se rehace con el once oficial.
+  regla: 'Si el motivo de entrar era el once, la decisión se rehace con el once oficial, aunque salga el esperado: entraria, dudo o noEntraria, con el motivo y el porqué al día, y se revisa si la conclusión sigue en pie. Con los dos onces oficiales ONCE-INCIERTO ya no vale como motivo; si la duda sigue es por otro motivo real de la lista, y no se fuerza un «entraría». Con un solo once capturado, la duda puede seguir por el que falta.'
   aplica_cuando: motivo ONCE-INCIERTO y salió el once oficial
   disparo: dato
   dispara:
     condicion: [once_incierto_con_oficial]
   dato_disparo: once oficial
   se_escribe_en: pronostico.entrar
-  verifica: recibo_posible
-  chequeo: 'Propuesto: con ONCE-INCIERTO y el once oficial capturado, pedir de nuevo pronostico.entrar.'
+  verifica: recibo
+  chequeo: ENTRAR-SIN-REVISAR en faltan (antes del pitazo) y en pendientes de GET /analisis/cowork/rehacer
   ejemplo: null
-  contraejemplo: null
-  va_con: [SAD-1.6g-once-oficial]
+  contraejemplo: 'Braga–Viseu (1575574, 22/12/2026): re-depositado con los dos onces y siguió en «dudo · ONCE-INCIERTO», con el porqué de antes de la hoja.'
+  va_con: [SAD-1.6g-once-oficial, SAD-6G-conclusion]
   cede_ante: []
   origen: [SAD-6F-once-oficial]
 

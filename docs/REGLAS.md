@@ -388,6 +388,15 @@
   **reconstruida a ciegas** (`backend/analisis/reconstruida.py`): escrita
   después leyendo solo `GET /analisis/cowork/{id}/a-ciegas`, sellada una vez,
   y mostrada y medida APARTE (nunca mezclada con la del analista).
+- **El «¿entrarías?» se decide de nuevo con el once oficial** (22/12/2026,
+  usuario: «que el SAD decida de nuevo. No importa si nos quedamos sin tiempo
+  para apostar, lo más importante es dar un veredicto adecuado y cierto»;
+  SAD-6F-once-oficial). Con ONCE-INCIERTO y los DOS onces capturados el parte
+  entra a la cola del rehacer (`ENTRAR-SIN-REVISAR`), aunque salga el once
+  esperado; ONCE-INCIERTO deja de valer como motivo. Puede seguir en duda por
+  otro motivo real: no se fuerza un «entraría». Todo rehacer lo decide de
+  nuevo, revisa la conclusión y dice en su informe qué había y qué quedó. Si es
+  la única alerta, va con el encargo corto (no rehace el DTP).
 - **Simulación de apuesta** (28/10/2026, pedido del usuario;
   `backend/analisis/simulacion.py`, `GET /analisis/simulacion`, sección
   **Simulación**): una banca de 100 unidades sobre los 1X2 declarados en los
