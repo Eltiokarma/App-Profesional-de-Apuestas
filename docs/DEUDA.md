@@ -2035,6 +2035,17 @@ conversación se pierde en la siguiente.
    su entrenamiento solo si el partido es anterior a su corte, que no es el
    caso de diciembre de 2026.
 
+53. **El «¿entrarías?» con el once oficial** (22/12/2026, usuario: «que el SAD
+   decida de nuevo… lo más importante es dar un veredicto adecuado y cierto»).
+   **Hecha la primera parte**: ENTRAR-SIN-REVISAR en la cola del rehacer y en el
+   recibo, paso 4-bis y encargo corto en `modos/rehacer.md`,
+   `backend/test_entrar_once.py`. Medido ese día: 77 de 120 partes del 17 al
+   22/12 llevaban ONCE-INCIERTO (31 el domingo 20). Un rehacer entero costó
+   ~2 USD (Sporting–Estoril); el encargo corto se ESTIMÓ en ~0,6-0,9 USD, sin
+   medir. **Pendiente**: (a) medir el costo real del encargo corto en la primera
+   semana y cuántas dudas cambian; (b) el aviso al celular con la decisión nueva
+   (el usuario lo dejó para después).
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel

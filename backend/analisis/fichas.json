@@ -4,7 +4,7 @@
   "teorema-del-echado": "1a135756d63c7b6e0ad70d12d303f6e738dfda14944f16f5147e27f45e6739cc",
   "diagnostico-tactico": "72509bfb27b22609bfa75541abfe70e9683da57280d39a76aefdfb29aea63dea",
   "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
-  "sad-analysis": "da676d9c31de7856ab6bda8da30bfeeeff8acaf4a1995c408464d661655bdf3e",
+  "sad-analysis": "56b1dd215f2e980574afc190da82fbd5c2219447ee9b832381f4c4d954052ee7",
   "veredicto-sad": "588c1b5ee8236737999354a0f02ab6ec7c2c853f6df94b8d6e7dc763cb3bc7a2"
  },
  "skills": {
@@ -11191,7 +11191,7 @@
     {
      "id": "SAD-6F-once-oficial",
      "titulo": "Con el once oficial, el motivo del once se rehace",
-     "regla": "Si el motivo de entrar era el once, la decisión se rehace con el once oficial.",
+     "regla": "Si el motivo de entrar era el once, la decisión se rehace con el once oficial, aunque salga el esperado: entraria, dudo o noEntraria, con el motivo y el porqué al día, y se revisa si la conclusión sigue en pie. Con los dos onces oficiales ONCE-INCIERTO ya no vale como motivo; si la duda sigue es por otro motivo real de la lista, y no se fuerza un «entraría». Con un solo once capturado, la duda puede seguir por el que falta.",
      "aplica_cuando": "motivo ONCE-INCIERTO y salió el once oficial",
      "disparo": "dato",
      "dato_disparo": "once oficial",
@@ -11201,10 +11201,12 @@
       ]
      },
      "se_escribe_en": "pronostico.entrar",
-     "verifica": "recibo_posible",
-     "chequeo": "Propuesto: con ONCE-INCIERTO y el once oficial capturado, pedir de nuevo pronostico.entrar.",
+     "verifica": "recibo",
+     "chequeo": "ENTRAR-SIN-REVISAR en faltan (antes del pitazo) y en pendientes de GET /analisis/cowork/rehacer",
+     "contraejemplo": "Braga–Viseu (1575574, 22/12/2026): re-depositado con los dos onces y siguió en «dudo · ONCE-INCIERTO», con el porqué de antes de la hoja.",
      "va_con": [
-      "SAD-1.6g-once-oficial"
+      "SAD-1.6g-once-oficial",
+      "SAD-6G-conclusion"
      ],
      "cede_ante": []
     },

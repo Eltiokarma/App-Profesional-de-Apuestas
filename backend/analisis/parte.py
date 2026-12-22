@@ -801,7 +801,7 @@ def _lista(v, rechazos: list, donde: str) -> list:
 # y se mide hacia adelante como un candidato (`docs/METODO_APUESTA.md`).
 ENTRAR_DECISIONES = ("entraria", "dudo", "noEntraria")
 ENTRAR_MOTIVOS = {
-    "ONCE-INCIERTO": "no se sabe qué once sale, o el que sale no es el que se leyó",
+    "ONCE-INCIERTO": "no se sabe qué once sale; con los dos onces oficiales capturados ya no vale (22/12/2026)",
     "NADA-EN-JUEGO": "el partido no le importa a uno o a los dos",
     "LECTURA-CONTRA-EL-NUMERO": "la lectura propia (espina, TDE, DTP, EFE) va contra el elegido",
     "FALTAN-DATOS": "faltan datos para leer el partido (sin ficha, sin once, sin historia)",
@@ -4515,6 +4515,17 @@ def guardar(payload: dict) -> dict:
                 "costara": "«dudo» o «no entraría» sin motivo de la lista o sin porqué no se puede auditar",
                 "comoSeArregla": "al menos un motivo de " + " · ".join(ENTRAR_MOTIVOS)
                                  + " y una frase con el hecho de este partido",
+            })
+    # la duda por el once con los dos onces ya capturados (22/12/2026): se vuelve a
+    # juzgar en este depósito. Después del pitazo no se pide: sería con hindsight
+    if _antes_del_pitazo(ahora, fx["date"]):
+        for a in entrar_sin_revisar_con_once(parte["fixtureId"], parte):
+            faltan.append({
+                "bloque": "pronostico.entrar", "codigo": a["codigo"], "ficha": "SAD-6F-once-oficial",
+                "costara": a["detalle"],
+                "comoSeArregla": "decidir de nuevo con la hoja: entraria, o dudo / noEntraria con OTRO motivo real de "
+                                 "la lista y su hecho; ONCE-INCIERTO ya no vale con los dos onces. No se fuerza un "
+                                 "«entraría». Mientras siga, el parte vuelve en cada disparo del rehacer",
             })
     # LA CONCLUSIÓN (20/12/2026, v5.1): a dónde ir en claro, de la lista cerrada
     con = pron.get("conclusion")
@@ -8493,6 +8504,31 @@ def eje_sin_declarar_con_once(fixture_id: int, parte: dict) -> list[dict]:
              **({"lineas": a["lineas"]} if a.get("lineas") else {})} for a in avisos]
 
 
+def entrar_sin_revisar_con_once(fixture_id: int, parte: dict) -> list[dict]:
+    """ENTRAR-SIN-REVISAR (22/12/2026, usuario: «que el SAD decida de nuevo… lo más
+    importante es dar un veredicto adecuado y cierto»). El «¿entrarías?» dudó por
+    ONCE-INCIERTO y los DOS onces oficiales ya están: la duda tiene respuesta y la
+    decisión se vuelve a juzgar, aunque salga el once esperado. Braga–Viseu
+    (1575574) se re-depositó con la hoja puesta y siguió en «dudo · ONCE-INCIERTO».
+    La condición es la de la ficha SAD-6F-once-oficial (`condiciones_sad`), una sola.
+    Se apaga sola al revisar: con los dos onces, ONCE-INCIERTO no es motivo; si hay
+    otro real, la duda sigue con ese."""
+    from backend.analisis import condiciones_sad as _cs, disparo as _disp
+    try:
+        if _cs._once_incierto_con_oficial(_disp.Contexto(fixture_id, parte)) is not True:
+            return []
+    except Exception:  # noqa: BLE001 — sin alineaciones legibles no hay once que revisar
+        return []
+    pron = parte.get("pronostico") or {}
+    ent, con = pron.get("entrar") or {}, pron.get("conclusion") or {}
+    return [{"codigo": "ENTRAR-SIN-REVISAR", "tipo": "dato", "equipo": "global",
+             "decision": ent.get("decision"), "motivos": ent.get("motivos") or [],
+             "conclusion": con.get("valor"),
+             "detalle": f"«{ent.get('decision')}» por ONCE-INCIERTO y los dos onces oficiales ya están: volver a "
+                        "juzgar pronostico.entrar con la hoja y revisar si la conclusión sigue en pie "
+                        f"(SAD-6F-once-oficial). Decía: {_txt(ent.get('porque'))[:300]}"}]
+
+
 # LAS ALERTAS QUE METEN UN PARTE EN EL REHACER. Hasta el 17/11/2026 eran solo
 # DTP-REHACER y DT-VS-BANCO: FUERA-EN-LA-HOJA (un titular nombrado de banco, una
 # baja que está en la hoja) y ONCE-SIN-FILA-F1 sonaban en la tira y nadie volvía
@@ -8543,6 +8579,7 @@ def rehacer_pendientes(desde_min: int = REHACER_DESDE_MIN, hasta_min: int = REHA
                                        "con la semana nueva (si no, cae en cuarentena al cerrar el veredicto)"})
         rehacer.extend(alertas_condicionales_con_once(f["fixture_id"], d.get("alertas") or []))
         rehacer.extend(eje_sin_declarar_con_once(f["fixture_id"], d))   # 1600
+        rehacer.extend(entrar_sin_revisar_con_once(f["fixture_id"], d))
         if rehacer:
             pendientes.append({**item, "alertas": rehacer})
     return {"ahora": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"), "ventanaMin": [desde_min, hasta_min],

@@ -24,7 +24,7 @@ casi siempre no hay nada que hacer.
    incidencia 395) o **DT-VS-BANCO** (el once oficial sienta a otro DT que el
    del parte: confirmalo en prensa y corregí SOLO el DT con `POST
    /analisis/cowork/{id}/dt`, o declará `dt.banco` si el titular no se sienta;
-   desde el 27/10/2026, incidencia 711) o **ALERTA-CONDICIONAL-AL-ONCE** («alerta condicional al once: EJE-DEBUTANTE», 10/11/2026, incidencia 1190): con el once oficial, resolvé esa alerta sobre el grid —confirmala o sacala— y escribí «confirmada/descartada con el once» en su detalle, aunque DTP-REHACER no suene. Desde el 17/11/2026 (estudio de las lecciones del 10-16/11: el once oficial no se propagaba) también **FUERA-EN-LA-HOJA** (un titular de la hoja nombrado de banco en el DTP o en una rama del TDE, alguien del banco que no está en la hoja, o una baja que está en la hoja), **ONCE-SIN-FILA-F1** (titulares sin fila en la tabla F1: copiá las filas `delOnceOficial` de `GET …/f1/{id}`) y **EFE-RECOMPUTO-PENDIENTE** (3+ titulares fijos que no arrancan, el arquero titular que no arranca, o declarados fuera que la hoja pone en el once: se rehace también el EFE; 1068 paso 2), y desde el 19/12/2026 **EJE-DEBUTANTE-SIN-DECLARAR** (la línea nueva del once oficial que el parte no declara: declarala en ESTE depósito, 1600). Una de estas que sigue sonando después de tu depósito vuelve en el disparo siguiente: arreglala, no la dejes. Con `pendientes` vacío: terminá YA en una
+   desde el 27/10/2026, incidencia 711) o **ALERTA-CONDICIONAL-AL-ONCE** («alerta condicional al once: EJE-DEBUTANTE», 10/11/2026, incidencia 1190): con el once oficial, resolvé esa alerta sobre el grid —confirmala o sacala— y escribí «confirmada/descartada con el once» en su detalle, aunque DTP-REHACER no suene. Desde el 17/11/2026 (estudio de las lecciones del 10-16/11: el once oficial no se propagaba) también **FUERA-EN-LA-HOJA** (un titular de la hoja nombrado de banco en el DTP o en una rama del TDE, alguien del banco que no está en la hoja, o una baja que está en la hoja), **ONCE-SIN-FILA-F1** (titulares sin fila en la tabla F1: copiá las filas `delOnceOficial` de `GET …/f1/{id}`) y **EFE-RECOMPUTO-PENDIENTE** (3+ titulares fijos que no arrancan, el arquero titular que no arranca, o declarados fuera que la hoja pone en el once: se rehace también el EFE; 1068 paso 2), y desde el 19/12/2026 **EJE-DEBUTANTE-SIN-DECLARAR** (la línea nueva del once oficial que el parte no declara: declarala en ESTE depósito, 1600), y desde el 22/12/2026 **ENTRAR-SIN-REVISAR** (el «¿entrarías?» del parte dudó por ONCE-INCIERTO y los DOS onces oficiales ya están, aunque sea el once esperado: se decide de nuevo, SAD-6F-once-oficial; usuario: «lo más importante es dar un veredicto adecuado y cierto», aunque ya no dé tiempo a apostar). Una de estas que sigue sonando después de tu depósito vuelve en el disparo siguiente: arreglala, no la dejes. Con `pendientes` vacío: terminá YA en una
    línea («Nada que rehacer a las HH:MM de Lima»), sin `git pull`, sin leer
    el resto de este skill, sin otra llamada y **sin avisar al celular** (corre
    cada 20 minutos: un aviso vacío cada vez se deja de leer).
@@ -37,7 +37,10 @@ casi siempre no hay nada que hacer.
    misma hora): si su hora tope (pitazo − 5) cae antes del próximo disparo de
    la grilla (:02 · :12 · :22 · :42 · :52) más 10 minutos de trabajo, entra en ESTE
    disparo aunque pase el tope. El tope solo difiere a los que todavía tienen
-   otra vuelta. Un subagente por partido, en paralelo, con este encargo:
+   otra vuelta. Un subagente por partido, en paralelo. **Qué encargo lleva
+   cada uno**: si su ÚNICA alerta es ENTRAR-SIN-REVISAR, el **encargo corto**
+   (más abajo), que no rehace el DTP y no cuenta para el tope de 8; con
+   cualquier otra, sola o junto a ella, este encargo entero:
 
 > Tus archivos van SOLO en `<scratchpad>/rehacer-{id}/`. El partido {id}
 > arranca a las {hora Lima}; hora tope de depósito: el pitazo − 5 minutos.
@@ -114,18 +117,71 @@ casi siempre no hay nada que hacer.
 >    `teorema-del-echado` (con `Skill`, sin prefijo) y seguí ENC-R-tipologia
 >    (lo que sostiene va en `tde.bloques[].notas`). No mueve pesos ni umbrales
 >    del TDE.
+> 4-bis. **Decidí de nuevo el «¿entrarías?», siempre** (22/12/2026, Braga–Viseu
+>    1575574: se rehízo con la hoja y siguió en «dudo · ONCE-INCIERTO»). Lo
+>    último que se escribe, con el once ya leído: `pronostico.entrar` según
+>    SAD-6F-once-oficial, SAD-6F-motivos, SAD-6F-no-repetir-app y
+>    SAD-6F-honesto —`entraria`, `dudo` o `noEntraria`, con el motivo y el
+>    porqué de HOY—, también si el parte decía «entraría». Respondé primero la
+>    duda que el porqué viejo dejaba abierta: qué dijo la hoja. Con los dos
+>    onces oficiales ONCE-INCIERTO ya no vale; si hay otro motivo real, la duda
+>    sigue con ese y su hecho: no se fuerza un «entraría». Con un solo once
+>    capturado puede seguir por el que falta (nombrá cuál). Después,
+>    `pronostico.conclusion`: ¿el hecho que la sostiene sigue en pie con esta
+>    hoja? Si sí, queda el valor y se corrige lo que el porqué daba por
+>    incierto; si no, cambiala (SAD-6G-*). El `ciego` no se toca.
 > 5. `POST $B/analisis/cowork` con el cuerpo ENTERO (el POST reemplaza; la
 >    cadena conserva la primera apertura, eso no se toca). El cuerpo es la
 >    respuesta del GET con tus cambios, **`entrada` incluida**: ahí viajan los
 >    eventos del timeline y los pronósticos de la cadena, y sacarla los borra
 >    (incidencia 1201; el GET re-depositado tal cual no pierde nada). Leé el recibo:
->    DTP-REHACER, FUERA-EN-LA-HOJA, ONCE-SIN-FILA-F1 y
->    EFE-RECOMPUTO-PENDIENTE tienen que haber desaparecido de `alertas` en el GET
+>    ENTRAR-SIN-REVISAR no puede venir en `faltan`, y DTP-REHACER,
+>    FUERA-EN-LA-HOJA, ONCE-SIN-FILA-F1 y EFE-RECOMPUTO-PENDIENTE tienen que haber desaparecido de `alertas` en el GET
 >    siguiente; si sigue, decí por qué (`contraElOnce.motivos`).
 > 6. Después del pitazo NO deposites: decilo. Respuesta final: qué cambió
 >    en M1/M2, qué otras secciones reescribiste por el once (paso 4), si se
->    movió el 1X2 (de cuánto a cuánto), si la alerta se fue y si algún skill
->    se leyó con Read porque `Skill` no lo encontró.
+>    movió el 1X2 (de cuánto a cuánto), **el «¿entrarías?» que había y el que
+>    quedó** («dudo · ONCE-INCIERTO → entraria», o «sigue en dudo, ahora por
+>    LECTURA-CONTRA-EL-NUMERO: …») **y la conclusión** (sigue, o de cuál a
+>    cuál), si la alerta se fue y si algún skill se leyó con Read porque
+>    `Skill` no lo encontró.
+
+   **Encargo corto** (solo ENTRAR-SIN-REVISAR; 22/12/2026). Salió el once y no
+   contradice el parte: no hay nada que rehacer, hay que decidir.
+
+> Tus archivos van SOLO en `<scratchpad>/rehacer-{id}/`. El partido {id}
+> arranca a las {hora Lima}; hora tope de depósito: el pitazo − 5 minutos.
+> Credenciales en `$SAD_API_BASE`/`$SAD_TOKEN_COWORK` (nunca las imprimas).
+> Cargá con `Skill`, sin prefijo, solo `sad-analysis` (NUNCA
+> `anthropic-skills:*`), y las fichas con UNA llamada: `GET
+> $B/analisis/cowork/{id}/fichas?ids=SAD-6F-entrar,SAD-6F-motivos,SAD-6F-no-repetir-app,SAD-6F-honesto,SAD-6F-once-oficial,SAD-6G-conclusion,SAD-6G-con-todo,SAD-6G-no-ir`.
+>
+> 1. `GET $B/analisis/cowork/{id}` y `GET $B/fixtures/{id}/ficha`, guardados en
+>    archivo. **No imprimas el parte entero** (pesa ~50 mil tokens): sacá con
+>    `python3` o `jq` `pronostico`, `alertas`, el ensayo de `documentos`,
+>    `matchup`, `equipos.{a,b}.fuera`, `dtp.bloques[].m1.xiReferencia`,
+>    `pendientes`, y de la ficha los titulares y la banca de los dos.
+> 2. Respondé la duda del porqué viejo con la hoja, nombre por nombre: quién
+>    era la duda, si arranca, y quién lo cubre si no.
+> 3. Escribí de nuevo `pronostico.entrar` (`entraria`, `dudo` o `noEntraria`,
+>    motivo y porqué de HOY). ONCE-INCIERTO ya no vale: si la duda sigue es
+>    por OTRO motivo real de la lista, con su hecho. No se fuerza un
+>    «entraría».
+> 4. Revisá `pronostico.conclusion`: si el hecho que la sostiene sigue en pie,
+>    queda el valor y se corrige lo que el porqué daba por incierto; si no,
+>    cambiala. El 1X2 no se mueve por decidir (SAD-6F-entrar) y el `ciego`
+>    no se toca. Si la hoja contradice algo del DTP, del TDE o del EFE que
+>    ninguna alerta marcó, no lo rehagas acá: pesalo en la decisión y decilo
+>    en la respuesta final.
+> 5. Cambiá SOLO esos campos en el JSON del GET (y sacá de `pendientes` y de
+>    `alertas[].detalle` lo que decía «falta el once») y `POST
+>    $B/analisis/cowork` con el cuerpo ENTERO, `entrada` incluida. En el
+>    recibo, `perdido` vacío y sin ENTRAR-SIN-REVISAR en `faltan`; si está,
+>    corregí y re-depositá.
+> 6. Después del pitazo NO deposites: decilo. Respuesta final, cuatro líneas:
+>    qué dijo la hoja sobre la duda; el «¿entrarías?» que había y el que
+>    quedó, con su motivo; la conclusión (sigue, o de cuál a cuál); y si algo
+>    falló.
 
 4. Depositá lo roto como incidencias (`.claude/skills/corrida-sad/incidencias.md`;
    `origen: "partes"`, `corrida: "rehacer
@@ -136,6 +192,8 @@ casi siempre no hay nada que hacer.
    va a la respuesta final como «no rehecho: once tardío»—, y el
    `aperturaNoGuardada` del recibo con una apertura con XI ya en la cadena
    (749, 1409: manda la primera; el DTP del parte sí quedó rehecho).
-   Respuesta final, tres líneas: partidos rehechos, los que
-   no (y por qué) y qué se rompió. Al celular SOLO si se rehízo algo o algo
+   Respuesta final, cuatro líneas: partidos rehechos; **la decisión de cada
+   uno, la que había y la que quedó** («Braga–Viseu: dudo (once) → entraría;
+   conclusión: sigue Gana el Braga»), también si no cambió; los que no se
+   rehicieron (y por qué) y qué se rompió. Al celular SOLO si se rehízo algo o algo
    falló.

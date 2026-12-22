@@ -672,7 +672,10 @@ cerrada). *Elegido con «dudo» o «noEntraria» → no apostar.* La lista de
 Partidos lo pinta (✋), así que el usuario lo ve; el analista sigue sin ver el
 semáforo. Se mide desde la hora de subida de la v4.8 (`SUBIDA_VERSION`) con
 los mismos escalones, por acierto: cuánto más pierde el elegido con su «no
-entraría» que con su «entraría».
+entraría» que con su «entraría». **Desde el 22/12/2026 la duda por el once se
+decide de nuevo con los dos onces oficiales** (ENTRAR-SIN-REVISAR): la decisión
+que queda es la última antes del pitazo, así que habrá menos «dudo» por el once
+que antes; al leer la serie, separar antes y después de esa fecha.
 
 **Primera mirada hacia atrás** (21/11/2026, a pedido del usuario; no decide
 nada): los candidatos 3 y 4 salieron del padrón histórico, así que los partes
