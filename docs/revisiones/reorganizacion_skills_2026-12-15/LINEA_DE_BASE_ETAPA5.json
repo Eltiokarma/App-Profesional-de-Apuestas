@@ -1,0 +1,1055 @@
+{
+ "ventana": {
+  "desde": "2026-12-15",
+  "hasta": "2026-12-21",
+  "criterio": "fecha UTC del partido (fixture)"
+ },
+ "partes": 135,
+ "conVeredicto": 133,
+ "veredictoPoblacion": {
+  "ciega+PRE": 133
+ },
+ "copasNacionales": 53,
+ "partesPorDia": {
+  "2026-12-15": 5,
+  "2026-12-16": 12,
+  "2026-12-17": 7,
+  "2026-12-18": 16,
+  "2026-12-19": 43,
+  "2026-12-20": 47,
+  "2026-12-21": 5
+ },
+ "sinVeredicto": [
+  {
+   "fixtureId": 1557521,
+   "fecha": "2026-12-21T20:00",
+   "estado": "finalizado"
+  },
+  {
+   "fixtureId": 1570494,
+   "fecha": "2026-12-21T20:00",
+   "estado": "finalizado"
+  }
+ ],
+ "alertasPorTipo": {
+  "fecha": 312,
+  "dato": 636,
+  "estructural": 220
+ },
+ "alertasDatoPorParte": {
+  "media": 4.71,
+  "sinNinguna": 4
+ },
+ "alertasDato": {
+  "EFE-EMPATE-TECNICO": {
+   "partes": 88,
+   "fraccion": 0.652,
+   "apariciones": 88
+  },
+  "DTP-REHACER": {
+   "partes": 78,
+   "fraccion": 0.578,
+   "apariciones": 119
+  },
+  "FAMILIA-RECORD": {
+   "partes": 60,
+   "fraccion": 0.444,
+   "apariciones": 70
+  },
+  "ESCALA-LIGAS": {
+   "partes": 50,
+   "fraccion": 0.37,
+   "apariciones": 50
+  },
+  "FUERA-EN-LA-HOJA": {
+   "partes": 33,
+   "fraccion": 0.244,
+   "apariciones": 60
+  },
+  "K-CERCA-EXTREMO": {
+   "partes": 32,
+   "fraccion": 0.237,
+   "apariciones": 36
+  },
+  "EFE-RECOMPUTO-PENDIENTE": {
+   "partes": 27,
+   "fraccion": 0.2,
+   "apariciones": 39
+  },
+  "DT-DISCREPANCIA": {
+   "partes": 26,
+   "fraccion": 0.193,
+   "apariciones": 31
+  },
+  "DESCONFIAR": {
+   "partes": 17,
+   "fraccion": 0.126,
+   "apariciones": 17
+  },
+  "K-CERCA-EXTREMO-CONDICION": {
+   "partes": 17,
+   "fraccion": 0.126,
+   "apariciones": 19
+  },
+  "VIAS-SIN-BANCO": {
+   "partes": 17,
+   "fraccion": 0.126,
+   "apariciones": 38
+  },
+  "HUECO-DOBLE": {
+   "partes": 15,
+   "fraccion": 0.111,
+   "apariciones": 18
+  },
+  "COLAPSO-EN-CASCADA": {
+   "partes": 13,
+   "fraccion": 0.096,
+   "apariciones": 13
+  },
+  "1X2-CARGA-CONTRA-RIESGO": {
+   "partes": 6,
+   "fraccion": 0.044,
+   "apariciones": 6
+  },
+  "DT-VS-BANCO": {
+   "partes": 6,
+   "fraccion": 0.044,
+   "apariciones": 7
+  },
+  "K-EXTREMO-CONDICION": {
+   "partes": 5,
+   "fraccion": 0.037,
+   "apariciones": 5
+  },
+  "ONCE-SIN-FILA-F1": {
+   "partes": 5,
+   "fraccion": 0.037,
+   "apariciones": 5
+  },
+  "DTP-SIN-REFERENCIA": {
+   "partes": 5,
+   "fraccion": 0.037,
+   "apariciones": 7
+  },
+  "DT-SIN-DT": {
+   "partes": 4,
+   "fraccion": 0.03,
+   "apariciones": 5
+  },
+  "COHERENCIA-REVENTON": {
+   "partes": 1,
+   "fraccion": 0.007,
+   "apariciones": 1
+  },
+  "T.54-SIN-DECLARAR": {
+   "partes": 1,
+   "fraccion": 0.007,
+   "apariciones": 1
+  },
+  "COHERENCIA-1X2": {
+   "partes": 1,
+   "fraccion": 0.007,
+   "apariciones": 1
+  }
+ },
+ "alertasOtrosTipos": {
+  "T.54 (estructural)": {
+   "partes": 82,
+   "fraccion": 0.607
+  },
+  "F3 (fecha)": {
+   "partes": 78,
+   "fraccion": 0.578
+  },
+  "EJE-DEBUTANTE (fecha)": {
+   "partes": 76,
+   "fraccion": 0.563
+  },
+  "R-KT.2 (estructural)": {
+   "partes": 37,
+   "fraccion": 0.274
+  },
+  "DIV-MOTOR-MERCADO (fecha)": {
+   "partes": 37,
+   "fraccion": 0.274
+  },
+  "EJE-DEBUTANTE (estructural)": {
+   "partes": 30,
+   "fraccion": 0.222
+  },
+  "G-ASCENDIDO (fecha)": {
+   "partes": 17,
+   "fraccion": 0.126
+  },
+  "FACTOR-X (fecha)": {
+   "partes": 13,
+   "fraccion": 0.096
+  },
+  "G-SORPRESA (fecha)": {
+   "partes": 12,
+   "fraccion": 0.089
+  },
+  "G-ASCENDIDO (estructural)": {
+   "partes": 11,
+   "fraccion": 0.081
+  },
+  "K-EXTREMO (estructural)": {
+   "partes": 8,
+   "fraccion": 0.059
+  },
+  "G-BLOQUE (fecha)": {
+   "partes": 7,
+   "fraccion": 0.052
+  },
+  "T.54 (fecha)": {
+   "partes": 4,
+   "fraccion": 0.03
+  },
+  "GOLEADOR-AL-BANCO (fecha)": {
+   "partes": 2,
+   "fraccion": 0.015
+  },
+  "T.54-B (estructural)": {
+   "partes": 2,
+   "fraccion": 0.015
+  },
+  "EFE-AL-EJE-DEBUTANTE (estructural)": {
+   "partes": 1,
+   "fraccion": 0.007
+  },
+  "GK-FALLA-ACTIVA (fecha)": {
+   "partes": 1,
+   "fraccion": 0.007
+  },
+  "G-CLÁSICO (fecha)": {
+   "partes": 1,
+   "fraccion": 0.007
+  },
+  "DIV-MOTOR-MERCADO (estructural)": {
+   "partes": 1,
+   "fraccion": 0.007
+  },
+  "SAD-6A-div-motor-mercado (fecha)": {
+   "partes": 1,
+   "fraccion": 0.007
+  },
+  "FACTOR-X (estructural)": {
+   "partes": 1,
+   "fraccion": 0.007
+  }
+ },
+ "rehacer": {
+  "redepositoAntesDelPitazo": {
+   "partesConDtpRehacerYFecha": 78,
+   "ultimoDepositoPrevioMasDe30minDespuesDelPrimero": 44
+  },
+  "codigos": [
+   "DTP-REHACER",
+   "DT-VS-BANCO",
+   "FUERA-EN-LA-HOJA",
+   "ONCE-SIN-FILA-F1",
+   "EFE-RECOMPUTO-PENDIENTE",
+   "PARTE-OTRA-FECHA",
+   "ALERTA-CONDICIONAL-AL-ONCE"
+  ],
+  "partesConAlguno": 88,
+  "fraccion": 0.652,
+  "porCodigo": {
+   "DTP-REHACER": {
+    "partes": 78,
+    "fraccion": 0.578
+   },
+   "DT-VS-BANCO": {
+    "partes": 6,
+    "fraccion": 0.044
+   },
+   "FUERA-EN-LA-HOJA": {
+    "partes": 33,
+    "fraccion": 0.244
+   },
+   "ONCE-SIN-FILA-F1": {
+    "partes": 5,
+    "fraccion": 0.037
+   },
+   "EFE-RECOMPUTO-PENDIENTE": {
+    "partes": 27,
+    "fraccion": 0.2
+   },
+   "PARTE-OTRA-FECHA": {
+    "partes": 0,
+    "fraccion": 0.0
+   },
+   "ALERTA-CONDICIONAL-AL-ONCE": {
+    "partes": 15,
+    "fraccion": 0.111
+   }
+  },
+  "dtpRehacerPorMomento": {
+   "tardio": 78
+  },
+  "soloDtpRehacer": 40
+ },
+ "reciboSellado": {
+  "fuente": "GET /equipos/{id}/cadena → apertura.reciboAlCongelar.marcas (por equipo foco del DTP)",
+  "partesConApertura": 135,
+  "partesConReciboSellado": 135,
+  "fraccionDelTotal": 1.0,
+  "sinNingunaMarca": 63,
+  "conFaltan": 68,
+  "conRechazos": 13,
+  "faltan": {
+   "FALSADOR-VOLUMEN-1X2": {
+    "partes": 16,
+    "fraccion": 0.119
+   },
+   "EJE-DEBUTANTE-SIN-DECLARAR": {
+    "partes": 12,
+    "fraccion": 0.089
+   },
+   "FUERA-EN-LA-HOJA": {
+    "partes": 11,
+    "fraccion": 0.081
+   },
+   "sin código: pronostico.conclusion": {
+    "partes": 10,
+    "fraccion": 0.074
+   },
+   "TDE-SIN-IE": {
+    "partes": 9,
+    "fraccion": 0.067
+   },
+   "DC-TRAMPA": {
+    "partes": 9,
+    "fraccion": 0.067
+   },
+   "sin código: tde.reasignacion.ventana": {
+    "partes": 9,
+    "fraccion": 0.067
+   },
+   "FALSADOR-SIN-ETIQUETA": {
+    "partes": 8,
+    "fraccion": 0.059
+   },
+   "TDE-RELEVO-FUERA-DEL-BANCO": {
+    "partes": 7,
+    "fraccion": 0.052
+   },
+   "DT-SIN-ANTIGUEDAD": {
+    "partes": 5,
+    "fraccion": 0.037
+   },
+   "DIV-MOTOR-MERCADO": {
+    "partes": 4,
+    "fraccion": 0.03
+   },
+   "NOMBRE-REPETIDO": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "EFE-EMPATE-TECNICO": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "ELIMINATORIA-AL-REVES": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "sin código: equipos.fuera": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "MARCADOR-CONTRA-1X2": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "sin código: tde.ie": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "sin código: equipos.{lado}.plantel": {
+    "partes": 2,
+    "fraccion": 0.015
+   },
+   "B5-SIN-BANCO": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "SANCION-SIN-DECLARAR": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "sin código: tde.reasignacion.desenlace": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "TEXTO-CON-HUECO": {
+    "partes": 1,
+    "fraccion": 0.007
+   }
+  },
+  "rechazos": {
+   "alertas[].tipo": {
+    "partes": 5,
+    "fraccion": 0.037
+   },
+   "dtp.bloques[].apertura.m1.xiReferencia": {
+    "partes": 5,
+    "fraccion": 0.037
+   },
+   "equipos.{lado}.sensibilidad[]": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "equipos.{lado}.fuera[].estado": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "equipos.{lado}.plantel[]": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "equipos.{lado}.fuera": {
+    "partes": 1,
+    "fraccion": 0.007
+   },
+   "equipos.{lado}.pocosBloques": {
+    "partes": 1,
+    "fraccion": 0.007
+   }
+  },
+  "algunaVezEnUnReciboSellado": {
+   "partes": 111,
+   "fraccion": 0.822,
+   "porMarca": {
+    "FUERA-EN-LA-HOJA": {
+     "partes": 31,
+     "fraccion": 0.23
+    },
+    "DC-TRAMPA": {
+     "partes": 25,
+     "fraccion": 0.185
+    },
+    "EJE-DEBUTANTE-SIN-DECLARAR": {
+     "partes": 25,
+     "fraccion": 0.185
+    },
+    "sin código: tde.reasignacion.ventana": {
+     "partes": 25,
+     "fraccion": 0.185
+    },
+    "FALSADOR-VOLUMEN-1X2": {
+     "partes": 24,
+     "fraccion": 0.178
+    },
+    "FALSADOR-SIN-ETIQUETA": {
+     "partes": 16,
+     "fraccion": 0.119
+    },
+    "TDE-RELEVO-FUERA-DEL-BANCO": {
+     "partes": 15,
+     "fraccion": 0.111
+    },
+    "NOMBRE-REPETIDO": {
+     "partes": 15,
+     "fraccion": 0.111
+    },
+    "sin código: pronostico.conclusion": {
+     "partes": 10,
+     "fraccion": 0.074
+    },
+    "sin código: equipos.fuera": {
+     "partes": 10,
+     "fraccion": 0.074
+    },
+    "rechazo: dtp.bloques[].apertura.m1.xiReferencia": {
+     "partes": 10,
+     "fraccion": 0.074
+    },
+    "TDE-SIN-IE": {
+     "partes": 9,
+     "fraccion": 0.067
+    },
+    "rechazo: alertas[].tipo": {
+     "partes": 9,
+     "fraccion": 0.067
+    },
+    "EFE-EMPATE-TECNICO": {
+     "partes": 7,
+     "fraccion": 0.052
+    },
+    "DIV-MOTOR-MERCADO": {
+     "partes": 7,
+     "fraccion": 0.052
+    },
+    "DT-SIN-ANTIGUEDAD": {
+     "partes": 7,
+     "fraccion": 0.052
+    },
+    "ELIMINATORIA-AL-REVES": {
+     "partes": 6,
+     "fraccion": 0.044
+    },
+    "DTP-PENAL-SIN-EJECUTOR": {
+     "partes": 5,
+     "fraccion": 0.037
+    },
+    "P6-OTRA-SEDE": {
+     "partes": 4,
+     "fraccion": 0.03
+    },
+    "VIAS-RENGLON-FALTA": {
+     "partes": 4,
+     "fraccion": 0.03
+    },
+    "TEXTO-CON-HUECO": {
+     "partes": 3,
+     "fraccion": 0.022
+    },
+    "rechazo: equipos.{lado}.notas": {
+     "partes": 3,
+     "fraccion": 0.022
+    },
+    "MARCADOR-CONTRA-1X2": {
+     "partes": 3,
+     "fraccion": 0.022
+    },
+    "sin código: equipos.{lado}.plantel": {
+     "partes": 3,
+     "fraccion": 0.022
+    },
+    "sin código: dtp.{lado}.m2.duelosCarril": {
+     "partes": 3,
+     "fraccion": 0.022
+    },
+    "rechazo: dtp.bloques[].apertura.m2.viasGol.rival[].renglon": {
+     "partes": 2,
+     "fraccion": 0.015
+    },
+    "rechazo: dtp.bloques[].apertura.m2.viasGol.foco[].renglon": {
+     "partes": 2,
+     "fraccion": 0.015
+    },
+    "B5-SIN-BANCO": {
+     "partes": 2,
+     "fraccion": 0.015
+    },
+    "SANCION-SIN-DECLARAR": {
+     "partes": 2,
+     "fraccion": 0.015
+    },
+    "sin código: tde.ie": {
+     "partes": 2,
+     "fraccion": 0.015
+    },
+    "rechazo: equipos.{lado}.dt.banco.motivo": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.sensibilidad[]": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.fuera[].estado": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "M2-VEREDICTO-VS-RAMAS": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.dt.nombre": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "M2-RAMA-ARRIBA-FALTA": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "sin código: tde.reasignacion.desenlace": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.plantel[]": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "ESPINA-SIGUE-EN-EXTREMO": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: tde.bloques[].reasignacion.siMarcaPrimero.desenlace": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.excluidos": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.fuera": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: alertas[].estado": {
+     "partes": 1,
+     "fraccion": 0.007
+    },
+    "rechazo: equipos.{lado}.pocosBloques": {
+     "partes": 1,
+     "fraccion": 0.007
+    }
+   }
+  },
+  "corregidasAntesDelPitazo": {
+   "partes": 87,
+   "marcas": {
+    "FUERA-EN-LA-HOJA": 26,
+    "DC-TRAMPA": 20,
+    "sin código: tde.reasignacion.ventana": 19,
+    "NOMBRE-REPETIDO": 14,
+    "EJE-DEBUTANTE-SIN-DECLARAR": 14,
+    "FALSADOR-SIN-ETIQUETA": 11,
+    "TDE-RELEVO-FUERA-DEL-BANCO": 11,
+    "rechazo: dtp.bloques[].apertura.m1.xiReferencia": 10,
+    "FALSADOR-VOLUMEN-1X2": 9,
+    "sin código: equipos.fuera": 8,
+    "EFE-EMPATE-TECNICO": 5,
+    "DTP-PENAL-SIN-EJECUTOR": 5,
+    "P6-OTRA-SEDE": 4,
+    "DIV-MOTOR-MERCADO": 4,
+    "VIAS-RENGLON-FALTA": 4,
+    "ELIMINATORIA-AL-REVES": 4,
+    "rechazo: alertas[].tipo": 4,
+    "TEXTO-CON-HUECO": 3,
+    "rechazo: equipos.{lado}.notas": 3,
+    "DT-SIN-ANTIGUEDAD": 3,
+    "sin código: dtp.{lado}.m2.duelosCarril": 3,
+    "rechazo: dtp.bloques[].apertura.m2.viasGol.rival[].renglon": 2,
+    "rechazo: dtp.bloques[].apertura.m2.viasGol.foco[].renglon": 2,
+    "rechazo: equipos.{lado}.dt.banco.motivo": 1,
+    "rechazo: equipos.{lado}.sensibilidad[]": 1,
+    "M2-VEREDICTO-VS-RAMAS": 1,
+    "rechazo: equipos.{lado}.dt.nombre": 1,
+    "M2-RAMA-ARRIBA-FALTA": 1,
+    "ESPINA-SIGUE-EN-EXTREMO": 1,
+    "MARCADOR-CONTRA-1X2": 1,
+    "rechazo: tde.bloques[].reasignacion.siMarcaPrimero.desenlace": 1,
+    "SANCION-SIN-DECLARAR": 1,
+    "rechazo: equipos.{lado}.excluidos": 1,
+    "sin código: equipos.{lado}.plantel": 1,
+    "rechazo: equipos.{lado}.fuera": 1,
+    "rechazo: alertas[].estado": 1,
+    "B5-SIN-BANCO": 1,
+    "sin código: tde.ie": 1
+   }
+  }
+ },
+ "ciego": {
+  "partesConCiego": 135,
+  "partesDesdeElPrimerCiego": 135,
+  "primerPartidoConCiego": "2026-12-15T18:00:00Z",
+  "todos": {
+   "n": 135,
+   "aciertos": 76,
+   "tasa": 0.563,
+   "conCuotaPrepartido": 131,
+   "ciegoAciertaEnEsos": 74,
+   "casaAcierta": 75,
+   "tasaCiego": 0.565,
+   "tasaCasa": 0.573,
+   "mismoElegido": 123,
+   "distintoElegido": {
+    "n": 8,
+    "ciegoAcierta": 2,
+    "casaAcierta": 3
+   },
+   "elegidoEmpate": 1
+  },
+  "sinCopasNacionales": {
+   "n": 82,
+   "aciertos": 43,
+   "tasa": 0.524,
+   "conCuotaPrepartido": 81,
+   "ciegoAciertaEnEsos": 43,
+   "casaAcierta": 45,
+   "tasaCiego": 0.531,
+   "tasaCasa": 0.556,
+   "mismoElegido": 74,
+   "distintoElegido": {
+    "n": 7,
+    "ciegoAcierta": 1,
+    "casaAcierta": 3
+   },
+   "elegidoEmpate": 1
+  },
+  "nota": "casa = selección de cuota media 1X2 más baja en la última captura de GET /cuotas/{id}/historial antes del pitazo"
+ },
+ "ciegoEspejoApi": {
+  "desde": "2026-11-22 05:00:00",
+  "n": 399,
+  "aciertos": 200,
+  "empate": {
+   "dijo": 27.0,
+   "paso": 27.8,
+   "empates": 111,
+   "n": 399
+  },
+  "texto": "Tu ciego en 399 partidos cerrados: tu elegido ganó 200 (50.1 %)."
+ },
+ "lecciones": {
+  "estudio": "docs/revisiones/estudio_lecciones_2026-12-09/README.md §1 (3.208 lecciones pendientes, 24/11-08/12; sad-analysis 21/11-08/12)",
+  "porClaseEstudio": {
+   "TDE v0.1.28": {
+    "lecciones": 1044,
+    "partidos": 311,
+    "regla_sostuvo": 811,
+    "mal_aplicada": 125,
+    "regla_fallo": 58,
+    "insumo": 4,
+    "imprevisto": 1,
+    "no_dice": 43,
+    "otro_skill": 2
+   },
+   "DTP v1.10": {
+    "lecciones": 1258,
+    "partidos": 311,
+    "regla_sostuvo": 709,
+    "mal_aplicada": 328,
+    "regla_fallo": 186,
+    "insumo": 20,
+    "imprevisto": 1,
+    "no_dice": 14,
+    "otro_skill": 0
+   },
+   "EFE v1.12": {
+    "lecciones": 531,
+    "partidos": 305,
+    "regla_sostuvo": 323,
+    "mal_aplicada": 104,
+    "regla_fallo": 41,
+    "insumo": 6,
+    "imprevisto": 2,
+    "no_dice": 51,
+    "otro_skill": 4
+   },
+   "sad-analysis v4.8": {
+    "lecciones": 375,
+    "partidos": 258,
+    "regla_sostuvo": 184,
+    "mal_aplicada": 67,
+    "regla_fallo": 113,
+    "insumo": 1,
+    "imprevisto": 7,
+    "no_dice": 2,
+    "otro_skill": 1
+   }
+  },
+  "apiHoy": {
+   "endpoint": "GET /analisis/cowork/lecciones?resumen=true&limite=2000",
+   "generadoEn": "2026-12-22 15:10:55",
+   "total": 16318,
+   "porSkill": {
+    "diagnostico-tactico": {
+     "version": "v2.0",
+     "porEstado": {
+      "pendiente": 1868,
+      "en_revision": 0,
+      "aplicada": 4097,
+      "descartada": 0
+     },
+     "veredictoDelLadoAtribuido": {
+      "acierto": 3019,
+      "parcial": 978,
+      "fallo": 1898
+     },
+     "acreditables": 5268,
+     "soloRubrica": 697
+    },
+    "efe-clasificador": {
+     "version": "v2.0",
+     "porEstado": {
+      "pendiente": 1031,
+      "en_revision": 0,
+      "aplicada": 2300,
+      "descartada": 0
+     },
+     "veredictoDelLadoAtribuido": {
+      "acierto": 1665,
+      "parcial": 561,
+      "fallo": 1043
+     },
+     "acreditables": 2827,
+     "soloRubrica": 504
+    },
+    "efe-dashboard": {
+     "version": "",
+     "porEstado": {
+      "pendiente": 3,
+      "en_revision": 0,
+      "aplicada": 0,
+      "descartada": 0
+     },
+     "veredictoDelLadoAtribuido": {
+      "acierto": 3,
+      "parcial": 0,
+      "fallo": 0
+     },
+     "acreditables": 3,
+     "soloRubrica": 0
+    },
+    "sad-analysis": {
+     "version": "v5.1",
+     "porEstado": {
+      "pendiente": 520,
+      "en_revision": 0,
+      "aplicada": 1275,
+      "descartada": 0
+     },
+     "veredictoDelLadoAtribuido": {
+      "acierto": 711,
+      "parcial": 318,
+      "fallo": 640
+     },
+     "acreditables": 1483,
+     "soloRubrica": 312
+    },
+    "teorema-del-echado": {
+     "version": "v0.2.0",
+     "porEstado": {
+      "pendiente": 1473,
+      "en_revision": 0,
+      "aplicada": 3750,
+      "descartada": 0
+     },
+     "veredictoDelLadoAtribuido": {
+      "acierto": 2571,
+      "parcial": 898,
+      "fallo": 1650
+     },
+     "acreditables": 4581,
+     "soloRubrica": 642
+    },
+    "veredicto-sad": {
+     "version": "",
+     "porEstado": {
+      "pendiente": 1,
+      "en_revision": 0,
+      "aplicada": 0,
+      "descartada": 0
+     },
+     "veredictoDelLadoAtribuido": {
+      "acierto": 0,
+      "parcial": 0,
+      "fallo": 1
+     },
+     "acreditables": 1,
+     "soloRubrica": 0
+    }
+   }
+  }
+ },
+ "medidoEl": "2026-12-22",
+ "horaUTC": "15:11-15:25 aprox.",
+ "etapa5Lecciones": {
+  "todos": {
+   "porSkill": {
+    "diagnostico-tactico": {
+     "mal_aplicada": 82,
+     "_n": 545,
+     "regla_sostuvo": 327,
+     "no_dice": 23,
+     "insumo": 95,
+     "imprevisto": 10,
+     "regla_fallo": 8
+    },
+    "teorema-del-echado": {
+     "regla_sostuvo": 261,
+     "_n": 378,
+     "mal_aplicada": 48,
+     "no_dice": 47,
+     "insumo": 14,
+     "regla_fallo": 5,
+     "imprevisto": 3
+    },
+    "efe-clasificador": {
+     "regla_sostuvo": 339,
+     "_n": 462,
+     "mal_aplicada": 48,
+     "insumo": 22,
+     "regla_fallo": 10,
+     "no_dice": 39,
+     "imprevisto": 4
+    },
+    "sad-analysis": {
+     "mal_aplicada": 26,
+     "_n": 100,
+     "regla_sostuvo": 60,
+     "regla_fallo": 6,
+     "imprevisto": 3,
+     "no_dice": 3,
+     "insumo": 2
+    },
+    "veredicto-sad": {
+     "regla_sostuvo": 1,
+     "_n": 1
+    }
+   },
+   "reglaId": {
+    "idValido": 1481,
+    "enDisparadas": 1397,
+    "noDisparo": 84,
+    "idInexistente": 5,
+    "reglaPropuesta": 5
+   },
+   "n": 1486,
+   "partidos": 129
+  },
+  "sinCopas": {
+   "porSkill": {
+    "diagnostico-tactico": {
+     "mal_aplicada": 56,
+     "_n": 341,
+     "regla_sostuvo": 206,
+     "no_dice": 13,
+     "insumo": 51,
+     "imprevisto": 10,
+     "regla_fallo": 5
+    },
+    "teorema-del-echado": {
+     "regla_sostuvo": 177,
+     "_n": 241,
+     "mal_aplicada": 23,
+     "no_dice": 30,
+     "insumo": 6,
+     "regla_fallo": 3,
+     "imprevisto": 2
+    },
+    "efe-clasificador": {
+     "regla_sostuvo": 209,
+     "_n": 281,
+     "mal_aplicada": 30,
+     "insumo": 7,
+     "no_dice": 26,
+     "imprevisto": 4,
+     "regla_fallo": 5
+    },
+    "sad-analysis": {
+     "mal_aplicada": 16,
+     "_n": 62,
+     "regla_sostuvo": 40,
+     "imprevisto": 2,
+     "regla_fallo": 3,
+     "no_dice": 1
+    },
+    "veredicto-sad": {
+     "regla_sostuvo": 1,
+     "_n": 1
+    }
+   },
+   "reglaId": {
+    "idValido": 923,
+    "enDisparadas": 872,
+    "noDisparo": 51,
+    "idInexistente": 3,
+    "reglaPropuesta": 3
+   },
+   "n": 926,
+   "partidos": 80
+  },
+  "peorAplicadas": {
+   "TDE 65": {
+    "lecciones": 87,
+    "mal_aplicada": 16,
+    "sostuvo": 48
+   },
+   "DTP M3 rearme": {
+    "lecciones": 11,
+    "mal_aplicada": 2,
+    "sostuvo": 5
+   },
+   "DTP M5 contra lo concedido": {
+    "lecciones": 17,
+    "mal_aplicada": 1,
+    "sostuvo": 12
+   },
+   "TDE 66 vía empate DTP": {
+    "lecciones": 20,
+    "mal_aplicada": 2,
+    "sostuvo": 18
+   },
+   "EFE EJE-DEBUTANTE": {
+    "lecciones": 12,
+    "mal_aplicada": 3,
+    "sostuvo": 6
+   },
+   "TDE 44 sigue atacando": {
+    "lecciones": 97,
+    "mal_aplicada": 15,
+    "sostuvo": 79
+   },
+   "EFE F3": {
+    "lecciones": 73,
+    "mal_aplicada": 5,
+    "sostuvo": 64
+   },
+   "sad descarte": {
+    "lecciones": 6,
+    "mal_aplicada": 5,
+    "sostuvo": 1
+   },
+   "sad fuera del acotado": {
+    "lecciones": 0,
+    "mal_aplicada": 0,
+    "sostuvo": 0
+   }
+  },
+  "top10MalAplicadaHoy": [
+   [
+    "TDE-D65-hecho-del-partido",
+    14
+   ],
+   [
+    "DTP-M2-veredicto-ramas",
+    14
+   ],
+   [
+    "DTP-M2-cuanto-concede",
+    9
+   ],
+   [
+    "TDE-D44f-si-iguala",
+    8
+   ],
+   [
+    "DTP-M2-rama-uno-menos",
+    7
+   ],
+   [
+    "EFE-AL-EJE-anuncia",
+    7
+   ],
+   [
+    "DTP-POS-perfil-rival",
+    7
+   ],
+   [
+    "DTP-M2-condicion-contrario",
+    6
+   ],
+   [
+    "DTP-M2-viasGol-renglon9",
+    5
+   ],
+   [
+    "EFEDASH-6-goleada",
+    5
+   ]
+  ],
+  "fichasDisparadasPorParte": {
+   "partes": 135,
+   "sinSello": 0,
+   "media": 459.9,
+   "min": 417,
+   "max": 508
+  }
+ }
+}
