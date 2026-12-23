@@ -452,3 +452,21 @@
   la ventana no tipifica el gol por la vía. Cambiar eso es una revisión del
   TDE (del usuario). Se reporta si la ventana cobra con 3 de diferencia o
   con el foco ya en 3 recibidos.
+  Y desde la pasada del 22/12 (noche), con las copas nacionales en juego:
+  **la cuota 1X2 de copa con el empate casi en cero** (1598, Lannion–Le Mans
+  y Saint-Pierre Milizac–PSG de la Coupe de France: 1,02-1,07 al grande y el
+  empate a 4-7 %). Es el «Match Winner» de varias casas que coinciden, desde
+  la primera captura: el mercado espera una goleada. Un mercado «para
+  clasificar» no tendría empate, y `cuota_mercados.cuota_key` guarda solo
+  «Match Winner»/«Fulltime Result» (los de prórroga quedan fuera por
+  `_BETS_FUERA`). La cifra es la de la casa y el parte la lee como está. Se
+  reporta si `GET /cuotas/{id}/casas` muestra que el 1X2 guardado no casa con
+  el «Match Winner» de las casas.
+  Y **el XI de referencia sacado de la prensa sin fecha o de otra temporada**
+  (1610, Chambly–Épinal: la liga del equipo no está en la base y el once de
+  la prensa era del año anterior). La app no lo da y lo dice: `GET
+  /analisis/cowork/dtp/{id}` trae en `faltan` «M1 sin XI de referencia».
+  Exigir la fecha del once de la prensa es una regla del skill DTP (del
+  usuario); llega por las lecciones de insumo DTP-M1-xi-referencia y
+  EFE-F-xi-referencia del veredicto. Se reporta si la app ofrece como
+  referencia un once de la base de otra temporada.
