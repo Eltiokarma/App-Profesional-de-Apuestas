@@ -781,7 +781,11 @@ conversación se pierde en la siguiente.
    ~0,30 USD por cada uno de sus 71 disparos diarios vacíos. Se rotaron las
    cuatro el 03/11 y desde entonces una rutina de esta sesión de trabajo
    («SAD · rotar sesiones fijas de las rutinas (v8)», `trig_01Lav5mJp3ym538484gN7KaK`,
-   03:17 de Lima TODOS los días; desde el 23/12 es la v14,
+   03:17 de Lima TODOS los días; desde el 25/12 es la v15,
+   `trig_01MuVYGFgJZrHvS6WSDY57vy` en `session_01WwsfbT7NTazgthbT3ByJyx` —la
+   v14 quedó desactivada al rotarse a sí misma con 204 mil; la v15 nace en el
+   nivel 7 de anidamiento de 8: la próxima vez que se rote a sí misma hay que
+   crearla a mano desde una conversación de trabajo, como la v9—; desde el 23/12 fue la v14,
    `trig_0144g7SuAe3VGyAoDzGpr44P` en `session_01WwsfbTvwwBf2uYCbRRxiXF` —la
    v13 quedó desactivada al rotarse a sí misma con 210 mil—; desde el 21/12 fue la v13,
    `trig_017hAb6etwYdiZDyp3raPcQu` en `session_01WwsfbUXwcNDPu1Bu6ComJN` —la
@@ -815,7 +819,10 @@ conversación se pierde en la siguiente.
    la primera noche: una sesión nueva arranca en ~90 mil tokens (sistema,
    herramientas, CLAUDE.md); rehacer suma ~3.500 por disparo vacío (~250 mil
    por día) y cada disparo vacío costó ~0,10 USD con la sesión chica (antes
-   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (24/12 03:20 de Lima, rotación de la rutina:
+   ~0,30); una pasada de mantenimiento suma ~200 mil y costó 40 USD. **Sesiones y rutinas vigentes** (25/12 03:19 de Lima, rotación de la rutina:
+   tres —mantenimiento 184 mil a v52, rehacer 320 mil a v53 y la de rotar 204
+   mil a v15—; partes (v47, 139 mil) y veredictos (v47, 148 mil) siguen; las
+   rutinas reemplazadas quedan desactivadas. Antes, 24/12 03:20 de Lima, rotación de la rutina:
    tres —partes 153 mil a v47, mantenimiento 184 mil a v51 y rehacer 349 mil
    a v52—; veredictos (v47, 144 mil) y la de rotar (v14, recién estrenada)
    siguen; las rutinas reemplazadas quedan desactivadas. Antes, 23/12 03:25 de Lima, rotación de la rutina:
@@ -862,13 +869,13 @@ conversación se pierde en la siguiente.
      14:56 `trig_012U5LMRTNuEe1kJvw8rjnbh`;
    - veredictos (v47): `session_01WwsfbS866aZTbwagGRh4h5` · 20:12
      `trig_017w9pUxjAkLP6hcDhA2V5Rx`;
-   - mantenimiento (v51): `session_01WwsfbSUUhLbcCJCh96LNyb` · 12:23
-     `trig_01RAGzbnMdhtanTnEFaMmWhh`, 17:41 `trig_01M4jqsbRoZxHyuzXfaXbiJu`,
-     21:47 `trig_01AgCt5mgzZgYrZTEeaaqgmU`;
-   - rehacer (v52): `session_01WwsfbW19kLAUwoSqKpc7o6` · :02
-     `trig_015KhBWij8GAhQbCsAAhRiBM`, :12 `trig_012DPJVUgrHKDptQs6W2JZtc`,
-     :22 `trig_013iC4zRKdJtEpftsJGEbbRc`, :42 `trig_01CRKV3NTMRmxHQ7nDjGxnpi`,
-     :52 `trig_01AmHZBcWMPjk2GMMH5GJZiw` (:52 desde el 10/11, incidencia 1304).
+   - mantenimiento (v52): `session_01WwsfbUYXajvxDk5PCWq3MV` · 12:23
+     `trig_01EEC98DbvxTQ83AFBS1ixaG`, 17:41 `trig_018LRd1ATr7uUvZhknsDesD9`,
+     21:47 `trig_016qbZrNWDKmY2BiE7nDwdFZ`;
+   - rehacer (v53): `session_01WwsfbTr5ESJrEhecaUMZgA` · :02
+     `trig_01BGNUUq1C1SzCJzxhAmPKrc`, :12 `trig_01M9caLiXMj9NmH1Cysfbk8Z`,
+     :22 `trig_01JLAcRW2XnWkr5p72TQd2B8`, :42 `trig_01QGyfhK7uv6xFrU6ZPdkh35`,
+     :52 `trig_011HkEDnRZZBAWuefATajFt5` (:52 desde el 10/11, incidencia 1304).
    Medido el 03/11 con las sesiones nuevas: partes 117 USD (8 partes en el tramo
    3), veredictos 50 USD (18 veredictos), mantenimiento 29 USD por pasada,
    rehacer 41 USD en el día (hubo rehaceres reales). Las rutinas viejas quedaron desactivadas, no borradas. **Probado el mismo
