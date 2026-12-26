@@ -1431,7 +1431,9 @@ def _apellidos(nombre: str) -> list[str]:
     «Baltasar Gallego Rodríguez» (Estudiantes–Flamengo, 16/10/2026)— y mirar
     solo el último dejaba al jugador fuera de la referencia."""
     partes = [p for p in _plano(nombre).split() if len(p) > 1 and p not in _PARTICULAS]
-    return partes[1:] if len(partes) > 1 else partes
+    # la primera palabra de un apellido con guion no es la pila (1623, la
+    # regla vive en identidad.py)
+    return _identidad.sin_pila(partes, nombre)
 
 
 def _sz(t: str) -> str:
