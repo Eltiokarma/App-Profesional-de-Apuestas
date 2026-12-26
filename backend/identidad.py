@@ -223,6 +223,22 @@ def _puede_tener_guion(nombre: str) -> bool:
     return bool(nombre) and ("&" in nombre or any(g in nombre for g in _GUIONES))
 
 
+def sin_pila(palabras: list[str], nombre: str) -> list[str]:
+    """Las palabras de `nombre` (ya en orden, sin partículas) que pueden ser
+    apellido: todas menos la primera, que es la pila o su inicial… salvo que
+    la primera ABRA un apellido con guion. «Williams-Barnett» es UN apellido,
+    no la pila «Williams» y el apellido «Barnett» (26/12/2026, incidencia 1623,
+    Tottenham–Bournemouth 1557536: el DTP leía «Williams» como pila, el titular
+    no tapaba esa palabra y la tolerancia de una letra la casaba con Harold
+    William, del plantel rival y fuera de la hoja: DTP-REHACER no se callaba)."""
+    if len(palabras) <= 1:
+        return list(palabras)
+    if not _puede_tener_guion(nombre):
+        return list(palabras[1:])
+    del_compuesto = {w for g in compuestos(nombre) for w in g}
+    return [p for i, p in enumerate(palabras) if i > 0 or p in del_compuesto]
+
+
 def mitad_de_compuesto(corto: str, largo: str) -> bool:
     """¿`corto` lleva como apellido solo una PARTE de un apellido con guion de
     `largo` («B. Thomas» contra «B. Thomas-Asante»)? Entonces no es él."""
@@ -468,7 +484,7 @@ def menciona(nombre: str, frase: str, nombre_suelto: bool = False) -> bool:
     apellido que es la pila de otro: «Felipe Anderson» no es «Matheus Felipe»
     (1236)."""
     t = tokens(nombre)
-    apell = [x for x in t[1:] if len(x) >= 4] or [x for x in t if len(x) >= 4][-1:]
+    apell = [x for x in sin_pila(t, nombre) if len(x) >= 4] or [x for x in t if len(x) >= 4][-1:]
     if not apell:
         return False
     pila = t[0] if len(t) > 1 else ""
@@ -591,7 +607,7 @@ def casi_solo_como_pila_de(nombre: str, frase: str, otros) -> bool:
     t = tokens(nombre)
     if not t:
         return False
-    apellidos_otros = {x for o in (otros or ()) for x in tokens(o)[1:] if len(x) >= 3}
+    apellidos_otros = {x for o in (otros or ()) for x in sin_pila(tokens(o), o) if len(x) >= 3}
     if not apellidos_otros:
         return False
     limpio = limpiar_nombre(frase or "") or ""

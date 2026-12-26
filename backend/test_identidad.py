@@ -411,5 +411,12 @@ check("1618: con_mayuscula da las palabras con mayúscula («Quenda», no «qued
       idn.con_mayuscula("El rest defense queda con Quenda") == {"el", "quenda"}
       and idn.con_mayuscula("entra quenda") is None)
 
+# 1623 (Tottenham–Bournemouth 1557536, 26/12/2026): la primera mitad de un apellido con guion no es la pila
+check("1623: sin_pila deja las dos mitades de «Williams-Barnett»; sin guion, quita la pila como siempre",
+      idn.sin_pila(idn.tokens("Williams-Barnett"), "Williams-Barnett") == ["williams", "barnett"]
+      and idn.sin_pila(idn.tokens("L. Williams-Barnett"), "L. Williams-Barnett") == ["williams", "barnett"]
+      and idn.sin_pila(idn.tokens("Harold William"), "Harold William") == ["william"]
+      and idn.sin_pila(["solo"], "Solo") == ["solo"])
+
 print("\nTODO OK" if not fallos else f"\n{fallos} FALLA(S)")
 sys.exit(1 if fallos else 0)

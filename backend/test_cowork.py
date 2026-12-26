@@ -5201,6 +5201,15 @@ def main():
           and _sn(["C. Günter"], ["M. Ginter"], " gunter sigue a kane ") == ["C. Günter"])
     check("638: la pieza «A. Terrazas» no nombra al suplente J. Terrazas",
           _sn(["A. Terrazas", "J. Terrazas"], ["X. Uno"], " a terrazas ", "A. Terrazas") == ["A. Terrazas"])
+    # 1623 (Tottenham–Bournemouth 1557536, 26/12/2026): «Williams-Barnett» (titular)
+    # no nombra a Harold William, del plantel rival fuera de la hoja; «William» sí
+    from backend.analisis.dtp_cowork import _plano as _pl
+    _c1623 = "Williams-Barnett por la izquierda contra Smith"
+    check("1623: el apellido con guion del titular tapa la tolerancia; el nombre exacto del otro, no",
+          _sn(["Harold William"], ["L. Williams-Barnett", "A. Smith"], _pl(_c1623), _c1623) == []
+          and _sn(["Harold William"], ["Williams-Barnett"], _pl(_c1623), _c1623) == []
+          and _sn(["Harold William"], ["L. Williams-Barnett"], " william por la derecha ",
+                  "William por la derecha") == ["Harold William"])
     _pz1241 = _rehacer({"equipo": "a", "apertura": {"m1": {"sistema": "3-5-2"}, "m2": {"piezas": [
         {"nombre": "Gabriel Justino", "rol": "central y rematador aéreo", "lado": "rival"}]}}},
         {"a": {"formacion": "3-5-2", "titulares": ["M. Uno"], "banca": []},

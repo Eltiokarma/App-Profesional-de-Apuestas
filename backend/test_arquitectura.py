@@ -59,6 +59,15 @@ NFKD_PERMITIDO = {os.path.join("backend", "analisis", "incidencias.py"): "títul
 nfkd = [rel for rel in fuentes() if rel != os.path.join("backend", "identidad.py") and rel not in NFKD_PERMITIDO
         and 'normalize("NFKD"' in leer(rel)]
 check("identidad: ningún módulo quita tildes a un nombre por su cuenta (usa identidad.plano)", not nfkd, nfkd)
+# …ni quita la PILA de un nombre cortando la primera palabra (incidencia 1623,
+# Tottenham–Bournemouth: «Williams-Barnett» perdía «Williams» como si fuera la
+# pila, y la tolerancia lo casaba con Harold William). Se usa identidad.sin_pila,
+# que respeta el apellido con guion.
+_CORTA_PILA = re.compile(r"tokens\([^)]*\)\[1:\]|partes\[1:\] if len\(partes\)")
+pila_suelta = [f"{rel}: {m.group(0)}" for rel in fuentes() if rel != os.path.join("backend", "identidad.py")
+               for m in _CORTA_PILA.finditer(leer(rel))]
+check("identidad: ningún módulo quita la pila de un nombre por su cuenta (usa identidad.sin_pila)",
+      not pila_suelta, pila_suelta)
 
 # ── 2 · UN TEST QUE NO CORRE NO PROTEGE (FALLAS.md: tests fuera de CI) ──────
 # El 30/10/2026 siete tests existían y CI no los corría (Jev, coherencia, modo
