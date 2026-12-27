@@ -415,7 +415,12 @@ def completar_ficha_al_cierre(con: sqlite3.Connection, item: dict) -> int:
 # que sin este paso el XI confirmado no llegaba nunca antes del pitazo.
 # 1 request por partido (fixtures/lineups), desde XI_VENTANA_PREVIA_MIN antes
 # del saque hasta XI_VENTANA_TARDE_MIN después (ligas que publican tarde);
-# capturado una vez, no se vuelve a pedir. Donde aún no está publicado, el
+# capturado una vez, no se vuelve a pedir. Capturado es con los DOS equipos:
+# MEDIA HOJA SE SIGUE PIDIENDO (26/12/2026, incidencia 1624, La Louvière–Beveren
+# 1558723: la API trajo el once del local 28' antes del saque y el del visitante
+# no; con «ya hay alguna alineación» el partido salía de la cola, el refresco no
+# lo tomaba por capturado a menos de 30', y el once de Beveren llegó recién con la
+# ficha post-partido: el bloque F del visitante quedó sin cerrar). Donde aún no está publicado, el
 # intento queda anotado en xi_intentos y se reintenta cada XI_REINTENTO_MIN —
 # no cada ciclo — para no quemar presupuesto en ligas sin cobertura.
 XI_VENTANA_PREVIA_MIN = 75
@@ -905,7 +910,7 @@ def fixtures_para_xi(con: sqlite3.Connection, ligas: "set[int]",
             WHERE {ambito}
               AND f.status_short IN ({marcas_e})
               AND f.date BETWEEN ? AND ?
-              AND NOT EXISTS (SELECT 1 FROM alineaciones a WHERE a.fixture_id = f.id)
+              AND (SELECT COUNT(DISTINCT a.team_id) FROM alineaciones a WHERE a.fixture_id = f.id) < 2
               AND NOT EXISTS (SELECT 1 FROM xi_intentos i
                               WHERE i.fixture_id = f.id AND i.intentada_en > ?)
             UNION
@@ -988,17 +993,19 @@ def capturar_xi(cliente, con: sqlite3.Connection, fixtures: list[int], capturado
             break
         data = cliente.get("fixtures/lineups", {"fixture": fid})
         respuesta = (data or {}).get("response", [])
-        ya_tenia = bool(con.execute(
-            "SELECT 1 FROM alineaciones WHERE fixture_id=? LIMIT 1", (fid,)).fetchone())
         # una respuesta vacía NO pisa un XI ya capturado: guardar_alineaciones
         # borra antes de insertar, y el refresco cerca del saque no puede dejar
         # la ficha peor de lo que estaba por un hipo de la API
         n = guardar_alineaciones(con, fid, respuesta, str(capturado)[:19]) if respuesta else 0
+        # «con datos» es la hoja de los DOS equipos (1624): la media hoja sigue
+        # en la cola y, para el escaneo (`once-tarde`), el pedido no la dio
+        completa = con.execute("SELECT COUNT(DISTINCT team_id) FROM alineaciones WHERE fixture_id=?",
+                               (fid,)).fetchone()[0] >= 2
         con.execute(
             "INSERT INTO xi_intentos (fixture_id, intentada_en, con_datos) VALUES (?, ?, ?) "
             "ON CONFLICT(fixture_id) DO UPDATE SET intentada_en=excluded.intentada_en, "
             "con_datos=excluded.con_datos",
-            (fid, capturado, 1 if (n or ya_tenia) else 0),
+            (fid, capturado, 1 if completa else 0),
         )
         if n:
             con_xi += 1

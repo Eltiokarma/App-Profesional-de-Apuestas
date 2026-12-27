@@ -977,11 +977,17 @@ def main():
         (17, hace(-30), "NS", PERU),      # intento hace 2 min: aún no se reintenta
         (18, hace(-30), "NS", PERU),      # intento viejo: se reintenta
     ])
-    con.execute("INSERT INTO alineaciones (fixture_id, team_id, formacion, entrenador, "
-                "player_id, jugador, numero, posicion, grid, titular) "
-                "VALUES (16, 1, '4-4-2', 'DT', 5, 'Alguien', 1, 'G', '1:1', 1)")
+    con.executemany("INSERT INTO fixtures (id, date, status_short, league_id) VALUES (?,?,?,?)", [
+        (19, hace(-28), "NS", PERU),      # 1624: media hoja (solo el local), intento viejo
+        (20, hace(-28), "NS", PERU),      # 1624: media hoja, intento reciente
+    ])
+    con.executemany("INSERT INTO alineaciones (fixture_id, team_id, formacion, entrenador, "
+                    "player_id, jugador, numero, posicion, grid, titular) "
+                    "VALUES (?, ?, '4-4-2', 'DT', 5, 'Alguien', 1, 'G', '1:1', 1)",
+                    [(16, 1), (16, 2), (19, 1), (20, 1)])
     con.executemany("INSERT INTO xi_intentos (fixture_id, intentada_en, con_datos) VALUES (?,?,0)",
-                    [(17, hace(2)), (18, hace(XI_REINTENTO_MIN + 3))])
+                    [(17, hace(2)), (18, hace(XI_REINTENTO_MIN + 3)),
+                     (19, hace(XI_REINTENTO_MIN + 3)), (20, hace(2))])
     con.commit()
     xi = fixtures_para_xi(con, {PERU})
     check("XI: el que arranca en minutos entra", 11 in xi, xi)
@@ -992,6 +998,10 @@ def main():
     check("XI: con alineación ya capturada NO se repite", 16 not in xi, xi)
     check("XI: intento reciente espera su reintento", 17 not in xi, xi)
     check("XI: intento viejo se reintenta", 18 in xi, xi)
+    # 1624 (La Louvière–Beveren 1558723): con el once de UN solo equipo el partido
+    # sigue en la cola, con el mismo reintento que el que no tiene ninguno
+    check("1624: media hoja (un solo equipo) se vuelve a pedir; con intento reciente espera",
+          19 in xi and 20 not in xi, xi)
     # 25/10/2026: con parte primero, después los que no empezaron, al final los en juego
     _orden = fixtures_para_xi(con, {PERU}, {18})
     check("XI: el partido CON PARTE va primero en la cola", _orden[:1] == [18], _orden)
@@ -1043,8 +1053,8 @@ def main():
     ])
     con.executemany(
         "INSERT INTO alineaciones (fixture_id, team_id, formacion, entrenador, player_id, "
-        "jugador, numero, posicion, grid, titular) VALUES (?, 1, '4-4-2', 'DT', 5, 'Alguien', 1, 'G', '1:1', 1)",
-        [(21,), (22,), (23,)])
+        "jugador, numero, posicion, grid, titular) VALUES (?, ?, '4-4-2', 'DT', 5, 'Alguien', 1, 'G', '1:1', 1)",
+        [(f, t) for f in (21, 22, 23) for t in (1, 2)])
     con.executemany("INSERT INTO xi_intentos (fixture_id, intentada_en, con_datos) VALUES (?,?,1)",
                     [(21, hace(50)), (22, hace(3)), (23, hace(20))])
     con.commit()
@@ -1074,8 +1084,8 @@ def main():
     ])
     con.executemany(
         "INSERT INTO alineaciones (fixture_id, team_id, formacion, entrenador, player_id, "
-        "jugador, numero, posicion, grid, titular) VALUES (?, 1, '4-4-2', 'DT', 5, 'Alguien', 1, 'G', '1:1', 1)",
-        [(24,), (25,), (26,)])
+        "jugador, numero, posicion, grid, titular) VALUES (?, ?, '4-4-2', 'DT', 5, 'Alguien', 1, 'G', '1:1', 1)",
+        [(f, t) for f in (24, 25, 26) for t in (1, 2)])
     con.executemany("INSERT INTO xi_intentos (fixture_id, intentada_en, con_datos) VALUES (?,?,1)",
                     [(24, hace(25)), (25, hace(5)), (26, hace(10))])
     con.commit()
