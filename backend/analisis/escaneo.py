@@ -278,9 +278,12 @@ def _publicado_tarde(fixture_id: int, fecha_utc) -> bool:
     try:
         from backend.ingesta.en_vivo import XI_VENTANA_TARDE_MIN
         pitazo = datetime.strptime(str(fecha_utc)[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")
-        fila = saddb.query_one("sad", "SELECT MIN(capturada_en) AS t FROM alineaciones_versiones WHERE fixture_id=?",
+        # la hoja está cuando están los DOS equipos (1624): cuenta la llegada del
+        # segundo, no la media hoja de antes del pitazo
+        fila = saddb.query_one("sad", "SELECT MAX(t) AS t, COUNT(*) AS n FROM (SELECT MIN(capturada_en) AS t "
+                                      "FROM alineaciones_versiones WHERE fixture_id=? GROUP BY team_id)",
                                (fixture_id,))
-        if not fila or not fila["t"]:
+        if not fila or not fila["t"] or (fila["n"] or 0) < 2:
             return False
         primera = datetime.strptime(str(fila["t"])[:19], "%Y-%m-%d %H:%M:%S")
         return pitazo < primera <= pitazo + timedelta(minutes=XI_VENTANA_TARDE_MIN)
@@ -584,9 +587,13 @@ def _post(horas: int, ahora: datetime) -> tuple[list[dict], int]:
                     "hora": str(f["date"])[11:16], **_parte.hora_lima(f["date"])}
             _invertido(item, out)
             try:
-                previa = saddb.query_one(
-                    "sad", "SELECT 1 AS x FROM alineaciones_versiones WHERE fixture_id=? AND capturada_en <= ? "
-                           "LIMIT 1", (f["id"], str(f["date"])[:19]))
+                # LA MEDIA HOJA NO ES EL ONCE (26/12/2026, incidencia 1624, La Louvière–
+                # Beveren: el once del local llegó 28' antes y el del visitante recién
+                # con la ficha post-partido; con «alguna versión» el chequeo callaba)
+                previa = (saddb.query_one(
+                    "sad", "SELECT COUNT(DISTINCT team_id) AS n FROM alineaciones_versiones "
+                           "WHERE fixture_id=? AND capturada_en <= ?", (f["id"], str(f["date"])[:19]))
+                    or {"n": 0})["n"] >= 2
                 # LA API QUE NUNCA PUBLICÓ EL ONCE NO ES UN ONCE TARDE (incidencias
                 # 934, 941, 953: 22 partidos de la Copa del Rey con clubes de Tercera
                 # y regionales cada pasada, con la ficha post-partido sellada sin

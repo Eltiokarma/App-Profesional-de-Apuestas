@@ -296,7 +296,7 @@ with _parte._conectar() as _c:
                "VALUES (11, '2026-10-25', '{}', '2026-10-24', '2026-10-24')")
     _c.execute("INSERT INTO parte_cowork (fixture_id, fecha, parte_json, creado_en, actualizado_en) "
                "VALUES (20, '2026-10-25', '{}', '2026-10-24', '2026-10-24')")
-con.execute("INSERT INTO alineaciones_versiones VALUES (20, ?, '4-4-2', '2026-10-25 21:00:00')", (CAR,))
+con.executemany("INSERT INTO alineaciones_versiones VALUES (20, ?, '4-4-2', '2026-10-25 21:00:00')", [(CAR,), (LGU,)])
 con.commit()
 _post, _n = escaneo._post(72, datetime(2026, 10, 26, 12, 0, tzinfo=timezone.utc))
 _cp = {(h["chequeo"], h["fixtureId"]) for h in _post}
@@ -328,15 +328,35 @@ _pit = datetime.strptime(str(_base_fx[_cols.index("date")])[:19].replace("T", " 
 from datetime import timedelta as _td  # noqa: E402
 # las dos con la ficha post-partido sellada CON alineaciones (1248: sin sellar no se juzga)
 con.executemany("INSERT OR REPLACE INTO fichas_meta VALUES (?, '2026-10-26 03:00:00', 22, 12, 1)", [(9031,), (9032,)])
-con.execute("INSERT INTO alineaciones_versiones VALUES (9031, ?, '4-3-3', ?)",
-            (CAR, (_pit + _td(minutes=_VT - 10)).strftime("%Y-%m-%d %H:%M:%S")))
-con.execute("INSERT INTO alineaciones_versiones VALUES (9032, ?, '4-3-3', ?)",
-            (CAR, (_pit + _td(hours=4)).strftime("%Y-%m-%d %H:%M:%S")))
+for _eq in (CAR, LGU):
+    con.execute("INSERT INTO alineaciones_versiones VALUES (9031, ?, '4-3-3', ?)",
+                (_eq, (_pit + _td(minutes=_VT - 10)).strftime("%Y-%m-%d %H:%M:%S")))
+    con.execute("INSERT INTO alineaciones_versiones VALUES (9032, ?, '4-3-3', ?)",
+                (_eq, (_pit + _td(hours=4)).strftime("%Y-%m-%d %H:%M:%S")))
 con.commit()
 _post3, _ = escaneo._post(72, datetime(2026, 10, 26, 12, 0, tzinfo=timezone.utc))
 _cp3 = {(h["chequeo"], h["fixtureId"]) for h in _post3}
 check("1231: el once que la API publicó en la ventana tardía del ciclo no es once-tarde; el de horas después, sí",
       ("once-tarde", 9031) not in _cp3 and ("once-tarde", 9032) in _cp3, _post3)
+# 1624 (La Louvière–Beveren 1558723, 26/12/2026): la hoja del local antes del pitazo
+# y la del visitante recién con la ficha post-partido es once-tarde, no «lo tuvo»;
+# con el visitante en la ventana tardía del ciclo, la causa decidida (1231)
+with _parte._conectar() as _c:
+    for _fx in (9061, 9062):
+        _c.execute("INSERT INTO parte_cowork (fixture_id, fecha, parte_json, creado_en, actualizado_en) "
+                   "VALUES (?, '2026-10-25', '{}', '2026-10-24', '2026-10-24')", (_fx,))
+for _fx, _tarde in ((9061, _td(hours=4)), (9062, _td(minutes=_VT - 10))):
+    con.execute(f"INSERT INTO fixtures ({','.join(_cols)}) VALUES ({','.join('?' * len(_cols))})",
+                [(_fx if c == "id" else _base_fx[i]) for i, c in enumerate(_cols)])
+    con.execute("INSERT OR REPLACE INTO fichas_meta VALUES (?, '2026-10-26 03:00:00', 22, 12, 1)", (_fx,))
+    con.execute("INSERT INTO alineaciones_versiones VALUES (?, ?, '3-4-3', ?)",
+                (_fx, CAR, (_pit - _td(minutes=28)).strftime("%Y-%m-%d %H:%M:%S")))
+    con.execute("INSERT INTO alineaciones_versiones VALUES (?, ?, '4-3-3', ?)",
+                (_fx, LGU, (_pit + _tarde).strftime("%Y-%m-%d %H:%M:%S")))
+con.commit()
+_cp1624 = {(h["chequeo"], h["fixtureId"]) for h in escaneo._post(72, datetime(2026, 10, 26, 12, 0, tzinfo=timezone.utc))[0]}
+check("1624: media hoja antes del pitazo y la otra con la ficha post-partido → once-tarde; en la ventana tardía, no",
+      ("once-tarde", 9061) in _cp1624 and ("once-tarde", 9062) not in _cp1624, _cp1624)
 # 1248 (Bolívar–Real Potosí): con la ficha post-partido sin sellar no se juzga el once
 with _parte._conectar() as _c:
     _c.execute("INSERT INTO parte_cowork (fixture_id, fecha, parte_json, creado_en, actualizado_en) "
