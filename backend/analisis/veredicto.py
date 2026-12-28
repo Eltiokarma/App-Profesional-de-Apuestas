@@ -1349,7 +1349,8 @@ def tramos_por_marcador(tde: dict, goles: list[dict], foco: str, rojas: list[dic
             tramo["enElAnadido"] = True
         if rama in RAMAS_DESENLACE and resuelta != rama and not sin_prueba \
                 and (lo is None or _rama_empuja(rama, lo)):
-            d = desenlace_del_tramo(lo, eventos[i] if i < len(eventos) else None, foco, gf, gc, con_defecto)
+            d = desenlace_del_tramo(lo, eventos[i] if i < len(eventos) else None, foco, gf, gc, con_defecto,
+                                    desde=inicio)
             if d:
                 tramo["desenlace"] = d
                 if d.get("observado") in ("se_rompe", "rescata"):
@@ -1429,8 +1430,27 @@ def regimen_desenlace(creado_en: str | None):
     return regla_desenlace_vigente(creado_en)
 
 
+# EL DESENLACE CONDICIONADO SE LEE CON SU CONDICIÓN (28/12/2026, incidencia
+# 1627, Genk–Lommel 0-1: el parte escribió «rescata» para Genk «si recibe antes
+# del 70' con cambios por hacer»; recibió al 74' y el objetivo lo cobraba como
+# «rescata» no cumplido). TDE-D65-banco-condicionado: el banco ofensivo se
+# escribe como hecho condicionado y, si el gol llega después, la lectura es
+# `abierto`, que no se cobra. El minuto sale del texto del parte, no de un
+# número de la app.
+_CONDICION_MINUTO = re.compile(r"\bsi\b[^.;]{0,60}?\bantes\s+del?\s+(?:minuto\s+|min\.?\s*)?(\d{2,3})(?!\d)",
+                               re.IGNORECASE)
+
+
+def condicion_de_minuto(texto: str | None) -> int | None:
+    """El NN de un «si … antes del NN» escrito en `porqueDesenlace`, o None."""
+    m = _CONDICION_MINUTO.search(str(texto or ""))
+    n = int(m.group(1)) if m else None
+    return n if n is not None and 1 <= n <= 120 else None
+
+
 def desenlace_del_tramo(lo: dict | None, evento: tuple | None, foco: str,
-                        gf: int | None = None, gc: int | None = None, con_defecto: bool = True) -> dict | None:
+                        gf: int | None = None, gc: int | None = None, con_defecto: bool = True,
+                        desde: int | None = None) -> dict | None:
     """Cómo terminó el régimen de una rama del que persigue, contra lo leído.
 
     Lo observado lo da el evento que CIERRA el tramo: un gol del rival es
@@ -1463,6 +1483,12 @@ def desenlace_del_tramo(lo: dict | None, evento: tuple | None, foco: str,
     else:
         observado = "rescata"
     lectura = declarado or defecto
+    # la condición escrita del desenlace declarado: el tramo que abre en el NN o
+    # después queda fuera de ella y se lee `abierto` (TDE-D65-banco-condicionado)
+    antes_de = condicion_de_minuto(lo.get("porqueDesenlace")) if declarado in ("se_rompe", "rescata") else None
+    fuera_de_condicion = antes_de is not None and desde is not None and desde >= antes_de
+    if fuera_de_condicion:
+        lectura = "abierto"
     cumplido = None if lectura == "abierto" or observado is None else observado == lectura
     # EL DESENLACE QUE CIERRA UN PENAL O UN AUTOGOL ES POR OTRA VÍA (17/11/2026,
     # incidencia 1436, Grau: siLeEmpatan salía `se_rompe` por el penal del
@@ -1478,6 +1504,8 @@ def desenlace_del_tramo(lo: dict | None, evento: tuple | None, foco: str,
            "porque": lo.get("porqueDesenlace") or ""}
     if por_otra_via:
         out["porOtraVia"] = "penal" if evento[4].get("penal") else "autogol"
+    if antes_de is not None and desde is not None:
+        out["condicion"] = {"antesDe": antes_de, "abrioEn": desde, "cumplida": not fuera_de_condicion}
     if not declarado and not con_defecto:
         out["cumplido"] = None
         out["noEvaluable"] = ("el parte es anterior a la lectura por defecto (TDE v0.1.24, 26/10/2026): "
