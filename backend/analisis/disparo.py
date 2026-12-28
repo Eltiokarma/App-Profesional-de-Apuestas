@@ -817,6 +817,31 @@ def sellar(parte: dict, recibo: dict, antes_del_pitazo: bool) -> dict | None:
     return sello
 
 
+def resellar_antes_del_pitazo(fixture_id: int) -> dict | None:
+    """Rehace el sello con el parte GUARDADO cuando algo que no es el POST lo
+    cambia antes del pitazo: el once (`resolver_xi`, que usan `xi`, `xi/auto`,
+    el ciclo en vivo y `cerrar_onces_pendientes`) y el DT corregido
+    (`corregir_dt`). Después del pitazo no toca nada: el sello de antes manda.
+
+    28/12/2026, incidencia 1626, Anderlecht–St. Truiden (1558716): el parte se
+    selló al depositarse (01:59 del 27/12) sin once; el once entró a las 12:05,
+    antes del pitazo, la F3 de STVV (zona ATK en 🔴) salió con él y ninguna
+    EFE-F3-* llegó al sello. El veredicto citó EFE-F3-segunda-linea y el recibo
+    dio LECCION-ID-NO-DISPARO por una ficha que sí regía antes del partido.
+    Devuelve lo sellado, o None si no tocó."""
+    from backend.analisis import parte as _parte
+    from backend.analisis import db as efedb
+    fid = int(fixture_id)
+    fx = _parte._fixture(fid)
+    if not fx or not _parte._antes_del_pitazo(efedb.ahora(), fx["date"]):
+        return None
+    parte = _parte_guardado(fid)
+    if parte is None:
+        return None
+    parte["fixtureId"] = fid
+    return sellar(parte, {"alertasAlLeer": _parte._alertas_al_leer(fid)}, True)
+
+
 def sellado(crudo: str | None) -> dict:
     """{fichasDisparadas, fichasDisparadasEn} para el GET del parte."""
     try:

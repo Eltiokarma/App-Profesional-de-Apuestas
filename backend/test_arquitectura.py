@@ -693,6 +693,24 @@ check("choque: el motivo de `conflicto` sale de jugadores.HORAS_CHOQUE, no de un
 check("choque: jugadores.choque compara contra HORAS_CHOQUE (una sola regla, 843/892/1288/1574)",
       "HORAS_CHOQUE * 3600" in leer("backend/jugadores.py"))
 
+# ── SELLO · lo que cambia el parte antes del pitazo re-sella las fichas ──────
+# 28/12/2026, incidencia 1626 (Anderlecht–St. Truiden): el sello de
+# `fichasDisparadas` se hacía solo en el POST; el once entró después por
+# `resolver_xi`, la F3 salió con él y sus fichas no llegaron al sello. Toda
+# función de parte.py que reescribe `parte_json` o `xi_json` fuera del POST
+# llama a `_resellar` (que no toca nada después del pitazo).
+_sello_sin = []
+for _fn in _ast.walk(_ast.parse(leer("backend/analisis/parte.py"))):
+    if not isinstance(_fn, _ast.FunctionDef):
+        continue
+    _txt_fn = _ast.unparse(_fn)
+    if re.search(r"UPDATE parte_cowork SET (parte_json|xi_json)=", _txt_fn) and "_resellar(" not in _txt_fn:
+        _sello_sin.append(_fn.name)
+check("sello: lo que reescribe parte_json/xi_json fuera del POST re-sella las fichas disparadas (1626)",
+      not _sello_sin, _sello_sin)
+check("sello: la guardia ve las dos escrituras de hoy (resolver_xi y corregir_dt)",
+      len(re.findall(r"UPDATE parte_cowork SET (?:parte_json|xi_json)=", leer("backend/analisis/parte.py"))) >= 2)
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)

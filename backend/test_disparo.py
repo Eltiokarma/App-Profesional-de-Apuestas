@@ -162,6 +162,48 @@ def main():
           disparo.sellar(payload | {"fixtureId": fx}, {}, antes_del_pitazo=False) is None
           and cowork.dto(fx)["fichasDisparadas"] == antes)
 
+    # ── el once que entra antes del pitazo re-sella (1626) ───────────────────
+    # Anderlecht–St. Truiden (1558716): sellado al depositar sin once; el once
+    # entró 10 h después y antes del pitazo, la F3 salió con él y ninguna
+    # EFE-F3-* llegó al sello.
+    # Con la demo la F3 ya viene en el parte; la prueba usa una alerta que el
+    # sello del depósito NO tiene (la clase es la misma: lo que el once trae).
+    sello0 = set(sum(cowork.dto(fx)["fichasDisparadas"].values(), []))
+    por_codigo: dict = {}
+    for f in fichas.catalogo().values():
+        dd = f.get("dispara") or {}
+        if len(dd.get("alerta") or []) == 1 and not dd.get("condicion") and not dd.get("campo"):
+            por_codigo.setdefault(dd["alerta"][0], []).append(f["id"])
+    codigo, f3 = next(((c, ids) for c, ids in sorted(por_codigo.items()) if not set(ids) & sello0), (None, []))
+    from backend.analisis import db as _efedb
+    fecha = dbmod.query_one("sad", "SELECT date FROM fixtures WHERE id=?", (fx,))["date"]
+    check("1626: el fixture de prueba está por jugarse", cowork._antes_del_pitazo(_efedb.ahora(), fecha), fecha)
+    check("1626: hay una alerta cuyas fichas no están en el sello del depósito", bool(codigo and f3))
+    orig_al_leer, orig_resellar = cowork._alertas_al_leer, disparo.resellar_antes_del_pitazo
+    try:
+        cowork._alertas_al_leer = lambda fid: (orig_al_leer(fid)
+                                               + [{"codigo": codigo, "equipo": "b", "tipo": "fecha", "detalle": "la trajo el once"}])
+        llamadas = []
+        disparo.resellar_antes_del_pitazo = lambda fid: (llamadas.append(fid), orig_resellar(fid))[1]
+        once = [f"Jugador {i}" for i in range(11)]
+        cowork.resolver_xi(fx, {"b": {"once": once, "banca": [], "fuente": "carga manual"}})
+        check("1626: guardar el once antes del pitazo re-sella las fichas", llamadas == [fx], llamadas)
+        sellado = set(sum(cowork.dto(fx)["fichasDisparadas"].values(), []))
+        check("1626: con la alerta que trajo el once, sus fichas entran al sello", set(f3) <= sellado, set(f3) - sellado)
+        # después del pitazo el sello de antes manda: no se toca
+        orig_ahora = _efedb.ahora
+        _efedb.ahora = lambda: "2999-01-01 00:00:00"
+        try:
+            check("1626: después del pitazo no se re-sella", orig_resellar(fx) is None)
+        finally:
+            _efedb.ahora = orig_ahora
+        # corregir el DT antes del pitazo también cambia lo que rige
+        llamadas.clear()
+        cowork.corregir_dt(fx, {"a": {"nombre": "Otro Entrenador", "meses": 3}})
+        check("1626: corregir el DT antes del pitazo re-sella", llamadas == [fx], llamadas)
+    finally:
+        cowork._alertas_al_leer, disparo.resellar_antes_del_pitazo = orig_al_leer, orig_resellar
+
     # ── la forma breve adelgazada (etapa 5, 20/12/2026) ──────────────────────
     nuevo = dbmod.query_one("sad", "SELECT id FROM fixtures WHERE status_short='NS' AND id<>? ORDER BY date DESC LIMIT 1",
                             (fx,))["id"]
