@@ -1880,6 +1880,8 @@ def corregir_dt(fixture_id: int, cambios: dict) -> dict:
                         + (", dt_original_json=?" if sellado else "") + " WHERE fixture_id=?",
                         (json.dumps(parte, ensure_ascii=False), cuando,
                          *((json.dumps(sellado, ensure_ascii=False),) if sellado else ()), fixture_id))
+    if ahora:
+        _resellar(fixture_id)   # el DT corregido antes del pitazo cambia lo que rige (1626)
     return {
         "fixtureId": fixture_id,
         "antes": antes,
@@ -6804,7 +6806,19 @@ def resolver_xi(fixture_id: int, onces: dict) -> dict:
                   + (f" · dudas: {len(d['dudas'])}" if d.get("dudas") else ""), flush=True)
         elif d.get("conflicto"):
             print(f"[cowork] XI {lado} · {quien}: NO se cierra — {d['conflicto']}", flush=True)
+    _resellar(fixture_id)   # el once cambia lo que rige antes del pitazo (1626)
     return listo
+
+
+def _resellar(fixture_id: int) -> None:
+    """Las fichas disparadas, otra vez con lo que el parte tiene ahora, si
+    todavía no empezó el partido (`disparo.resellar_antes_del_pitazo`, 1626).
+    Nunca tumba el guardado del once ni la corrección del DT."""
+    try:
+        from backend.analisis import disparo as _disparo
+        _disparo.resellar_antes_del_pitazo(fixture_id)
+    except Exception as e:  # noqa: BLE001 — el once ya quedó guardado; el sello viejo sigue en pie
+        print(f"[cowork] fichas disparadas: no se pudieron re-sellar ({e})", flush=True)
 
 
 def resolver_desde_ficha(fixture_id: int) -> dict:
