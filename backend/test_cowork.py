@@ -7083,6 +7083,28 @@ def main():
                 "a", 1, 1, False)
     check("…pero lo DECLARADO se mide igual en cualquier parte", _dec["cumplido"] is False
           and "noEvaluable" not in _dec, _dec)
+    # 1627, Genk–Lommel 0-1 (gol al 74'): «rescata» condicionado a recibir
+    # antes del 70' (TDE-D65-banco-condicionado) se lee `abierto` fuera de la condición
+    from backend.analisis.veredicto import condicion_de_minuto as _cdm
+    _gk = {"reasignacion": {"siRecibePrimero": {
+        "iseRama": 6.67, "desenlace": "rescata",
+        "porqueDesenlace": "Genk tiene banco ofensivo documentado (Bibout, Yokoyama), si recibe antes del 70' "
+                           "con cambios por hacer"}}}
+    _t1627 = tramos_por_marcador(_gk, [{"minuto": 74, "lado": "b"}], "a")
+    _d1627 = _t1627[1]["desenlace"]
+    check("1627: recibió al 74' con «rescata si recibe antes del 70'»: lectura abierto, no se cobra",
+          _d1627["lectura"] == "abierto" and _d1627["cumplido"] is None and _d1627["declarado"] == "rescata"
+          and _d1627["condicion"] == {"antesDe": 70, "abrioEn": 74, "cumplida": False}, _d1627)
+    _t1627b = tramos_por_marcador(_gk, [{"minuto": 40, "lado": "b"}], "a")
+    _d1627b = _t1627b[1]["desenlace"]
+    check("1627: recibió al 40' (dentro de la condición): «rescata» se cobra como siempre (sin más goles: no cumplido)",
+          _d1627b["lectura"] == "rescata" and _d1627b["cumplido"] is False
+          and _d1627b["condicion"]["cumplida"] is True, _d1627b)
+    check("1627: sin condición escrita nada cambia", "condicion" not in _dec and _dec["lectura"] == "se_rompe", _dec)
+    check("1627: la condición se lee del texto («antes del 75», «antes del minuto 80»; un «70'» suelto no)",
+          _cdm("si recibe antes del 75 con cambios por hacer") == 75
+          and _cdm("Si le empatan antes del minuto 80, mete a Bibout") == 80
+          and _cdm("concedió al 70' ante Leuven") is None and _cdm(None) is None)
     from backend.analisis.parte import _espina as _esp44
     _rz44 = []
     _e44 = _esp44({"a": {"lectura": "neutra"}, "b": {"lectura": "positiva", "guia": "1X2", "porque": "sigue al 1X2"}}, _rz44)
