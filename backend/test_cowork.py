@@ -1871,6 +1871,32 @@ def main():
           [vuelto["equipos"][l]["porcentaje"] for l in ("a", "b")]
           == [ida["equipos"][l]["porcentaje"] for l in ("a", "b")],
           [vuelto["equipos"][l]["porcentaje"] for l in ("a", "b")])
+    # El viaje es un PUNTO FIJO: el parte entero vuelve igual, no solo los campos
+    # de arriba. Una lista que el eco hace crecer (1628, 29/12/2026: las vías de
+    # gol del DTP de Hull–Leeds pasaron de 11 a 12 y 15 al re-depositar) no la
+    # ve una comparación campo por campo; esta sí, para cualquier campo (el
+    # camino exacto de 1628, la vía aplanada por el cliente, está en
+    # backend/test_sitio_reglas.py). Solo cambian los sellos del
+    # depósito (la hora de las fichas re-selladas y la de la coherencia).
+    _sellos = {"version", "actualizadoEn", "creadoEn", "fichasDisparadasEn"}
+
+    def _sin_sellos(p):
+        out = {k: v for k, v in p.items() if k not in _sellos}
+        if isinstance(out.get("coherencia"), dict):
+            out["coherencia"] = {k: v for k, v in out["coherencia"].items() if k != "evaluadoEn"}
+        return out
+    # con un DTP que trae vías de gol por renglón, para que la lista de 1628 viaje
+    vias = {"foco": [{"renglon": 1, "texto": "centros de Pérez al segundo palo",
+                      "jugadores": ["J. Pérez", "Gómez"]}, "media distancia de Ruiz"]}
+    c.post(f"{A}/analisis/cowork", json={**ida, "dtp": {"bloques": [
+        {"equipo": "a", "apertura": {"m2": {"viasGol": vias}}}]}})
+    vuelto2 = c.get(f"{A}/analisis/cowork/{sin_ficha}").json()
+    c.post(f"{A}/analisis/cowork", json=vuelto2)
+    otra_vez = c.get(f"{A}/analisis/cowork/{sin_ficha}").json()
+    _a, _b = _sin_sellos(vuelto2), _sin_sellos(otra_vez)
+    check("el viaje de vuelta es un punto fijo: re-depositar el GET no cambia nada del parte (1628)",
+          _a == _b and len(_a["dtp"]["bloques"][0]["apertura"]["m2"]["viasGol"]["foco"]) == 2,
+          sorted(k for k in set(_a) | set(_b) if _a.get(k) != _b.get(k)))
 
     # lo suelto en la raíz manda sobre el eco: quien corrige escribe el campo
     # nuevo arriba y no tiene que acordarse de limpiar `entrada`

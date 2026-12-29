@@ -470,3 +470,11 @@
   usuario); llega por las lecciones de insumo DTP-M1-xi-referencia y
   EFE-F-xi-referencia del veredicto. Se reporta si la app ofrece como
   referencia un once de la base de otra temporada.
+  Y **un estado de `fuera` que no es `baja` · `duda` · `descanso`** (1629,
+  29/12/2026, rehacer de Hull–Leeds: Mendy, que no está en la hoja oficial,
+  iba con estado «fuera»). El contrato acepta solo esos tres
+  (`docs/openapi.yaml`, `fuera.estado`; `parte._fuera`, incidencia 807): lo
+  desconocido se guarda «baja» y vuelve en `rechazos` con lo esperado, y pesa
+  igual en el IP. El que no figura en la hoja es una **baja** con el motivo
+  «no figura en la hoja»: escribilo así y el rechazo no sale. Se reporta si
+  un estado de los tres vuelve cambiado en el GET.
