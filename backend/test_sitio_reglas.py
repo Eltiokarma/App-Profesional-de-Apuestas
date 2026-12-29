@@ -76,6 +76,26 @@ eco = dtp.normalizar_dtp({"bloques": [{**n["bloques"][0], "apertura": {**n["bloq
                                        "m1": {"xiReferencia": XI}}}]}, rech2)
 check("viasGol: el eco del GET se re-deposita sin duplicar nada",
       eco["bloques"][0]["apertura"]["m2"]["viasGol"] == vias, eco["bloques"][0]["apertura"]["m2"]["viasGol"])
+# Hull–Leeds (1557542, incidencia 1628): el rehacer re-deposita cada vía aplanada
+# a su modo («texto (todos los jugadores)», que no es la `plana` del servidor
+# cuando el texto ya nombra a alguno) junto con el eco `renglones`.
+r1 = {"renglon": 1, "texto": "centros de Bogle a Calvert-Lewin", "jugadores": ["J. Bogle", "Calvert-Lewin"]}
+r9 = {"renglon": 9, "texto": "banco: Wilson entra por dentro", "jugadores": ["H. Wilson"]}
+suyo = [f"{r['texto']} ({', '.join(r['jugadores'])})" for r in (r1, r9)]
+cli = dtp.normalizar_dtp(_dtp({"viasGol": {"foco": suyo, "renglones": {"foco": [r1, r9]}}}), [])
+vc = cli["bloques"][0]["apertura"]["m2"]["viasGol"]
+check("viasGol: el eco con la vía aplanada a otro modo no la duplica (1628) y queda la forma canónica",
+      vc["foco"] == [sr.plana(r1), sr.plana(r9)] and vc["renglones"]["foco"] == [r1, r9], vc)
+dup = dtp.normalizar_dtp(_dtp({"viasGol": {"foco": suyo + [sr.plana(r1)], "renglones": {"foco": [r1, r9]}}}), [])
+vd2 = dup["bloques"][0]["apertura"]["m2"]["viasGol"]
+check("viasGol: re-depositar un parte que ya quedó duplicado lo sana (una vía por renglón)",
+      vd2["foco"] == [sr.plana(r1), sr.plana(r9)], vd2)
+otra = dtp.normalizar_dtp(_dtp({"viasGol": {"foco": [{**r1, "texto": "centros de Justin al segundo palo"}],
+                                            "renglones": {"foco": [r1]}}}), [])
+vo = otra["bloques"][0]["apertura"]["m2"]["viasGol"]
+check("viasGol: el renglón que llega como objeto manda sobre el del eco viejo (no quedan dos renglón 1)",
+      len(vo["foco"]) == 1 and [e["renglon"] for e in vo["renglones"]["foco"]] == [1]
+      and vo["renglones"]["foco"][0]["texto"].startswith("centros de Justin"), vo)
 viejo = dtp.normalizar_dtp(_dtp({"viasGol": {"foco": ["a"], "rival": ["b"]}}), [])
 check("viasGol: un parte todo en texto sale como siempre (sin `renglones`)",
       viejo["bloques"][0]["apertura"]["m2"]["viasGol"] == {"foco": ["a"], "rival": ["b"]})
