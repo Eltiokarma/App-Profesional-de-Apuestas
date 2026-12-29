@@ -126,14 +126,30 @@ def vias_gol(vias: dict) -> dict:
                 t = _txt(item)
             if t and t not in planas:
                 planas.append(t)
+        # El eco del GET (`renglones`) se reconoce en la lista plana por su texto,
+        # no solo por `plana(v)`: el rehacer de Hull–Leeds (1557542, incidencia
+        # 1628, 29/12/2026) re-depositó cada vía aplanada a su modo («texto
+        # (todos los jugadores)») junto con el eco, y el servidor sumaba su propia
+        # `plana(v)` como vía nueva: 11 vías volvían como 12 y 15, y otra vuelta
+        # no las sacaba. Ahora la vía del eco queda UNA vez, en su forma canónica
+        # y en el sitio de la primera que la nombraba (lo que también sana al
+        # re-depositar un parte que ya quedó duplicado), y el renglón que la
+        # lista explícita trae como objeto manda sobre el del eco.
+        explicitos = {e["renglon"] for e in estructuradas}
         for item in eco.get(k) if isinstance(eco.get(k), list) else []:
             v = _via_renglon(item)
-            if not v:
+            if not v or v["renglon"] in explicitos:
                 continue
             if not any(e["renglon"] == v["renglon"] and e["texto"] == v["texto"] for e in estructuradas):
                 estructuradas.append(v)
-            if plana(v) not in planas:
-                planas.append(plana(v))
+            canon = plana(v)
+            misma = [i for i, t in enumerate(planas)
+                     if t == canon or t == v["texto"] or t.startswith(v["texto"] + " (")]
+            if misma:
+                planas[misma[0]] = canon
+                planas = [t for i, t in enumerate(planas) if i not in misma[1:]]
+            else:
+                planas.append(canon)
         out[k] = planas
         renglones[k] = estructuradas
     if renglones["foco"] or renglones["rival"]:
