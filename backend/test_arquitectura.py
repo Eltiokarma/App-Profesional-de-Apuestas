@@ -369,6 +369,9 @@ _NO_METRICA = {
     ("backend/analisis/modo_fallo.py", "reetiquetar"):
         "etiqueta el modo de fallo que Jev no selló (402, 24/11/2026); no mide nada y las lecciones de copa "
         "también van al dossier con su etiqueta",
+    ("backend/analisis/parte.py", "ultima_corrida_veredictos"):
+        "solo la hora del último veredicto cerrado, para que el latido sepa qué ya pudo cerrar una corrida "
+        "(30/12/2026); no arma población ni mide nada",
 }
 _sin_copas = [f"{r}:{fn}" for r, fn in sorted(_METRICAS) if "copas_nacionales" not in _funciones(r).get(fn, "")]
 for _r in sorted(glob.glob(os.path.join(RAIZ, "backend", "analisis", "*.py"))):
