@@ -7151,6 +7151,18 @@ _NO_SE_JUGO = {"PST": "aplazado", "CANC": "cancelado", "ABD": "abandonado",
 
 
 HORAS_VEREDICTO_VENCIDO = 12  # el latido: un veredicto vence 12 h después del saque
+# 30/12/2026 (mantenimiento, prevención; FALLAS clase 5): los veredictos corren
+# UNA vez al día (20:12 de Lima) y el que lleva prensa espera la crónica
+# (prensa.ESPERA_CRONICA_H, 1425). Tottenham–Brighton y Everton–City (saque
+# 19:30 UTC del 29/12) quedaron fuera de la corrida de las 01:12 UTC por la
+# espera, la de esa noche los iba a cerrar, y el latido estuvo en ámbar todo el
+# 30/12 por «vencidos» que nadie tenía que cerrar todavía. Vencido es lo que una
+# corrida YA pudo cerrar y no cerró: listo (saque + partido + espera de la
+# crónica) antes de la última corrida de veredictos. Sin corrida que lo haya
+# visto, vence a las HORAS_VEREDICTO_SIN_CORRIDA: un ciclo diario entero más la
+# espera, para que una rutina muerta igual se grite.
+HORAS_VEREDICTO_SIN_CORRIDA = 30
+HORAS_PARTIDO_TERMINADO = 2  # del saque al final, con el descanso y el añadido
 
 
 def pendientes_veredicto(horas: int = 12, limite: int = 50) -> dict:
@@ -7925,23 +7937,53 @@ def presupuesto_api() -> dict:
     return out
 
 
-def veredictos_vencidos(pendientes: list, ahora: datetime, horas: int = HORAS_VEREDICTO_VENCIDO) -> list:
-    """De los pendientes de veredicto, los que arrancaron hace más de `horas`.
+def veredictos_vencidos(pendientes: list, ahora: datetime, horas: int = HORAS_VEREDICTO_VENCIDO,
+                        ultima_corrida: str | None = None,
+                        sin_corrida: int = HORAS_VEREDICTO_SIN_CORRIDA) -> list:
+    """De los pendientes de veredicto, los que ya deberían estar cerrados.
 
-    27/11/2026: el latido decía «9 caso(s) llevan más de 12 h terminados y sin
-    veredicto» y se ponía en ámbar a las 17:40 de Lima con Nottingham Forest–
+    27/11/2026 (1517): el latido decía «9 caso(s) llevan más de 12 h terminados y
+    sin veredicto» y se ponía en ámbar a las 17:40 de Lima con Nottingham Forest–
     Chelsea y Venezia–Bologna terminados hacía una hora: `pendientes_veredicto`
     lista TODO lo terminado con marcador (es la cola de la rutina, que no tiene
-    por qué esperar), y el latido lo contaba entero. Vencido es lo que ya
-    debería estar cerrado: el saque (`jugadoEn`) más viejo que `horas`. Sin
-    fecha legible, cuenta (mejor un ámbar de más que un vencido escondido)."""
+    por qué esperar), y el latido lo contaba entero. Sin fecha legible, cuenta
+    (mejor un ámbar de más que un vencido escondido).
+
+    30/12/2026: vence lo que la última corrida de veredictos (`ultima_corrida`,
+    el último `cerradoEn`, UTC) ya pudo cerrar —saque de hace más de `horas` y
+    listo antes de esa corrida, con la espera de la crónica, que se cuenta
+    siempre porque `prensa` se recalcula con la cola del momento— o, sin una
+    corrida que lo haya visto, el saque de hace más de `sin_corrida` horas."""
+    from backend.analisis.prensa import ESPERA_CRONICA_H
     marca = (ahora - timedelta(hours=horas)).strftime("%Y-%m-%d %H:%M:%S")
+    tope = (ahora - timedelta(hours=sin_corrida)).strftime("%Y-%m-%d %H:%M:%S")
+    corrida = str(ultima_corrida or "")[:19].replace("T", " ")
     out = []
     for p in pendientes:
         saque = str(p.get("jugadoEn") or "")[:19].replace("T", " ")
-        if len(saque) < 16 or saque <= marca:
+        if len(saque) < 16 or saque <= tope:
+            out.append(p)
+            continue
+        if saque > marca or len(corrida) < 16:
+            continue
+        try:
+            listo = (datetime.strptime(saque[:16], "%Y-%m-%d %H:%M")
+                     + timedelta(hours=HORAS_PARTIDO_TERMINADO + ESPERA_CRONICA_H))
+        except ValueError:
+            out.append(p)
+            continue
+        if listo.strftime("%Y-%m-%d %H:%M:%S") <= corrida:
             out.append(p)
     return out
+
+
+def ultima_corrida_veredictos() -> str | None:
+    """Cuándo cerró veredictos la última corrida: el último `cerradoEn` (UTC).
+    Solo marca la hora para el latido (`veredictos_vencidos`); no mide nada."""
+    with _conectar() as con:
+        return con.execute(
+            "SELECT MAX(json_extract(veredicto_json, '$.cerradoEn')) c FROM parte_cowork "
+            "WHERE veredicto_json IS NOT NULL").fetchone()["c"]
 
 
 def latido(horas: int = 36) -> dict:
@@ -7986,7 +8028,8 @@ def latido(horas: int = 36) -> dict:
 
     # los veredictos que ya deberían estar cerrados y no lo están
     pend = pendientes_veredicto(horas=12, limite=50)
-    vencidos = veredictos_vencidos(pend.get("pendientes") or [], ahora)
+    vencidos = veredictos_vencidos(pend.get("pendientes") or [], ahora,
+                                   ultima_corrida=ultima_corrida_veredictos())
 
     cuotas = cuotas_prepartido(ahora)
     presupuesto = presupuesto_api()
@@ -8008,7 +8051,7 @@ def latido(horas: int = 36) -> dict:
         motivos.append(f"cobertura de ayer {round(cobertura * 100)} % ({len(con_parte)} de {len(tocaban)} "
                        f"partidos del padrón), por debajo de la meta del {round(COBERTURA_META * 100)} %")
     if vencidos:
-        motivos.append(f"{len(vencidos)} caso(s) llevan más de 12 h terminados y sin veredicto")
+        motivos.append(f"{len(vencidos)} caso(s) siguen sin veredicto después de la corrida que los podía cerrar")
     if cuotas["alarma"]:
         motivos.append(cuotas["alarma"])
     if presupuesto["alarma"]:

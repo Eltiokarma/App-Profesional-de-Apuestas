@@ -1378,8 +1378,26 @@ def main():
     _pv = [{"fixtureId": 1557485, "jugadoEn": "2026-11-27T20:00:00+00:00"},
            {"fixtureId": 1651502, "jugadoEn": "2026-11-27 03:10:00"},
            {"fixtureId": 9, "jugadoEn": None}]
-    check("el latido: vencido es el saque de hace más de 12 h, no lo recién terminado (sin fecha, cuenta)",
-          [p["fixtureId"] for p in _vv(_pv, _ah)] == [1651502, 9], _vv(_pv, _ah))
+    check("el latido: lo recién terminado no vence; lo listo antes de la última corrida sí (sin fecha, cuenta)",
+          [p["fixtureId"] for p in _vv(_pv, _ah, ultima_corrida="2026-11-27 12:00:00")] == [1651502, 9],
+          _vv(_pv, _ah, ultima_corrida="2026-11-27 12:00:00"))
+    # 30/12/2026: Tottenham–Brighton y Everton–City (saque 19:30 UTC del 29/12)
+    # esperaban la crónica en la corrida de las 01:12 UTC y el latido estuvo en
+    # ámbar todo el 30/12: no vencen hasta que una corrida los pudo cerrar…
+    _ah2 = _dtv(2026, 12, 30, 17, 24, tzinfo=_tzv.utc)
+    _pv2 = [{"fixtureId": 1557546, "jugadoEn": "2026-12-29 19:30:00.000000", "prensa": False},
+            {"fixtureId": 1557540, "jugadoEn": "2026-12-29 19:30:00.000000", "prensa": True}]
+    check("el latido: lo que la corrida de las 01:12 no podía cerrar (espera de la crónica) no vence",
+          _vv(_pv2, _ah2, ultima_corrida="2026-12-30 01:19:20") == [], _vv(_pv2, _ah2, ultima_corrida="2026-12-30 01:19:20"))
+    # …lo que esa corrida sí podía cerrar vence…
+    _pv3 = [{"fixtureId": 7, "jugadoEn": "2026-12-29 15:00:00"}]
+    check("el latido: lo listo antes de la última corrida y sin cerrar vence",
+          [p["fixtureId"] for p in _vv(_pv3, _ah2, ultima_corrida="2026-12-30 01:19:20")] == [7])
+    # …y con la rutina muerta (sin corrida después del saque) vence a las 30 h
+    _ah3 = _dtv(2026, 12, 31, 2, 0, tzinfo=_tzv.utc)
+    check("el latido: sin una corrida que lo viera, vence a las HORAS_VEREDICTO_SIN_CORRIDA del saque",
+          [p["fixtureId"] for p in _vv(_pv2, _ah3, ultima_corrida="2026-12-30 01:19:20")] == [1557546, 1557540]
+          and _vv(_pv2, _ah2, ultima_corrida=None) == [])
     cp = lat.get("cuotasPrepartido") or {}
     check("vigila las cuotas prepartido de los próximos NS (deuda 8)",
           {"proximos", "conCuota", "ultimaCaptura", "alarma"} <= set(cp), cp)
