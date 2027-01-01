@@ -478,3 +478,14 @@
   igual en el IP. El que no figura en la hoja es una **baja** con el motivo
   «no figura en la hoja»: escribilo así y el rechazo no sale. Se reporta si
   un estado de los tres vuelve cambiado en el GET.
+  Y desde la pasada del 31/12 (noche): **el DT de la base que UNA sola
+  fuente de prensa contradice** (1630, Felgueiras 1932 en la Taça: /coachs
+  con un registro de 157 días, la ficha sin entrenador y una previa que
+  nombraba a otro técnico). Es el /coachs atrasado (766/880/903, FALLAS
+  clase 2). Lo cubren el chequeo `dt-sin-confirmar` y COWORK.md §A: un
+  registro de más de 7 días se confirma en prensa, y si la prensa desmiente
+  a la API va `dt.banco` en el parte o `POST …/dt` en el veredicto
+  (ENC-V-banco-dt). Con una sola fuente no se corrige: va a la lección de
+  insumo (CW-4-dt-base-fiable) y no se reporta. Con una segunda fuente se
+  corrige con `POST …/dt`, que tampoco se reporta. Se reporta si ese POST
+  falla o si el DT corregido no sale en el GET.
