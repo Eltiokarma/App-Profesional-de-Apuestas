@@ -164,8 +164,12 @@ def main():
             for a in archivos:
                 if a.endswith(".md"):
                     txt = open(os.path.join(base, a), encoding="utf-8").read()
-                    viejos += [f"{a}: {m}" for m in re.findall(r"anthropic-skills:([\w-]+)", txt) if m in SKILLS]
-        check("la corrida no carga de la cuenta un skill que vive en el repo", not viejos, viejos[:10])
+                    viejos += [f"{a}: {m}" for m in re.findall(r"anthropic-skills:([\w-]+)", txt)]
+        # 1631 (31/12/2026): encargo-historia.md mandaba cargar
+        # `anthropic-skills:escribidor-escribano`, que no es del repo y que la
+        # sesión de la rutina no tenía. Ningún archivo de la corrida nombra un
+        # skill con ese prefijo; solo la prohibición `anthropic-skills:*`.
+        check("la corrida no carga ningún skill de la cuenta (anthropic-skills:<nombre>)", not viejos, viejos[:10])
     print("\nTODO OK" if not fallos else f"\n{fallos} FALLAS")
     sys.exit(1 if fallos else 0)
 

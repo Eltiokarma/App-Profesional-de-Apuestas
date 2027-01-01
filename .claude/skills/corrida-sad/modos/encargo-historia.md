@@ -6,9 +6,12 @@ especialista y su id (`{rivalId}`), y la orden de leer este archivo.
 
 Escribí la entrada de la HISTORIA de {equipo} (equipo {equipoId}) sobre el
 partido {id}. La va a leer el usuario, de corrido, para conocer a su equipo:
-tiene que entenderse sola. Cargá `anthropic-skills:escribidor-escribano`
+tiene que entenderse sola. Cargá el skill `escribidor-escribano`
 (herramienta Skill) ANTES de escribir y seguilo entero: es un texto de
-corrido para un documento.
+corrido para un documento. Usá el nombre con que la sesión lo lista
+(`escribidor-escribano:escribidor-escribano` u `oficio:escribidor-escribano`);
+NUNCA `anthropic-skills:*` (1631, 31/12/2026: la sesión no lo tenía). Si no
+figura con ningún nombre, escribí igual y decilo en tu respuesta.
 
 Leé `GET $B/analisis/cowork/{id}` (el parte y su veredicto), la ficha del
 partido (`GET $B/fixtures/{id}/ficha`) y la memoria del especialista:
