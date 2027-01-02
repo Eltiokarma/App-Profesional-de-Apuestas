@@ -81,3 +81,4 @@ de las cuatro, se anota acá la fecha y se cuenta aparte.
   (más Fiorentina–Lazio); entran cuando la corrida de veredictos los cierre.
   Faltan 160 en cada variable. Copas: 1 (Felgueiras–Estrela).
   Antes se comprobó que `cuenta.py --prueba` da las mismas cifras del estudio.
+- **02/01/2027, al sumar la 5 y la 6**: 0 partidos nuevos; faltan 160 y 45. `--prueba` repite las cifras de los 300 (la 5: 76, 18 perdidos).
