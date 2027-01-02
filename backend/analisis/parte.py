@@ -887,6 +887,7 @@ def _conclusion(v, rechazos: list) -> dict | None:
 # sostienen la conclusión, por qué valen hoy y qué se vería en la cancha si se cumple.
 # `historial` lo calcula el backend (`historial.de_razon`): si llega, se ignora.
 RAZON_MAX_FICHAS = 3
+RAZON_NO_SON = ("SAD-6F-", "SAD-6G-")
 RAZON_ESPERADO = ('{"fichas": ["DTP-M2-viasGol-renglon3"], "porque": "…por qué esa regla vale en ESTE partido", '
                   '"seVeria": "…qué se vería en la cancha si se cumple: quién, por dónde y cuándo"}')
 
@@ -911,6 +912,11 @@ def _razon(v, fixture_id: int, rechazos: list) -> dict | None:
             rechazos.append({"donde": "pronostico.razon.fichas",
                              "porque": f"«{i}» no es una ficha de los skills del parte",
                              "esperado": "un id de `GET /analisis/cowork/{id}/fichas`, tal cual"})
+        elif i.startswith(RAZON_NO_SON):
+            # 02/01/2027, primer día: Sunderland citó SAD-6G-razon como su razón
+            rechazos.append({"donde": "pronostico.razon.fichas",
+                             "porque": f"«{i}» dice cómo se escribe la conclusión, no por qué gana o no gana alguien",
+                             "esperado": "una ficha que lea el juego o al equipo"})
         elif i not in ids:
             ids.append(i)
     if len(ids) > RAZON_MAX_FICHAS:

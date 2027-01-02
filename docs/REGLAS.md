@@ -403,6 +403,9 @@
   de ella: en la prueba del 02/01, eligiendo por historial los 6 analistas
   fueron a la misma regla, la más citada.
   El recibo la pide solo antes del pitazo, y después no cambia.
+  Una ficha SAD-6F-* o SAD-6G-* se rechaza: dice cómo se escribe la conclusión.
+  Ni las fichas ni el depósito esperan al inventario de lecciones, que tras un
+  deploy tarda 5 minutos o más: `historial` se rehace en un hilo (02/01/2027).
 - **El veredicto dice si la razón se cumplió** (02/01/2027, usuario: «tenemos
   que arreglar eso… nunca hemos mejorado, solamente hemos cazado los errores»;
   VER-razon). `razon {cumplida: si|parcial|no|sinDatos, prueba}`, por lo que se
