@@ -882,6 +882,47 @@ def _conclusion(v, rechazos: list) -> dict | None:
     return {"valor": valor, "frase": _txt(v.get("frase")), "porque": _txt(v.get("porque"))}
 
 
+# EN QUÉ REGLA SE APOYA (02/01/2027; estudio de ensayos del 01/01/2027: en 8 de 15 aciertos
+# el partido no se dio por la razón del ensayo, y nadie lo anotaba). Las fichas que
+# sostienen la conclusión, por qué valen hoy y qué se vería en la cancha si se cumple.
+# `historial` lo calcula el backend (`historial.de_razon`): si llega, se ignora.
+RAZON_MAX_FICHAS = 3
+RAZON_ESPERADO = ('{"fichas": ["DTP-M2-viasGol-renglon3"], "porque": "…por qué esa regla vale en ESTE partido", '
+                  '"seVeria": "…qué se vería en la cancha si se cumple: quién, por dónde y cuándo"}')
+
+
+def _razon(v, fixture_id: int, rechazos: list) -> dict | None:
+    """`pronostico.razon` normalizada con su historial, o None si no vino."""
+    from backend.analisis import fichas as _fichas, historial as _historial
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        rechazos.append({"donde": "pronostico.razon",
+                         "porque": f"tiene que ser un objeto, llegó {type(v).__name__}",
+                         "esperado": RAZON_ESPERADO})
+        return None
+    crudas = v.get("fichas") or []
+    crudas = [crudas] if isinstance(crudas, str) else crudas if isinstance(crudas, list) else []
+    ids: list[str] = []
+    for c in crudas:
+        i = _txt(c)
+        f = _fichas.ficha(i) if i else None
+        if not f or f.get("skill") == "veredicto-sad":
+            rechazos.append({"donde": "pronostico.razon.fichas",
+                             "porque": f"«{i}» no es una ficha de los skills del parte",
+                             "esperado": "un id de `GET /analisis/cowork/{id}/fichas`, tal cual"})
+        elif i not in ids:
+            ids.append(i)
+    if len(ids) > RAZON_MAX_FICHAS:
+        rechazos.append({"donde": "pronostico.razon.fichas",
+                         "porque": f"{len(ids)} fichas: la razón es UNA y se apoya en {RAZON_MAX_FICHAS} como mucho; "
+                                   f"quedaron {', '.join(ids[:RAZON_MAX_FICHAS])}",
+                         "esperado": RAZON_ESPERADO})
+        ids = ids[:RAZON_MAX_FICHAS]
+    return {"fichas": ids, "porque": _txt(v.get("porque")), "seVeria": _txt(v.get("seVeria")),
+            "historial": _historial.de_razon(fixture_id, ids)}
+
+
 def conclusion_contra_numero(conclusion: dict | None, probs: dict | None) -> bool:
     """¿La conclusión va contra el elegido del número? Gana X con el número en otro
     lado, o «X no gana» con X elegido. noIr no va contra nada."""
@@ -4013,6 +4054,8 @@ def normalizar_parte(payload: dict) -> dict:
         "entrar": _entrar(p.get("entrar"), rechazos),
         # LA CONCLUSIÓN (20/12/2026, v5.1): a dónde ir en claro, sin porcentaje; None si no vino
         "conclusion": _conclusion(p.get("conclusion"), rechazos),
+        # EN QUÉ REGLA SE APOYA y cómo se vería cumplida (02/01/2027); None si no vino
+        "razon": _razon(p.get("razon"), fixture_id, rechazos),
     }
     return parte
 
@@ -4553,6 +4596,19 @@ def guardar(payload: dict) -> dict:
                     "costara": "«con todo» y «no entraría» a la vez: o el partido se lee o no se lee",
                     "comoSeArregla": "bajá la conclusión a «local»/«visita» (o «noIr»), o cambiá el «¿entrarías?»",
                 })
+    # EN QUÉ REGLA SE APOYA (02/01/2027). Solo antes del pitazo: después, la razón se
+    # escribiría sabiendo cómo salió. Con «no ir» no hay lado que sostener.
+    if con and con["valor"] != "noIr" and _antes_del_pitazo(ahora, fx["date"]):
+        raz = pron.get("razon") or {}
+        sin = [n for n, k in (("la ficha", "fichas"), ("el porqué", "porque"), ("qué se vería", "seVeria"))
+               if not raz.get(k)]
+        if sin:
+            faltan.append({
+                "bloque": "pronostico.razon", "ficha": "SAD-6G-razon",
+                "costara": f"falta {', '.join(sin)}: sin la razón declarada no se puede saber después si el partido "
+                           "se dio por lo que contó el ensayo o de suerte",
+                "comoSeArregla": '"razon": ' + RAZON_ESPERADO,
+            })
     # la matriz por equipo: un lado sin escenarios es una narrativa a medias
     m_ = parte.get("matriz") or {}
     lados_sin = [l for l in LADOS if not m_.get(l)]

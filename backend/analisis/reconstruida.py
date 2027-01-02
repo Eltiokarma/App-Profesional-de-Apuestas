@@ -173,7 +173,7 @@ def a_ciegas(fixture_id: int) -> dict:
         raise NoElegible(m)
     parte = json.loads(f["parte_json"])
     out = {k: parte[k] for k in _CLAVES_PARTE if k in parte}
-    out["pronostico"] = {k: v for k, v in (out.get("pronostico") or {}).items() if k != "conclusion"}
+    out["pronostico"] = {k: v for k, v in (out.get("pronostico") or {}).items() if k not in ("conclusion", "razon")}
     out["documentos"] = [d for d in out.get("documentos") or []
                          if not any(t in str(d.get("id", "")).lower() or t in str(d.get("titulo", "")).lower()
                                     for t in _DOCS_FUERA)]

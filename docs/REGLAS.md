@@ -388,6 +388,19 @@
   **reconstruida a ciegas** (`backend/analisis/reconstruida.py`): escrita
   después leyendo solo `GET /analisis/cowork/{id}/a-ciegas`, sellada una vez,
   y mostrada y medida APARTE (nunca mezclada con la del analista).
+- **Lo aprendido llega al ensayo** (02/01/2027, usuario: «el ensayo debe
+  apoyarse en lo que aprende de los skills»; SAD-6G-razon, SAD-6G-historial).
+  Cada ficha de `GET /analisis/cowork/{id}/fichas` trae su `historial`
+  (`backend/analisis/historial.py`): cuántas lecciones la vieron sostenerse,
+  fallar o aplicarse mal. Van los conteos, nunca las lecciones en bruto
+  (muchas culpan a la regla cuando se aplicó mal) ni un porcentaje: la lección
+  se escribe cuando alguien mira la ficha, así que no es una tasa de acierto.
+  Cuentan solo casos ciegos, sin copa nacional ni cuarentena, y solo de días
+  anteriores al partido. El parte declara en `pronostico.razon {fichas,
+  porque, seVeria}` en qué regla se apoya la conclusión, por qué vale hoy y
+  qué se vería en la cancha; la app le guarda el historial que había ese día.
+  El recibo la pide solo antes del pitazo. No mueve el 1X2 ni ningún puntaje,
+  y no entra en ninguna métrica. Test: `backend/test_historial.py`.
 - **El «¿entrarías?» se decide de nuevo con el once oficial** (22/12/2026,
   usuario: «que el SAD decida de nuevo. No importa si nos quedamos sin tiempo
   para apostar, lo más importante es dar un veredicto adecuado y cierto»;

@@ -994,6 +994,12 @@ EL PRONÓSTICO (sad-analysis, paso 10 del SKILL.md):
   pendientes`, `GET /analisis/cowork/{id}/a-ciegas`, `POST
   /analisis/cowork/{id}/conclusion-reconstruida`), leyendo solo lo que da
   `a-ciegas`, sin buscar el resultado.
+- EN QUÉ SE APOYA (SAD-6G-razon, 02/01/2027): `pronostico.razon {"fichas":
+  ["<id>"], "porque": "…", "seVeria": "…"}`. De una a tres fichas de
+  `GET …/{id}/fichas`, el hecho de hoy por el que valen y qué se vería en la
+  cancha si se cumple. Se eligen mirando su `historial` (SAD-6G-historial); el
+  historial no se manda: lo guarda la app con el parte. Sin el bloque, antes
+  del pitazo, el recibo lo pide en `faltan` (con `noIr`, no).
 - `cadena.{a,b}.pronostico`: una frase refutable por equipo (SAD-1.6h-cadena).
 - Copa nacional: SAD-6E-*.
 

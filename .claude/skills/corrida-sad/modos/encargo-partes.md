@@ -38,6 +38,12 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   `.claude/skills/<skill>/reglas.yaml`. `calculos.md` de un skill, solo cuando
   haga falta un cálculo (lo que ya calcula la app no se rehace); `HISTORIAL.md`
   nunca.
+- **Lo aprendido viaja con cada ficha** (02/01/2027): `historial` dice cuántas
+  lecciones de partidos anteriores la vieron sostenerse (`sostuvo`), fallar
+  (`fallo`) o aplicarse mal (`malAplicada`). Con eso se elige en qué se apoya
+  la conclusión: `pronostico.razon` (SAD-6G-razon, SAD-6G-historial). Elegila
+  ANTES de escribir el ensayo, que la cuenta en su cierre, y que digan lo
+  mismo. No cambia ningún número, puntaje ni alerta.
 - Prensa con WebSearch/WebFetch (cargalos con ToolSearch
   `select:WebSearch,WebFetch`).
 - **Cómo se escribe** (08/12/2026, DEUDA 49): antes de escribir el ensayo,

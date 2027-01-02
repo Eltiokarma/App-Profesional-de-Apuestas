@@ -919,13 +919,19 @@ def respuesta(fixture_id: int, skill: str | None = None, detalle: str = "breve",
     condición), y en `aMedioSaber` el índice de las fichas que dispara solo un
     «sin dato» (id, título y cuándo aplica). `completo` trae todo, sin índice.
     `ids` trae esas fichas enteras (forma breve), disparen o no: es como se abre
-    una ficha del índice."""
+    una ficha del índice.
+
+    Cada ficha lleva su `historial` (02/01/2027): cuántas lecciones dijeron que se
+    sostuvo, que falló o que se aplicó mal, en partidos anteriores a este. Sin
+    lecciones, no viene."""
+    from backend.analisis import historial as _historial
     ctx = Contexto(fixture_id, _parte_guardado(fixture_id))
     d = disparadas(fixture_id, ctx.parte, None, ctx)
     ctx_conds = {n: _evaluar(n, ctx) for n in CONDICIONES}
     completo = detalle == "completo"
     campos = CAMPOS_TEXTO if completo else CAMPOS_BREVE
     pedidas = set(ids or [])
+    hist = _historial.o_nada(fixture_id)
     salida = []
     for s in (_skills_de_la_respuesta(skill, ctx) if not pedidas else _fichas.skills()):
         crudo = _fichas._datos()["skills"][s]
@@ -933,7 +939,8 @@ def respuesta(fixture_id: int, skill: str | None = None, detalle: str = "breve",
 
         def forma(fid: str, cs=campos) -> dict:
             return {"id": fid, **{k: por_id[fid].get(k) for k in cs
-                                  if completo or por_id[fid].get(k) not in (None, [], "")}}
+                                  if completo or por_id[fid].get(k) not in (None, [], "")},
+                    **({"historial": hist[fid]} if hist.get(fid) else {})}
 
         if pedidas:
             elegidas = [fid for fid in por_id if fid in pedidas]
