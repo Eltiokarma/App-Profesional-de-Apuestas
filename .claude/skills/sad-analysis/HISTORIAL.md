@@ -1,6 +1,6 @@
 # sad-analysis · Historial
 
-Versión vigente: **v5.1 (20.12.2026)**, la conclusión del parte (SAD-6G-*). Rige desde que llega a `main` (la hora va en `simulacion.SUBIDA_VERSION`); la corrida la carga del repo, sin zip. La anterior, v5.0 (15.12.2026), fue la reorganización en fichas (DEUDA 51).
+Versión vigente: **v5.2 (02.01.2027)**, la razón declarada y su historial (SAD-6G-razon, SAD-6G-historial). Rige desde que llega a `main` (la hora va en `simulacion.SUBIDA_VERSION`); la corrida la carga del repo, sin zip. Las anteriores: v5.1 (20.12.2026), la conclusión del parte; v5.0 (15.12.2026), la reorganización en fichas (DEUDA 51).
 
 Este archivo no se carga en los partes. Guarda las versiones, los casos que
 fundaron las reglas, las mediciones y lo que se retiró con su motivo. Las notas
@@ -9,7 +9,7 @@ completas de cada versión hasta la v4.8 siguen en
 
 ## Versiones
 
-- **Próxima, sin fusionar (02/01/2027).** La razón de la conclusión (`pronostico.razon`, SAD-6G-razon) y el historial de cada ficha (SAD-6G-historial). Usuario, 02/01: «el ensayo debe apoyarse en lo que aprende de los skills». Sale del estudio `docs/revisiones/estudio_ensayos_2027-01-01`: en 8 de 15 aciertos el partido no se dio por la razón del ensayo. Al fusionar toma número (v5.2) en `CORTE_VERSION` y `SUBIDA_VERSION`.
+- **v5.2 (02/01/2027).** La razón de la conclusión (`pronostico.razon`, SAD-6G-razon) y el historial de cada ficha (SAD-6G-historial). Usuario, 02/01: «el ensayo debe apoyarse en lo que aprende de los skills». Sale del estudio `docs/revisiones/estudio_ensayos_2027-01-01`: en 8 de 15 aciertos el partido no se dio por la razón del ensayo.
 - **v5.1 (20/12/2026).** Entra la conclusión del parte (`pronostico.conclusion`, fichas SAD-6G-*): a dónde ir en claro (gana X con todo o no, X no gana, no ir), sin porcentaje. Usuario, 20/12: «muchas veces el parte al final, como no puede sacar un porcentaje, se acomoda a lo que dice la cuota… la cosa no era indicar un porcentaje, sino que el parte nos diga él gana o él no gana, o no sé por quién apostar, así en claro… una conclusión así fija». El número del 1X2 queda como estaba (sigue al mercado y sirve a la simulación). Se mide por acierto solo desde el 20/12/2026, sin partes de antes («los skills han cambiado mucho y la narrativa a veces pudo haber estado bugueada»), en la tabla de la conclusión y la serie «Plana por la conclusión» de la Simulación.
 - **v4.8 (21/11/2026).** Entra el juicio de entrar (`pronostico.entrar`) y el cierre de las otras burbujas en el veredicto.
 - **v4.7 (21/11/2026).** El perfil del rival, el margen apretado y la lista de lo medido que no es motivo, desde el caso Bayern 1-1 Köln (1575221).

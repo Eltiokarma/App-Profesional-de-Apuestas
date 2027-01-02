@@ -1,6 +1,6 @@
 # ¿Sirve que cada regla llegue al ensayo con su historial? — 02/01/2027
 
-> **Estado: PRUEBA CHICA, sin fusionar.** 6 partidos ya jugados, elegidos al
+> **Estado: PRUEBA CHICA.** Fusionado a `main` el 02/01 por decisión del usuario. 6 partidos ya jugados, elegidos al
 > azar entre los 30 del estudio del 01/01 que no decían «no ir». No se depositó
 > nada en la app. Seis partidos no prueban nada: muestran cómo se usa.
 
