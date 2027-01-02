@@ -26,7 +26,7 @@ no con más texto (`VER-abre-revision`).
 
 ## Burbujas
 
-Base: los 300 partes con resultado (29/11 al 01/01), 483 lados con burbuja y
+Base: los 300 partes con resultado (29/11 al 02/01), 483 lados con burbuja y
 lectura. «Siguió» es que la racha continuó en ese partido.
 
 | Riesgo de que se corte | El ensayo leyó | Lados | Siguió | Empató | Se dio vuelta |
