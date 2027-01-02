@@ -38,7 +38,7 @@ Tottenham–Brighton: el analista sin historial dijo «gana Brighton» y los otr
    16 veces se sostuvo, 1 falló); sin historial fueron 3 de 6. Con la instrucción
    corregida bajó a 4 de 6.
 3. **Los números del historial son generosos.** Esa regla de 16 a 1 fue razón en
-   10 de las 18 respuestas y nunca se cumplió entera (6 no, 3 en parte, 1 sin
+   13 de las 18 respuestas y nunca se cumplió entera (8 no, 4 en parte, 1 sin
    datos; son solo 6 partidos repetidos). La lección suele decir que la idea era
    correcta, no que el partido se decidió por ahí. Por eso el historial no se
    puede leer como «acierta 16 de 17».
