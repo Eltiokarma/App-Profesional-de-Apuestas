@@ -1,4 +1,4 @@
-"""Cuenta las cuatro variables en los partidos nuevos. Solo lee. Ver PLAN.md.
+"""Cuenta las seis variables en los partidos nuevos. Solo lee. Ver PLAN.md.
 
     python cuenta.py                    baja lo nuevo y cuenta
     python cuenta.py --prueba CARPETA   cuenta sobre partes ya bajados ({id}.json)
@@ -14,9 +14,12 @@ import urllib.request
 from pathlib import Path
 
 AQUI = Path(__file__).parent
-DESDE, APARTE, META = "2026-12-30", 1550251, 160
+DESDE, APARTE = "2026-12-30", 1550251
 VARIABLES = ["defensa improvisada del rival", "muchas bajas del elegido",
-             "contexto raro", "lectura contra el número"]
+             "contexto raro", "lectura contra el número",
+             "burbuja en contra y cambiada", "techo y rival fuerte en casa"]
+META = [160, 160, 160, 160, 160, 45]
+NO_PIERDE_MAS = 3  # en la 4 se espera que NO pierda más; en el resto, que pierda más
 
 
 def get(ruta):
@@ -30,6 +33,21 @@ def get(ruta):
             error = e
             time.sleep(5)
     raise SystemExit(f"no se pudo leer {ruta}: {error}")
+
+
+def burbujas(p, e, r):
+    """(iba en contra y el ensayo la cambió, techo del elegido y rival fuerte en casa)."""
+    lectura = p.get("lecturaSad") or {}
+    R, espina = lectura.get("reventonCalculado") or {}, lectura.get("espina") or {}
+    E, V = R.get(e) or {}, R.get(r) or {}
+    te, tr = ((x.get("espinaTarjeta") or {}).get("lectura") for x in (E, V))
+    se, sr = ((espina.get(x) or {}).get("lectura") for x in (e, r))
+    cambiada = (te in ("negativa", "cero") and se != te) or (tr == "positiva" and sr != tr)
+    ex = E.get("extremo") or {}
+    techo = (E.get("actual") or {}).get("signo") == "+" and bool(ex.get("activo") or ex.get("cerca"))
+    casa = ((V.get("otrasFamilias") or {}).get("perfilDc") or {}) if r == "a" else {}
+    fuerte = (casa.get("partidos") or 0) >= 30 and (casa.get("noPierde") or 0) >= 0.75
+    return [cambiada, techo and fuerte]
 
 
 def fila(p, goles):
@@ -55,7 +73,7 @@ def fila(p, goles):
             "perdio": (gv > gl) if e == "a" else (gl > gv),
             "vars": [clase == "improvisado", bajas == "rojo",
                      "CONTEXTO-RARO" in motivos,
-                     "LECTURA-CONTRA-EL-NUMERO" in motivos]}
+                     "LECTURA-CONTRA-EL-NUMERO" in motivos, *burbujas(p, e, r)]}
 
 
 def linea(nombre, filas):
@@ -71,11 +89,11 @@ def contar(filas):
     for i, nombre in enumerate(VARIABLES):
         con = [f for f in filas if f["vars"][i]]
         linea(nombre, con)
-        if len(con) < META:
-            print(f"{'':32} faltan {META - len(con)} para decidir")
+        if len(con) < META[i]:
+            print(f"{'':32} faltan {META[i] - len(con)} para decidir")
             continue
-        n, per, esp, sd = linea("  los primeros 160", con[:META])
-        if i < 3:
+        n, per, esp, sd = linea(f"  los primeros {META[i]}", con[:META[i]])
+        if i != NO_PIERDE_MAS:
             cambia = (per - esp) / sd >= 2.24
         else:
             cambia = (per - esp - 0.10 * n) / sd <= -2.24

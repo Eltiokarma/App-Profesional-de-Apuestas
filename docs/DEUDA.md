@@ -1756,7 +1756,8 @@ conversación se pierde en la siguiente.
      cerca del techo ni el rival que casi no pierde en casa convienen como motivo
      de duda. El segundo avisa solo con el elegido por nivel sin cuota (+6,4 pts,
      3.794 casos). Los dos a la vez quedan como pista, con 21 casos con cuota.
-     **Falta**: que el usuario decida qué se suma al seguimiento.
+     **Sumadas al seguimiento** (usuario: «Dale, continúa»): los dos frenos a la
+     vez (se decide con 45 partidos) y la burbuja en contra que el ensayo cambió (160).
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

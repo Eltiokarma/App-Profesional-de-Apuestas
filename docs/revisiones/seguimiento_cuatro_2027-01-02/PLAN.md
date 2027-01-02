@@ -45,6 +45,26 @@ Una diferencia menor no se ve con este tamaño.
 Al ritmo del estudio (300 partidos en 32 días): la 2 y la 4, unos dos meses; la 1,
 dos meses y medio; la 3, unos seis meses.
 
+## Dos más, agregadas el 02/01/2027
+
+Usuario: «Dale, continúa, por favor», a la pregunta de sumarlas. Salen de
+`estudio_burbujas_2027-01-02/` y `prueba_frenos_2027-01-02/`. Se escribieron sin ningún
+partido nuevo contado (0 al agregarlas). Mismos partidos, mismo elegido, copas y
+Fiorentina–Lazio aparte.
+
+| | Variable | Dónde se lee en el parte | Qué se espera |
+|---|---|---|---|
+| 5 | La burbuja iba en contra y el ensayo la cambió | `reventonCalculado.{lado}.espinaTarjeta.lectura` dice que el elegido no sigue ganando (`negativa` o `cero`) o que el rival sigue (`positiva`), y `espina.{lado}.lectura` dice otra cosa | pierde **más** |
+| 6 | Los dos frenos a la vez | racha + del elegido con `extremo.activo` o `extremo.cerca` (familia total), y el rival de local con `perfilDc.noPierde` ≥ 0,75 en 30 partidos o más | pierde **más** |
+
+- **La 5 se decide con 160**, con la misma regla que 1, 2 y 3. Salió en 76 de 300: unos
+  dos meses y medio.
+- **La 6 se decide con 45**, con el mismo corte de 2,24 desvíos. Es muy rara: 0 en los 300
+  partes y 21 en 1.590 partidos viejos con cuota. Con 160 tomaría más de tres años. Con 45
+  solo se ve una diferencia grande, de unos 20 puntos (43 % contra 23 %), y aun así toma
+  cerca de un año. Una diferencia menor no se va a ver.
+- Con seis variables, la falsa alarma de alguna sube a 1 de 14.
+
 ## Cómo se repite
 
 ```bash
