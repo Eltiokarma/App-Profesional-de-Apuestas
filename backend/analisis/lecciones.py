@@ -1202,7 +1202,20 @@ def _calcular_nucleo(limite: int, clave_cohorte: str) -> dict:
         todos += _rev.items_leccion(estados, COHORTE)
     return {"cohortes": cohortes, "todos": todos, "enCuarentena": en_cuarentena,
             "poblacion": poblacion, "metricas": metricas,
+            "razones": _razones(casos),
             "disparos": _leccion_id.disparos_de_casos(casos)}
+
+
+def _razones(casos: list[dict]) -> list[dict]:
+    """Si se cumplió en la cancha la razón que declaró cada parte (02/01/2027), para el
+    historial de sus fichas. Solo ciegos PRE, sin cuarentena ni copa nacional."""
+    fuera = []
+    for c in casos:
+        cumplida = (c["veredicto"].get("razon") or {}).get("cumplida")
+        ids = ((c["parte"].get("pronostico") or {}).get("razon") or {}).get("fichas") or []
+        if cumplida and ids and c["veredicto"].get("acredita") and not c.get("cuarentena") and not c.get("copa"):
+            fuera.append({"fixtureId": c["fixtureId"], "fecha": c["fecha"], "fichas": ids, "cumplida": cumplida})
+    return fuera
 
 
 def calentar() -> dict:

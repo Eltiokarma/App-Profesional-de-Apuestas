@@ -19,6 +19,10 @@ en el parte, y el veredicto juzga sin leerla, con el resultado a la vista y con
 `reglaTocada` libre (64 nombres solo en el DTP). Ahí nacen los aprendizajes
 falsos y duplicados.
 
+## Cambios
+
+- **02/01/2027, sin fusionar.** VER-razon: el veredicto dice si el partido se dio por la razón del parte. Usuario: «tenemos que arreglar eso… nunca hemos mejorado, solamente hemos cazado los errores». Una regla con 16 lecciones a favor y 1 en contra fue razón en 13 ensayos de prueba y no se cumplió entera en ninguno (`docs/revisiones/prueba_historial_2027-01-02`).
+
 ## De dónde sale cada ficha
 
 ### Exclusivas de las copias (conservan su id)

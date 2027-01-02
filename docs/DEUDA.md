@@ -2108,10 +2108,17 @@ conversación se pierde en la siguiente.
    historial arrastra a la regla más citada, por eso la instrucción dice que
    sirve para desconfiar y no para elegir. **Al fusionar**: sad-analysis toma
    v5.2 en `HISTORIAL.md`, `lecciones.CORTE_VERSION` y
-   `simulacion.SUBIDA_VERSION` con la hora del push a `main`. **Pendiente de
-   decidir por el usuario**: (a) fusionar; (b) que el veredicto diga si la
-   `razon` se cumplió en la cancha, para que el historial cuente eso y no solo
-   lecciones; (c) los candidatos 2 a 5 del estudio del 01/01.
+   `simulacion.SUBIDA_VERSION` con la hora del push a `main`. **Hecho también, en la
+   misma rama** (usuario, 02/01: «tenemos que arreglar eso… nunca hemos
+   mejorado, solamente hemos cazado los errores»): el veredicto dice si la
+   `razon` se cumplió (VER-razon) y el historial lo cuenta aparte
+   (`comoRazon`), sembrado con los 30 partidos del estudio; dos jueces
+   coincidieron en 29 de 30 (`…/prueba_historial_2027-01-02/`, §«El
+   veredicto»). **Pendiente**: (a) fusionar, lo decide el usuario; (b) con 30
+   razones nuevas juzgadas, mirar qué fichas se ven en la cancha y si acertar
+   va con eso (en los 30 del estudio: 4 de 6 cuando se vio, 6 de 14 en parte, 3
+   de 7 cuando no; son pocos); con 60, decidir si las que nunca se cumplen dejan de poder sostener
+   una conclusión; (c) los candidatos 2 a 5 del estudio del 01/01.
 
 ## Siguientes pasos (en orden)
 

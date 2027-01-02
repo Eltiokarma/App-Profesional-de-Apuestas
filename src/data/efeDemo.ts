@@ -342,7 +342,7 @@ export function parteCoworkDemo(fixtureId: number, equipoA: string, equipoB: str
         porque: `${equipoB} adelanta los dos laterales y hoy no tiene a su contenedor`,
         seVeria: `el extremo de ${equipoA} recibe a la espalda del lateral antes del descanso y remata dentro del área`,
         historial: [
-          { id: 'DTP-M2-viasGol-renglon3', titulo: 'Renglón 3: la transición de los dos, también la del favorito', sostuvo: 9, fallo: 1, malAplicada: 2, otras: 0 },
+          { id: 'DTP-M2-viasGol-renglon3', titulo: 'Renglón 3: la transición de los dos, también la del favorito', sostuvo: 9, fallo: 1, malAplicada: 2, otras: 0, comoRazon: { si: 1, parcial: 3, no: 3 } },
           { id: 'EFE-F3-anuncia-zona', titulo: 'Qué anuncia la F3 según la zona', sostuvo: 0, fallo: 0, malAplicada: 0, otras: 0 },
         ],
       },
@@ -431,6 +431,8 @@ function veredictoDemo(fixtureId: number, marcador: string): VeredictoParte {
            leccion: real === 'local' ? 'el interino no sostiene el bloque sin el 5 titular' : '',
            skill: real === 'local' ? 'teorema-del-echado' : '', reglaTocada: '' },
     },
+    razon: { cumplida: 'parcial', prueba: 'tres remates a la espalda del lateral antes del descanso, ninguno fue gol',
+             conclusionAcerto: real === 'local', lectura: real === 'local' ? 'acertó, y su razón se vio en parte' : 'falló, y su razón se vio en parte' },
     notas: 'Modo demo: veredicto de muestra.',
     cerradoEn: '2026-07-21 09:00:00',
     objetivo: {

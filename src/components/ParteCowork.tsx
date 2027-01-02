@@ -102,7 +102,10 @@ function historialEnPalabras(h: HistorialFicha): string {
     h.malAplicada ? `mal aplicada ${h.malAplicada}` : '',
     h.otras ? `sin decidir ${h.otras}` : '',
   ].filter(Boolean)
-  return t.length ? t.join(' · ') : 'todavía sin lecciones'
+  const r = h.comoRazon ?? {}
+  const veces = (r.si ?? 0) + (r.parcial ?? 0) + (r.no ?? 0) + (r.sinDatos ?? 0)
+  const razon = veces ? `como razón de un parte, ${veces} ${veces === 1 ? 'vez' : 'veces'}: se vio ${r.si ?? 0}, en parte ${r.parcial ?? 0}, no ${r.no ?? 0}${r.sinDatos ? `, sin datos ${r.sinDatos}` : ''}` : ''
+  return [razon, t.length ? `lecciones: ${t.join(', ')}` : ''].filter(Boolean).join(' · ') || 'todavía sin historial'
 }
 
 function tituloDoc(d: DocumentoParte): string {
@@ -907,6 +910,13 @@ function BandaVeredicto({ v, nombreDe }: { v: VeredictoParte; nombreDe: (l: 'a' 
             </span>
           )
         })}
+        {/* ¿se dio el partido por la razón del parte? aparte de si acertó la conclusión */}
+        {v.razon && (
+          <span style={{ font: '600 11.5px var(--mono)', color: v.razon.cumplida === 'si' ? 'var(--up)' : v.razon.cumplida === 'no' ? 'var(--down)' : 'var(--t2)' }}
+            title={v.razon.prueba || 'sin datos para saberlo'}>
+            {v.razon.cumplida === 'si' ? '✓' : v.razon.cumplida === 'no' ? '✗' : '·'} la razón: {v.razon.lectura || (v.razon.cumplida === 'sinDatos' ? 'no se sabe' : 'sin conclusión que cruzar')}
+          </span>
+        )}
         {/* la matriz: qué escenario jugó cada uno y si lo escrito para él apareció */}
         {(['a', 'b'] as const).map((lado) => {
           const mo = o.matriz?.[lado]

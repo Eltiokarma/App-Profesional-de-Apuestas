@@ -94,6 +94,33 @@ fichas:
     cede_ante: []
     origen: [VER-antes-del-partido]
 
+  - id: VER-razon
+    titulo: Si el partido se dio por la razón que el parte declaró
+    regla: >-
+      Si el parte trae pronostico.razon, el veredicto dice si lo escrito en
+      seVeria se vio en la cancha. si: se vio y dio un gol, o decidió el
+      partido. parcial: se vio y no dio gol, o se vio solo una parte. no: no se
+      vio, o pasó lo contrario. sinDatos: ni la ficha ni la prensa dicen cómo
+      fue; no se adivina. Va con la prueba: gol, minuto o dato. No se mira si la
+      conclusión acertó: eso lo cruza la app.
+    aplica_cuando: >-
+      El parte declaró su razón antes del pitazo (pronostico.razon con fichas).
+    disparo: dato
+    dispara:
+      campo: [pronostico.razon]
+    dato_disparo: pronostico.razon del parte
+    se_escribe_en: "razon {cumplida, prueba}"
+    verifica: recibo
+    chequeo: aviso RAZON-SIN-JUZGAR y rechazo sin prueba
+    ejemplo: >-
+      «Winkler recibe a la espalda del lateral» con el 1-0 nacido ahí es si; con
+      tres remates desde esa banda y ningún gol, parcial.
+    contraejemplo: >-
+      Escribir si porque la conclusión acertó, o no porque falló.
+    va_con: [VER-leer-antes, VER-antes-del-partido]
+    cede_ante: []
+    origen: [VER-razon]
+
   - id: VER-clase
     titulo: Cada lección declara su clase
     regla: >-

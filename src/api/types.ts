@@ -2154,6 +2154,8 @@ export interface VeredictoParte {
   mancha: string
   falsador: { texto: string; cumplido: boolean | null }
   porLado: Partial<Record<'a' | 'b', LadoVeredicto>>
+  /** null = el parte no declaró razón, o no se juzgó */
+  razon?: RazonVeredicto | null
   notas: string
   /** Cuándo se cerró el caso POR PRIMERA VEZ. No se re-sella: es evidencia. */
   cerradoEn: string
@@ -2420,6 +2422,19 @@ export interface HistorialFicha {
   /** la regla era correcta y el parte se apartó de ella */
   malAplicada?: number
   otras?: number
+  /** aparte de las lecciones: veces que fue la razón de un parte y si se vio en la cancha */
+  comoRazon?: Partial<Record<CumplidaRazon, number>>
+}
+
+export type CumplidaRazon = 'si' | 'parcial' | 'no' | 'sinDatos'
+
+/** ¿Se dio el partido por la razón del parte? (02/01/2027, VER-razon) */
+export interface RazonVeredicto {
+  cumplida: CumplidaRazon
+  prueba: string
+  /** los dos los calcula el backend con el marcador */
+  conclusionAcerto?: boolean | null
+  lectura?: string
 }
 
 /** EN QUÉ REGLA SE APOYA LA CONCLUSIÓN (02/01/2027, SAD-6G-razon). */

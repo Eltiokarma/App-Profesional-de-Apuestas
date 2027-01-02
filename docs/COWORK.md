@@ -1581,6 +1581,11 @@ atrás (ENC-V-no-hacia-atras).
 `escenario` (por lado, opcional): CW-VAL-escenario (`objetivo.matriz` del GET
 trae el escenario jugado y lo que la matriz había escrito).
 
+`razon` (del partido, no por lado; si el parte trae `pronostico.razon`):
+VER-razon. `{"cumplida": "si" | "parcial" | "no" | "sinDatos", "prueba": "…"}`,
+por lo que se vio en la cancha y no por si la conclusión acertó. Sin la prueba no
+se guarda; sin el campo sale el aviso RAZON-SIN-JUZGAR.
+
 `cortes` (por lado; obligatorio para cada burbuja `porExplicar` de
 `objetivo.otrasFamilias`): CW-VAL-cortes. Cada uno `{"familia", "ambito",
 "mecanismo", "porque"}`. Los mecanismos son los de

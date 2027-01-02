@@ -434,7 +434,7 @@ _ECO_JUGADOR = {"soloBaja", "delOnceOficial", "agregadaPorLaApp"}
 from backend.analisis.tde import INDICADORES as _IND_TDE, INDICADORES_ISE as _IND_ISE
 INDICADORES_TDE = {**_IND_TDE, "ISE": _IND_ISE}
 
-_CLAVES_VEREDICTO = {"seleccion", "modoEvaluacion", "mancha", "falsadorCumplido",
+_CLAVES_VEREDICTO = {"seleccion", "modoEvaluacion", "mancha", "falsadorCumplido", "razon",
                      "porLado", "notas", "fixtureId"}
 # EL VEREDICTO TAMBIÉN TIENE QUE PODER RE-DEPOSITARSE. Su GET devuelve lo
 # calculado al lado del juicio; re-postear esa respuesta —el flujo natural para
@@ -921,6 +921,80 @@ def _razon(v, fixture_id: int, rechazos: list) -> dict | None:
         ids = ids[:RAZON_MAX_FICHAS]
     return {"fichas": ids, "porque": _txt(v.get("porque")), "seVeria": _txt(v.get("seVeria")),
             "historial": _historial.de_razon(fixture_id, ids)}
+
+
+def razon_del_deposito(parte: dict, previa: dict | None, antes_del_pitazo: bool) -> None:
+    """LA RAZÓN SE FIJA ANTES DEL PITAZO. Un depósito de después deja la que había:
+    escrita con el resultado a la vista se cumpliría siempre, y de ahí sale el
+    historial con que se eligen las siguientes."""
+    if antes_del_pitazo:
+        return
+    nueva, campos = parte["pronostico"].get("razon"), ("fichas", "porque", "seVeria")
+    if nueva and any(nueva.get(k) != (previa or {}).get(k) for k in campos):
+        parte["rechazos"] = (parte.get("rechazos") or []) + [{
+            "donde": "pronostico.razon",
+            "porque": "el partido ya empezó: la razón se declara antes del pitazo; "
+                      + ("queda la que había" if previa else "el parte queda sin razón"),
+            "esperado": "no mandarla, o mandar la misma"}]
+    parte["pronostico"]["razon"] = previa
+
+
+# ¿SE CUMPLIÓ LA RAZÓN? (02/01/2027, usuario: «tenemos que arreglar eso: nunca hemos
+# mejorado, solamente hemos cazado los errores»). Las lecciones dicen si la regla era
+# buena idea; esto dice si el partido se dio por ahí. Aparte de si acertó la conclusión.
+RAZON_CUMPLIDA = ("si", "parcial", "no", "sinDatos")
+RAZON_VEREDICTO_ESPERADO = ('{"cumplida": "si" | "parcial" | "no" | "sinDatos", '
+                            '"prueba": "el gol, el minuto o el dato que lo muestra"}')
+
+
+def _razon_veredicto(payload: dict, previa: dict | None, razon_parte: dict | None,
+                     rechazos: list, avisos: list) -> dict | None:
+    """`razon` del veredicto: {cumplida, prueba}. Ausente conserva la anterior; sin la
+    prueba no cuenta, y sin razón declarada en el parte no hay nada que juzgar."""
+    if not (razon_parte or {}).get("fichas"):
+        if payload.get("razon"):
+            rechazos.append({"donde": "razon", "porque": "el parte no declaró su razón antes del pitazo: "
+                                                         "no se deduce del ensayo con el resultado a la vista",
+                             "esperado": "no mandarla en este partido"})
+        return None
+    v = payload.get("razon")
+    if "razon" not in payload:
+        out = previa
+    elif not isinstance(v, dict):
+        out = None
+    else:
+        c = {"sindatos": "sinDatos", "sin_datos": "sinDatos", "sí": "si"}.get(
+            _txt(v.get("cumplida")).lower(), _txt(v.get("cumplida")).lower())
+        prueba = _txt(v.get("prueba"))
+        out = {"cumplida": c, "prueba": prueba} if c in RAZON_CUMPLIDA and (prueba or c == "sinDatos") else None
+        if not out:
+            rechazos.append({"donde": "razon",
+                             "porque": f"«{c}» no es una respuesta" if c not in RAZON_CUMPLIDA else
+                                       "falta la prueba: sin el hecho que lo muestra no cuenta",
+                             "esperado": RAZON_VEREDICTO_ESPERADO})
+    if not out:
+        avisos.append({"codigo": "RAZON-SIN-JUZGAR", "tipo": "dato", "ficha": "VER-razon",
+                       "detalle": "el parte declaró en qué se apoyaba y el veredicto no dice si se cumplió",
+                       "comoSeArregla": '"razon": ' + RAZON_VEREDICTO_ESPERADO})
+    return out
+
+
+def _lectura_razon(razon: dict | None, conclusion: dict | None, resultado: str) -> dict | None:
+    """Cruza la razón con la conclusión: acertar por la razón no es lo mismo que acertar."""
+    if not razon:
+        return None
+    from backend.analisis.simulacion import acierto_conclusion
+    acerto = acierto_conclusion((conclusion or {}).get("valor") or "", resultado) if resultado else None
+    c = razon["cumplida"]
+    if acerto is None or c == "sinDatos":
+        lectura = ""
+    elif acerto:
+        lectura = {"si": "acertó por su razón", "parcial": "acertó, y su razón se vio en parte",
+                   "no": "acertó por otra cosa"}[c]
+    else:
+        lectura = {"si": "su razón se cumplió y el resultado no", "parcial": "falló, y su razón se vio en parte",
+                   "no": "falló con su razón"}[c]
+    return {**razon, "conclusionAcerto": acerto, "lectura": lectura}
 
 
 def conclusion_contra_numero(conclusion: dict | None, probs: dict | None) -> bool:
@@ -4172,6 +4246,8 @@ def guardar(payload: dict) -> dict:
         previo = con.execute("SELECT creado_en, actualizado_en, xi_json, parte_json, cierres_json, "
                              "efe_antes_once_json FROM parte_cowork "
                              "WHERE fixture_id=?", (parte["fixtureId"],)).fetchone()
+        razon_del_deposito(parte, ((json.loads(previo["parte_json"]).get("pronostico") or {}).get("razon")
+                                   if previo else None), _antes_del_pitazo(ahora, fx["date"]))
         cierres_originales = cierres_primeros(previo, parte)
         efe_antes_once = efe_antes_del_once(previo)
         con.execute(
@@ -7087,6 +7163,9 @@ def guardar_veredicto(fixture_id: int, payload: dict) -> dict:
         "falsador": {"texto": (parte.get("pronostico") or {}).get("falsador", ""),
                      "cumplido": cumplido if isinstance(cumplido, bool) else None},
         "porLado": por_lado,
+        # ¿se cumplió en la cancha la razón que el parte declaró? (02/01/2027)
+        "razon": _razon_veredicto(payload, previo_v.get("razon"), (parte.get("pronostico") or {}).get("razon"),
+                                  rechazos, avisos),
         "notas": _txt(payload.get("notas")),
         "rechazos": rechazos,
         "avisos": avisos,
@@ -7173,7 +7252,10 @@ def veredicto_de(fixture_id: int) -> dict | None:
         return None
     parte = json.loads(fila["parte_json"])
     guardado = json.loads(fila["veredicto_json"])
+    obj = vered.objetivo(fixture_id, parte)
     return {**guardado, "fixtureId": fixture_id,
+            "razon": _lectura_razon(guardado.get("razon"), (parte.get("pronostico") or {}).get("conclusion"),
+                                    (obj.get("unXDos") or {}).get("real") or ""),
             # la etiqueta de Jev se LEE sellada, no se rehace (null en casos
             # cerrados antes de que existiera)
             "modoFallo": json.loads(fila["modo_fallo_json"]) if fila["modo_fallo_json"] else None,
@@ -7183,7 +7265,7 @@ def veredicto_de(fixture_id: int) -> dict | None:
             "rechazos": guardado.get("rechazos", []),
             "avisos": guardado.get("avisos", []),
             "actualizadoEn": guardado.get("actualizadoEn", ""),
-            "objetivo": vered.objetivo(fixture_id, parte)}
+            "objetivo": obj}
 
 
 def objetivo_de(fixture_id: int) -> dict | None:

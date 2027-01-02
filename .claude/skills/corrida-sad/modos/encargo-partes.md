@@ -40,7 +40,8 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   nunca.
 - **Lo aprendido viaja con cada ficha** (02/01/2027): `historial` dice cuántas
   lecciones de partidos anteriores la vieron sostenerse (`sostuvo`), fallar
-  (`fallo`) o aplicarse mal (`malAplicada`). La razón de la conclusión
+  (`fallo`) o aplicarse mal (`malAplicada`), y `comoRazon`, cuántas veces fue
+  la razón de un parte y si se vio en la cancha: ese es el que manda. La razón de la conclusión
   (`pronostico.razon`, SAD-6G-razon) se elige por el hecho de hoy; el historial
   viene después y sirve para desconfiar de ella, no para buscar la ficha de
   mejores números (SAD-6G-historial). Elegila ANTES de escribir el ensayo, que

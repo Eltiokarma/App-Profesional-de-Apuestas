@@ -55,3 +55,34 @@ Seis partidos; analistas que no investigan, solo cierran un parte ya hecho, y es
 parte ya venía inclinado; la versión corregida se escribió después de leer las
 salidas de la primera (aunque antes del juicio). Las razones y los juicios están en
 `razones.json`.
+
+## El veredicto dice si la razón se cumplió (misma fecha, después)
+
+El usuario pidió arreglar lo del punto 3: el historial contaba si la idea era
+buena, no si el partido se decidió por ahí. Ahora el veredicto lo anota
+(VER-razon) y el historial lo cuenta aparte (`comoRazon`).
+
+**¿Dan la misma respuesta dos lectores?** Dos jueces, sin verse, aplicaron la
+regla a los 30 partidos del estudio del 01/01: coincidieron en 29 de 30. Uno de
+ellos leyó todo seguido, las razones antes que los hechos. En 11 de esos 29 la
+etiqueta cambió respecto de la que puse yo el 01/01: con la regla escrita, «se vio pero no dio gol» es
+«en parte», y «no se sabe» no se cuenta como fallo.
+
+| La razón se vio | Partidos | Conclusión acertada |
+|---|---:|---:|
+| sí | 6 | 4 |
+| en parte | 14 | 6 |
+| no | 7 | 3 |
+| sin datos | 3 | 2 |
+
+La muestra está mitad y mitad a propósito, y seis partidos no prueban nada.
+
+| De qué estaba hecha la razón | Sí | En parte | No | Sin datos |
+|---|---:|---:|---:|---:|
+| Un cruce concreto (quién ataca a quién y por dónde) | 4 | 5 | 0 | 1 |
+| Las bajas o la línea nueva del rival | 1 | 4 | 5 | 2 |
+| El historial («no gana fuera») | 1 | 5 | 2 | 0 |
+
+El cruce concreto nunca falló del todo en 10; es lo más parecido a una pista para
+elegir mejor la razón. Con esos 30 arranca `comoRazon`. Los juicios están en
+`../estudio_ensayos_2027-01-01/razon_juez1.json` y `razon_juez2.json`.

@@ -5475,13 +5475,38 @@ components:
         fallo: { type: integer, description: 'la regla se aplicó bien y el partido la desmintió' }
         malAplicada: { type: integer, description: 'la regla era correcta y el parte se apartó de ella' }
         otras: { type: integer, description: 'insumo, imprevisto, otro skill o no dice' }
+        comoRazon:
+          type: object
+          description: >
+            Aparte de las lecciones: cuántas veces la ficha fue la razón declarada de un parte y si se
+            vio en la cancha (`razon.cumplida` del veredicto, más los 30 partidos del estudio del 01/01/2027).
+            Un parte se apoya en una a tres fichas y cuenta en cada una.
+          properties:
+            si: { type: integer }
+            parcial: { type: integer }
+            'no': { type: integer }
+            sinDatos: { type: integer }
+    RazonVeredicto:
+      type: object
+      nullable: true
+      description: >
+        ¿SE DIO EL PARTIDO POR LA RAZÓN DEL PARTE? (02/01/2027, ficha VER-razon). Solo si el parte declaró
+        `pronostico.razon` antes del pitazo; si no, se rechaza. Ausente conserva la anterior. Sin `prueba` no
+        se guarda (salvo `sinDatos`). null = no se juzgó, con aviso RAZON-SIN-JUZGAR si había razón.
+      required: [cumplida]
+      properties:
+        cumplida: { type: string, enum: [si, parcial, 'no', sinDatos] }
+        prueba: { type: string, description: 'el gol, el minuto o el dato que lo muestra' }
+        conclusionAcerto: { type: boolean, nullable: true, readOnly: true, description: 'lo calcula la app con el marcador; null con «no ir»' }
+        lectura: { type: string, readOnly: true, description: 'el cruce de las dos: «acertó por su razón», «acertó por otra cosa», «su razón se cumplió y el resultado no», «falló con su razón»…' }
     RazonParte:
       type: object
       nullable: true
       description: >
         EN QUÉ REGLA SE APOYA LA CONCLUSIÓN (02/01/2027, ficha SAD-6G-razon): de una a tres fichas, por qué
         valen en este partido y qué se vería en la cancha si se cumplen. Un id que no existe se rechaza. Antes
-        del pitazo y con una conclusión que no sea `noIr`, el recibo pide en `faltan` lo que no vino. No mueve
+        del pitazo y con una conclusión que no sea `noIr`, el recibo pide en `faltan` lo que no vino. Después del
+        pitazo no cambia: un re-depósito deja la que había. No mueve
         el 1X2. null si no vino.
       required: [fichas, porque, seVeria]
       properties:
@@ -6695,6 +6720,7 @@ components:
           properties:
             a: { $ref: '#/components/schemas/LadoVeredicto' }
             b: { $ref: '#/components/schemas/LadoVeredicto' }
+        razon: { $ref: '#/components/schemas/RazonVeredicto' }
         notas: { type: string }
     VeredictoObjetivo:
       type: object

@@ -402,8 +402,17 @@
   La razón se elige por el hecho de hoy y el historial sirve para desconfiar
   de ella: en la prueba del 02/01, eligiendo por historial los 6 analistas
   fueron a la misma regla, la más citada.
-  El recibo la pide solo antes del pitazo. No mueve el 1X2 ni ningún puntaje,
-  y no entra en ninguna métrica. Test: `backend/test_historial.py`.
+  El recibo la pide solo antes del pitazo, y después no cambia.
+- **El veredicto dice si la razón se cumplió** (02/01/2027, usuario: «tenemos
+  que arreglar eso… nunca hemos mejorado, solamente hemos cazado los errores»;
+  VER-razon). `razon {cumplida: si|parcial|no|sinDatos, prueba}`, por lo que se
+  vio en la cancha; la app lo cruza con la conclusión (`lectura`: acertó por su
+  razón, por otra cosa…). Alimenta `historial.comoRazon`, aparte de las
+  lecciones, que es el que manda: la lección dice si la idea era buena, no si
+  el partido se decidió por ahí. Arranca con los 30 partidos del estudio del
+  01/01 (`historial_razones.json`). Dos jueces sin verse coincidieron en 29 de
+  30. Ni la razón ni su historial mueven el 1X2, los puntajes o una métrica.
+  Test: `backend/test_historial.py`.
 - **El «¿entrarías?» se decide de nuevo con el once oficial** (22/12/2026,
   usuario: «que el SAD decida de nuevo. No importa si nos quedamos sin tiempo
   para apostar, lo más importante es dar un veredicto adecuado y cierto»;
