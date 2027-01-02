@@ -1735,6 +1735,14 @@ conversación se pierde en la siguiente.
      de la Premier y La Liga. **Falta**: que el usuario decida pasarlo a main; con
      60 partidos, mirar `medida` antes de darle peso. Ojo: son 7 patrones por
      equipo, así que alguno sale «distinto» por azar; por eso se pide la causa.
+   - **Los fallos en doble oportunidad (02/01/2027)**, usuario: «cazar nuestros
+     partes fallidos para darle menos peso a ciertas variables»
+     (`docs/revisiones/estudio_fallos_doble_2027-01-02/`). 300 partes sin copas:
+     fallaron 53 y la cuota esperaba 69. De 83 variables ninguna separa más que el
+     azar; no se movió ningún peso. **Para seguir**: defensa improvisada del rival
+     como razón a favor, muchas bajas del elegido, contexto raro, y la duda por
+     «la lectura contradice al número». Repetir la medida con partidos nuevos,
+     solo sobre esas cuatro, antes de tocar algo.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
