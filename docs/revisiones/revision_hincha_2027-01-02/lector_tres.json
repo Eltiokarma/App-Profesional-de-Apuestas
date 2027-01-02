@@ -1,0 +1,662 @@
+{
+ "1557499a": {
+  "aviso": "El punto ante un grande no es dominio; lo que rescata al Brentford es el banco y la vuelta de Thiago.",
+  "cumplio": "parcial",
+  "prueba": "1-1 al 88: centro del suplente Diouf y gol de Thiago; pero el volumen fue parejo (2,3 xG contra 2,43)",
+  "pesoEnResultado": true
+ },
+ "1557499b": {
+  "aviso": "Si el City se pone adelante de visita, suele perder la ventaja.",
+  "cumplio": "si",
+  "prueba": "Haaland 0-1 de penal antes del descanso; Thiago empató al 88 tras despeje fallido de Guéhi y Dias",
+  "pesoEnResultado": true
+ },
+ "1557505a": {
+  "aviso": "El Brighton quiere la pelota y el plan del Forest va a funcionar, pero sin Delap falta quien termine las jugadas.",
+  "cumplio": "si",
+  "prueba": "0-0: con 36 % de pelota, 14 remates y 1,58 xG, solo 2 al arco",
+  "pesoEnResultado": true
+ },
+ "1557505b": {
+  "aviso": "El Brighton domina y no convierte ante un rival que le deja la pelota.",
+  "cumplio": "si",
+  "prueba": "0-0: 64 % de pelota, 16 remates, 1 al arco",
+  "pesoEnResultado": true
+ },
+ "1557512a": {
+  "aviso": "La lectura se queda corta con un Hull que cede la pelota; si recibe primero, no gana.",
+  "cumplio": "si",
+  "prueba": "Ganó 2-0 con 20 % de pelota (autogol al 10 y penal al 21); la condición de recibir primero no se dio",
+  "pesoEnResultado": false
+ },
+ "1557512b": {
+  "aviso": "El Tottenham tropieza ante un bloque de cinco porque no logra rematar desde adentro.",
+  "cumplio": "parcial",
+  "prueba": "Perdió 2-0, pero remató 13 veces en el área; lo decidieron un autogol al 10 y un penal al 21",
+  "pesoEnResultado": false
+ },
+ "1557517a": {
+  "aviso": "Si el Arsenal se adelanta temprano, deja ir el resultado.",
+  "cumplio": "no",
+  "prueba": "Se adelantó al 7 y ganó 3-2; el United nunca empató",
+  "pesoEnResultado": false
+ },
+ "1557517b": {
+  "aviso": "El United cae de visita con la zaga rearmada y arranque malo, con el rival adelante antes del 17.",
+  "cumplio": "si",
+  "prueba": "Tzolis 1-0 al 7, Hincapié 2-0 al 32; perdió 3-2",
+  "pesoEnResultado": true
+ },
+ "1557518a": {
+  "aviso": "El Bournemouth no gana en casa ante un rival que le cede la pelota y espera.",
+  "cumplio": "si",
+  "prueba": "1-1: 71 % de pelota, 22 remates, 1 gol; Sakamoto empató al 89",
+  "pesoEnResultado": true
+ },
+ "1557518b": {
+  "aviso": "El Coventry de visita recibe el segundo gol enseguida del primero, y su gol pasa por Rudoni.",
+  "cumplio": "no",
+  "prueba": "Recibió uno solo (45+1) y empató Sakamoto al 89, sin Rudoni",
+  "pesoEnResultado": false
+ },
+ "1557519a": {
+  "aviso": "El Brentford cae si sufre una roja temprana, y Barnes ataca la espalda de Kayode.",
+  "cumplio": "si",
+  "prueba": "Roja a Kelleher al 31 con 1-0; Barnes 1-1 al 34 y 1-3 al 51 a la espalda del lateral; 1-4",
+  "pesoEnResultado": true
+ },
+ "1557519b": {
+  "aviso": "El Newcastle no sostiene tranquilo una ventaja de visita; su vía es Barnes a la espalda de Kayode.",
+  "cumplio": "parcial",
+  "prueba": "Barnes hizo dos goles (34 y 51) y dio el 1-2; la ventaja no peligró, con uno más desde el 31",
+  "pesoEnResultado": true
+ },
+ "1557520a": {
+  "aviso": "El Brighton tropieza y no convierte ante una línea de cinco.",
+  "cumplio": "no",
+  "prueba": "Ganó 4-0 con 26 remates; goles al 36, 59, 68 y 82",
+  "pesoEnResultado": false
+ },
+ "1557520b": {
+  "aviso": "El Ipswich de visita empieza abajo y no remonta.",
+  "cumplio": "si",
+  "prueba": "Gómez 1-0 al 36; persiguió 54 minutos y recibió tres más, 4-0",
+  "pesoEnResultado": true
+ },
+ "1557521a": {
+  "aviso": "El Chelsea domina sin convertir, con Jackson esperando la contra.",
+  "cumplio": "parcial",
+  "prueba": "68 % de pelota, 19 remates y 0 goles; pero el daño fue por Manzambi (9 y 37), no por Jackson",
+  "pesoEnResultado": true
+ },
+ "1557521b": {
+  "aviso": "Si el Villa se pone arriba, no sostiene la ventaja sin Lindelöf ni Goretzka; no apostar a que gane.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-2: sostuvo la ventaja 81 minutos, 35 con diez",
+  "pesoEnResultado": false
+ },
+ "1557522a": {
+  "aviso": "El Leeds gana en casa si están sus tres tocados, pero la palanca del banco es más corta.",
+  "cumplio": "parcial",
+  "prueba": "Jugaron los tres y ganó 3-0; el banco sí decidió (James, gol al 86 y pase al 92) y pesó la roja del 45+3",
+  "pesoEnResultado": false
+ },
+ "1557522b": {
+  "aviso": "El Fulham marca de visita por Muniz y después pierde la ventaja.",
+  "cumplio": "no",
+  "prueba": "No marcó ni se adelantó: 3-0, 0,29 xG, Muniz salió al 68",
+  "pesoEnResultado": false
+ },
+ "1557523a": {
+  "aviso": "El Liverpool concede cuando mueve la defensa.",
+  "cumplio": "si",
+  "prueba": "Sin Van Dijk, Maddison le empató al 55 y recibió 18 remates; igual ganó 2-1",
+  "pesoEnResultado": false
+ },
+ "1557523b": {
+  "aviso": "El partido se decide con el primer gol: si el Tottenham lo recibe, pierde.",
+  "cumplio": "si",
+  "prueba": "Gakpo 1-0 al 37; empató al 55 y perdió con el gol del 83",
+  "pesoEnResultado": true
+ },
+ "1557524a": {
+  "aviso": "Si el rival marca primero, el City no gana.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: Haaland abrió al 42",
+  "pesoEnResultado": false
+ },
+ "1557524b": {
+  "aviso": "Si el City abre el marcador, el Hull no gana.",
+  "cumplio": "si",
+  "prueba": "Haaland al 42 y al 76; el Hull descontó al 86, 2-1",
+  "pesoEnResultado": true
+ },
+ "1557525a": {
+  "aviso": "El Forest tropieza porque el Everton le va a dejar la pelota y no generará.",
+  "cumplio": "no",
+  "prueba": "El Everton tuvo el 53 %; el Forest ganó 2-1 con 2,57 xG",
+  "pesoEnResultado": false
+ },
+ "1557525b": {
+  "aviso": "El Everton tiene su gol en los centros y la pelota parada, pero llega cansado.",
+  "cumplio": "parcial",
+  "prueba": "Armstrong de córner al 75, único gol; no alcanzó, 2-1",
+  "pesoEnResultado": false
+ },
+ "1557526a": {
+  "aviso": "El Sunderland deja escapar el resultado al final ante el banco rival.",
+  "cumplio": "no",
+  "prueba": "Pasó lo contrario: Danso empató 2-2 en el 90+5",
+  "pesoEnResultado": false
+ },
+ "1557526b": {
+  "aviso": "Si el Palace se pone adelante, pierde la ventaja al final tras sacar a sus atacantes.",
+  "cumplio": "si",
+  "prueba": "Ganaba 0-2; salieron Pino al 80 y Mateta al 90+3; Danso 2-2 al 90+5",
+  "pesoEnResultado": true
+ },
+ "1557527a": {
+  "aviso": "El Villa se atasca ante una línea de cinco que le cierra el espacio a Jackson.",
+  "cumplio": "no",
+  "prueba": "Jackson marcó al 16 (pase de Manzambi) y el 2-0 llegó al 28",
+  "pesoEnResultado": false
+ },
+ "1557527b": {
+  "aviso": "El Leeds tropieza de visita ante un rival de arriba y suele no marcar.",
+  "cumplio": "si",
+  "prueba": "Perdió 2-0 (16 y 28), con 0,76 xG",
+  "pesoEnResultado": true
+ },
+ "1557528a": {
+  "aviso": "El peligro para el Coventry es Neto contra Van Ewijk, y su gol lo hereda Sakamoto.",
+  "cumplio": "no",
+  "prueba": "João Pedro hizo los tres (7, 56, 62), Neto en ninguno; descontó Mason-Clark al 76",
+  "pesoEnResultado": false
+ },
+ "1557528b": {
+  "aviso": "El Chelsea tropieza ante un rival que le cede la pelota y se cierra.",
+  "cumplio": "no",
+  "prueba": "João Pedro abrió al 7 y ganó 1-3",
+  "pesoEnResultado": false
+ },
+ "1557529a": {
+  "aviso": "Si el Palace se pone adelante, deja escapar la ventaja al final.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: Havertz abrió para el Arsenal al 71",
+  "pesoEnResultado": false
+ },
+ "1557529b": {
+  "aviso": "Si el Arsenal se adelanta en Selhurst Park, deja ir el resultado.",
+  "cumplio": "si",
+  "prueba": "Havertz 0-1 al 71, Disasi empató al 80; 1-1",
+  "pesoEnResultado": true
+ },
+ "1557530a": {
+  "aviso": "El Everton concede con la pareja central nueva y por el costado de Röhl, donde corre Angulo.",
+  "cumplio": "parcial",
+  "prueba": "0-2: Angulo al 41 con Röhl en cancha y Sadiki al 70 con pase de Tuterov; no consta por dónde nacieron",
+  "pesoEnResultado": true
+ },
+ "1557530b": {
+  "aviso": "El Sunderland tropieza de visita y casi no tiene gol.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-2 con goles de Angulo (41) y Sadiki (70)",
+  "pesoEnResultado": false
+ },
+ "1557531a": {
+  "aviso": "El Fulham no tiene en qué apoyarse para ganar: sin creadores no genera.",
+  "cumplio": "si",
+  "prueba": "Perdió 0-4 con 4 remates y 0,31 xG",
+  "pesoEnResultado": true
+ },
+ "1557531b": {
+  "aviso": "El Brighton no gana con claridad de visita ante un rival que se cierra con cinco.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-4; el Fulham salió con cuatro atrás",
+  "pesoEnResultado": false
+ },
+ "1557532a": {
+  "aviso": "Si el Hull recibe el primer gol, no gana.",
+  "cumplio": "si",
+  "prueba": "Mac Allister 0-1 al 45+1; rescató el 1-1 con Egan al 60",
+  "pesoEnResultado": true
+ },
+ "1557532b": {
+  "aviso": "El Liverpool concede con la defensa movida y por arriba, ante los centrales del Hull.",
+  "cumplio": "si",
+  "prueba": "Egan cabeceó el 1-1 al 60, con Gomez fuera de la cancha",
+  "pesoEnResultado": true
+ },
+ "1557533a": {
+  "aviso": "El Ipswich recibe primero y persigue con poco.",
+  "cumplio": "no",
+  "prueba": "0-0, sin recibir gol y con más xG (1,42 contra 1,01)",
+  "pesoEnResultado": false
+ },
+ "1557533b": {
+  "aviso": "Si el Brentford pierde, será por otra roja o por el arco sin Kelleher.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: 0-0, sin roja y con Balcombe seguro",
+  "pesoEnResultado": false
+ },
+ "1557534a": {
+  "aviso": "El United tropieza ante un rival que le cede la pelota y sale rápido, con la zaga rearmada.",
+  "cumplio": "no",
+  "prueba": "Ganó 2-0 (47 y 51) y dejó el arco en cero, aunque el Forest generó más",
+  "pesoEnResultado": false
+ },
+ "1557534b": {
+  "aviso": "El cruce le sienta al Forest, pero de visita no gana.",
+  "cumplio": "si",
+  "prueba": "Generó más (1,08 xG contra 0,66) y perdió 2-0; lo decidió la puntería",
+  "pesoEnResultado": false
+ },
+ "1557535a": {
+  "aviso": "Al Newcastle le cuesta en casa, siempre recibe gol y sufre el cierre si se adelanta.",
+  "cumplio": "parcial",
+  "prueba": "Perdió 1-2 con goles al 17 y al 44; nunca se adelantó y no hubo gol tardío",
+  "pesoEnResultado": true
+ },
+ "1557535b": {
+  "aviso": "El City de visita pierde la ventaja y no sabe cerrar.",
+  "cumplio": "parcial",
+  "prueba": "Perdió el 0-1 al 41, pero Doku hizo el 1-2 al 44 y lo sostuvo",
+  "pesoEnResultado": false
+ },
+ "1557536a": {
+  "aviso": "El partido se decide con el primer gol: el Tottenham gana cuando lo marca.",
+  "cumplio": "si",
+  "prueba": "Maddison al 12, único gol; 1-0",
+  "pesoEnResultado": true
+ },
+ "1557536b": {
+  "aviso": "Si el Bournemouth marca primero, el partido no está cerrado.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: marcó Maddison al 12 y perdió 1-0",
+  "pesoEnResultado": false
+ },
+ "1557537a": {
+  "aviso": "No es el tipo de partido en que el Villa tropieza, aunque su ventaja es una moneda al aire.",
+  "cumplio": "no",
+  "prueba": "Perdió 2-5 tras ir 2-0; la roja a Mings al 40 cambió el partido",
+  "pesoEnResultado": false
+ },
+ "1557537b": {
+  "aviso": "El Liverpool concede con la línea movida y por balones al área, y tropieza si el Villa abre.",
+  "cumplio": "parcial",
+  "prueba": "Recibió de córner de McGinn al 21 y de penal al 26; pero ganó 2-5 con uno más desde el 40",
+  "pesoEnResultado": false
+ },
+ "1557538a": {
+  "aviso": "El Coventry tropieza en casa y, cuando persigue, genera menos.",
+  "cumplio": "si",
+  "prueba": "Perdió 1-3; persiguió 67 minutos, 1,16 xG contra 2,57",
+  "pesoEnResultado": true
+ },
+ "1557538b": {
+  "aviso": "El Brentford cae cuando se queda con diez.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: el expulsado fue Onyeka, del rival, al 66",
+  "pesoEnResultado": false
+ },
+ "1557539a": {
+  "aviso": "Si el Palace se adelanta, deja escapar el resultado desde el 70.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: Brooks abrió para el Bournemouth al 72; 0-2",
+  "pesoEnResultado": false
+ },
+ "1557539b": {
+  "aviso": "El Bournemouth tropieza otra vez ante un rival que espera: genera y no convierte.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-2 con 3,13 xG; Brooks al 72 y Kluivert de penal al 90+2",
+  "pesoEnResultado": false
+ },
+ "1557540a": {
+  "aviso": "El Everton tropieza ante un rival de arriba por un gol en contra que lo obliga a salir.",
+  "cumplio": "no",
+  "prueba": "0-0: no recibió gol y generó más (0,93 xG contra 0,60)",
+  "pesoEnResultado": false
+ },
+ "1557540b": {
+  "aviso": "Si el Everton abre el marcador, el City no gana.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: nadie marcó, 0-0",
+  "pesoEnResultado": false
+ },
+ "1557541a": {
+  "aviso": "Si el Arsenal marca antes, el Fulham se abre y se parte.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: Bassey abrió para el Fulham al 12; ya abajo desde el 41 no recibió otro",
+  "pesoEnResultado": false
+ },
+ "1557541b": {
+  "aviso": "El Arsenal se adelanta de visita y termina empatando.",
+  "cumplio": "no",
+  "prueba": "Recibió primero, pasó al 1-2 al 41 y sostuvo la ventaja 49 minutos",
+  "pesoEnResultado": false
+ },
+ "1557542a": {
+  "aviso": "El Hull puede tropezar en casa por la defensa rota; si recibe primero, no gana.",
+  "cumplio": "si",
+  "prueba": "Penal de Calvert-Lewin al 5 y 0-5; el Hull remató dos veces",
+  "pesoEnResultado": true
+ },
+ "1557542b": {
+  "aviso": "El Leeds tropieza y no marca lejos de casa; no ir con todo.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-5 de visita",
+  "pesoEnResultado": false
+ },
+ "1557543a": {
+  "aviso": "Si el Ipswich recibe el gol, persigue con muy poco y tropieza.",
+  "cumplio": "si",
+  "prueba": "Caicedo al 37; recibió tres más y generó 0,26 xG; 0-4",
+  "pesoEnResultado": true
+ },
+ "1557543b": {
+  "aviso": "Al Chelsea se le complica ante un rival que cede la pelota y se cierra.",
+  "cumplio": "no",
+  "prueba": "Abrió al 37 y ganó 0-4 con 22 remates",
+  "pesoEnResultado": false
+ },
+ "1557544a": {
+  "aviso": "El United tropieza ante un rival que cede y sale rápido, y suele recibir gol.",
+  "cumplio": "no",
+  "prueba": "Ganó 2-0 (2 y 67); el Sunderland no remató al arco",
+  "pesoEnResultado": false
+ },
+ "1557544b": {
+  "aviso": "El Sunderland tropieza de visita porque su gol sale de muy pocas fuentes.",
+  "cumplio": "si",
+  "prueba": "Perdió 2-0: seis remates, ninguno al arco, 0,36 xG",
+  "pesoEnResultado": true
+ },
+ "1557545a": {
+  "aviso": "El Newcastle tropieza en casa: le cuesta con la pelota y deja escapar la ventaja en el cierre.",
+  "cumplio": "parcial",
+  "prueba": "Perdió un 2-0 (goles al 49 y 62), 2-2; pero cedió la pelota y no fue en el cierre",
+  "pesoEnResultado": true
+ },
+ "1557545b": {
+  "aviso": "El Forest suele perder de visita: recibe primero, no descuenta y convierte poco.",
+  "cumplio": "no",
+  "prueba": "Remontó un 0-2 al 49 y al 62; 22 remates, 10 al arco",
+  "pesoEnResultado": false
+ },
+ "1557546a": {
+  "aviso": "El Tottenham no gana si rota y el Brighton marca primero.",
+  "cumplio": "parcial",
+  "prueba": "Rotó y no ganó (1-1), pero marcó primero al 4 y generó más (2,24 xG contra 1,30)",
+  "pesoEnResultado": false
+ },
+ "1557546b": {
+  "aviso": "Es el partido que mejor le sale al Brighton; no hay motivo para dudar de su victoria.",
+  "cumplio": "no",
+  "prueba": "1-1: recibió al 4 y generó menos que el local",
+  "pesoEnResultado": false
+ },
+ "1570476a": {
+  "aviso": "El Barcelona gana recibiendo un gol, a menudo tras rearmar la defensa.",
+  "cumplio": "si",
+  "prueba": "4-1: Swedberg descontó al 89, nueve minutos después de salir Eric García",
+  "pesoEnResultado": false
+ },
+ "1570476b": {
+  "aviso": "El Celta se rompe en el tramo final al salir a buscar el empate.",
+  "cumplio": "parcial",
+  "prueba": "Se rompió al perseguir (57, 68 y 81), pero empezó al 57 y no en el final",
+  "pesoEnResultado": true
+ },
+ "1570482a": {
+  "aviso": "Si el Villarreal marca después de la media hora, su doble pivote cierra la ventaja.",
+  "cumplio": "si",
+  "prueba": "Romero al 57; nunca le empataron y ganó 3-1",
+  "pesoEnResultado": true
+ },
+ "1570482b": {
+  "aviso": "A la Real el primer gol en contra no se le queda en uno.",
+  "cumplio": "si",
+  "prueba": "Goles al 57 y al 67, el segundo cinco minutos después de un triple cambio; 3-1",
+  "pesoEnResultado": true
+ },
+ "1570487a": {
+  "aviso": "El Espanyol no convierte lo que genera y pierde la ventaja al final cuando mete un central.",
+  "cumplio": "si",
+  "prueba": "21 remates y un gol; entró Cabrera al 83 y Moriba empató al 84",
+  "pesoEnResultado": true
+ },
+ "1570487b": {
+  "aviso": "Si el Espanyol marca primero, el Celta no remonta y pierde.",
+  "cumplio": "no",
+  "prueba": "Recibió al 16 y empató al 84 con los suplentes Swedberg y Moriba",
+  "pesoEnResultado": false
+ },
+ "1570493a": {
+  "aviso": "El Alavés tropieza en casa y no cuida un gol de ventaja.",
+  "cumplio": "no",
+  "prueba": "Toni Martínez al 59, Boyé al 71; 2-0 sin recibir gol",
+  "pesoEnResultado": false
+ },
+ "1570493b": {
+  "aviso": "El Elche encaja después de mover el banco, pasada la hora.",
+  "cumplio": "si",
+  "prueba": "Dos cambios al 65 y gol de Boyé al 71; ya perdía desde el 59",
+  "pesoEnResultado": false
+ },
+ "1570494a": {
+  "aviso": "El Athletic tropieza ante un rival que le deja la pelota y lo golpea a la contra.",
+  "cumplio": "parcial",
+  "prueba": "Deossa 0-1 al 10 con pase de Ruibal; pero dio vuelta el partido con diez (49 y 66)",
+  "pesoEnResultado": false
+ },
+ "1570494b": {
+  "aviso": "Al Betis le cuesta sostener la primera ventaja y hoy el banco es más corto.",
+  "cumplio": "si",
+  "prueba": "Del 0-1 al 10 pasó al 2-1 (49 y 66), con uno más; el banco no marcó",
+  "pesoEnResultado": true
+ },
+ "1570495a": {
+  "aviso": "El Barcelona gana recibiendo un gol.",
+  "cumplio": "no",
+  "prueba": "3-0, sin recibir, aun con diez desde el 38",
+  "pesoEnResultado": false
+ },
+ "1570495b": {
+  "aviso": "Si la Real recibe el primero, el segundo llega antes de que se reordene.",
+  "cumplio": "si",
+  "prueba": "Raphinha al 1 y al 5; 3-0",
+  "pesoEnResultado": true
+ },
+ "1570496a": {
+  "aviso": "Si el Atlético se adelanta, el Celta no remonta.",
+  "cumplio": "si",
+  "prueba": "Llorente tras los cambios del 45, Hancko al 84; 0-2",
+  "pesoEnResultado": true
+ },
+ "1570496b": {
+  "aviso": "El Atlético sufre la salida de sus centrales bajo presión y el cierre de ventajas cortas.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-2 sin errores: Romero dio el primero y Hancko hizo el segundo al 84",
+  "pesoEnResultado": false
+ },
+ "1570497a": {
+  "aviso": "El Deportivo tropieza ante los de arriba: recibe primero y, al perseguir, concede más.",
+  "cumplio": "si",
+  "prueba": "Mbappé al 20 y al 65, Bellingham al 78; 0-3",
+  "pesoEnResultado": true
+ },
+ "1570497b": {
+  "aviso": "Si el Madrid marca primero de visita, no se guarda y va por el segundo.",
+  "cumplio": "si",
+  "prueba": "Abrió al 20 y amplió al 65 y al 78",
+  "pesoEnResultado": true
+ },
+ "1570498a": {
+  "aviso": "Al Getafe le cuesta convertir lo que genera.",
+  "cumplio": "si",
+  "prueba": "16 remates y un solo gol, de penal en el descuento; igual ganó 1-0",
+  "pesoEnResultado": false
+ },
+ "1570498b": {
+  "aviso": "El Levante tropieza de visita y pierde cuando el rival marca primero.",
+  "cumplio": "si",
+  "prueba": "Penal de Ünal en el descuento, 1-0; cinco remates; el gol no llegó por el carril de Santos",
+  "pesoEnResultado": true
+ },
+ "1570499a": {
+  "aviso": "Cuando Osasuna recibe y busca el empate, encaja otro gol.",
+  "cumplio": "si",
+  "prueba": "1-2 al 31 y 1-3 al 35; esta vez en casa",
+  "pesoEnResultado": true
+ },
+ "1570499b": {
+  "aviso": "El Villarreal gana por la mínima y no sabe cerrar una ventaja temprana.",
+  "cumplio": "no",
+  "prueba": "Recibió primero (5) y ganó 1-3, sin que le empataran desde el 31",
+  "pesoEnResultado": false
+ },
+ "1570500a": {
+  "aviso": "El Rayo es vulnerable en su eje sin Lejeune y no convierte su volumen.",
+  "cumplio": "parcial",
+  "prueba": "Niño marcó al 3 y al 82, con 14 remates del Málaga en el área; pero convirtió tres y ganó 3-2",
+  "pesoEnResultado": false
+ },
+ "1570500b": {
+  "aviso": "El Málaga pierde fuera; el gol es de Niño y adelantarse no le alcanza.",
+  "cumplio": "si",
+  "prueba": "Niño 0-1 al 3 y 3-2 al 82; perdió pese a la ventaja",
+  "pesoEnResultado": true
+ },
+ "1570501a": {
+  "aviso": "El Sevilla tropieza ante un rival que le cede la pelota: remata mucho y convierte poco.",
+  "cumplio": "no",
+  "prueba": "Ganó 4-0 con 10 tiros al arco; el Racing tuvo el 60 % de la pelota",
+  "pesoEnResultado": false
+ },
+ "1570501b": {
+  "aviso": "El Racing no sostiene fuera con esta defensa y tiene un banco corto, aunque puede empatar por Zabiri.",
+  "cumplio": "parcial",
+  "prueba": "Concedió 23 remates y cuatro goles, el banco no marcó; tampoco empató, 4-0",
+  "pesoEnResultado": true
+ },
+ "1570502a": {
+  "aviso": "El Valencia tropieza en Mestalla; no apostar por él.",
+  "cumplio": "si",
+  "prueba": "0-2: recibió al 9 y en el añadido del primer tiempo; doce de liga sin ganar en casa",
+  "pesoEnResultado": true
+ },
+ "1570502b": {
+  "aviso": "Si el Espanyol se pone arriba, el riesgo es el último cuarto de hora.",
+  "cumplio": "no",
+  "prueba": "Se adelantó al 9 y ganó 0-2, sin recibir gol en el cierre",
+  "pesoEnResultado": false
+ },
+ "1635618a": {
+  "aviso": "El Villa tropieza: pierde ventajas, recibe gol y sufre si le cierran a Jackson.",
+  "cumplio": "parcial",
+  "prueba": "Perdió el 1-0 al 88 (Pacho); pero generó más, 20 remates contra 13",
+  "pesoEnResultado": true
+ },
+ "1635626a": {
+  "aviso": "El Barcelona recibe gol tras rearmar la defensa y tropieza con grandes después de igualar.",
+  "cumplio": "parcial",
+  "prueba": "Entró Bernal al 70 y Haaland empató al 73; pero Raphinha hizo el 2-1 al 78",
+  "pesoEnResultado": false
+ },
+ "1635626b": {
+  "aviso": "El City no gana si recibe en los primeros 16 minutos, y pierde la ventaja si se adelanta fuera.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: recibió al 34 y nunca estuvo adelante",
+  "pesoEnResultado": false
+ },
+ "1635696a": {
+  "aviso": "El United tropieza con la defensa rearmada: recibe gol poco después de tocarla.",
+  "cumplio": "si",
+  "prueba": "Dalot por Shaw al 53 y empate de Baku al 63; 28 remates en contra, 1-1",
+  "pesoEnResultado": true
+ },
+ "1635749a": {
+  "aviso": "El Villarreal gana tarde ante rivales de menos nivel, con goles desde el banco.",
+  "cumplio": "si",
+  "prueba": "Mikautadze entró al 63, dio el 3-2 al 71 e hizo el 4-2 al 90+5",
+  "pesoEnResultado": true
+ },
+ "1654361b": {
+  "aviso": "El Málaga tropieza: favorito por categoría, sin técnico propio y con una línea nueva.",
+  "cumplio": "si",
+  "prueba": "Perdió 1-0 con gol de Noureddine al 81; concedió 20 remates",
+  "pesoEnResultado": true
+ },
+ "1654362b": {
+  "aviso": "El Betis rotado no resuelve temprano y corre riesgo si llega igualado después del 60.",
+  "cumplio": "no",
+  "prueba": "Fidalgo abrió al 33 y Ruibal hizo el segundo al 69; 0-3",
+  "pesoEnResultado": false
+ },
+ "1654363b": {
+  "aviso": "Un gol de pelota parada puede llevar al Villarreal a la prórroga.",
+  "cumplio": "parcial",
+  "prueba": "Gené empató al 61 y hubo prórroga y penales perdidos; el gol fue por dentro, no de pelota parada",
+  "pesoEnResultado": true
+ },
+ "1654364b": {
+  "aviso": "El Cartagena es más serio que los rivales anteriores y, sin Isaac, falta quien resuelva desde el banco.",
+  "cumplio": "si",
+  "prueba": "Ribeiro empató al 85; Stassin dio en el poste al 82; 1-1 y pase por penales",
+  "pesoEnResultado": true
+ },
+ "1654365b": {
+  "aviso": "El Barcelona gana recibiendo un gol y concede tras el rearme.",
+  "cumplio": "no",
+  "prueba": "0-3; Gerard Martín entró al 74 y no recibió",
+  "pesoEnResultado": false
+ },
+ "1654367b": {
+  "aviso": "El Alavés gana desde el banco si llega igualado al final, y no remonta si se pone abajo.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: abrió al 6 y ganó 0-3",
+  "pesoEnResultado": false
+ },
+ "1654368b": {
+  "aviso": "Si el Reus marca primero, la Real tropieza.",
+  "cumplio": "no",
+  "prueba": "Recibió al 31, empató al 50 y ganó 1-2 al 65",
+  "pesoEnResultado": false
+ },
+ "1654370b": {
+  "aviso": "Cuando el Atlético rota el medio, gana pero no cierra limpio.",
+  "cumplio": "no",
+  "prueba": "0-5, con un solo remate al arco en contra",
+  "pesoEnResultado": false
+ },
+ "1654371b": {
+  "aviso": "El Deportivo recibe primero y puede no ganar en los 90.",
+  "cumplio": "parcial",
+  "prueba": "Recibió al 67, pero dominó (19 remates contra 11) y ganó 1-2 al 90+1",
+  "pesoEnResultado": false
+ },
+ "1654372b": {
+  "aviso": "Si Osasuna se adelanta y cierra con un pivote, no conviene fiarse.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: recibió al 52 y al 58, nunca estuvo adelante; 2-1",
+  "pesoEnResultado": false
+ },
+ "1654373b": {
+  "aviso": "El Valencia rotado pasa apurado y depende de su arquero.",
+  "cumplio": "si",
+  "prueba": "19 remates en contra y cinco atajadas de Van Oevelen; ganó 1-2 con penal en el 90+1",
+  "pesoEnResultado": true
+ },
+ "1654375b": {
+  "aviso": "El Athletic tropieza en copa y sufre la transición del Granada.",
+  "cumplio": "no",
+  "prueba": "Ganó 0-6; el Granada remató cuatro veces",
+  "pesoEnResultado": false
+ },
+ "1654376b": {
+  "aviso": "Si el marcador no se abre en la primera hora, el Madrid puede tropezar.",
+  "cumplio": "sinDatos",
+  "prueba": "No se dio la condición: Dumfries abrió al 5",
+  "pesoEnResultado": false
+ }
+}

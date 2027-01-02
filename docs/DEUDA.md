@@ -1722,6 +1722,12 @@ conversación se pierde en la siguiente.
      **Pendiente**: leer las primeras fichas y voces y ajustar los encargos;
      con 15 partidos por equipo, ver si los avisos del especialista separan
      (cuánto más tropieza el elegido cuando avisa) antes de darle peso.
+     **Revisado el 02/01/2027** (`docs/revisiones/revision_hincha_2027-01-02/`,
+     63 partidos, 110 voces): avisa contra su equipo en 84 de 110 y el aviso no
+     separa (favorito con aviso firme, 17 de 25; sin aviso, 11 de 19). Lógica del
+     usuario: UN hincha lógico, el mismo razonamiento para cada equipo, y el
+     cruce de los dos lados. Propuesta escrita ahí (cinco preguntas iguales para
+     todos, con «de cuántas» y la liga al lado); falta que el usuario la apruebe.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

@@ -1,0 +1,1102 @@
+{
+ "1557545a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "tramoFinal",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557543b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557533b": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557525b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "pelotaParada",
+  "cuenta": false,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570482a": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557536b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557544b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557535a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570495a": {
+  "dice": "gana",
+  "fuerza": 2,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1635749a": {
+  "dice": "gana",
+  "fuerza": 2,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557531b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557528a": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557546a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557543a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557540b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557534b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570493b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "tramoFinal",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557539b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557538a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalSuperior",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557518b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "recibeGoles",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557499a": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "rivalSuperior",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557545b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570476b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "tramoFinal",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557526b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557519b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654376b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570499a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557536a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557542b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557521b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557505a": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557517b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557523a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557541b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570487b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557517a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654371b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654363b": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "pelotaParada",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557519a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "recibeGoles",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654365b": {
+  "dice": "gana",
+  "fuerza": 2,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570498b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570496b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557524b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557521a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557546b": {
+  "dice": "gana",
+  "fuerza": 2,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557540a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557532b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570493a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "pocaPunteria",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557525a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557532a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1635626a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalSuperior",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557530a": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557527a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570498a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "pocaPunteria",
+  "cuenta": false,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1570502a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "otro",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557534a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570501b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557527b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557535b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654372b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557520b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557529b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570496a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557512a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557520a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557537a": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "debilidadDelRival",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557522b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557542a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570500b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "tramoFinal",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557541a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654367b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570501a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557531a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557505b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "pocaPunteria",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557533a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557512b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": false,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654375b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "otro",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557524a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654364b": {
+  "dice": "nada",
+  "fuerza": 0,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654362b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557538b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "otro",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570476a": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570499b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570500a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1635626b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557523b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570497b": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557539a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1635618a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1635696a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "recibeGoles",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654373b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "recibeGoles",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654361b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570502b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557526a": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "tramoFinal",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557528b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570487a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "pocaPunteria",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": false,
+  "comprobable": true
+ },
+ "1557530b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "fueraDeCasa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654368b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557499b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1654370b": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": false,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557518a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570494a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570497a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalSuperior",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557544a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "rivalCerrado",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570495b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557537b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557522a": {
+  "dice": "gana",
+  "fuerza": 1,
+  "tipo": "fortalezaPropia",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570482b": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "primerGolEnContra",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": false,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1570494b": {
+  "dice": "noGana",
+  "fuerza": 1,
+  "tipo": "bajasOLineaNueva",
+  "cuenta": true,
+  "sobreCuantas": false,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ },
+ "1557529a": {
+  "dice": "noGana",
+  "fuerza": 2,
+  "tipo": "ventajaQueSeEscapa",
+  "cuenta": true,
+  "sobreCuantas": true,
+  "contraria": true,
+  "hoy": true,
+  "comprobable": true
+ }
+}
