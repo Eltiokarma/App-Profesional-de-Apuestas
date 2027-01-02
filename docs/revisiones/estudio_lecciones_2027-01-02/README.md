@@ -58,6 +58,40 @@ sigue. El cambio es de prudencia, no de número. De los 36, solo 9 tienen la
 conclusión nueva: 7 acertaron y los dos fallos son 1557537 y 1558718 (el único
 que decía «gana»).
 
+## Doble personalidad: de local una cosa, de visita otra
+
+Usuario, 02/01/2027: «Recuerda que tienes que analizar burbujas de doble
+personalidad también por si acaso. Cuando es local y cuando es visitante.» El
+repo no usa ese nombre, pero lo tiene: cada tarjeta trae la burbuja total y la de
+la condición de hoy (`reventonCalculado.condicion`). Perder se cuenta como en la
+doble oportunidad; lo esperado es el de la cuota.
+
+En los 300 partes, el elegido:
+
+| Burbuja total y la de hoy | Partidos | Perdió | Esperado |
+|---|---:|---:|---:|
+| se contradicen | 52 | 9 | 12,2 |
+| total buena, la de hoy mala | 23 | 2 | 5,8 |
+| total mala, la de hoy buena | 29 | 7 | 6,4 |
+| todos los demás | 249 | 45 | 56,7 |
+
+- **Cuál guió**: con contradicción (106 lados, 98 partidos) el ensayo siguió la
+  total en 101 y la de la condición en 5. La lectura acertó 46 de 106 (43 %),
+  contra 49 % en el resto.
+- **Ninguna de las dos avisa mejor**: salió lo que decía la total en 34, lo que
+  decía la de hoy en 35, y empate en 37.
+- **En partidos viejos** (1.590 con cuota y 23.039 sin cuota, estos contra
+  parejos en nivel y sede) el elegido que llega por su lado malo pierde 23,6 %
+  con 24,2 % esperado, y 28,9 % con 28,8 %. Por su lado bueno, 18,7 % con 22,3 %
+  y 21,5 % con 22,9 %. Ninguna diferencia se distingue del azar, tampoco con dos
+  o más partidos seguidos por lado ni mirando al rival.
+
+**Qué dicen los skills**: que la guía puede ser la total o la de la condición, y
+cuándo no usar la segunda (DT nuevo, otra categoría). No dicen cuál manda si se
+contradicen. **No se propone cambio**: elegir cualquiera de las dos no mejora el
+acierto, y una regla nueva daría seguridad que el dato no da. Jugar de local o de
+visita sí pesa, pero ya está en lo esperado.
+
 ## Cambios de texto (ya en la rama)
 
 1. **Burbuja con riesgo alto** (`SAD-1.6i-riesgo-sigue-hecho` y
@@ -111,5 +145,6 @@ aproximado, y hay que afinarlo antes de ponerlo.
 
 ## Archivos
 
-`burbujas.py`, `burbujas_elegido.py` y `avisos.py` sacan las cuentas desde la
-carpeta de partes bajados (se pasa como argumento); `salida.txt` es lo que dieron.
+`burbujas.py`, `burbujas_elegido.py`, `avisos.py` y `doble_cara_partes.py` sacan las cuentas desde la
+carpeta de partes bajados (se pasa como argumento); `doble_cara.py` usa
+las historias de `prueba_frenos_2027-01-02`. `salida.txt` es lo que dieron.
