@@ -217,3 +217,7 @@ El detalle de cada uno y su condición de revisión está en `candidatos.yaml`.
   hecha y retirada.
 - `TDE-INT-huecos-declarados`: OBJETIVO-COBRADO (EFE), MECANISMO-ABIERTO dentro del
   partido (DTP) y la conducta violenta desde el banco, que S1 no cubre.
+
+## Ajuste del 02/01/2027, aprobado por el usuario
+
+Aviso nuevo del recibo, sin cambiar la regla: EMPATE-LE-SIRVE (TDE-D44f-si-iguala). Base: 8 lecciones (`docs/revisiones/estudio_lecciones_2027-01-02`).

@@ -714,6 +714,39 @@ check("sello: lo que reescribe parte_json/xi_json fuera del POST re-sella las fi
 check("sello: la guardia ve las dos escrituras de hoy (resolver_xi y corregir_dt)",
       len(re.findall(r"UPDATE parte_cowork SET (?:parte_json|xi_json)=", leer("backend/analisis/parte.py"))) >= 2)
 
+# ── COSTO · el inventario de lecciones no frena un pedido ───────────────────
+# 02/01/2027, incidencia 1632 (rehacer de las 09:43 de Lima): tras un deploy el
+# inventario entero (`lecciones._nucleo`) tardó 5 minutos o más; GET fichas y
+# el depósito con razón lo esperaban a través de `historial`, los POST de cinco
+# rehacer en paralelo se colgaron y Railway dio 502. Desde 7db0231 el historial
+# lo calcula un hilo (`historial._de_fondo`) y el pedido contesta con lo último
+# calculado. Fuera de lecciones.py, solo `historial._calcular` pide el
+# inventario; y `_calcular` corre en el hilo, o en línea solo con la caché
+# apagada (TTL_S <= 0, los tests).
+_inv_fuera = []
+for _rel in fuentes():
+    _rel_n = _rel.replace(os.sep, "/")
+    if _rel_n == "backend/analisis/lecciones.py" or os.path.basename(_rel).startswith("test_") \
+            or "lecciones._nucleo(" not in leer(_rel):
+        continue
+    for _fn in _ast.walk(_ast.parse(leer(_rel))):
+        if not isinstance(_fn, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+            continue
+        _pide = any(isinstance(n, _ast.Call) and isinstance(n.func, _ast.Attribute) and n.func.attr == "_nucleo"
+                    and isinstance(n.func.value, _ast.Name) and n.func.value.id == "lecciones"
+                    for n in _ast.walk(_fn))
+        if _pide and (_rel_n, _fn.name) != ("backend/analisis/historial.py", "_calcular"):
+            _inv_fuera.append(f"{_rel_n}:{_fn.name}")
+check("costo: el inventario de lecciones (lecciones._nucleo) solo lo pide historial._calcular (1632)",
+      not _inv_fuera, _inv_fuera)
+_hist = _funciones("backend/analisis/historial.py")
+_calc_en = sorted(fn for fn, cuerpo in _hist.items() if fn != "_calcular" and "_calcular(" in cuerpo)
+_nuc = _hist.get("_nucleo", "")
+check("costo: historial._calcular corre en el hilo (_de_fondo) y, en _nucleo, solo con la caché apagada (1632)",
+      _calc_en == ["_de_fondo", "_nucleo"] and "Thread(" in _nuc
+      and re.search(r"if TTL_S <= 0:\s*\n\s*return _calcular\(\)", _nuc) is not None
+      and _nuc.count("_calcular(") == 1, (_calc_en, _nuc[:200]))
+
 # ── 6 · CADA CLASE DE FALLA TIENE SU GUARDIA ESCRITA ────────────────────────
 fallas = leer(os.path.join("docs", "FALLAS.md"))
 clases = re.findall(r"^### ", fallas, re.M)

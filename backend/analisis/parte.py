@@ -8697,9 +8697,17 @@ def eje_sin_declarar_con_once(fixture_id: int, parte: dict) -> list[dict]:
             return []
         partido = parte.get("partido") or {}
         nombres = {"a": partido.get("equipoA") or "a", "b": partido.get("equipoB") or "b"}
-        avisos = _rr.avisos_eje_once(parte, _rr._parejas_once(fx), nombres)
-    except Exception:  # noqa: BLE001 — sin la ficha o sin parejas: el recibo lo dirá al depositar
+    except Exception:  # noqa: BLE001 — sin la ficha: el recibo lo dirá al depositar
         return []
+    avisos = []
+    # dos cuentas que existen solo con la hoja, cada una en lo suyo: la línea nueva
+    # y (DEUDA 55) el máximo goleador en la banca; si una falla, la otra sale igual
+    for mirar in (lambda: _rr.avisos_eje_once(parte, _rr._parejas_once(fx), nombres),
+                  lambda: _rr.avisos_goleador_banco(parte, _rr._goleadores_banco(fx), nombres)):
+        try:
+            avisos += mirar()
+        except Exception as e:  # noqa: BLE001 — sin parejas o sin goles: el recibo lo dirá al depositar
+            print(f"[cowork] aviso con la hoja: no se pudo calcular ({e})", flush=True)
     return [{"codigo": a["codigo"], "tipo": "dato", "equipo": a.get("equipo") or "global",
              "detalle": f"{a.get('costara', '')} — {a.get('comoSeArregla', '')}",
              **({"lineas": a["lineas"]} if a.get("lineas") else {})} for a in avisos]

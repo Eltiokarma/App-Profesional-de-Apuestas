@@ -1,8 +1,8 @@
 # Lecciones del 9 de diciembre al 2 de enero
 
-> **Estado: PROPUESTA en la rama. Nada publicado.** Usuario, 02/01/2027: «Lee
-> lecciones, tope $14». Los cambios de texto están en los skills de esta rama;
-> los avisos de la app solo están descritos. Ningún número se mueve.
+> **Estado: PUBLICADO el 02/01/2027.** Usuario: «Lee lecciones, tope $14» y,
+> con los dos cambios y tres avisos a la vista, «Publica y programa». Ningún
+> número se mueve.
 
 ## Qué se leyó
 
@@ -92,7 +92,7 @@ contradicen. **No se propone cambio**: elegir cualquiera de las dos no mejora el
 acierto, y una regla nueva daría seguridad que el dato no da. Jugar de local o de
 visita sí pesa, pero ya está en lo esperado.
 
-## Cambios de texto (ya en la rama)
+## Cambios de texto
 
 1. **Burbuja con riesgo alto** (`SAD-1.6i-riesgo-sigue-hecho` y
    `SAD-1.6-espina-hecho-nivel-a-favor`). Si el elegido viene en racha positiva
@@ -108,11 +108,11 @@ visita sí pesa, pero ya está en lo esperado.
    y no entran en ninguna métrica. No se contó en cuántas copas con calendario
    libre **no** rotaron. 1653678 no rotó, y su caja ya traía esa posibilidad.
 
-## Avisos de la app que se proponen (sin programar)
+## Avisos de la app
 
 Cada uno es una regla que ya existe y se olvida. «Sonaría» es en cuántos de los
 132 partes desde el 09/12 lo habría marcado una búsqueda de palabras: es
-aproximado, y hay que afinarlo antes de ponerlo.
+aproximado. Los tres que se programaron se volvieron a medir con la regla final.
 
 | Aviso | Lecciones que lo piden | Sonaría |
 |---|---:|---:|
@@ -120,7 +120,18 @@ aproximado, y hay que afinarlo antes de ponerlo.
 | Hay jugador en riesgo de roja y no se escribe qué pasa con diez | 10 | 76 |
 | «Se cierra porque el empate le sirve», motivo que la regla prohíbe | 8 | 18 |
 | La línea de defensa nueva puesta como la jugada del gol | 10 | 14 |
-| El goleador queda en el banco y no sale la alerta | 4 | sin medir |
+| El goleador queda en el banco y no sale la alerta | 4 | 27 |
+
+**Programados** (`backend/analisis/recibo_reglas.py`), medidos sobre esos 132
+partes y leídos uno por uno:
+
+| Aviso | Partidos en que suena | Qué no ve |
+|---|---:|---|
+| EMPATE-LE-SIRVE | 27 | suena solo si la rama se cierra del todo (SOB1 0 o echada); con SOB1 0,5 habría sonado en 46. En las copas casi nunca: ahí el parte duda |
+| LINEA-NUEVA-DE-GATILLO | 15 | mira solo el gatillo de perder: cubre 4 de las 10 lecciones; las otras lo escribieron en otro lugar |
+| GOLEADOR-SIN-DECLARAR | 27 | sale recién con la hoja oficial, en el rehacer y en el recibo. Contado con los goles de hoy, no con los del día del partido |
+
+**No aprobados**: la racha como táctica y qué pasa con diez.
 
 - Racha: 1557544, 1575582, 1575588 (los dos lados), 1558722, 1557536, 1557535,
   1558715, 1557517, 1593393, 1570502, 1558707, 1552268, 1651283.
@@ -147,4 +158,4 @@ aproximado, y hay que afinarlo antes de ponerlo.
 
 `burbujas.py`, `burbujas_elegido.py`, `avisos.py` y `doble_cara_partes.py` sacan las cuentas desde la
 carpeta de partes bajados (se pasa como argumento); `doble_cara.py` usa
-las historias de `prueba_frenos_2027-01-02`. `salida.txt` es lo que dieron.
+el código y las historias de `prueba_frenos_2027-01-02`, que está en la rama del estudio. `salida.txt` es lo que dieron.

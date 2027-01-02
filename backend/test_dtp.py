@@ -368,6 +368,28 @@ def main():
     check("1519: el rol en aposición y en plural («X y Y, centrales») se lee contra el grid (4:2 y 4:3, el medio); "
           "el pivote que cuadra, no",
           set(_r1519) == {"S. Quintana", "R. Lezcano"} and "el medio" in _r1519["S. Quintana"], _r1519)
+    # 1633 (02/01/2027, Liverpool–Coventry 1557553): «junto a Mac Allister (no de lateral)» niega el rol;
+    # el grid lo dio pivote (3:1) y quedaba DTP-REHACER con ese único motivo
+    _cas1633 = [("Alisson", "1:1"), ("M. Kerkez", "2:1"), ("I. Konaté", "2:2"), ("V. van Dijk", "2:3"),
+                ("J. Frimpong", "2:4"), ("A. Mac Allister", "3:1"), ("D. Szoboszlai", "3:2"), ("R. Ngumoha", "4:1"),
+                ("F. Wirtz", "4:2"), ("B. Barcola", "4:3"), ("H. Ekitiké", "5:1")]
+    _por1633 = {1: 1, 2: 4, 3: 2, 4: 3, 5: 1}
+    _of1633 = {"formacion": "4-2-3-1", "titulares": [n for n, _ in _cas1633], "defensores": 4,
+               "casillas": [{"nombre": n, "grid": g, "carril": _car1391(g, _por1633)} for n, g in _cas1633]}
+    _b1633 = {"equipo": "a", "apertura": {"m1": {"sistema": "4-2-3-1", "xiReferencia": "", "rolesReasignados": [
+        "Frimpong de lateral derecho, su puesto de origen (no de extremo)",
+        "Szoboszlai vuelve al doble pivote junto a Mac Allister (no de lateral)"]}}}
+    check("1633: el rol negado («(no de lateral)», «ni de extremo») no es un rol contra el grid",
+          _dc646.roles_vs_grid(_b1633, _of1633) == []
+          and _dc646._roles_declarados("Frimpong de lateral derecho, su puesto de origen (no de extremo)")
+          == [(["frimpong"], "lateral", "derecha")],
+          _dc646.roles_vs_grid(_b1633, _of1633))
+    # la negación no se come el rol afirmado de la misma línea
+    _b1633b = {**_b1633, "apertura": {"m1": {**_b1633["apertura"]["m1"], "rolesReasignados": [
+        "Mac Allister de lateral izquierdo (no de pivote)"]}}}
+    check("1633: «X de lateral (no de pivote)» sigue leyendo el lateral contra el grid",
+          [r["jugador"] for r in _dc646.roles_vs_grid(_b1633b, _of1633)] == ["A. Mac Allister"],
+          _dc646.roles_vs_grid(_b1633b, _of1633))
     # 1438 (17/11/2026, Croacia–Chequia 1528985): sin casillas escritas, el duelo del carril
     # izquierdo junta a Perišić (grid 4:3, derecha) con Gvardiol (2:1, izquierda)
     _cas1438 = [("D. Livaković", "1:1"), ("J. Gvardiol", "2:1"), ("L. Vušković", "2:2"), ("D. Ćaleta-Car", "2:3"),

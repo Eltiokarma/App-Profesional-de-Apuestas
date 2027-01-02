@@ -1909,8 +1909,9 @@ fichas:
   dispara:
     condicion: [goleador_al_banco]
   se_escribe_en: alertas[GOLEADOR-AL-BANCO]
-  verifica: dato
-  chequeo: null
+  verifica: recibo
+  chequeo: 'GOLEADOR-SIN-DECLARAR (faltan y rehacer, tipo dato): con la hoja, el máximo goleador está en la
+    banca y `alertas` no lo trae'
   ejemplo: null
   contraejemplo: null
   va_con:
@@ -2043,8 +2044,9 @@ fichas:
   dispara:
     alerta: [EJE-DEBUTANTE]
   se_escribe_en: 'prosa: dtp, matriz.{lado}.perder.gatillo, cadena; veredicto'
-  verifica: criterio
-  chequeo: null
+  verifica: recibo
+  chequeo: 'LINEA-NUEVA-DE-GATILLO (faltan, tipo dato): el gatillo de perder se apoya en la línea nueva; el
+    descarte y la cadena siguen a criterio'
   ejemplo: 'Racing Santander 1570459: 3,73 de xG en contra; los goles, por un centro y una segunda jugada.'
   contraejemplo: 'Anderlecht 1558680: el rival no atacó la línea; no se confirma ni se refuta.'
   va_con: []

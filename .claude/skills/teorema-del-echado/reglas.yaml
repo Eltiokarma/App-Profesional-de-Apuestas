@@ -1920,8 +1920,9 @@ fichas:
   disparo: siempre
   dato_disparo: null
   se_escribe_en: tde.bloques[].reasignación.siIguala {sob1, sob2, sob3, tipología, nota, ventana, desenlace}
-  verifica: recibo_posible
-  chequeo: '`faltan:tde.reasignacion` solo la sugiere; posible: exigirla cuando el equipo puede ir abajo'
+  verifica: recibo
+  chequeo: 'EMPATE-LE-SIRVE (faltan, tipo dato): `siIguala` o `siLeEmpatan` se cierra (SOB1 0 o echada) porque
+    el empate le sirve; `faltan:tde.reasignacion` sugiere la rama'
   ejemplo: 'LDU–Macará: con 1-1 al 74 y obligado, siguió cargando y concedió al minuto.'
   contraejemplo: 'Málaga–Racing: «el punto fuera le sirve» no es motivo.'
   va_con:
