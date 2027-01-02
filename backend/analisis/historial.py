@@ -49,6 +49,8 @@ ESTUDIO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "histori
 TTL_S = float(os.environ.get("SAD_CACHE_HISTORIAL_S", "1800") or "0")
 _CACHE: dict = {}
 _LOCK = threading.Lock()
+_HILO: threading.Thread | None = None
+ESPERA_S = 2.0
 
 
 @lru_cache(maxsize=1)
@@ -63,20 +65,44 @@ def _razones_estudio() -> list[dict]:
         return json.load(f)["partidos"]
 
 
-def _nucleo() -> dict:
+def _calcular() -> dict:
     """{lecciones: [(día del partido, reglaId, clase)], razones: [...]} de lo que cuenta."""
     from backend.analisis import lecciones
+    # (2000, "") es el que `lecciones.calentar` ya deja calculado
+    n = lecciones._nucleo(2000, "")
+    filas = [(str(i.get("fecha") or "")[:10], i["reglaId"], i["clase"])
+             for i in n["todos"]
+             if i.get("reglaId") and i.get("clase") and i.get("puedeMoverNumeros")]
+    nucleo = {"lecciones": filas, "razones": n.get("razones") or []}
+    _CACHE.update(en=time.monotonic(), nucleo=nucleo)
+    return nucleo
+
+
+def _de_fondo() -> None:
+    try:
+        _calcular()
+    except Exception as e:  # noqa: BLE001 — queda el último calculado; el pedido siguiente lo reintenta
+        print(f"[historial] no se pudo calcular ({e})", flush=True)
+
+
+def _nucleo() -> dict:
+    """Lo último calculado, SIN ESPERAR: el inventario entero tarda ~6 s en caliente y
+    5 minutos o más después de un deploy (02/01/2027: las fichas de ocho partidos no
+    contestaron en todo ese rato). Se rehace en un hilo; en frío, a los `ESPERA_S`
+    sale el historial de los estudios guardados, sin las lecciones nuevas."""
+    global _HILO
+    if TTL_S <= 0:
+        return _calcular()
+    if _CACHE and time.monotonic() - _CACHE["en"] < TTL_S:
+        return _CACHE["nucleo"]
     with _LOCK:
-        if TTL_S > 0 and _CACHE and time.monotonic() - _CACHE["en"] < TTL_S:
-            return _CACHE["nucleo"]
-        # (2000, "") es el que `lecciones.calentar` ya deja calculado
-        n = lecciones._nucleo(2000, "")
-        filas = [(str(i.get("fecha") or "")[:10], i["reglaId"], i["clase"])
-                 for i in n["todos"]
-                 if i.get("reglaId") and i.get("clase") and i.get("puedeMoverNumeros")]
-        nucleo = {"lecciones": filas, "razones": n.get("razones") or []}
-        _CACHE.update(en=time.monotonic(), nucleo=nucleo)
-        return nucleo
+        if _HILO is None or not _HILO.is_alive():
+            _HILO = threading.Thread(target=_de_fondo, daemon=True, name="historial")
+            _HILO.start()
+        hilo = _HILO
+    if not _CACHE:
+        hilo.join(ESPERA_S)
+    return _CACHE.get("nucleo") or {"lecciones": [], "razones": []}
 
 
 def _como_razon(dia: str, razones: list[dict]) -> dict[str, dict[str, int]]:

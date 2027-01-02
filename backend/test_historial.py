@@ -93,6 +93,26 @@ def main():
             {"veredicto": {"acredita": False, "razon": {"cumplida": "si"}}}, {"veredicto": {"acredita": True}})]
           == [1, 0, 0, 0, 0])
 
+    # ── el inventario frío no frena las fichas (02/01/2027: 5 minutos tras el deploy) ──
+    import time
+    ttl, espera = historial.TTL_S, historial.ESPERA_S
+    historial.TTL_S, historial.ESPERA_S = 1800, 0.2
+    historial._CACHE.clear()
+
+    def lento(limite, cohorte):
+        time.sleep(1.5)
+        return {"todos": todos}
+    lecciones._nucleo = lento
+    t = time.monotonic()
+    historial.por_ficha("2026-12-21")
+    frio = time.monotonic() - t
+    historial._HILO.join(5)
+    check("en frío contesta sin esperar, y al terminar el cálculo ya lo usa",
+          frio < 1 and TRANSICION in historial.por_ficha("2026-12-21"), frio)
+    historial.TTL_S, historial.ESPERA_S = ttl, espera
+    historial._CACHE.clear()
+    lecciones._nucleo = lambda limite, cohorte: {"todos": todos}
+
     # ── viaja con las fichas ──
     fx = dbmod.query_one("sad", "SELECT id FROM fixtures WHERE status_short='NS' ORDER BY id LIMIT 1")
     fid = fx["id"]
