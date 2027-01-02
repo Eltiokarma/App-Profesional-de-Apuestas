@@ -1723,8 +1723,8 @@ conversación se pierde en la siguiente.
      con 15 partidos por equipo, ver si los avisos del especialista separan
      (cuánto más tropieza el elegido cuando avisa) antes de darle peso.
      **Revisado el 02/01/2027** (`docs/revisiones/revision_hincha_2027-01-02/`,
-     63 partidos, 110 voces): avisa contra su equipo en 84 de 110 y el aviso no
-     separa (favorito con aviso firme, 17 de 25; sin aviso, 11 de 19). Lógica del
+     50 partidos, 97 voces, sin copas): avisa contra su equipo en 77 de 97 y el aviso no
+     separa (favorito con aviso firme, 15 de 22; sin aviso, 8 de 13). Lógica del
      usuario: UN hincha lógico, el mismo razonamiento para cada equipo, y el
      cruce de los dos lados. Propuesta escrita ahí (cinco preguntas iguales para
      todos, con «de cuántas» y la liga al lado); falta que el usuario la apruebe.
