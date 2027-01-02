@@ -142,11 +142,12 @@ def main():
     cuerpo["pronostico"]["conclusion"]["valor"] = "noIr"
     check("con «no ir» no hay lado que sostener: no la pide", not pide(c.post(A, json=cuerpo).json()))
     cuerpo["pronostico"]["conclusion"]["valor"] = "local"
-    cuerpo["pronostico"]["razon"] = {"fichas": [TRANSICION, "NO-EXISTE", TRANSICION], "porque": "B sin contenedor",
+    cuerpo["pronostico"]["razon"] = {"fichas": [TRANSICION, "NO-EXISTE", "SAD-6G-no-ir", TRANSICION], "porque": "B sin contenedor",
                                      "historial": [{"id": TRANSICION, "sostuvo": 999}]}
     rec = c.post(A, json=cuerpo).json()
-    check("una ficha que no existe se rechaza y se dice",
-          any(x["donde"] == "pronostico.razon.fichas" for x in rec["rechazos"]), rec["rechazos"])
+    check("una ficha que no existe, o que solo dice cómo se escribe la conclusión, se rechaza y se dice",
+          [x["porque"].split("»")[0] for x in rec["rechazos"] if x["donde"] == "pronostico.razon.fichas"]
+          == ["«NO-EXISTE", "«SAD-6G-no-ir"], rec["rechazos"])
     check("sin decir qué se vería, lo pide", pide(rec) and "qué se vería" in pide(rec)[0]["costara"], pide(rec))
     cuerpo["pronostico"]["razon"] = {"fichas": TRANSICION, "porque": "B sin contenedor",
                                      "seVeria": "el extremo recibe a la espalda del lateral antes del descanso",
