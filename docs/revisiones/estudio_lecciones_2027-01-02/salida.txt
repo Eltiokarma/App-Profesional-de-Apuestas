@@ -56,3 +56,70 @@ racha + no elegido, riesgo alto, sigue         4 ganó 1 (esp 1.2, -0.3) empató
 ## 6 linea nueva de gatillo 14 partidos 14
 ## 7 expulsion sin linea 140 partidos 76
 ## 8 FAV sin conceder 75 partidos 59
+
+== doble_cara_partes.py (300 partes)
+602 Counter({'++': 154, '--': 100, '+-': 56, '+0': 56, '00': 53, '-+': 50, '0-': 46, '-0': 44, '0+': 43}) Counter({'cuota': 602})
+ELEGIDO
+  total,condición ++                           105 perdió 13 (esp 22.5, -2.3) ganó 55 (esp 58.9)
+  total,condición --                            30 perdió 6 (esp 7.3, -0.5) ganó 17 (esp 15.6)
+  total,condición +-                            23 perdió 2 (esp 5.8, -1.9) ganó 12 (esp 11.4)
+  total,condición -+                            29 perdió 7 (esp 6.4, +0.3) ganó 13 (esp 15.9)
+  se contradicen                                52 perdió 9 (esp 12.2, -1.1) ganó 25 (esp 27.3)
+  otra                                         249 perdió 45 (esp 56.7, -1.8) ganó 130 (esp 133.7)
+RIVAL
+  total,condición ++                            49 perdió 20 (esp 26.3, -1.9) ganó 12 (esp 11.3)
+  total,condición --                            70 perdió 42 (esp 39.5, +0.6) ganó 9 (esp 14.7)
+  total,condición +-                            33 perdió 15 (esp 18.7, -1.4) ganó 7 (esp 7.1)
+  total,condición -+                            21 perdió 8 (esp 11.1, -1.4) ganó 5 (esp 4.9)
+  se contradicen                                54 perdió 23 (esp 29.8, -1.9) ganó 12 (esp 12.0)
+  otra                                         247 perdió 132 (esp 131.2, +0.1) ganó 42 (esp 56.9)
+contradicción: lados 106 partidos 98 Counter({'total': 101, 'condicion': 5})
+la nombra 79
+total 101 lectura acertó 44
+   elegidos                                     49 perdió 8 (esp 11.4, -1.2) ganó 23 (esp 25.8)
+condicion 5 lectura acertó 2
+   elegidos                                      3 perdió 1 (esp 0.8, +0.3) ganó 2 (esp 1.5)
+todas las demás: lectura acertó 242 496
+resultado del lado de la total 34 de la condición 35 empate 37
+
+== doble_cara.py (partidos viejos)
+
+== viejos con cuota: 1590 partidos, 2026-10-11 a 2026-12-20, pierde 22.0 %
+  burbujas del elegido
+    total y condición de acuerdo, +      481 pierde 19.5 % esperado 20.9 % dif -1.4 [-4.8, +2.3] mitades -1.3 -1.5
+    total y condición de acuerdo, -      263 pierde 23.2 % esperado 23.8 % dif -0.6 [-5.7, +4.2] mitades -1.1 -0.1
+    total +, condición de hoy -          126 pierde 22.2 % esperado 24.6 % dif -2.4 [-8.7, +5.0] mitades +0.2 -4.9
+    total -, condición de hoy +          172 pierde 20.9 % esperado 22.8 % dif -1.9 [-7.8, +4.3] mitades -5.1 +1.1
+    doble cara, hoy su lado bueno        230 pierde 18.7 % esperado 22.3 % dif -3.7 [-8.6, +1.5] mitades -7.2 +0.1
+    doble cara, hoy su lado malo         182 pierde 23.6 % esperado 24.2 % dif -0.5 [-6.5, +5.7] mitades +0.6 -1.6
+    doble cara 2+ y 2+, lado bueno        42 pierde 16.7 % esperado 23.4 % dif -6.7 [-16.5, +4.2] mitades -9.8 -3.0
+    doble cara 2+ y 2+, lado malo      18 casos
+  burbujas del rival
+    total y condición de acuerdo, +      319 pierde 23.2 % esperado 22.3 % dif +0.9 [-3.2, +5.1] mitades +3.0 -1.3
+    total y condición de acuerdo, -      363 pierde 22.3 % esperado 22.1 % dif +0.2 [-4.2, +4.8] mitades +4.5 -3.2
+    total +, condición de hoy -          194 pierde 21.6 % esperado 22.3 % dif -0.7 [-6.0, +5.0] mitades -1.0 -0.4
+    total -, condición de hoy +          126 pierde 21.4 % esperado 24.7 % dif -3.3 [-9.5, +3.4] mitades -8.0 +0.3
+    doble cara, hoy su lado bueno        185 pierde 24.3 % esperado 23.2 % dif +1.1 [-4.5, +7.0] mitades -0.6 +2.9
+    doble cara, hoy su lado malo         252 pierde 21.8 % esperado 22.0 % dif -0.2 [-5.0, +4.8] mitades -0.8 +0.4
+    doble cara 2+ y 2+, lado bueno        29 pierde 20.7 % esperado 23.2 % dif -2.5 [-17.0, +13.4] mitades -1.6 -2.9
+    doble cara 2+ y 2+, lado malo         45 pierde 17.8 % esperado 20.9 % dif -3.1 [-12.8, +7.6] mitades +0.0 -7.7
+
+== viejos sin cuota (contra parejos en nivel y sede): 23039 partidos, 2019-04-10 a 2027-01-02, pierde 25.2 %
+  burbujas del elegido
+    total y condición de acuerdo, +     8195 pierde 23.9 % esperado 24.2 % dif -0.4 [-1.5, +0.9] mitades -0.8 +0.0
+    total y condición de acuerdo, -     1990 pierde 28.4 % esperado 27.9 % dif +0.5 [-1.4, +2.8] mitades -0.6 +1.5
+    total +, condición de hoy -         2108 pierde 29.2 % esperado 28.8 % dif +0.3 [-1.7, +2.5] mitades +1.2 -0.5
+    total -, condición de hoy +         1993 pierde 21.7 % esperado 22.9 % dif -1.2 [-3.0, +0.7] mitades -3.8 +1.5
+    doble cara, hoy su lado bueno       2720 pierde 21.5 % esperado 22.9 % dif -1.4 [-3.0, +0.3] mitades -3.0 +0.2
+    doble cara, hoy su lado malo        2901 pierde 28.9 % esperado 28.8 % dif +0.1 [-1.6, +2.0] mitades +1.1 -0.9
+    doble cara 2+ y 2+, lado bueno       398 pierde 20.6 % esperado 20.6 % dif -0.0 [-4.0, +4.1] mitades -1.1 +1.2
+    doble cara 2+ y 2+, lado malo        438 pierde 32.0 % esperado 31.5 % dif +0.4 [-3.7, +4.7] mitades +2.6 -2.0
+  burbujas del rival
+    total y condición de acuerdo, +     2476 pierde 24.7 % esperado 27.8 % dif -3.1 [-5.0, -1.0] mitades -3.4 -2.8
+    total y condición de acuerdo, -     6202 pierde 23.8 % esperado 23.9 % dif -0.1 [-1.1, +1.0] mitades -0.2 +0.1
+    total +, condición de hoy -         2266 pierde 21.3 % esperado 22.6 % dif -1.3 [-3.1, +0.6] mitades -3.0 +0.4
+    total -, condición de hoy +         2346 pierde 30.1 % esperado 28.4 % dif +1.8 [-0.2, +3.7] mitades +0.6 +2.9
+    doble cara, hoy su lado bueno       3062 pierde 29.3 % esperado 28.3 % dif +1.0 [-0.8, +2.9] mitades -0.5 +2.6
+    doble cara, hoy su lado malo        2960 pierde 21.4 % esperado 22.7 % dif -1.3 [-2.9, +0.4] mitades -3.0 +0.3
+    doble cara 2+ y 2+, lado bueno       489 pierde 31.3 % esperado 30.8 % dif +0.5 [-3.0, +4.4] mitades +2.7 -1.6
+    doble cara 2+ y 2+, lado malo        435 pierde 17.7 % esperado 20.6 % dif -2.9 [-6.7, +1.2] mitades -6.7 +1.1
