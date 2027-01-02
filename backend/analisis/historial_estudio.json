@@ -1,0 +1,567 @@
+{
+ "de": "docs/revisiones/estudio_lecciones_2026-12-09 (casar_fichas.py)",
+ "desde": "2026-11-24",
+ "hasta": "2026-12-08",
+ "lecciones": 3208,
+ "fueraPorCopa": 379,
+ "sinCasar": {
+  "sad-analysis": 15,
+  "efe-clasificador": 14,
+  "diagnostico-tactico": 72,
+  "teorema-del-echado": 81
+ },
+ "porId": {
+  "DTP-CHK-p6-sostener-no-arranque": {
+   "regla_sostuvo": 4
+  },
+  "DTP-CHK-p6-tipo": {
+   "mal_aplicada": 1,
+   "no_dice": 1,
+   "regla_sostuvo": 17
+  },
+  "DTP-CHK-vida-util-techo": {
+   "insumo": 1,
+   "mal_aplicada": 5,
+   "no_dice": 2,
+   "regla_fallo": 2,
+   "regla_sostuvo": 38
+  },
+  "DTP-M1-dos-variantes": {
+   "mal_aplicada": 3
+  },
+  "DTP-M1-reconvertido-ataca": {
+   "mal_aplicada": 8,
+   "regla_sostuvo": 2
+  },
+  "DTP-M1-sistema-del-grid": {
+   "insumo": 1,
+   "mal_aplicada": 10,
+   "regla_fallo": 2,
+   "regla_sostuvo": 9
+  },
+  "DTP-M1-via-expulsion": {
+   "imprevisto": 1,
+   "insumo": 1,
+   "mal_aplicada": 20,
+   "regla_fallo": 4,
+   "regla_sostuvo": 7
+  },
+  "DTP-M2-banco-sin-minuto": {
+   "mal_aplicada": 4
+  },
+  "DTP-M2-carriles": {
+   "mal_aplicada": 1,
+   "regla_sostuvo": 7
+  },
+  "DTP-M2-ceder-no-es-senal": {
+   "mal_aplicada": 2
+  },
+  "DTP-M2-condicion-contrario": {
+   "mal_aplicada": 21,
+   "regla_fallo": 6,
+   "regla_sostuvo": 2
+  },
+  "DTP-M2-cuanto-concede": {
+   "mal_aplicada": 11,
+   "regla_fallo": 4,
+   "regla_sostuvo": 9
+  },
+  "DTP-M2-dos-capas": {
+   "mal_aplicada": 1,
+   "regla_sostuvo": 2
+  },
+  "DTP-M2-favorable-quien-remata": {
+   "mal_aplicada": 6,
+   "regla_fallo": 1,
+   "regla_sostuvo": 10
+  },
+  "DTP-M2-mismatch-reconvertido": {
+   "mal_aplicada": 3,
+   "regla_fallo": 1,
+   "regla_sostuvo": 13
+  },
+  "DTP-M2-rama-cita-renglones": {
+   "mal_aplicada": 5,
+   "regla_fallo": 1,
+   "regla_sostuvo": 5
+  },
+  "DTP-M2-rama-uno-menos": {
+   "mal_aplicada": 2,
+   "no_dice": 1,
+   "regla_sostuvo": 16
+  },
+  "DTP-M2-veredicto-ramas": {
+   "mal_aplicada": 1,
+   "regla_sostuvo": 3
+  },
+  "DTP-M2-via-sobrevive-cambios": {
+   "mal_aplicada": 4,
+   "regla_fallo": 1,
+   "regla_sostuvo": 6
+  },
+  "DTP-M2-viasGol-renglon1": {
+   "regla_sostuvo": 1
+  },
+  "DTP-M2-viasGol-renglon10-fuente": {
+   "mal_aplicada": 5,
+   "regla_fallo": 6,
+   "regla_sostuvo": 26
+  },
+  "DTP-M2-viasGol-renglon10-lista": {
+   "mal_aplicada": 7,
+   "regla_fallo": 5,
+   "regla_sostuvo": 17
+  },
+  "DTP-M2-viasGol-renglon2-materia": {
+   "mal_aplicada": 18,
+   "regla_fallo": 5,
+   "regla_sostuvo": 23
+  },
+  "DTP-M2-viasGol-renglon2-origen": {
+   "mal_aplicada": 1,
+   "regla_fallo": 1,
+   "regla_sostuvo": 1
+  },
+  "DTP-M2-viasGol-renglon4": {
+   "mal_aplicada": 4,
+   "regla_fallo": 3,
+   "regla_sostuvo": 2
+  },
+  "DTP-M2-viasGol-renglon6": {
+   "mal_aplicada": 20,
+   "regla_sostuvo": 12
+  },
+  "DTP-M2-viasGol-renglon7": {
+   "mal_aplicada": 6,
+   "regla_sostuvo": 1
+  },
+  "DTP-M2-viasGol-renglon8": {
+   "regla_sostuvo": 1
+  },
+  "DTP-M2-viasGol-renglon9": {
+   "insumo": 3,
+   "mal_aplicada": 13,
+   "no_dice": 1,
+   "regla_sostuvo": 62
+  },
+  "DTP-M3-rearme": {
+   "mal_aplicada": 40,
+   "no_dice": 5,
+   "regla_fallo": 1,
+   "regla_sostuvo": 40
+  },
+  "DTP-M4-autopsia": {
+   "insumo": 1,
+   "no_dice": 1,
+   "regla_sostuvo": 6
+  },
+  "DTP-M5-contra-lo-concedido": {
+   "insumo": 3,
+   "mal_aplicada": 6,
+   "regla_fallo": 118,
+   "regla_sostuvo": 153
+  },
+  "DTP-M5-penales-xg": {
+   "regla_sostuvo": 2
+  },
+  "DTP-M5-rama-diferencia-numerica": {
+   "regla_sostuvo": 2
+  },
+  "DTP-M5-rehacer-tardio": {
+   "insumo": 7
+  },
+  "DTP-M5-volumen-conversion": {
+   "regla_sostuvo": 17
+  },
+  "DTP-M6-rotacion": {
+   "regla_sostuvo": 1
+  },
+  "DTP-MEC-efecto": {
+   "mal_aplicada": 2,
+   "no_dice": 1,
+   "regla_sostuvo": 55
+  },
+  "DTP-MEC-sin-mecanica": {
+   "regla_sostuvo": 6
+  },
+  "DTP-POS-perfil-rival": {
+   "mal_aplicada": 18,
+   "regla_fallo": 1,
+   "regla_sostuvo": 1
+  },
+  "DTP-POS-ramas": {
+   "mal_aplicada": 4,
+   "regla_sostuvo": 2
+  },
+  "DTP-POS-referencia": {
+   "mal_aplicada": 14
+  },
+  "EFE-AL-COLAPSO-cuando": {
+   "mal_aplicada": 1,
+   "regla_fallo": 8,
+   "regla_sostuvo": 10
+  },
+  "EFE-AL-EJE-anuncia": {
+   "insumo": 2,
+   "mal_aplicada": 4,
+   "no_dice": 31,
+   "regla_fallo": 8,
+   "regla_sostuvo": 56
+  },
+  "EFE-AL-EJE-condicional": {
+   "mal_aplicada": 1,
+   "no_dice": 2,
+   "regla_fallo": 1,
+   "regla_sostuvo": 5
+  },
+  "EFE-AL-EJE-grid": {
+   "mal_aplicada": 12,
+   "regla_sostuvo": 1
+  },
+  "EFE-AL-FACTOR-X": {
+   "regla_sostuvo": 4
+  },
+  "EFE-AL-G-BLOQUE": {
+   "insumo": 1,
+   "regla_sostuvo": 4
+  },
+  "EFE-AL-T54": {
+   "mal_aplicada": 1,
+   "regla_fallo": 1,
+   "regla_sostuvo": 5
+  },
+  "EFE-AL-T54-heredado": {
+   "otro_skill": 2
+  },
+  "EFE-AL-T54-serie-corta": {
+   "otro_skill": 1,
+   "regla_sostuvo": 2
+  },
+  "EFE-B5-por-rol": {
+   "mal_aplicada": 7,
+   "no_dice": 1,
+   "regla_fallo": 4,
+   "regla_sostuvo": 39
+  },
+  "EFE-B6-arco-sin-dueno": {
+   "mal_aplicada": 2,
+   "regla_sostuvo": 1
+  },
+  "EFE-B6-continuidad-no-via": {
+   "imprevisto": 1,
+   "mal_aplicada": 2,
+   "regla_sostuvo": 22
+  },
+  "EFE-C4-condicion": {
+   "no_dice": 3,
+   "regla_sostuvo": 19
+  },
+  "EFE-CAJA-sensibilidad": {
+   "regla_sostuvo": 12
+  },
+  "EFE-D3-niveles": {
+   "mal_aplicada": 1,
+   "no_dice": 5,
+   "regla_fallo": 1,
+   "regla_sostuvo": 8
+  },
+  "EFE-E-condicion": {
+   "mal_aplicada": 1,
+   "regla_sostuvo": 1
+  },
+  "EFE-F1-candidatos-puesto": {
+   "mal_aplicada": 1
+  },
+  "EFE-F1-jerarquia-fuentes": {
+   "mal_aplicada": 2,
+   "regla_sostuvo": 14
+  },
+  "EFE-F1-recomputo": {
+   "mal_aplicada": 26,
+   "regla_sostuvo": 3
+  },
+  "EFE-F3-anuncia-zona": {
+   "mal_aplicada": 7,
+   "no_dice": 5,
+   "regla_fallo": 5,
+   "regla_sostuvo": 54
+  },
+  "EFE-F3-cubierta-oficio": {
+   "regla_fallo": 3
+  },
+  "EFE-F3-otra-base": {
+   "regla_sostuvo": 4
+  },
+  "EFE-F3-quien-cubre": {
+   "mal_aplicada": 3
+  },
+  "EFE-F3-segunda-linea": {
+   "mal_aplicada": 7,
+   "regla_fallo": 1,
+   "regla_sostuvo": 4
+  },
+  "EFE-F4-d1-condicionado": {
+   "mal_aplicada": 1,
+   "regla_sostuvo": 4
+  },
+  "EFE-F4-rama-calendario": {
+   "mal_aplicada": 4,
+   "regla_fallo": 1,
+   "regla_sostuvo": 9
+  },
+  "EFE-PUNT-brecha-ordena": {
+   "regla_fallo": 1,
+   "regla_sostuvo": 1
+  },
+  "EFE-PUNT-misma-base": {
+   "otro_skill": 1,
+   "regla_fallo": 2,
+   "regla_sostuvo": 1
+  },
+  "SAD-1.6-espina-hecho-dc-alineados": {
+   "mal_aplicada": 1,
+   "regla_fallo": 11,
+   "regla_sostuvo": 3
+  },
+  "SAD-1.6-espina-hecho-dt-nuevo": {
+   "no_dice": 1
+  },
+  "SAD-1.6-espina-hecho-eliminatoria": {
+   "regla_fallo": 3
+  },
+  "SAD-1.6-espina-hecho-nivel-a-favor": {
+   "regla_fallo": 7,
+   "regla_sostuvo": 3
+  },
+  "SAD-1.6-nohecho-dc-un-lado": {
+   "regla_sostuvo": 1
+  },
+  "SAD-1.6-nohecho-prudencia": {
+   "mal_aplicada": 2
+  },
+  "SAD-1.6-p1-tarjeta-fuerte": {
+   "imprevisto": 1,
+   "regla_fallo": 5,
+   "regla_sostuvo": 5
+  },
+  "SAD-1.6-p3-debil-skills": {
+   "mal_aplicada": 3,
+   "regla_fallo": 3,
+   "regla_sostuvo": 9
+  },
+  "SAD-1.6c-contra-tarjeta-hecho": {
+   "mal_aplicada": 1,
+   "regla_fallo": 1,
+   "regla_sostuvo": 4
+  },
+  "SAD-1.6e-condicion-extremo": {
+   "regla_sostuvo": 1
+  },
+  "SAD-1.6e-condicion-t54-escala": {
+   "mal_aplicada": 1,
+   "regla_sostuvo": 2
+  },
+  "SAD-1.6g-extremo-sin-hecho": {
+   "imprevisto": 2,
+   "regla_fallo": 23,
+   "regla_sostuvo": 16
+  },
+  "SAD-1.6g-once-oficial": {
+   "mal_aplicada": 3
+  },
+  "SAD-1.6i-riesgo-sigue-hecho": {
+   "mal_aplicada": 2,
+   "regla_fallo": 9,
+   "regla_sostuvo": 5
+  },
+  "SAD-1.7a-freno-no-lado": {
+   "mal_aplicada": 2,
+   "regla_fallo": 2,
+   "regla_sostuvo": 19
+  },
+  "SAD-1.7c-escala": {
+   "mal_aplicada": 1
+  },
+  "SAD-1.7d-familia-record": {
+   "imprevisto": 2,
+   "regla_sostuvo": 13
+  },
+  "SAD-1.7e-extremo": {
+   "insumo": 1,
+   "mal_aplicada": 2,
+   "regla_fallo": 5,
+   "regla_sostuvo": 17
+  },
+  "SAD-1.7g-desconfiar": {
+   "regla_fallo": 5,
+   "regla_sostuvo": 18
+  },
+  "SAD-3.5-dentro-acotado": {
+   "regla_fallo": 2
+  },
+  "SAD-3.5-gol-debil": {
+   "mal_aplicada": 4
+  },
+  "SAD-3.5-goleada-rama": {
+   "imprevisto": 2,
+   "mal_aplicada": 2,
+   "regla_fallo": 2,
+   "regla_sostuvo": 2
+  },
+  "SAD-3.5-margen-apretado": {
+   "mal_aplicada": 1
+  },
+  "SAD-3.5-record-marcador": {
+   "mal_aplicada": 3
+  },
+  "SAD-6A-div-motor-mercado": {
+   "mal_aplicada": 1,
+   "regla_fallo": 2,
+   "regla_sostuvo": 2
+  },
+  "SAD-6B-descarte": {
+   "mal_aplicada": 14,
+   "regla_fallo": 1
+  },
+  "SAD-6B-favorito-mercado": {
+   "mal_aplicada": 2,
+   "regla_fallo": 5,
+   "regla_sostuvo": 4
+  },
+  "SAD-6C-mecanismo": {
+   "mal_aplicada": 8,
+   "regla_sostuvo": 6
+  },
+  "SAD-6F-entrar": {
+   "mal_aplicada": 2,
+   "no_dice": 1,
+   "regla_fallo": 1,
+   "regla_sostuvo": 24
+  },
+  "TDE-D16-expulsion-desdoble": {
+   "mal_aplicada": 4,
+   "no_dice": 5,
+   "regla_fallo": 5,
+   "regla_sostuvo": 54
+  },
+  "TDE-D16-s1-titulares-base": {
+   "imprevisto": 1,
+   "mal_aplicada": 11,
+   "no_dice": 1,
+   "regla_sostuvo": 7
+  },
+  "TDE-D17-acierto-no-testeado": {
+   "no_dice": 9
+  },
+  "TDE-D18-sob1-necesidad": {
+   "mal_aplicada": 8,
+   "regla_fallo": 3,
+   "regla_sostuvo": 13
+  },
+  "TDE-D23-anadido": {
+   "regla_sostuvo": 7
+  },
+  "TDE-D24-rama-abandonada": {
+   "regla_sostuvo": 4
+  },
+  "TDE-D37-ventana-via-que-manda": {
+   "no_dice": 2,
+   "regla_fallo": 1,
+   "regla_sostuvo": 9
+  },
+  "TDE-D43-dual-anula": {
+   "no_dice": 2,
+   "regla_sostuvo": 13
+  },
+  "TDE-D44-cinco-ramas": {
+   "mal_aplicada": 1,
+   "regla_fallo": 1
+  },
+  "TDE-D44a-empate-posterior": {
+   "regla_fallo": 3,
+   "regla_sostuvo": 10
+  },
+  "TDE-D44b-administra-no-defecto": {
+   "mal_aplicada": 2,
+   "no_dice": 2,
+   "regla_fallo": 4,
+   "regla_sostuvo": 42
+  },
+  "TDE-D44b-amenaza-no-pelota": {
+   "no_dice": 1,
+   "regla_fallo": 4,
+   "regla_sostuvo": 51
+  },
+  "TDE-D44b-antecedente-cinco": {
+   "mal_aplicada": 6,
+   "regla_fallo": 2,
+   "regla_sostuvo": 3
+  },
+  "TDE-D44b-en-su-plan": {
+   "regla_fallo": 1,
+   "regla_sostuvo": 7
+  },
+  "TDE-D44b-rama-y-dtp": {
+   "mal_aplicada": 3
+  },
+  "TDE-D44f-si-iguala": {
+   "mal_aplicada": 4,
+   "regla_fallo": 3,
+   "regla_sostuvo": 28
+  },
+  "TDE-D50-relevancia-baja": {
+   "no_dice": 1,
+   "regla_fallo": 1,
+   "regla_sostuvo": 12
+  },
+  "TDE-D61-cobro-por-salida": {
+   "regla_sostuvo": 6
+  },
+  "TDE-D61-salidas-rama": {
+   "insumo": 1,
+   "no_dice": 1,
+   "regla_sostuvo": 117
+  },
+  "TDE-D61-via-del-gol": {
+   "no_dice": 1,
+   "regla_fallo": 2,
+   "regla_sostuvo": 14
+  },
+  "TDE-D63-relevo-pieza": {
+   "insumo": 1,
+   "mal_aplicada": 10,
+   "no_dice": 5,
+   "regla_fallo": 9,
+   "regla_sostuvo": 110
+  },
+  "TDE-D65-banco-condicionado": {
+   "mal_aplicada": 13,
+   "regla_fallo": 1,
+   "regla_sostuvo": 4
+  },
+  "TDE-D65-desenlace": {
+   "no_dice": 1,
+   "regla_sostuvo": 22
+  },
+  "TDE-D65-hecho-del-partido": {
+   "mal_aplicada": 24,
+   "regla_fallo": 1,
+   "regla_sostuvo": 14
+  },
+  "TDE-D66-banco-rival-lista": {
+   "mal_aplicada": 9,
+   "no_dice": 1,
+   "regla_fallo": 1,
+   "regla_sostuvo": 13
+  },
+  "TDE-D66-ventaja-temprana-tardia": {
+   "regla_sostuvo": 12
+  },
+  "TDE-D66-via-empate-dtp": {
+   "insumo": 1,
+   "mal_aplicada": 8,
+   "otro_skill": 1,
+   "regla_sostuvo": 91
+  }
+ }
+}

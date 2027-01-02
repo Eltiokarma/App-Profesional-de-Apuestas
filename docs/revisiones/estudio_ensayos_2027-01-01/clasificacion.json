@@ -1,0 +1,1007 @@
+{
+ "semilla": 20270101,
+ "elegibles": [
+  {
+   "id": 1550239,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1550242,
+   "acierto": false,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1552266,
+   "acierto": true,
+   "conclusion": "local"
+  },
+  {
+   "id": 1557521,
+   "acierto": false,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557527,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557528,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557529,
+   "acierto": false,
+   "conclusion": "visita"
+  },
+  {
+   "id": 1557530,
+   "acierto": false,
+   "conclusion": "local"
+  },
+  {
+   "id": 1557531,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557532,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557533,
+   "acierto": false,
+   "conclusion": "visita"
+  },
+  {
+   "id": 1557534,
+   "acierto": false,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557535,
+   "acierto": false,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557536,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557537,
+   "acierto": false,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557538,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557539,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557540,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557541,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557542,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557543,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1557544,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557545,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1557546,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1558712,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1558715,
+   "acierto": false,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1558716,
+   "acierto": false,
+   "conclusion": "local"
+  },
+  {
+   "id": 1558717,
+   "acierto": false,
+   "conclusion": "local"
+  },
+  {
+   "id": 1558718,
+   "acierto": false,
+   "conclusion": "local"
+  },
+  {
+   "id": 1558719,
+   "acierto": true,
+   "conclusion": "local"
+  },
+  {
+   "id": 1558720,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1558721,
+   "acierto": false,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1558722,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1558723,
+   "acierto": false,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1558724,
+   "acierto": true,
+   "conclusion": "visita"
+  },
+  {
+   "id": 1570493,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1570494,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1570497,
+   "acierto": true,
+   "conclusion": "visita"
+  },
+  {
+   "id": 1570498,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1575263,
+   "acierto": false,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1575574,
+   "acierto": true,
+   "conclusion": "local"
+  },
+  {
+   "id": 1575575,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1575576,
+   "acierto": true,
+   "conclusion": "visita"
+  },
+  {
+   "id": 1575577,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1575578,
+   "acierto": true,
+   "conclusion": "visita"
+  },
+  {
+   "id": 1575579,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1575580,
+   "acierto": true,
+   "conclusion": "local"
+  },
+  {
+   "id": 1575581,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1575582,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1575583,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1575584,
+   "acierto": true,
+   "conclusion": "local"
+  },
+  {
+   "id": 1575585,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1575586,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1575588,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1584510,
+   "acierto": false,
+   "conclusion": "local"
+  },
+  {
+   "id": 1593376,
+   "acierto": true,
+   "conclusion": "noVisita"
+  },
+  {
+   "id": 1593387,
+   "acierto": true,
+   "conclusion": "noLocal"
+  },
+  {
+   "id": 1656987,
+   "acierto": true,
+   "conclusion": "local"
+  }
+ ],
+ "muestra": [
+  {
+   "id": 1558717,
+   "partido": "Brujas–Charleroi",
+   "conclusion": "local",
+   "marcador": "2-2",
+   "acierto": false,
+   "clase": "cumplida",
+   "tipoRazon": "cruce",
+   "razon": "Brujas remata centros (Seys, Forbs) y córners en la zona donde Charleroi recibió ante Genk",
+   "datos": "2 de 12 pts; 2 goles sin marca en Genk; Tresoldi 17 goles",
+   "fichas": [
+    "DTP-M2-viasGol-renglon1",
+    "DTP-M2-viasGol-renglon6"
+   ],
+   "freno": "Brujas recibe gol hace 11; Potts solo; contra de Mbemba y banco de Charleroi",
+   "comoSeDio": "Se puso 2-0 por la vía escrita (Seys y un penal); Charleroi remató 20 veces y empató a la contra",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "la zona débil de Charleroi",
+   "pesoDeMenos": "Brujas recibe gol hace 11 partidos y Potts queda solo",
+   "noSePodiaSaber": "la entrada tardía de Lee y Virgili"
+  },
+  {
+   "id": 1575583,
+   "partido": "Estoril–Alverca",
+   "conclusion": "noLocal",
+   "marcador": "1-1",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "linea",
+   "razon": "La línea de tres nueva del Estoril (sin Ferro) no sale ante la presión de Alverca",
+   "datos": "trío sin partidos; 9 goles en 15; perdió 4 de 6",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon4",
+    "SAD-1.6-p1-tarjeta-fuerte"
+   ],
+   "freno": "Estoril no pierde en casa 2 de 3; Guitane a la espalda del pivote nuevo",
+   "comoSeDio": "La línea nueva no se rompió; Estoril iba ganando al 57'",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1570498,
+   "partido": "Getafe–Levante",
+   "conclusion": "noVisita",
+   "marcador": "1-0",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "historial",
+   "razon": "Levante no gana de visita ni sostiene ventajas; Getafe cerrado con cinco",
+   "datos": "0 de 8 salidas; 3-0 perdido; sin Requena",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "EFE-D3-niveles"
+   ],
+   "freno": "Getafe con dos días de descanso; recibe hace 7 en casa",
+   "comoSeDio": "Levante: 5 remates y 0,22 de xG",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1557529,
+   "partido": "Crystal Palace–Arsenal",
+   "conclusion": "visita",
+   "marcador": "1-1",
+   "acierto": false,
+   "clase": "sindatos",
+   "tipoRazon": "cruce",
+   "razon": "Arsenal hiere de pelota parada a un Palace que recibió así dos goles y va sin Mateta",
+   "datos": "2 goles en Sunderland; baja de Mateta y Chilwell",
+   "fichas": [
+    "DTP-M2-viasGol-renglon2-origen",
+    "EFE-F3-anuncia-zona"
+   ],
+   "freno": "Arsenal recibe hace 8 y perdió 4 ventajas",
+   "comoSeDio": "Sin crónica no se sabe por qué vía llegó el gol del 71'; Palace empató al 80'",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "no se sabe (falta la crónica)",
+   "pesoDeMenos": "cuatro ventajas ya perdidas por el Arsenal",
+   "noSePodiaSaber": "por dónde vino el empate"
+  },
+  {
+   "id": 1557535,
+   "partido": "Newcastle–Man City",
+   "conclusion": "noVisita",
+   "marcador": "1-2",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "cruce",
+   "razon": "Barnes a la espalda de los laterales del City, que pierde la ventaja de visita",
+   "datos": "Barnes 4 partidos marcando; 3 de 3 ventajas perdidas",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "EFE-D3-niveles"
+   ],
+   "freno": "Newcastle recibe 12 de 12 en casa; Haaland en el área",
+   "comoSeDio": "Barnes no marcó; el City perdió la ventaja y la recuperó en tres minutos",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": true,
+   "efeFav": false,
+   "pesoDeMas": "tres ventajas perdidas de tres",
+   "pesoDeMenos": "Haaland en el área; Newcastle recibió en 12 de 12 en casa",
+   "noSePodiaSaber": "los dos goles seguidos del 41' al 44'"
+  },
+  {
+   "id": 1575263,
+   "partido": "Schalke–Gladbach",
+   "conclusion": "noLocal",
+   "marcador": "2-1",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "historial",
+   "razon": "Schalke no marca en casa y Gladbach marca en todas sus salidas",
+   "datos": "0 goles en 6 de local; Gladbach 7 salidas marcando",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "SAD-1.7i-separacion"
+   ],
+   "freno": "Gladbach no sostiene ventajas y concede de pelota parada; defensa local 4 en 6",
+   "comoSeDio": "Schalke «no marca en casa» y marcó dos (30' y 90+4); Gladbach, 22 remates",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": true,
+   "efeFav": false,
+   "pesoDeMas": "la racha récord de Schalke sin marcar en casa",
+   "pesoDeMenos": "Gladbach recibe tarde y no sostiene ventajas",
+   "noSePodiaSaber": "el gol del 90+4"
+  },
+  {
+   "id": 1575579,
+   "partido": "Santa Clara–Vitória",
+   "conclusion": "noVisita",
+   "marcador": "1-1",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "historial",
+   "razon": "Vitória no gana fuera y estrena DT de visita, con una sola vía",
+   "datos": "0 victorias de visita; DT de 11 días",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "EFE-AL-T54"
+   ],
+   "freno": "zaga de Santa Clara desarmada y cuatro de local sin ganar",
+   "comoSeDio": "Vitória ganó del 63' al 96' con más xG (2,65 a 2,04); empate de penal",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1557546,
+   "partido": "Tottenham–Brighton",
+   "conclusion": "noLocal",
+   "marcador": "1-1",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "linea",
+   "razon": "Tottenham rota cinco con un medio nuevo contra un Brighton entero y mejor",
+   "datos": "5 cambios; Maddison y Solanke al banco; 4-0 y 4-0",
+   "fichas": [
+    "SAD-1.6-espina-hecho-rotacion-descanso",
+    "DTP-M2-viasGol-renglon6"
+   ],
+   "freno": "Brighton gana poco de visita (1 de 5); Tottenham 6 sin perder en casa; Gray a la espalda de Hadjam",
+   "comoSeDio": "El medio rotado marcó al 4' y el Tottenham tuvo más xG (2,24 a 1,30)",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1558712,
+   "partido": "Union SG–Brujas",
+   "conclusion": "noVisita",
+   "marcador": "2-2",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "cruce",
+   "razon": "La Union corre a la espalda de los laterales altos del Brujas, y no pierde en casa",
+   "datos": "32 de local sin perder; goles en Sclessin y Liverpool",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "SAD-1.7h-riesgo-bajo"
+   ],
+   "freno": "Brujas marca de visita hace 21; empate sirve a la Union",
+   "comoSeDio": "A medias: 23 remates a 6, pero los goles fueron de media distancia",
+   "cegueraRota": true,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1558716,
+   "partido": "Anderlecht–STVV",
+   "conclusion": "local",
+   "marcador": "2-2",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "historial",
+   "razon": "Anderlecht llega en forma y sostiene ventajas; STVV no",
+   "datos": "4 sin perder; 3 ventajas sostenidas; STVV perdió 2",
+   "fichas": [
+    "EFE-D3-niveles",
+    "SAD-1.7h-riesgo-bajo"
+   ],
+   "freno": "no gana el 44 % en casa; el banco de STVV marca",
+   "comoSeDio": "Anderlecht «sostiene ventajas» y perdió dos; empató un suplente de córner",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "tres ventajas sostenidas",
+   "pesoDeMenos": "no gana el 44 % en casa; el banco del STVV marca",
+   "noSePodiaSaber": "el córner del empate"
+  },
+  {
+   "id": 1557521,
+   "partido": "Chelsea–Aston Villa",
+   "conclusion": "noVisita",
+   "marcador": "0-2",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "linea",
+   "razon": "Villa sin Lindelöf ni Goretzka: pareja central nueva contra los centros de Neto",
+   "datos": "dos bajas del eje; no gana 56 % de visita",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "freno": "contra de Jackson con Caicedo solo; Chelsea sin 9 claro; Villa 11 fechas sin perder; viene de 6-0",
+   "comoSeDio": "La zaga nueva del Villa aguantó 19 remates y ganó por la banda de Gusto",
+   "cegueraRota": true,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": false,
+   "pesoDeMas": "las bajas de Lindelöf y Goretzka",
+   "pesoDeMenos": "Villa, 11 fechas sin perder y 6-0 previo",
+   "noSePodiaSaber": "—"
+  },
+  {
+   "id": 1558718,
+   "partido": "Genk–Lommel",
+   "conclusion": "local",
+   "marcador": "0-1",
+   "acierto": false,
+   "clase": "cumplida",
+   "tipoRazon": "cruce",
+   "razon": "Genk centra al segundo palo contra un Lommel que concede mucho y rearma la defensa",
+   "datos": "más de 2 xG en contra por partido en 10; zaga nueva",
+   "fichas": [
+    "DTP-M2-viasGol-renglon6",
+    "EFE-AL-EJE-anuncia"
+   ],
+   "freno": "Lommel perdió 1 de 7 de visita; Durosinmi al banco",
+   "comoSeDio": "Genk: 22 remates, 16 en el área, tres goles anulados; perdió por un penal",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "nada claro: la vía se dio",
+   "pesoDeMenos": "Lommel perdió 1 de 7 de visita",
+   "noSePodiaSaber": "el penal por mano y los tres anulados"
+  },
+  {
+   "id": 1558721,
+   "partido": "Mechelen–Zulte Waregem",
+   "conclusion": "noLocal",
+   "marcador": "2-1",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "linea",
+   "razon": "Mechelen sale con carrileros que no defienden contra la transición de Hedl y Aké",
+   "datos": "línea improvisada; 12 goles de Zulte en 5; 1 de 15 pts",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "EFE-F3-anuncia-zona"
+   ],
+   "freno": "los centrales de Zulte regalan la salida; dos dibujos nuevos",
+   "comoSeDio": "Los carrileros «que no defienden» dieron gol y asistencia",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "la línea improvisada de Mechelen",
+   "pesoDeMenos": "la pareja central de Zulte, también nueva, y sus regalos en la salida",
+   "noSePodiaSaber": "—"
+  },
+  {
+   "id": 1593376,
+   "partido": "Olympiakos–AEK",
+   "conclusion": "noVisita",
+   "marcador": "1-1",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "linea",
+   "razon": "Olympiakos con su once de gala y fresco; AEK, tercer partido en ocho días",
+   "datos": "9 de 10 ganados; calendario AEK",
+   "fichas": [
+    "EFE-E-calendario",
+    "DTP-M6-fatiga"
+   ],
+   "freno": "Olympiakos se dejó empatar dos ventajas; AEK con dos puntas",
+   "comoSeDio": "El AEK «cansado» tuvo 54 % de la pelota y empató al 90+7",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": false
+  },
+  {
+   "id": 1575582,
+   "partido": "Casa Pia–Famalicão",
+   "conclusion": "noLocal",
+   "marcador": "2-2",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "historial",
+   "razon": "Casa Pia, mismo ataque que no ganó en casa",
+   "datos": "1 de 21 pts de local; 9 titular sin goles",
+   "fichas": [
+    "EFE-E-sin-ganar"
+   ],
+   "freno": "línea de Famalicão nueva que recibió 4; Famalicão ganó 1 fuera",
+   "comoSeDio": "A medias: 21 remates y poca conversión; marcaron los dos rivales nombrados",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": false
+  },
+  {
+   "id": 1557533,
+   "partido": "Ipswich–Brentford",
+   "conclusion": "visita",
+   "marcador": "0-0",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "linea",
+   "razon": "Ipswich con interino debutante y sin su contenedor contra la transición de Brentford",
+   "datos": "10 sin ganar; 11 goles en los primeros 15'; 4 derrotas",
+   "fichas": [
+    "EFE-AL-T54",
+    "DTP-M2-viasGol-renglon3",
+    "SAD-1.7h-riesgo-bajo"
+   ],
+   "freno": "contexto de interino no se lee; arquero suplente en Brentford",
+   "comoSeDio": "Brentford, un remate al arco; Ipswich tuvo más xG (1,42 a 1,01)",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "números de Ipswich con el DT anterior",
+   "pesoDeMenos": "el aviso del propio parte: el debut de un interino no se lee",
+   "noSePodiaSaber": "cómo saldría el interino"
+  },
+  {
+   "id": 1575586,
+   "partido": "Marítimo–Braga",
+   "conclusion": "noLocal",
+   "marcador": "0-2",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "cruce",
+   "razon": "Horta y Pau Victor entre líneas contra un doble pivote rearmado",
+   "datos": "sin ganar en liga desde la 2.ª; 0,74 de nivel",
+   "fichas": [
+    "DTP-M2-viasGol-renglon6",
+    "SAD-1.6-espina-hecho-nivel-a-favor"
+   ],
+   "freno": "Braga 2 de 10 fuera y zaga que recibe hace 6",
+   "comoSeDio": "Ganó Braga, pero a la contra y desde el banco, ya sin Horta",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1550239,
+   "partido": "Atalanta–Napoli",
+   "conclusion": "noVisita",
+   "marcador": "2-2",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "linea",
+   "razon": "Napoli sin sus dos centrales ni De Bruyne contra el juego interior de Atalanta",
+   "datos": "línea con 1 partido junta; ocho bajas; Atalanta 9 sin perder",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "freno": "contra de Lang y Højlund; Atalanta sin arquero titular ni Hien",
+   "comoSeDio": "El Napoli «improvisado» estuvo arriba dos veces, con 15 remates en el área",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": true,
+   "efeFav": true
+  },
+  {
+   "id": 1558722,
+   "partido": "Leuven–Westerlo",
+   "conclusion": "noVisita",
+   "marcador": "0-0",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "linea",
+   "razon": "Westerlo repite una línea con un partido junta contra Balikwisha y Addai",
+   "datos": "4 derrotas de visita; 23 remates concedidos ante Gent",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon3",
+    "SAD-6B-dc-alineados"
+   ],
+   "freno": "Leuven sin 9 ni pivote; Saito y Bassette",
+   "comoSeDio": "La vía de Balikwisha y Addai no dio nada; las claras fueron de Westerlo",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1557545,
+   "partido": "Newcastle–Forest",
+   "conclusion": "noVisita",
+   "marcador": "2-2",
+   "acierto": true,
+   "clase": "suerte",
+   "tipoRazon": "historial",
+   "razon": "Forest no gana fuera ni sostiene ventajas ni descuenta",
+   "datos": "1 de 9; 7 sin ganar; 3 ventajas perdidas",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "EFE-D3-niveles"
+   ],
+   "freno": "Newcastle 2 de 9 en casa; el cruce le sienta al Forest (contra)",
+   "comoSeDio": "El Forest «que no descuenta fuera» remontó un 0-2 con 22 remates",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": false
+  },
+  {
+   "id": 1570494,
+   "partido": "Athletic–Betis",
+   "conclusion": "noVisita",
+   "marcador": "2-1",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "linea",
+   "razon": "Betis sin cinco hombres del medio contra el once entero del Athletic",
+   "datos": "Antony, Fornals, Ceballos, Lo Celso, V. Gómez",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "freno": "Athletic no convierte en casa; Betis 7 visitas sin perder",
+   "comoSeDio": "A medias: remontó con diez desde el 44', con gol de Nico Williams",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": false
+  },
+  {
+   "id": 1575581,
+   "partido": "Benfica–Sporting CP",
+   "conclusion": "noVisita",
+   "marcador": "3-1",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "cruce",
+   "razon": "Un medio de central (Felicíssimo) ante Pavlidis y los laterales altos del Sporting",
+   "datos": "línea sin partidos juntos; banco largo",
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "freno": "Sporting entero discute la pelota; racha del Benfica cerca de su tope",
+   "comoSeDio": "Pavlidis, Prestianni y el banco; 12 remates en el área a 6",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1558715,
+   "partido": "Westerlo–Gent",
+   "conclusion": "noLocal",
+   "marcador": "3-2",
+   "acierto": false,
+   "clase": "cumplida",
+   "tipoRazon": "linea",
+   "razon": "Westerlo, seis derrotas, con una línea nueva contra la transición del Gent",
+   "datos": "línea rehecha; 5 desventajas sin recuperar; 22 cruces",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon3",
+    "SAD-1.6-p1-tarjeta-fuerte"
+   ],
+   "freno": "Gent con dos días de descanso, 3-1-3 fuera; Westerlo 17 goles en 7 de local; racha récord",
+   "comoSeDio": "Gent: 23 remates, 18 en el área, 3,31 de xG; nueve atajadas del arquero",
+   "cegueraRota": true,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "seis derrotas, varias con un DT que ya no estaba",
+   "pesoDeMenos": "Gent con dos días de descanso; Westerlo, 17 goles en 7 de local",
+   "noSePodiaSaber": "las nueve atajadas"
+  },
+  {
+   "id": 1550242,
+   "partido": "Genoa–Udinese",
+   "conclusion": "noVisita",
+   "marcador": "0-2",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "historial",
+   "razon": "Udinese no gana fuera y Genoa casi no pierde en casa",
+   "datos": "7 visitas sin ganar; local no pierde 70 %",
+   "fichas": [
+    "SAD-6B-dc-alineados",
+    "EFE-E-sin-ganar"
+   ],
+   "freno": "Genoa 4 sin ganar; Ehizibue de central; pelota parada de Udinese",
+   "comoSeDio": "Genoa, 0,35 de xG; los goles, por el carril de Ehizibue y desde el banco",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "siete visitas sin ganar de Udinese",
+   "pesoDeMenos": "Genoa, 4 sin ganar; Ehizibue de central ante Kamara",
+   "noSePodiaSaber": "—"
+  },
+  {
+   "id": 1557534,
+   "partido": "Man United–Forest",
+   "conclusion": "noLocal",
+   "marcador": "2-0",
+   "acierto": false,
+   "clase": "cumplida",
+   "tipoRazon": "cruce",
+   "razon": "El Forest cede la pelota y sale a la espalda de los laterales y de una pareja central improvisada",
+   "datos": "Shaw de central; así ganó a City, Chelsea y Everton",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "EFE-AL-EJE-anuncia"
+   ],
+   "freno": "Forest 0 de 6 fuera; United 3 de 4 sin perder en casa; B. Fernandes y pelota parada",
+   "comoSeDio": "A medias: Forest con más xG (1,08 a 0,66) y nueve remates en el área sin gol",
+   "cegueraRota": true,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": true,
+   "efeFav": true,
+   "pesoDeMas": "la pareja central improvisada del United",
+   "pesoDeMenos": "Forest, 0 de 6 de visita",
+   "noSePodiaSaber": "cómo fueron los goles (sin fuente)"
+  },
+  {
+   "id": 1557537,
+   "partido": "Aston Villa–Liverpool",
+   "conclusion": "noVisita",
+   "marcador": "2-5",
+   "acierto": false,
+   "clase": "cumplida",
+   "tipoRazon": "linea",
+   "razon": "Liverpool sin Kerkez, Van Dijk ni Gakpo contra la contra de Manzambi",
+   "datos": "3 visitas sin ganar; 2 ventajas perdidas",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "freno": "Villa sin doble pivote; Wirtz entre líneas; zaga Mings–Torres",
+   "comoSeDio": "Iba 2-0 por la vía escrita hasta la roja de Mings al 40'",
+   "cegueraRota": false,
+   "dtp": "neutro",
+   "dosNeutro": true,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "las bajas del Liverpool",
+   "pesoDeMenos": "Wirtz entre líneas contra un pivote nuevo",
+   "noSePodiaSaber": "la roja de Mings"
+  },
+  {
+   "id": 1557530,
+   "partido": "Everton–Sunderland",
+   "conclusion": "local",
+   "marcador": "0-2",
+   "acierto": false,
+   "clase": "cumplida",
+   "tipoRazon": "linea",
+   "razon": "Sunderland sin delanteros: Everton tendrá la pelota y los centros a Barry",
+   "datos": "Brobbey, Xhaka, Talbi, Le Fée fuera",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "freno": "Everton seis sin ganar; pivote nuevo; servicio de Hume a los centrales",
+   "comoSeDio": "A medias: 18 remates y solo 2 al arco; el rival «sin delanteros» marcó dos",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true,
+   "pesoDeMas": "las bajas de ataque del Sunderland",
+   "pesoDeMenos": "Everton, seis sin ganar y con pivote nuevo",
+   "noSePodiaSaber": "—"
+  },
+  {
+   "id": 1575580,
+   "partido": "Sporting CP–Estoril",
+   "conclusion": "local",
+   "marcador": "3-1",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "cruce",
+   "razon": "Sporting encierra a un bloque de cinco sin rodaje del colista",
+   "datos": "0 de 6 fuera; línea con 1 partido; 8 goles en 13",
+   "fichas": [
+    "DTP-CHK-improvisado-no-atacado",
+    "EFE-E-sin-ganar"
+   ],
+   "freno": "espalda de Fresneda con Guitane",
+   "comoSeDio": "19 remates y 2,23 de xG, aunque recibió primero",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1557538,
+   "partido": "Coventry–Brentford",
+   "conclusion": "noLocal",
+   "marcador": "1-3",
+   "acierto": true,
+   "clase": "razon",
+   "tipoRazon": "cruce",
+   "razon": "Con el Coventry de cuatro el partido se abre para Anthony, Schade y Thiago en el área",
+   "datos": "37 goles recibidos en 17; 9 reconvertido; sin Yirenkyi",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "freno": "Brentford 1 gol en 2 partidos; Ouattara al banco; suplentes de Coventry marcan",
+   "comoSeDio": "Anthony y Thiago, los nombrados; 2,72 de xG",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": true
+  },
+  {
+   "id": 1584510,
+   "partido": "Trabzonspor–Kocaelispor",
+   "conclusion": "local",
+   "marcador": "0-1",
+   "acierto": false,
+   "clase": "fallo",
+   "tipoRazon": "historial",
+   "razon": "Trabzonspor en casa, con Salah de titular y banco de área",
+   "datos": "3 en casa ganados sin recibir; Salah 14 goles",
+   "fichas": [
+    "DTP-M2-viasGol-renglon1",
+    "SAD-1.6-p3-debil-skills"
+   ],
+   "freno": "sin Fabinho, pivote sin partidos, tercer partido en 8 días; Kocaelispor 9 sin perder y 8 días de descanso",
+   "comoSeDio": "Menos xG que el rival (1,02 a 1,21) y gol al 90+5",
+   "cegueraRota": false,
+   "dtp": "favorece",
+   "dosNeutro": false,
+   "contraNumero": false,
+   "efeFav": false,
+   "pesoDeMas": "la localía y Salah, que volvía de lesión",
+   "pesoDeMenos": "tercer partido en ocho días; rival, 9 sin perder y 8 días de descanso",
+   "noSePodiaSaber": "el gol del 90+5"
+  }
+ ]
+}

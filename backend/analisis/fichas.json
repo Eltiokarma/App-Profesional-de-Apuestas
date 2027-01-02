@@ -4,8 +4,8 @@
   "teorema-del-echado": "1a135756d63c7b6e0ad70d12d303f6e738dfda14944f16f5147e27f45e6739cc",
   "diagnostico-tactico": "72509bfb27b22609bfa75541abfe70e9683da57280d39a76aefdfb29aea63dea",
   "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
-  "sad-analysis": "56b1dd215f2e980574afc190da82fbd5c2219447ee9b832381f4c4d954052ee7",
-  "veredicto-sad": "588c1b5ee8236737999354a0f02ab6ec7c2c853f6df94b8d6e7dc763cb3bc7a2"
+  "sad-analysis": "8deb2b4d0cfdb024f9aaf0765b71cc6ca36829db267012777b412e15d55d2b1e",
+  "veredicto-sad": "f739edc25b00beffdc56f5040e37ea2de5e5cfe845cf66e0a07022805a5b5c65"
  },
  "skills": {
   "teorema-del-echado": {
@@ -11260,6 +11260,40 @@
      "cede_ante": []
     },
     {
+     "id": "SAD-6G-razon",
+     "titulo": "La conclusión dice en qué regla se apoya y cómo se vería cumplida",
+     "regla": "pronostico.razon {fichas, porque, seVeria} acompaña a la conclusión. fichas: de una a tres, las que de verdad la sostienen, de las que leen el juego o al equipo (no de forma ni de cierre). porque: el hecho de hoy por el que la regla vale en este partido. seVeria: qué se vería en la cancha si se cumple (quién, por dónde, cuándo), tan concreto que el partido pueda desmentirlo.",
+     "aplica_cuando": "la conclusión es cualquiera menos noIr",
+     "disparo": "siempre",
+     "se_escribe_en": "pronostico.razon y el cierre del ensayo",
+     "verifica": "recibo",
+     "chequeo": "faltan pronostico.razon (sin ficha, sin porqué o sin seVeria) y rechazos pronostico.razon.fichas",
+     "ejemplo": "fichas [DTP-M2-viasGol-renglon3]; seVeria «Barnes recibe a la espalda del lateral derecho y remata dentro del área antes del descanso»",
+     "contraejemplo": "seVeria «el local domina y genera peligro»: se cumple siempre y no dice nada",
+     "va_con": [
+      "SAD-6G-conclusion",
+      "SAD-6G-historial",
+      "CW-5-ensayo"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "SAD-6G-historial",
+     "titulo": "El historial sirve para desconfiar de la razón, no para elegirla",
+     "regla": "La razón se elige por el hecho de hoy; después se mira su historial para desconfiar, no para buscar la de mejores números. Manda comoRazon: veces que la ficha sostuvo un parte y se vio en la cancha (si, parcial, no). sostuvo, fallo y malAplicada son lecciones: dicen si la idea era buena, no si decide partidos. Si como razón no se vio más de lo que se vio, no va sola: va con otra o se dice qué tiene hoy de distinto. Si se aplicó mal muchas veces, se abre completa antes. El ensayo lo cuenta en palabras, sin cifras; sin historial, dice que no se sabe. No mueve ningún número.",
+     "aplica_cuando": "ya se eligió en qué ficha se apoya la conclusión",
+     "disparo": "siempre",
+     "se_escribe_en": "pronostico.razon.porque y el cierre del ensayo",
+     "verifica": "criterio",
+     "ejemplo": "La racha larga sin un hecho de hoy se leyó como corte y falló más de lo que se sostuvo: sola no alcanza",
+     "contraejemplo": "«La regla acierta el 80 %»: el historial no es una tasa de acierto",
+     "va_con": [
+      "SAD-6G-razon",
+      "SAD-P-hecho-del-partido"
+     ],
+     "cede_ante": []
+    },
+    {
      "id": "SAD-6G-con-todo",
      "titulo": "«Con todo» es para cuando el partido se lee claro",
      "regla": "«Con todo» (localConTodo, visitaConTodo) se dice cuando la lectura es clara por los dos lados y nada de lo leído la discute; no se dice con un «no entraría». Se mide si acierta más que «gana» a secas: si no, deja de significar algo.",
@@ -11645,6 +11679,29 @@
      "va_con": [
       "VER-leer-antes",
       "ENC-V-no-hacia-atras"
+     ],
+     "cede_ante": []
+    },
+    {
+     "id": "VER-razon",
+     "titulo": "Si el partido se dio por la razón que el parte declaró",
+     "regla": "Si el parte trae pronostico.razon, el veredicto dice si lo escrito en seVeria se vio en la cancha. si: se vio y dio un gol, o decidió el partido. parcial: se vio y no dio gol, o se vio solo una parte. no: no se vio, o pasó lo contrario. sinDatos: ni la ficha ni la prensa dicen cómo fue; no se adivina. Va con la prueba: gol, minuto o dato. No se mira si la conclusión acertó: eso lo cruza la app.",
+     "aplica_cuando": "El parte declaró su razón antes del pitazo (pronostico.razon con fichas).",
+     "disparo": "dato",
+     "dato_disparo": "pronostico.razon del parte",
+     "dispara": {
+      "campo": [
+       "pronostico.razon"
+      ]
+     },
+     "se_escribe_en": "razon {cumplida, prueba}",
+     "verifica": "recibo",
+     "chequeo": "aviso RAZON-SIN-JUZGAR y rechazo sin prueba",
+     "ejemplo": "«Winkler recibe a la espalda del lateral» con el 1-0 nacido ahí es si; con tres remates desde esa banda y ningún gol, parcial.",
+     "contraejemplo": "Escribir si porque la conclusión acertó, o no porque falló.",
+     "va_con": [
+      "VER-leer-antes",
+      "VER-antes-del-partido"
      ],
      "cede_ante": []
     },

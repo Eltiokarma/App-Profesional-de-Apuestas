@@ -140,6 +140,8 @@ jobs:
         run: python -m backend.test_lista_partidos
       - name: El «¿entrarías?» se decide de nuevo con los dos onces oficiales (cola del rehacer, recibo y modo)
         run: python -m backend.test_entrar_once
+      - name: El historial de cada ficha y la razón de la conclusión (lo aprendido llega al ensayo, sin lecciones del futuro)
+        run: python -m backend.test_historial
       - name: Velocidad sin cambiar un número (caché de Aprendizaje y Simulación con huella de insumos)
         run: python -m backend.test_velocidad
       - name: Tests del reventón de burbuja (guía calculada, vectores dorados compartidos con el TS)

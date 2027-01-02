@@ -2100,6 +2100,25 @@ conversación se pierde en la siguiente.
    semana y cuántas dudas cambian; (b) el aviso al celular con la decisión nueva
    (el usuario lo dejó para después).
 
+54. **Lo aprendido llega al ensayo** (02/01/2027, usuario: «el ensayo debe
+   apoyarse en lo que aprende de los skills»). **Hecho y en `main`** desde el 02/01
+   hacia las 09:39 de Lima (sad-analysis v5.2):
+   `historial` por ficha en `GET …/fichas`, `pronostico.razon` con «qué se
+   vería», SAD-6G-razon y SAD-6G-historial. Prueba en 6 partidos:
+   `docs/revisiones/prueba_historial_2027-01-02/`: no movió el acierto; el
+   historial arrastra a la regla más citada, por eso la instrucción dice que
+   sirve para desconfiar y no para elegir. **Hecho también, en la
+   misma rama** (usuario, 02/01: «tenemos que arreglar eso… nunca hemos
+   mejorado, solamente hemos cazado los errores»): el veredicto dice si la
+   `razon` se cumplió (VER-razon) y el historial lo cuenta aparte
+   (`comoRazon`), sembrado con los 30 partidos del estudio; dos jueces
+   coincidieron en 29 de 30 (`…/prueba_historial_2027-01-02/`, §«El
+   veredicto»). **Pendiente**: (a) con 30
+   razones nuevas juzgadas, mirar qué fichas se ven en la cancha y si acertar
+   va con eso (en los 30 del estudio: 4 de 6 cuando se vio, 6 de 14 en parte, 3
+   de 7 cuando no; son pocos); con 60, decidir si las que nunca se cumplen dejan de poder sostener
+   una conclusión; (b) los candidatos 2 a 5 del estudio del 01/01.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel

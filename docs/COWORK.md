@@ -994,6 +994,12 @@ EL PRONÓSTICO (sad-analysis, paso 10 del SKILL.md):
   pendientes`, `GET /analisis/cowork/{id}/a-ciegas`, `POST
   /analisis/cowork/{id}/conclusion-reconstruida`), leyendo solo lo que da
   `a-ciegas`, sin buscar el resultado.
+- EN QUÉ SE APOYA (SAD-6G-razon, 02/01/2027): `pronostico.razon {"fichas":
+  ["<id>"], "porque": "…", "seVeria": "…"}`. De una a tres fichas de
+  `GET …/{id}/fichas`, el hecho de hoy por el que valen y qué se vería en la
+  cancha si se cumple. Se eligen por el hecho de hoy; su `historial` sirve para
+  desconfiar de ellas, no para elegirlas (SAD-6G-historial). El historial no se manda: lo guarda la app con el parte. Sin el bloque, antes
+  del pitazo, el recibo lo pide en `faltan` (con `noIr`, no).
 - `cadena.{a,b}.pronostico`: una frase refutable por equipo (SAD-1.6h-cadena).
 - Copa nacional: SAD-6E-*.
 
@@ -1574,6 +1580,11 @@ atrás (ENC-V-no-hacia-atras).
 
 `escenario` (por lado, opcional): CW-VAL-escenario (`objetivo.matriz` del GET
 trae el escenario jugado y lo que la matriz había escrito).
+
+`razon` (del partido, no por lado; si el parte trae `pronostico.razon`):
+VER-razon. `{"cumplida": "si" | "parcial" | "no" | "sinDatos", "prueba": "…"}`,
+por lo que se vio en la cancha y no por si la conclusión acertó. Sin la prueba no
+se guarda; sin el campo sale el aviso RAZON-SIN-JUZGAR.
 
 `cortes` (por lado; obligatorio para cada burbuja `porExplicar` de
 `objetivo.otrasFamilias`): CW-VAL-cortes. Cada uno `{"familia", "ambito",

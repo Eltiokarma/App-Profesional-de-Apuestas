@@ -66,15 +66,19 @@ El texto entero de cada principio y de cada ficha está en `reglas.yaml`.
    se escribe (`VER-confirmacion`), salvo el empate técnico de formación
    declarado y cumplido (`ENC-V-empate-tecnico`).
 
-7. **La prensa, solo si el encargo la marca.** Con «prensa: sí», el reporte va
+7. **La razón del parte.** Si el parte declaró en qué se apoyaba, se dice si se
+   vio en la cancha, con su prueba y sin mirar si la conclusión acertó
+   (`VER-razon`).
+
+8. **La prensa, solo si el encargo la marca.** Con «prensa: sí», el reporte va
    en notas con sus fuentes, y los números de la ficha mandan
    (`ENC-V-prensa`).
 
-8. **Depositar y leer el recibo.** Se hace el POST del veredicto y se leen
+9. **Depositar y leer el recibo.** Se hace el POST del veredicto y se leen
    `rechazos` y `sinPronosticoPrevio`. Un lado sin pronóstico previo no se
    arregla re-depositando el parte (`VER-antes-del-partido`).
 
-9. **Después, en la revisión del skill.** Las lecciones de una ficha se juntan
+10. **Después, en la revisión del skill.** Las lecciones de una ficha se juntan
    por id. Las mal aplicadas piden un campo, un dato o un chequeo del recibo, y
    solo las regla_fallo, medidas sobre todos los partidos ciegos PRE donde la
    ficha disparó, abren la revisión de su texto (`VER-abre-revision`).

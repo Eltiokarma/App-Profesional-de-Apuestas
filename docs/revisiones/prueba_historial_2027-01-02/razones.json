@@ -1,0 +1,457 @@
+[
+ {
+  "fixtureId": 1557534,
+  "version": "sin",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "El United sale con Shaw, lateral de origen, de central junto a Maguire y con Dorgu y Mazraoui arriba, obligado a ganar por ser último, contra un Forest cuyo plan es salir rápido a esa espalda con Gibbs-White, Ndoye y Delap. Va contra el número (46 % al United) y quedan los dos a la vista. No llega a «gana el Forest» porque no ganó ninguna de sus seis visitas y perdió sus tres ventajas fuera de casa."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "EFE-F2b-recambio",
+    "TDE-D56-inicio-regimen"
+   ],
+   "porque": "La hoja oficial confirma al reconvertido: Shaw de central con Maguire, sin Lisandro Martínez, De Ligt ni Yoro, y con Tielemans, que no es pivote de recorrido, junto a Mainoo. La vía que lo ataca está nombrada entera: Murillo en largo o Gibbs-White conduciendo, Ndoye a la espalda de Dorgu y Delap rematando, como en los dos goles al Everton. Y el United, último y de local, se expone desde el arranque, no solo cuando va perdiendo.",
+   "seVeria": "Con el partido igualado y antes del 65', Delap o Ndoye rematan dentro del área tras un pase largo de Murillo o una conducción de Gibbs-White, por la espalda de Dorgu o mano a mano con Maguire o Shaw, y de ahí sale al menos un gol del Forest. Queda desmentido si el Forest no marca, si sus goles llegan solo de córner o penal, o si el United conserva un lateral abajo y esa carrera no aparece."
+  },
+  "cierre": "La lectura se apoya en la zaga del United. Sin Lisandro Martínez, De Ligt ni Yoro, Shaw, lateral de origen, juega de central junto a Maguire, y los dos laterales suben porque el último de la tabla necesita ganar en casa. El Forest vive de ese espacio: cede la pelota, roba y sale rápido. Si se cumple, se verá a Ndoye corriendo a la espalda de Dorgu y a Delap mano a mano con Maguire o Shaw tras un pase largo de Murillo, ya en el primer tiempo.\n\nLa frena el propio Forest: no ganó ninguna de sus seis salidas y perdió las tres ventajas que tuvo de visita. También la frenan Bruno Fernandes, con la pelota parada y los penales, y lo mucho que el United genera cuando persigue. La casa da favorito al United y el número publicado la sigue; esta lectura va en contra, y por eso se queda en que el United no gana. Lo más probable es que gane el Forest 1-2, con el 1-1 como salida si vuelve a soltar la ventaja.",
+  "comoElegi": "Elegí la regla del defensor reconvertido porque es la única que une un hecho confirmado en la hoja con una vía y un rematador; la del recambio explica por qué esa zona es vía de gol, y la del régimen, por qué el espacio aparece desde el minuto 0. Descarté como sostén los dos perfiles de doble oportunidad (el del United se armó con otros técnicos), la brecha de formación (técnicos nuevos en los dos lados), las rachas en récord y la racha de un solo partido del Forest. La regla de los dos centrales sin rodaje la dejé fuera porque anuncia volumen concedido, no la jugada del gol.",
+  "dudas": "No recuerdo el resultado. La vía depende de que el United suba a los dos laterales: si cede la pelota y espera, el propio parte pasa la rama del Forest a desfavorable. El parte trae restos anteriores al once: nombra a Dorgu y a Rashford como banco del United en el falsador y en la matriz, y son titulares; y Cunha falta en la hoja sin motivo declarado. No cambié ningún número.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Forest no marcó (2-0, Tielemans 47' y Rashford 51'); la propia razón se da por desmentida si el Forest no marca.",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1557534,
+  "version": "con",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "El United sale sin tres centrales, con Shaw de central junto a Maguire en una línea de fondo que casi no jugó junta, y está obligado a subir a los dos laterales contra un Forest cuyo plan es salir rápido a esa espalda con Gibbs-White, Ndoye y Delap. Va contra el número, que tiene al United de favorito con 46 %: quedan los dos a la vista. No llega a «gana el Forest» porque de visita no ganó ninguna de seis y perdió las tres ventajas que tuvo."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-CHK-vida-util-techo"
+   ],
+   "porque": "La hoja oficial confirma a Shaw, lateral de origen, de central con Maguire, a Dorgu de lateral izquierdo en lugar de Dalot y a Tielemans con Mainoo delante: bloque improvisado (4 de 5 respuestas). La vía que lo ataca tiene nombre: Gibbs-White conduce, Ndoye va a la espalda de Dorgu, Murillo busca en largo a Delap y remata Delap. El Forest le hizo así dos goles al Everton y tiene esas piezas en el once, con Murillo de vuelta.",
+   "seVeria": "Antes del 65', con el partido igualado, el Forest marca o remata solo dentro del área en una jugada de pocos pases: robo de Schlager o Sangaré y conducción de Gibbs-White para Ndoye por la banda de Dorgu, o pase largo de Murillo a Delap contra Maguire o Shaw. Queda desmentido si hasta el 65' ni Delap ni Ndoye rematan en el área en una contra o un pase largo, o si los goles del Forest salen solo de córner o penal."
+  },
+  "cierre": "La lectura se apoya en la zaga del United. Sin Lisandro Martínez, De Ligt ni Yoro, Shaw, que es lateral, juega de central con Maguire, y esa línea de cuatro casi no compartió partidos. El último de la tabla necesita ganar, así que Dorgu y Mazraoui van a subir. Si se cumple, el Forest esperará con cinco atrás y saldrá con Gibbs-White: Ndoye correrá a la espalda de Dorgu y Murillo buscará en largo a Delap contra Maguire y Shaw. Esa forma de leer, atacar al hombre fuera de puesto con la vía nombrada, se sostuvo muchas más veces de las que falló, aunque en algunas se aplicó mal.\n\nLa frenan tres cosas: el Forest todavía no ganó de visita y perdió las tres ventajas que tuvo fuera; Bruno Fernandes pesa en la pelota parada y en los penales; y si el United guarda a sus laterales, la contra se queda sin espacio. Por eso lo firme es que el United no gana. El ganador más probable en esta lectura es el Forest, 1-2, con el 1-1 como salida.",
+  "comoElegi": "Elegí la regla del mismatch contra un reconvertido porque nombra el hecho que separa esta lectura del número, y la vida útil del bloque improvisado porque dice cuándo se rompería. Descarté la sobreexposición del tramo final, que es consecuencia de lo mismo y depende de que el United persiga; los dos perfiles de doble oportunidad, porque el del United se armó con otros técnicos y esa regla falló más de lo que se sostuvo; y la racha del Forest, que es de un solo partido y con riesgo alto. También descarté la brecha de formación, anulada por los dos técnicos nuevos.",
+  "dudas": "No recuerdo ni conozco el resultado. La condición depende del United: si cede la pelota y guarda a los laterales, el Forest genera poco, como en Hull. El parte declara 1-2 y la conclusión queda un paso antes (el United no gana), porque el Forest no tiene una victoria de visita que respalde decir que gana. La pareja Maguire y Shaw ya jugó junta en el Emirates: es poco rodaje, no un estreno absoluto.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Forest no marcó (2-0, Tielemans 47' y Rashford 51'); tuvo 9 remates en el área sin fuente de cómo nacieron, y lo que decidió fueron los dos goles del United tras el descanso.",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1557534,
+  "version": "corregida",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "El United sale sin tres centrales, con Shaw (lateral de origen) junto a Maguire y los dos laterales arriba por obligación de tabla, contra un Forest cuyo plan es salir rápido a esa espalda con Ndoye y Delap. No llega a «gana el Forest» porque no ganó ninguna de sus seis visitas y perdió las tres ventajas que tuvo fuera."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "TDE-TIP-SOB"
+   ],
+   "porque": "La hoja oficial confirma a Shaw de central con Maguire y a Dorgu, más ofensivo, de lateral izquierdo, con Mainoo y Tielemans (un partido juntos) delante. La vía que los ataca tiene nombre: robo de Schlager o Sangaré, conducción de Gibbs-White y Ndoye a la espalda de Dorgu, o pase largo de Murillo a Delap contra Maguire y Shaw. Y el United no puede cuidarse: es último, juega en casa y necesita ganar.",
+   "seVeria": "Antes del 65', con el partido igualado o con el United perdiendo, Delap o Ndoye rematan dentro del área tras un robo en el medio o un pase largo de Murillo, por el costado de Dorgu y Shaw y con los dos laterales del United por delante de la pelota; al menos una de esas llegadas termina en gol. Queda desmentido si el Forest llega al 65' sin un remate en el área nacido así, o si el United gana conservando un lateral y un pivote detrás de la pelota."
+  },
+  "cierre": "La lectura se apoya en la defensa que pone hoy el Manchester United. Shaw, lateral de origen, juega de central con Maguire porque faltan tres centrales, y por delante el equipo, último y obligado a ganar en casa, sube a sus dos laterales. El Nottingham Forest vive de eso: robar, soltar a Gibbs-White y buscar a Ndoye a la espalda de Dorgu, o lanzar largo a Delap. Si se cumple, se verá a Delap o a Ndoye rematando dentro del área tras un robo o un pase largo, antes de la hora de juego.\n\nLa frena que el Forest no ganó fuera en esta temporada y dejó escapar las ventajas que tuvo, y que Bruno Fernandes puede resolver de pelota parada o de penal. Por eso lo firme es que el United no gana, más que la victoria ajena. Esta forma de leer, atacar al jugador fuera de puesto con una vía clara, se sostuvo bastante más de lo que falló, aunque alguna vez se aplicó mal. Ganador probable, el Forest por 1-2; si no le alcanza, el empate 1-1.",
+  "comoElegi": "Elegí primero el hecho del once: el central reconvertido con una vía nombrada que lo ataca, y la obligación del United, que es lo que abre ese espacio. Descarté los dos perfiles de doble oportunidad al empate (el del United se armó con otros técnicos y esa regla falló más de lo que se sostuvo), el nivel a favor del Forest (también falló más) y la pareja defensiva debutante, que anuncia volumen concedido pero no la vía del gol. El historial, mirado después, no cambió la elección: la primera se sostuvo mucho más de lo que falló y la segunda tiene pocos casos, sin fallos.",
+  "dudas": "No conozco ni recuerdo el resultado. El parte elige al United en el número (46/26/28) y al Forest en el marcador (1-2); no toqué ninguno, y mi conclusión va contra el elegido del número. La regla depende de que el United suba a los dos laterales: si cede la pelota y espera, el Forest genera poco (Hull). Las victorias del Forest con este plan que cita el parte (City, Chelsea, Everton) fueron todas en casa. Los textos del parte mencionan una conclusión a favor del Forest, pero el campo no viene; no la usé como apoyo.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Forest no marcó (2-0, Tielemans 47' y Rashford 51'); pedía que al menos una de esas llegadas terminara en gol.",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1557538,
+  "version": "con",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "El Coventry sale con Mfuni, central de origen, de lateral izquierdo contra Anthony y sin Awoniyi ni Wright arriba; recibió 37 goles en 17 fechas y enfrenta a un Brentford que perdió uno de ocho de visita. No digo que gana el Brentford porque hizo un gol en 180 minutos y en Ipswich tiró una sola vez al arco."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-M2-favorable-quien-remata"
+   ],
+   "porque": "La hoja oficial confirma a Mfuni, central de origen, de lateral izquierdo frente a Anthony (2 goles y 7 asistencias) y Kayode, y la vía tiene rematador: Thiago en el punto penal y Lewis-Potter (5 goles) al segundo palo. Enfrente, el Coventry viene de recibir dos goles del Chelsea con pases cruzados dentro del área.",
+   "seVeria": "Entre el 25 y el 65, Anthony o Kayode ganan por la derecha del Brentford la espalda de Mfuni y centran: remata Thiago desde el punto penal o Lewis-Potter al segundo palo, y de ahí sale al menos un gol del Brentford. Queda desmentido si Mfuni cierra esa banda y Thiago no remata dentro del área con pelotas que vengan de ahí, o si el Coventry gana."
+  },
+  "cierre": "La lectura se apoya en una banda. El Coventry pone a Mfuni, que es central, de lateral izquierdo, y por ahí lo encara Anthony, que ya dio siete pases de gol. Si se cumple, entre el 25 y el 65 se verá a Anthony o a Kayode llegar por la derecha y centrar para Thiago en el punto penal, o para Lewis-Potter al segundo palo. Esta forma de leer, atacar al jugador fuera de su puesto y decir quién remata, se sostuvo en la gran mayoría de los partidos anteriores y falló pocas veces.\n\nLa frena el propio Brentford: un gol en 180 minutos y un solo tiro al arco en Ipswich. Si el Coventry se cierra, el empate es real, y Sakamoto puede correr a la espalda de Lewis-Potter. Por eso lo que afirmo es que el Coventry no gana: recibió 37 goles en 17 fechas, no tiene a sus delanteros Awoniyi y Wright, y el Brentford perdió solo uno de ocho partidos de visita. El ganador más probable es el Brentford, por 1-2.",
+  "comoElegi": "Elegí la banda de Mfuni porque es un hecho de la hoja de hoy, tiene nombres de los dos lados y las dos reglas se sostuvieron mucho más de lo que fallaron. Descarté como razón la tarjeta fuerte de la racha de derrotas del Coventry (falló más de lo que se sostuvo, y su racha de local está cerca del extremo), la zona de ataque en rojo (la cubren Rudoni y el banco) y la brecha de formación (empate técnico por el ascenso). Me quedé en «no gana el Coventry» y no en «gana el Brentford» porque, si el Coventry se cierra, el propio parte baja esa rama a neutra, como en Ipswich.",
+  "dudas": "No recuerdo el resultado de este partido. El parte arrastra texto anterior a la hoja: el descarte y la matriz hablan de un doble pivote nuevo y de un bloque de cinco, pero la hoja trae cuatro atrás y a Torp y Hamer en el banco; no me apoyé en eso. El sistema del Coventry figura como 4-3-3 en el diagnóstico y como 4-2-3-1 en la ficha oficial. El mecanismo de los pases cruzados ante el Chelsea nació por el carril derecho del rival, el de Mfuni, pero las crónicas no nombran al defensor responsable: queda como apoyo, no como prueba.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Ningún gol del Brentford salió de un centro de Anthony o Kayode para Thiago o Lewis-Potter: 5' lo hizo Anthony con pase de Thiago (al revés), 45' Thiago de penal por falta a Schade, 87' Carvalho desde el banco. Entre el 25' y el 65' solo hubo el penal.",
+   "concreta": 3,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1557538,
+  "version": "corregida",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "El Coventry vuelve a la línea de cuatro con Mfuni, central de origen, de lateral izquierdo frente a Anthony, tres días después de que el Chelsea le hiciera dos goles con pases cruzados dentro del área; y para remontar llega sin Awoniyi ni Wright. No digo «gana el Brentford» porque marcó un gol en 180 minutos y en Ipswich tuvo un solo tiro al arco."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-MEC-efecto"
+   ],
+   "porque": "La hoja pone a Mfuni, central de origen, de lateral izquierdo en línea de cuatro, y a Anthony (2 goles y 7 asistencias) de extremo derecho: la vía tiene quién, por dónde y qué remate. Coincide con el mecanismo que el Coventry dejó abierto el 27/12 ante el Chelsea: pase raso cruzado desde la derecha del rival para el que llega sin marca (goles al 7 y al 56). El cierre de ese partido anota que la línea repite y que no hubo corrección en vivo.",
+   "seVeria": "Con el marcador igualado, y sobre todo en la primera hora, Anthony recibe a la espalda de Mfuni (lanzado por Kayode o Damsgaard) y la cruza al área chica o al punto penal para Thiago, o al segundo palo para Lewis-Potter: un gol del Brentford nacido por su derecha. Queda desmentida si Anthony no genera remates en el área por ese lado, o si los goles del Brentford llegan solo por otra vía."
+  },
+  "cierre": "La lectura se apoya en la banda izquierda del Coventry. Ahí defiende Mfuni, un central puesto de lateral, y por ese lado ataca Anthony, el que más goles le prepara al Brentford. El Chelsea acaba de abrirlo así: pelota rasa cruzada dentro del área y un hombre solo para empujarla. Si se cumple, Anthony le gana la espalda a Mfuni con el partido igualado y Thiago o Lewis-Potter definen cerca del arco. Esta forma de leer se sostuvo muchas más veces de las que falló, aunque alguna vez se aplicó mal.\n\nLa frena el propio Brentford, que casi no remató al arco en Ipswich y hoy deja a Ouattara en el banco. Si el Coventry se cierra atrás, el empate es posible; y Sakamoto puede correr a la espalda de Lewis-Potter. Por eso digo que el Coventry no gana, sin prometer con todo la victoria visitante. El ganador más probable es el Brentford, por 1-2.",
+  "comoElegi": "Elegí primero el cruce Anthony–Mfuni porque lo confirma la hoja de hoy y coincide con la jugada que le costó dos goles al Coventry tres días antes; después miré el historial, favorable en las dos fichas. Descarté la zona de ataque en rojo del Coventry, porque Thomas-Asante ya tiene nueve titularidades y el gol le llega de Rudoni y del banco; la tarjeta de la racha, porque falló algo más de lo que se sostuvo; y el medio nuevo del Brentford, que solo amplía el rango.",
+  "dudas": "No recuerdo ni usé el resultado. El parte trae el mecanismo como «vía a verificar»: las crónicas cuentan el pase cruzado, pero no nombran a quién se le escapó la marca, y en el segundo gol no es seguro que la jugada viniera por esa banda. La API rotula el sistema del Coventry 4-2-3-1 y el parte escribe 4-3-3; en los dos hay línea de cuatro. Quedaron sin actualizar frases del «bloque de cinco» y del «doble pivote nuevo» del Coventry (matriz, descarte, lectura del 1X2), que la hoja desmiente: no me apoyé en ellas. El parte también pone a Anthony centrando desde la izquierda en un renglón y de extremo derecho en los demás; seguí la hoja.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Ningún gol del Brentford salió de un centro de Anthony o Kayode para Thiago o Lewis-Potter: 5' lo hizo Anthony con pase de Thiago (al revés), 45' Thiago de penal por falta a Schade, 87' Carvalho desde el banco. No consta que el del 5' naciera por la derecha.",
+   "concreta": 3,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1557538,
+  "version": "sin",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "El Coventry vive de la contra, y esa contra solo aparece si el Brentford se abre. Sin Awoniyi ni Wright, sus dos delanteros de oficio lesionados, no tiene otra forma clara de imponerse a un rival que de visita perdió uno de ocho. No digo que gane el Brentford porque en Ipswich remató trece veces con un solo tiro al arco."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-condicion-contrario",
+    "DTP-M2-mismatch-reconvertido"
+   ],
+   "porque": "El plan del Coventry igualado es esperar y correr con Sakamoto y Gboho a la espalda de Lewis-Potter y Kayode: depende de que el Brentford suba a los laterales, algo que el Coventry no decide, y el Brentford sale con Janelt y Yarmolyuk fijos delante de los centrales. Si no se abre, al Coventry le queda poco; y si recibe primero, ante el Chelsea persiguió 83 minutos y generó menos que el rival. Del otro lado, el Brentford ataca con vía nombrada a un central puesto de lateral: Anthony contra Mfuni, con Thiago en el punto penal. Por esa misma banda entró Gusto en el primer gol del Chelsea el domingo.",
+   "seVeria": "Con el partido igualado, Sakamoto y Gboho reciben lejos del área, con Janelt o Yarmolyuk ya ubicados, y Thomas-Asante casi no remata dentro del área. Anthony, por la derecha, le gana la espalda a Mfuni y la cruza para Thiago o para Lewis-Potter en el segundo palo, y de ahí sale un gol del Brentford antes de que entren Hamer y Mason-Clark, pasada la hora. Lo desmiente un Coventry que gane con un gol de Sakamoto o Gboho corriendo a la espalda de los laterales, o un Anthony que no le gane ninguna a Mfuni."
+  },
+  "cierre": "La lectura se apoya en que el Coventry necesita que el rival se abra para hacer daño. Espera y corre con Sakamoto y Gboho, pero el Brentford deja dos volantes fijos delante de sus centrales y de visita perdió uno de ocho. Sin sus dos delanteros de oficio, al local le cuesta fabricar el gol de otra manera. Si se cumple, Anthony atacará por la derecha a Mfuni, un central puesto de lateral, y buscará a Thiago en el punto penal o a Lewis-Potter llegando al segundo palo.\n\nLa frena el propio Brentford: marcó un gol en sus dos últimos partidos y en Ipswich tiró una sola vez al arco. También la frenan Rudoni llegando desde atrás y un banco local que trae a Hamer y a Mason-Clark, autor del gol ante el Chelsea. Por eso lo firme es que el Coventry no gana, y el empate queda vivo. Si hay un ganador, es el Brentford, y el marcador probable es 1-2.",
+  "comoElegi": "Elegí la regla de la condición porque explica por qué el Coventry no gana, que es lo que concluyo, y la del lateral reconvertido porque dice por dónde le pueden hacer daño. Descarté la zona de ataque en rojo como razón principal, porque el gol del Coventry sale de la segunda línea y del banco; la racha de derrotas, que es de un solo partido y de un equipo recién ascendido; y la diferencia de formación, que el parte declara empate técnico. No fui a «gana el Brentford» porque su ataque de las dos últimas fechas no lo sostiene.",
+  "dudas": "No recuerdo el resultado. El parte se contradice en tres puntos y no me apoyé en ellos: (1) dice que en Ipswich el Brentford no pudo romper un bloque de cinco, pero el cierre de ese partido anota que la línea se corrigió a cuatro, así que enfrentar hoy a cuatro atrás no asegura un partido más abierto; (2) el descarte y la matriz todavía hablan de un doble pivote nuevo y de un bloque de cinco del Coventry que la hoja desmintió; (3) el sistema del Coventry figura como 4-3-3 en el análisis y como 4-2-3-1 en la ficha oficial, y con dos volantes de contención Grimes no estaría solo.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Ningún gol del Brentford salió de un centro de Anthony o Kayode para Thiago o Lewis-Potter: 5' lo hizo Anthony con pase de Thiago (al revés), 45' Thiago de penal por falta a Schade, 87' Carvalho desde el banco. El Coventry sí llegó al gol igualando por otra vía (Rudoni 27', pase de Van Ewijk).",
+   "concreta": 2,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1557546,
+  "version": "con",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "Tottenham sale con cinco cambios y un medio que no jugó junto (Gallagher y Mateus Fernandes detrás de Gray, Bergvall y Tel), sin Kudus ni Tonali y con Maddison y Solanke en el banco, contra un Brighton que repite diez de once y recibió once goles en 17 fechas."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-M2-favorable-quien-remata"
+   ],
+   "porque": "La línea nueva de Tottenham es la que tiene que sacar la pelota ante un rival que presiona al hombre, y la vía que la ataca tiene nombre: robo sobre Gallagher o Mateus Fernandes, carrera de Gómez y Hinshelwood a la espalda de los laterales, y remate en el área de Kostoulas o de De Cuyper al segundo palo.",
+   "seVeria": "Antes del descanso, Gallagher o Mateus Fernandes pierden al menos una pelota de espaldas que termina en remate de Brighton dentro del área, de Kostoulas, Gómez o De Cuyper entrando por detrás de Porro. Queda desmentido si Tottenham sale limpio por el medio y el que llega al área es Gray, corriendo a la espalda de Hadjam."
+  },
+  "cierre": "La lectura se apoya en el medio de Tottenham. Gallagher y Mateus Fernandes no jugaron juntos de titulares más de un partido, faltan Kudus y Tonali, y Maddison y Solanke esperan en el banco. Enfrente, Brighton repite diez de once y presiona al hombre. Si se cumple, se verá a uno de esos volantes perder la pelota de espaldas, a Gómez correr detrás de Robertson y a De Cuyper llegar al segundo palo, a la espalda de Porro. Atacar una línea nueva con un camino y un rematador claros se sostuvo casi siempre en partidos anteriores, con pocas fallas.\n\nLa frena que Brighton también estrena lateral: Gray puede correr a la espalda de Hadjam. Además, Tottenham no pierde en casa desde hace seis partidos y Brighton ganó una sola de sus últimas cinco salidas. Por eso lo más firme es que Tottenham no gana, antes que una victoria segura de la visita. El ganador probable es Brighton, por 0-1, con el 1-1 muy cerca.",
+  "comoElegi": "Elegí las dos reglas que obligan a nombrar quién ataca la línea nueva y quién remata, porque eso es lo que hoy separa a los equipos. Descarté como razón la reducción del medio de Tottenham, porque Gallagher, Mateus Fernandes y Bergvall la cubren de oficio, y la alerta de línea sin rodaje, porque también le toca a la defensa de Brighton y no dice por dónde llega el gol. La racha de una victoria de Tottenham tampoco decide: solo quita un argumento a su favor.",
+  "dudas": "No recuerdo ni usé el resultado. La misma regla de la línea nueva juega en contra por Hadjam, y por eso no digo que gana Brighton. Kudus y Tonali faltan en la hoja sin motivo con fuente. El parte trae una corrección del grid hecha después del pitazo, que pone a Gray más atrás: no la usé, y si jugó ahí, su carrera contra Hadjam pierde peso.",
+  "juicio": {
+   "cumplida": "sin_datos",
+   "prueba": "Kostoulas empató al 33' con asistencia de Groß, pero la ficha no dice cómo nació la jugada (sin crónica): no consta si hubo robo a Gallagher o Mateus Fernandes ni por dónde entró.",
+   "concreta": 2,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1557546,
+  "version": "sin",
+  "conclusion": {
+   "valor": "visita",
+   "porque": "Brighton sale con diez de los once del 0-4 a Fulham y presiona al hombre a un Tottenham que cambió cinco, no tiene a Tonali ni a Kudus y sale jugando con un doble pivote, Gallagher y Mateus Fernandes, que casi no jugó junto. No va con todo porque Brighton ganó una de sus últimas cinco salidas y Tottenham lleva seis de local sin perder."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-viasGol-renglon4",
+    "DTP-M2-favorable-quien-remata"
+   ],
+   "porque": "Tottenham sale desde atrás con un doble pivote sin rodaje (Gallagher y Mateus Fernandes, como mucho un partido juntos de titulares), y un error de Mateus Fernandes en la salida ya le costó caro en Anfield; enfrente, Brighton presiona al hombre con el mismo frente de Craven Cottage. Y esa ventaja termina en remate con nombre: Kostoulas (ocho goles de liga) por el centro, De Cuyper al segundo palo a la espalda de Porro y Gómez llegando por el lado de Robertson.",
+   "seVeria": "Antes del 60', Gallagher o Mateus Fernandes pierde la pelota de espaldas en campo propio ante el salto de Hinshelwood, Gómez o Kostoulas, y la jugada termina en un remate dentro del área de Kostoulas, de Gómez por el lado de Robertson o de De Cuyper al segundo palo detrás de Porro; de ahí sale el primer gol de Brighton. Queda desmentida si Tottenham sale limpio por sus dos volantes y Bergvall recibe de cara, o si los goles de Brighton no llegan ni de un robo ni por la espalda de los laterales."
+  },
+  "cierre": "La lectura se apoya en un punto de la cancha: la salida de Tottenham. Quiere empezar jugando desde su arquero, pero hoy lo hace con Gallagher y Mateus Fernandes, dos volantes que casi no jugaron juntos, sin Tonali ni Kudus y con Maddison y Solanke en el banco. Brighton repite diez de once y presiona hombre a hombre. Si se cumple, se verá a uno de esos dos perder la pelota de espaldas antes de la hora, a Gómez o Hinshelwood correr contra los centrales y a Kostoulas o De Cuyper rematar dentro del área, De Cuyper a la espalda de Porro.\n\nLa frenan tres cosas. Brighton gana poco fuera de casa, una de sus últimas cinco salidas; Tottenham lleva seis partidos sin perder en la suya, y Hadjam es nuevo en la defensa visitante, con Gray listo para correrle a la espalda. Además, Maddison y Solanke pueden cambiar el final. Por eso es una victoria corta y no una apuesta con todo: gana Brighton, 0-1, con el 1-1 como resultado vecino.",
+  "comoElegi": "Elegí la salida bajo presión porque es el cruce que cambia con las hojas de hoy: un medio local nuevo contra una presión visitante que repite intérpretes; la segunda ficha obliga a decir quién remata. Descarté como razón principal la racha que suele seguir y la diferencia de nivel, que son generales y no dicen cómo se gana este partido, y la línea nueva por sí sola, porque anuncia volumen concedido y no el gol. También descarté «Tottenham no gana»: es más prudente, pero la lectura de las dos hojas apunta a Brighton y no solo contra el local.",
+  "dudas": "No recuerdo ni conozco el resultado. El parte trae un dato posterior al pitazo: una corrección del dibujo (21:20 UTC) que pone a Gray en la defensa; no lo usé, y si es cierto cae su carrera a la espalda de Hadjam como freno. El parte dice a veces que Gallagher y Mateus Fernandes «no jugaron juntos» y a veces «como mucho un partido»: usé lo segundo. Kudus y Tonali faltan en la hoja sin motivo con fuente. La presión puede cortar para los dos lados, porque Tottenham también presiona y la salida de Brighton falló ante Newcastle.",
+  "juicio": {
+   "cumplida": "sin_datos",
+   "prueba": "Kostoulas empató al 33' con asistencia de Groß, pero la ficha no dice cómo nació la jugada (sin crónica): no consta si hubo robo a Gallagher o Mateus Fernandes ni por dónde entró.",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1557546,
+  "version": "corregida",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "Tottenham sale con cinco cambios, sin su mediapunta ni su 9 habituales y con un doble pivote, Gallagher–Mateus Fernandes, casi sin partidos juntos, contra un Brighton que repite diez de once y presiona al hombre esa salida. Eso sostiene que Tottenham no gana; no alcanza para asegurar la victoria de Brighton, que ganó una de sus últimas cinco salidas."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-viasGol-renglon4",
+    "EFE-AL-EJE-anuncia",
+    "DTP-M6-rotacion"
+   ],
+   "porque": "Tottenham sale jugando desde Kinský con un doble pivote nuevo (Gallagher–Mateus Fernandes) y la línea de adelante también cambiada, y enfrente Brighton presiona al hombre con diez de los once que ganaron 0-4 en Craven Cottage. Se dan a la vez las condiciones de la regla: salida desde atrás, pivote sin rodaje y presión alta; en Anfield ya le costó caro un error de Mateus Fernandes en la salida.",
+   "seVeria": "En los primeros 30 minutos, Gallagher o Mateus Fernandes pierden la pelota recibiendo de espaldas en campo propio, por el centro, y Gómez, Hinshelwood o Kostoulas terminan la jugada con remate dentro del área; en ese tramo Brighton remata en el área más que Tottenham. Queda desmentido si en esa media hora Brighton no remata en el área tras un robo en campo rival, o si Tottenham sale limpio y es el que más remata en el área."
+  },
+  "cierre": "La lectura se apoya en el medio de Tottenham. De Zerbi cambió a cinco, dejó en el banco a Maddison y a Solanke, y pone delante de los centrales a Gallagher y Mateus Fernandes, que casi no jugaron juntos. Brighton repite diez de once y presiona al hombre justo esa salida. Si se cumple, antes de la media hora uno de los dos volantes pierde la pelota de espaldas, y Gómez o Hinshelwood corren con Kostoulas contra Van Hecke y Van de Ven.\n\nEsa forma de leer el error en la salida tuvo suerte pareja en partidos anteriores y varias veces se aplicó mal; la de la línea nueva que concede remates se sostuvo mucho más de lo que falló, aunque no dice por dónde llega el gol. La frenan la carrera de Tel a la espalda de Kadıoğlu, el banco y un Brighton que gana poco de visita, mientras Tottenham lleva seis sin perder en casa. Lo más firme es que Tottenham no gana. El ganador probable es Brighton, 0-1, con el 1-1 muy cerca.",
+  "comoElegi": "Partí de lo que cambió hoy: un medio nuevo de Tottenham contra la presión de un once que se repite; la regla del error en la salida nombra el mecanismo, y las otras dos, el volumen que concede una línea nueva y el arranque descoordinado del rotado. El historial de la primera es casi parejo (4 sostuvo, 3 falló, 5 mal aplicada), así que releí su condición, que hoy se cumple entera, y no la dejé sola; la de la rotación tiene una sola lección. Descarté la racha de un partido de Tottenham y el nivel a favor de Brighton, que ya están en el número, y De Cuyper a la espalda de Porro, que es una vía habitual y explica menos lo distinto de hoy.",
+  "dudas": "No recuerdo ni usé el resultado. La alerta DTP-REHACER del parte trae un dato posterior al pitazo (el grid corregido a las 21:20 UTC, con Gray en la defensa): no lo usé, y por eso no apoyo nada en la banda de Gray. El parte dice a la vez que Gallagher y Mateus Fernandes «no jugaron juntos» y que tienen «como mucho un partido juntos»: tomé lo segundo. Brighton también estrena lateral izquierdo (Hadjam), así que la regla de la línea nueva corta algo para los dos lados. La conclusión es más prudente que el «entraría por Brighton» del parte, pero no lo contradice.",
+  "juicio": {
+   "cumplida": "sin_datos",
+   "prueba": "Kostoulas empató al 33' con asistencia de Groß, pero la ficha no dice cómo nació la jugada (sin crónica): no consta si hubo robo a Gallagher o Mateus Fernandes ni por dónde entró. Tampoco hay remates por tramo para los primeros 30 minutos.",
+   "concreta": 3,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1558715,
+  "version": "corregida",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "Westerlo estrena línea de fondo (Ferraro, Münz, Balogh, Mbamba-Muanda) justo contra la banda de Araújo y Sonko, y no recuperó ninguna de sus últimas cinco desventajas. No llega a «gana Gent» porque Gent tiene dos días de descanso, está sin Burgess, Ngom ni Van der Heyden, también estrena línea de tres y de visita lleva 3 ganados, 1 empate y 3 perdidos."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "EFE-D3-niveles"
+   ],
+   "porque": "La hoja pone a Münz por Kimura y a Ferraro, lateral de rotación, a la izquierda: una línea nueva, con la vía que la ataca nombrada (Araújo y Sonko a la espalda de Mbamba-Muanda, centro o pelota larga para Cisse). Y si Westerlo recibe primero no suele volver: no recuperó en Cercle, con La Louvière de local ni en Brujas.",
+   "seVeria": "Gent llega por su izquierda: Araújo o Sonko reciben a la espalda de Mbamba-Muanda y la jugada termina en Cisse u Omgba dentro del área, con un gol por esa vía antes del 65'. Después Westerlo sube los laterales, mete a Tsimba y Storm, deja a Fofana solo y no da vuelta el marcador. Queda desmentido si Gent no remata en el área desde ese costado, o si Westerlo recibe primero y gana, o se pone arriba y lo sostiene."
+  },
+  "cierre": "La lectura se apoya en la defensa de Westerlo, que hoy sale con una línea de fondo nueva: Münz entra en el centro y Ferraro va de lateral izquierdo. Gent tiene con quién atacarla: Araújo y Sonko por la izquierda, a la espalda de Mbamba-Muanda, con Cisse en el área. Si se cumple, el daño llegará por ahí, y Westerlo, al perseguir, dejará a Fofana solo. En sus últimas desventajas no recuperó ninguna. Esta forma de leer se sostuvo antes bastante más de lo que falló, aunque alguna vez se aplicó mal.\n\nLa frena el propio Gent: jugó el jueves, le faltan centrales y también estrena línea de tres. De visita pierde casi tanto como gana. Westerlo marca seguido en su cancha, y Saito contra Samoise o un centro para Bassette pueden darle el gol. Por eso lo más firme es que Westerlo no gana, más que una victoria segura de Gent. El ganador más probable es Gent, por 2-1, con el empate a uno muy cerca.",
+  "comoElegi": "Elegí la línea nueva de Westerlo porque es el hecho de hoy y trae nombrado quién la ataca; la falta de recuperación explica por qué un gol en contra le quita la victoria. El historial de las dos fichas no las desmiente (14 sostuvo, 1 falló y 3 mal aplicada la primera; 8, 1 y 1 la segunda). Descarté la racha récord, que no permite cargar a que siga, la sobreexposición en el tramo final, que depende de que Gent marque antes, y «gana Gent», porque la misma regla de la línea nueva también vale contra su línea de tres.",
+  "dudas": "No recuerdo el resultado. El parte se contradice con el DT de Westerlo: la nota dice Charaï desde 06/2025 y el campo `dt` dice Yoni Buyens desde el 30/11/2026, y la hoja trae a Buyens en el banco. Si cambió, parte de los casos de no recuperar son del DT anterior y esa pata pesa menos. De esos casos, el parte solo identifica uno de local persiguiendo (La Louvière). El «dudo» por once incierto quedó viejo: la hoja ya salió.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Westerlo se puso 3-0 (13', 29', 71') y ganó 3-2; los dos goles de Gent fueron de Vergara al 87' y 90+2', tarde. Se puso arriba y lo sostuvo: el desmentido que la razón escribió.",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1558715,
+  "version": "sin",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "Westerlo no recuperó ninguna de sus últimas desventajas ni sostuvo las ventajas ante Beveren, y hoy pone una línea de fondo nueva (entra Münz) con un seguro que desaparece cuando persigue, contra un Gent un escalón arriba que ataca justo ese hueco. No llega a «gana Gent»: dos días de descanso, zaga de tres sin rodaje y tres derrotas en siete salidas."
+  },
+  "razon": {
+   "fichas": [
+    "EFE-D3-niveles",
+    "DTP-M2-rest-defense",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "porque": "Westerlo quedó abajo en Cercle (0-1), con La Louvière de local (0-2) y en Brujas (1-2) y no igualó ninguna. Con el once de hoy, si persigue pasa a 4-2-4 y queda Fofana solo delante de Münz y Balogh, pareja nueva, mientras Araújo (9 asistencias) y Sonko atacan la espalda de Mbamba-Muanda, que tiene 5 titularidades en 9 partidos.",
+   "seVeria": "Gol de Gent nacido en su banda izquierda: Araújo o Sonko a la espalda de Mbamba-Muanda tras una pérdida de Westerlo, con Cisse, Sonko u Omgba definiendo. Desde ese gol Westerlo sube los dos laterales, entran Tsimba y Storm, y en los 15 minutos siguientes Gent vuelve a rematar de contra con Fofana solo; Westerlo no pasa al frente en ningún momento posterior. Lo desmiente que Westerlo reciba primero y dé vuelta el partido, que gane sosteniendo una ventaja, o que Gent no genere nada por Araújo y Sonko."
+  },
+  "cierre": "La lectura se apoya en lo que Westerlo no sabe hacer: volver cuando recibe un gol. No igualó ni en Cercle, ni en casa con La Louvière, ni en Brujas, y cuando fue ganando a Beveren tampoco lo sostuvo. Hoy además estrena a Münz en la zaga, y sus laterales suben dejando a Fofana y Haspolat solos. Si se cumple, Araújo y Sonko corren por la izquierda de Gent a la espalda de Mbamba-Muanda, de ahí sale un gol visitante, y cuando Westerlo se vuelca queda más abierto todavía.\n\nLa frenan cosas serias. Gent jugó el jueves, le falta media defensa, arma una línea de tres nueva y de visita perdió tres de siete. Westerlo marca mucho en su cancha, y Bassette, Saito y Congreve pueden lastimar; Tsimba y Storm esperan en el banco para el final, cuando a Gent le pesen las piernas. Por eso lo firme es que Westerlo no gana, más que una victoria visitante segura. Ganador más probable, Gent, por 1-2; el 1-1 queda muy cerca.",
+  "comoElegi": "Elegí las tres que forman una sola cadena: por dónde llega el gol de Gent, por qué Westerlo queda sin seguro al perseguir y por qué no lo recupera. Descarté como razón principal la racha de seis derrotas, porque está en su récord y las reglas piden no cargar a que siga, y la zaga nueva sola, porque anuncia más remates en contra pero no un gol, y Gent también estrena la suya. La diferencia de nivel acompaña, pero sale de ventanas con amistosos y partidos internacionales.",
+  "dudas": "No recuerdo el resultado. El parte se contradice con el DT de Westerlo: el bloque A dice Charaï desde junio de 2025 y la ficha trae a Yoni Buyens desde el 30/11/2026; si dirige Buyens, casi todos los casos de no recuperar son del ciclo anterior y la razón pierde fuerza (queda Brujas). De los cinco casos, dos son ventajas perdidas en un mismo partido con Beveren (4-4) y la regla del D3 mide recuperar, no cuidar ventaja: los limpios son tres, uno solo de local. El «dudo» por once incierto quedó viejo, porque la hoja ya salió. La jugada de los últimos goles de los dos equipos no tiene fuente, así que el carril es una lectura del cruce de onces, no algo visto repetirse.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Westerlo se puso 3-0 (13', 29', 71') y ganó 3-2; los dos goles de Gent fueron de Vergara al 87' y 90+2', tarde. Nunca persiguió y ganó sosteniendo la ventaja: el desmentido escrito.",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1558715,
+  "version": "con",
+  "conclusion": {
+   "valor": "noLocal",
+   "porque": "Westerlo sale con una línea de fondo nueva (Ferraro, Münz, Balogh, Mbamba-Muanda) justo contra la salida de Araújo y Sonko por esa banda, y no levantó ninguna de sus últimas cinco desventajas. No llega a «gana Gent» porque Gent tiene dos días de descanso, también estrena línea de tres sin Burgess ni Ngom y de visita ganó 3 de 7."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "EFE-D3-niveles"
+   ],
+   "porque": "La hoja oficial confirma la línea nueva de Westerlo (Münz entra por Kimura, Ferraro de lateral izquierdo) y la vía que la ataca tiene nombre: Araújo, 9 asistencias, y Sonko a la espalda de Mbamba-Muanda, con Cisse y Samoise para rematar. Si recibe primero, Westerlo no recupera: 0-2 con La Louvière de local, 0-1 en Cercle y 1-2 en Brujas, donde persiguió 35 minutos sin empatar.",
+   "seVeria": "Con el marcador igualado y antes del 60', Araújo o Sonko reciben por la izquierda de Gent a la espalda de Mbamba-Muanda y de ahí sale un gol o un remate en el área de Cisse, o de Samoise al segundo palo. Si Gent marca primero, Westerlo sube a los dos laterales, Fofana queda solo delante de Münz y Balogh, y no da vuelta el partido. Lo desmiente que Gent no llegue nunca por esa banda, o que Westerlo gane, sobre todo si remonta."
+  },
+  "cierre": "La lectura se apoya en la banda derecha de Westerlo. La defensa que sale hoy es nueva: Münz casi no había jugado y Ferraro va de lateral izquierdo. Cuando Mbamba-Muanda suba, Araújo y Sonko tendrán su espalda, con Cisse y Samoise para terminar la jugada. Si Gent se adelanta, Westerlo mandará a los dos laterales arriba y dejará a Fofana casi solo, y este equipo no levantó ninguna de sus últimas cinco desventajas. Atacar a una defensa recién armada con una vía clara se sostuvo casi siempre en los partidos anteriores; lo de que no recupera también se sostuvo más de lo que falló, con menos casos.\n\nLa frena el propio Gent: jugó el jueves, estrena línea de tres sin Burgess ni Ngom y de visita ganó tres de siete. Westerlo hizo 17 goles en siete partidos en casa, y Bassette puede marcar tras un robo arriba o un centro. Por eso lo más firme es que Westerlo no gana. El ganador probable es Gent, 1-2, con el 1-1 muy cerca.",
+  "comoElegi": "Elegí el cruce contra la línea nueva porque junta un hecho de la hoja con una vía con nombres, y lo acompañé con la falta de recuperación porque explica por qué un gol de Gent alcanza para que Westerlo no gane. Descarté la racha de seis derrotas: está en su récord y la regla del nivel a favor en el extremo falló más de lo que se sostuvo (9 contra 4). También descarté la alerta de línea debutante sola, que anuncia volumen y no el gol, y el cansancio de Gent, que frena la lectura pero no la sostiene.",
+  "dudas": "No recuerdo el resultado. El parte se contradice con el técnico de Westerlo: el bloque A dice que Charaï sigue desde junio de 2025 y el campo del técnico trae a Yoni Buyens desde el 30/11/2026; si dirige Buyens, casi todos los casos de «no recupera» son del anterior y pesan menos. Esos casos mezclan local y visita, y de local solo hay uno persiguiendo. El «dudo» del parte sigue apoyado en el once incierto aunque los dos onces ya son oficiales. Gent también tiene línea nueva, así que el mismo argumento corre en contra.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Westerlo se puso 3-0 (13', 29', 71') y ganó 3-2; los dos goles de Gent fueron de Vergara al 87' y 90+2', tarde. Gent no marcó primero ni antes del 60'; «que Westerlo gane» era el desmentido.",
+   "concreta": 2,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1558716,
+  "version": "sin",
+  "conclusion": {
+   "valor": "local",
+   "porque": "Anderlecht es claramente superior por nivel y localía (1,83 contra 0,89 en el nivel esperado del partido), su racha de dos triunfos es de las que suelen seguir y arranca con Maamar, Winkler, Cvetković y Bertaccini. No va «con todo»: no gana el 44 % de sus partidos de local y hoy falta Biancone, central titular."
+  },
+  "razon": {
+   "fichas": [
+    "SAD-5-favoritismo-mu",
+    "SAD-1.6-p1-tarjeta-fuerte",
+    "DTP-M2-favorable-quien-remata"
+   ],
+   "porque": "La μ de hoy da 1,83 a Anderlecht contra 0,89, con fiabilidad alta; su tarjeta es fuerte hacia «sigue» (53,9 %), en riesgo bajo, y el once oficial no la contradice: falta un solo titular fijo, Biancone. La superioridad tiene rematadores con nombre y los cuatro son titulares: Maamar centra, Cvetković y Bertaccini atacan el área, Winkler corre al espacio.",
+   "seVeria": "Anderlecht marca primero, con Cvetković o Bertaccini rematando dentro del área un centro de Maamar desde la derecha, o con Winkler lanzado por la izquierda a la espalda del lateral derecho. Después del 60', St. Truiden persigue con los laterales arriba y es Anderlecht el que llega de contra. Lo desmiente que Maamar no conecte con los dos puntas y los goles o las llegadas claras sean de Sebaoui o Mbuku a la espalda de Maamar y Augustinsson."
+  },
+  "cierre": "La lectura se apoya en que Anderlecht es bastante más equipo que St. Truiden, juega en casa y trae una racha corta, de dos triunfos, que por su historia suele seguir. Además conserva a los que hacen el gol. Si se cumple, se verá a Maamar llegar por la derecha y centrar para Cvetković y Bertaccini, y a Winkler correr a la espalda de la defensa cuando St. Truiden adelante a sus laterales. Con ventaja, Stroeykens y Aasgaard deberían cerrar el medio, como en los últimos partidos.\n\nLa frenan tres cosas. Anderlecht no gana casi la mitad de sus partidos en casa, y su tropiezo natural es el empate. Hoy le falta Biancone, así que la pareja de centrales cambia. Y Sebaoui y Mbuku pueden lastimar de contra si los laterales quedan arriba. A St. Truiden le falta Baždar, su goleador: eso le quita gol, pero no le regala el triunfo al local. Gana Anderlecht, sin ponerlo todo. El marcador probable es 2-1, con el 2-0 muy cerca.",
+  "comoElegi": "Elegí el nivel y la tarjeta fuerte porque son lo que inclina el partido, y la ficha de quién remata porque lo vuelve comprobable en la cancha y sobrevive al once oficial. Descarté la baja de Baždar como razón principal: una baja ofensiva del rival sube el empate y los marcadores bajos, no la victoria del otro. También descarté la brecha de formación (empate técnico, los dos técnicos llevan menos de seis meses) y el riesgo muy alto de la racha de St. Truiden, que frena la carga pero no elige el lado.",
+  "dudas": "El parte se escribió antes del once: Baždar, Biancone y Vanwesemael, que nombra en duelos y vías, no arrancan, y no consta quién ocupa el lateral derecho de St. Truiden. El caso que prueba el bloque de Anderlecht se hizo con Biancone, así que con Barry esa prueba vale menos. No se cambió ningún número; sin Baždar, el 2-0 gana peso frente al 2-1. No recuerdo el resultado.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "Anderlecht marcó primero (Cvetković 13'), pero de pase de Augustinsson y desde fuera del área, no de centro de Maamar, que no aparece en ningún gol. El 1-1 nació de Mbuku (24') y tras el descanso la iniciativa fue de St. Truiden, que empató al 83'. Solo el envío de Winkler en el 2-1 se parece a lo escrito.",
+   "concreta": 2,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1558716,
+  "version": "corregida",
+  "conclusion": {
+   "valor": "local",
+   "porque": "El St. Truiden sale sin Vanwesemael, su lateral derecho habitual, que va al banco, y sin Baždar, su goleador, que no está en la hoja; el Anderlecht conserva a Winkler, Augustinsson, Cvetković y Bertaccini para atacar ese lado y el área. No va con todo porque también le falta Biancone, central titular."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "SAD-0.5-bajas-zona"
+   ],
+   "porque": "En el once del St. Truiden los cuatro defensores son Pupe, Taniguchi, Musliu y Hata (lateral izquierdo): sin Vanwesemael, la banda derecha queda para un central o un lateral fuera de lugar, y la vía que la ataca tiene nombre, Winkler y Augustinsson por la izquierda con remate de Cvetković y Bertaccini. La segunda ficha acota: sin Baždar el St. Truiden pierde gol para contestar, pero esa baja no suma victoria al Anderlecht, así que no alcanza para «con todo».",
+   "seVeria": "Antes del 65' el Anderlecht marca con participación directa (gol o asistencia) de Winkler o de Augustinsson, llegando por su izquierda contra el que haga de lateral derecho, con Cvetković, Bertaccini o el propio Winkler rematando dentro del área; y Matsuzawa, el 9 de hoy, no marca. Queda desmentida si los goles del Anderlecht llegan sin ninguno de los dos, o si Mbuku o Sebaoui marcan primero a la espalda de Augustinsson o Maamar."
+  },
+  "cierre": "La lectura es que gana el Anderlecht, y se apoya en la banda derecha del St. Truiden. Vanwesemael, su lateral de siempre, quedó en el banco y en el once no hay otro lateral derecho de oficio: todo indica que ahí jugará un central. Por ese lado atacan Winkler y Augustinsson, con Cvetković y Bertaccini para rematar en el área. Si se cumple, el primer gol nace en esa banda, con Winkler ganando la espalda o con un centro de Augustinsson. Esa forma de leer se sostuvo casi siempre en partidos anteriores, aunque alguna vez se aplicó mal.\n\nAdemás, el St. Truiden pierde a Baždar, su goleador. Eso le quita gol, pero no le regala la victoria al rival, y de esa segunda idea todavía no hay historial. Frenan la lectura la baja de Biancone, central titular del Anderlecht, y la contra de Mbuku y Sebaoui a la espalda de sus laterales; por eso no va con todo. Lo más probable es que gane el Anderlecht 2-1, con el 2-0 muy cerca.",
+  "comoElegi": "Partí de lo que cambió con el once oficial, que la apertura no alcanzó a leer: la banda derecha del St. Truiden y su 9. El historial del mismatch lo respalda (16 sostuvo, 1 falló, 3 mal aplicada) y releí su condición: la vía está nombrada; la de las bajas no trae historial y va solo de límite. Descarté la tarjeta fuerte de la racha del Anderlecht (falló tanto como se sostuvo), el bloque que sostuvo ventajas (hoy falta Biancone, parte de esa línea) y la espalda de Vanwesemael cuando sube, porque no arranca.",
+  "dudas": "Que un central juegue de lateral derecho es deducción de los nombres del once: el parte no trae el grid, y Hata podría cambiar de banda. El mapa de duelos y las vías se escribieron antes del once y no se rehicieron; nombran a Vanwesemael, Biancone y Baždar. No moví ningún número: el 2-1 es el del parte, aunque sin Baždar el 2-0 gana fuerza. No recuerdo el resultado.",
+  "juicio": {
+   "cumplida": "parcial",
+   "prueba": "Los dos goles del Anderlecht pasaron por ellos antes del 65': 13' asistencia de Augustinsson a Cvetković y cerca del 40' envío de Winkler que Kokubo falló y Bertaccini empujó; Matsuzawa no marcó. Pero el primero fue de fuera del área, no consta el desborde al lateral derecho, y el 2-2 lo decidió un córner (Musliu 83').",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1558716,
+  "version": "con",
+  "conclusion": {
+   "valor": "local",
+   "porque": "Anderlecht llega con sus dos puntas y Winkler de titulares contra un St. Truiden que cambia el lateral derecho (Vanwesemael al banco) y no tiene en la hoja a Baždar, su goleador de 11 goles. No va con todo porque Anderlecht pierde a Biancone y el empate de local es su tropiezo habitual."
+  },
+  "razon": {
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-M2-favorable-quien-remata"
+   ],
+   "porque": "El once oficial deja a Vanwesemael en el banco: los cuatro de atrás de St. Truiden son Hata, Taniguchi, Musliu y Pupe, y ninguno es lateral derecho de oficio. Esa es la banda de Winkler y Augustinsson, y los que rematan en el área, Cvetković (6 goles) y Bertaccini (5), son los dos titulares.",
+   "seVeria": "En la primera hora, Winkler recibe por la izquierda a la espalda del lateral derecho improvisado (Hata o Pupe), solo o con la subida de Augustinsson, y de ahí sale un remate en el área de Cvetković o Bertaccini; al menos un gol de Anderlecht lo marca uno de los dos puntas o lo marca o asiste Winkler o Augustinsson. Queda desmentida si Anderlecht no marca, o si sus goles llegan solo de penal, de córner o por la derecha de Maamar y Ambros."
+  },
+  "cierre": "La lectura se apoya en la banda izquierda de Anderlecht. Vanwesemael, el lateral derecho habitual de St. Truiden, quedó en el banco, y su lugar lo cubre Hata, lateral izquierdo, o Pupe, central. Por ahí ataca Winkler, con Augustinsson por detrás, y en el área esperan dos puntas confirmados, Cvetković y Bertaccini. Si se cumple, en la primera hora se verá a Winkler recibir a la espalda de ese lateral y a uno de los dos rematar cerca del arco. Esta forma de leer, atacar al lateral cambiado y decir quién remata, se sostuvo casi siempre en partidos anteriores; las veces que no, pesó más haberla aplicado mal que un fallo de la idea.\n\nLa frena que Anderlecht también perdió una pieza, el central Biancone, y que en casa deja sin ganar casi la mitad de sus partidos. St. Truiden no tiene a Baždar, su goleador, pero conserva la contra de Mbuku y Sebaoui y un banco que ya marcó. Por eso gana Anderlecht, sin ir con todo. El marcador probable es 2-1, con el 2-0 muy cerca.",
+  "comoElegi": "Elegí las dos fichas que el once oficial vuelve concretas hoy: el lateral cambiado y quién remata la jugada. Descarté la racha de Anderlecht (la regla de seguir la tarjeta fuerte falló tantas veces como se sostuvo) y la brecha de formación, que el propio parte anula por los técnicos nuevos. La baja de Baždar no la usé como razón de la victoria, porque la regla de bajas por zona dice que le quita goles a St. Truiden pero no le suma triunfo a Anderlecht.",
+  "dudas": "La hoja no dice en qué banda juega cada defensor de St. Truiden: que Hata o Pupe cubra la derecha lo deduzco de los nombres del once. La apertura táctica se escribió antes del once y nombra a Baždar, Biancone y Vanwesemael como titulares; la leí corregida con la hoja. El 2-1 es el del parte, anterior a la baja de Baždar. No recuerdo el resultado.",
+  "juicio": {
+   "cumplida": "parcial",
+   "prueba": "En la primera hora marcaron los dos puntas, con Augustinsson (13') y Winkler (cerca del 40') en las jugadas. Pero el primero fue de fuera del área, el segundo por error de Kokubo, no consta el desborde al lateral improvisado, y el 2-2 lo decidió un córner (Musliu 83').",
+   "concreta": 3,
+   "conclusion_acerto": false
+  }
+ },
+ {
+  "fixtureId": 1570494,
+  "version": "sin",
+  "conclusion": {
+   "valor": "noVisita",
+   "porque": "El Betis juega en San Mamés sin Antony, Fornals, Ceballos ni Lo Celso: la creación queda en Isco y el banco trae delanteros y extremos, pero poco recambio de creación. Le alcanza para empatar, cuesta verlo ganar; y el Athletic, que convierte poco en casa, no da para decir «gana» con la misma firmeza."
+  },
+  "razon": {
+   "fichas": [
+    "SAD-0.5-bajas-zona",
+    "DTP-M2-mismatch-reconvertido"
+   ],
+   "porque": "Las cuatro bajas del Betis son del medio y la banda, las que crean: le quitan gol al Betis y suben el empate, sin sumarle victoria al Athletic, que es justo «el Betis no gana». Del otro lado, el Betis arma una línea de cuatro casi sin partidos juntos (Firpo, Natan que vuelve de lesión, Bartra, Bellerín) y la vía que la ataca tiene nombre: Nico Williams contra Bellerín y centro para Iñaki Williams o Navarro.",
+   "seVeria": "El Betis marca un gol como mucho, y su peligro sale de carreras de Abde o Ruibal a la espalda de Rincón y Yuri o de una pelota parada de Isco, no de jugadas armadas por el centro; cuando Pellegrini cambie hacia la hora, entran Parrott o Riquelme y no mejora la creación. El Athletic tiene sus llegadas más claras por la izquierda, con Nico Williams superando a Bellerín y remate de Iñaki Williams en el área o de Navarro al segundo palo, ya antes de la hora. Lo desmiente que el Betis haga dos goles, que gane, o que Bellerín apague a Nico Williams."
+  },
+  "cierre": "La lectura se apoya en lo que le falta al Betis. Viaja sin Antony, Fornals, Ceballos ni Lo Celso, y casi todo lo que crea queda en los pies de Isco. Eso le quita gol al Betis, pero no le regala la victoria al Athletic: por eso lo más firme es que el Betis no gana. Si se cumple, el peligro local saldrá por la izquierda, con Nico Williams encarando a Bellerín y centros para Iñaki Williams y para Navarro al segundo palo. El Betis llegará en carreras sueltas de Abde y Ruibal, y marcará uno como mucho.\n\nLa frenan dos cosas. El Athletic remata mucho y convierte poco en casa: perdió con el Espanyol y empató con el Madrid. Y el Betis lleva siete visitas sin perder, con velocidad para castigar a los laterales cuando suben los dos. El empate queda bien vivo, y por eso no voy con todo al local. Si hay un ganador, lo más probable es el Athletic, por 2-1.",
+  "comoElegi": "Elegí la regla de las bajas por zona porque explica a la vez por qué el Betis no gana y por qué no alcanza para afirmar que gana el Athletic; la del duelo con vía nombrada dice por dónde se sostiene el local. Descarté la racha (es de un solo partido de Copa), la diferencia de formación (empate técnico, con entrenador nuevo en el Athletic) y el historial en San Mamés, que las propias reglas no aceptan como hecho. También dejé afuera la alerta de desconfiar del elegido: apunta al mismo lado, pero es una forma de escribir la lectura, no un hecho del partido.",
+  "dudas": "No recuerdo el resultado. El medio del Betis está en ámbar, no en rojo, y lo cubren jugadores con minutos (Deossa, Roca, Fidalgo, Bernal), así que la pérdida de creación puede pesar menos de lo que digo. Las bajas ya estaban publicadas antes de la captura de cuotas: sostienen la conclusión, no mueven el número. El parte dice que la línea Bellerín–Bartra–Natan–Firpo jugó en Nervión y ante el Málaga, y la alerta dice que sus parejas tienen como mucho un partido juntas: no cuadran del todo. La conclusión (el Betis no gana) es más prudente que el elegido del número (Athletic), no contraria.",
+  "juicio": {
+   "cumplida": "parcial",
+   "prueba": "El Betis marcó uno solo (Deossa 10') aun con uno más desde el 44', y dieron la vuelta Navarro (49') y Nico Williams (66'), dos de los nombrados. Pero el pase a Navarro fue de Sancet, Bellerín ya había salido (61') en el gol de Nico e Iñaki vio la roja al 44'.",
+   "concreta": 2,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1570494,
+  "version": "con",
+  "conclusion": {
+   "valor": "noVisita",
+   "porque": "El Betis llega a San Mamés sin Antony, Fornals, Ceballos ni Lo Celso: le queda Isco como único creador probado del once, y enfrente su defensa, que casi no jugó junta, tiene que parar a Nico Williams por el lado de Bellerín. El Athletic no convierte bastante en casa como para decir que gana."
+  },
+  "razon": {
+   "fichas": [
+    "SAD-0.5-bajas-zona",
+    "DTP-M2-mismatch-reconvertido",
+    "SAD-1.7g-desconfiar"
+   ],
+   "porque": "Las cuatro bajas del Betis son de creación y banda (Antony, Fornals, Ceballos, Lo Celso): le quitan gol al Betis y suben el empate, sin sumarle victoria al Athletic. Además la línea Bellerín–Bartra–Natan–Junior Firpo es nueva y la vía que la ataca tiene nombre: Nico Williams sobre Bellerín, con centro para Iñaki Williams y Navarro. Y como la racha del Athletic es solo el 6-0 de Copa en Granada, con riesgo muy alto, la lectura se dice «el Betis no gana» y no «gana el Athletic».",
+   "seVeria": "Del 0 al 65, Isco baja a recibir a la altura de Roca y Deossa y el Betis casi no remata dentro del área tras pase por el centro; lo suyo llega por corridas de Abde o Ruibal a la espalda de Rincón y Yuri. El Athletic entra por la izquierda: Nico Williams le gana a Bellerín (o le saca la amarilla) y el centro lo remata Iñaki Williams o Navarro en el segundo palo. Desde la hora, Fidalgo y Riquelme entran y no cambian eso. Lo desmiente un Betis que gana, y más si sus goles nacen de pases interiores de Isco, Deossa o Fidalgo, o si Bellerín anula a Nico."
+  },
+  "cierre": "La lectura se apoya en lo que el Betis no trae a Bilbao: sin Antony, Fornals, Ceballos ni Lo Celso, casi todo su juego pasa por Isco. Eso le quita gol, pero no le regala la victoria al Athletic. Si se cumple, Isco recibirá lejos del área y el Betis dependerá de alguna corrida de Abde, mientras Nico Williams encara a Bellerín y busca a su hermano Iñaki o a Navarro en el segundo palo. Atacar así a una defensa que casi no jugó junta funcionó quince veces en partidos anteriores y falló una.\n\nLa frenan el poco gol del Athletic en casa, que perdió con el Espanyol y empató con el Madrid, y un Betis que lleva siete visitas sin perder. Su goleada en Granada es un solo partido y no alcanza para confiarse; esa cautela se sostuvo veinte veces y falló cinco. Por eso lo firme es que el Betis no gana. El empate sigue vivo, pero el ganador más probable es el Athletic, por 2-1.",
+  "comoElegi": "Puse primero la ficha de las bajas por zona porque explica las dos mitades de la conclusión: por qué el Betis no gana y por qué eso no alcanza para «gana el Athletic»; no trae historial, así que va con dos que sí y se sostuvieron mucho más de lo que fallaron. Descarté la ficha que lee qué anuncia una zona reducida, porque el medio del Betis está en ámbar y cubierto por jugadores con rodaje, y la de la línea nueva como volumen concedido, porque hoy vale para los dos equipos. Tampoco usé el uno de trece en San Mamés ni la racha: son antecedentes, no hechos de este partido.",
+  "dudas": "No recuerdo el resultado. El parte se contradice en el dibujo del Betis: la apertura dice 4-3-3 y la hoja capturada, 4-2-3-1; si Isco juega de enganche recibe más arriba y la razón pierde fuerza. También trae a Vivian como duda y como titular de la hoja. Roca, Deossa e Isco son titulares habituales, así que la pérdida de creación pesa más en el recambio que en el once.",
+  "juicio": {
+   "cumplida": "parcial",
+   "prueba": "El Betis se quedó en un gol (Deossa 10') y los cambios no lo mejoraron; marcaron Navarro (49') y Nico Williams (66'), dos de los nombrados. Pero el pase a Navarro fue de Sancet, Bellerín ya había salido (61') en el gol de Nico y no consta cómo atacó el Betis.",
+   "concreta": 2,
+   "conclusion_acerto": true
+  }
+ },
+ {
+  "fixtureId": 1570494,
+  "version": "corregida",
+  "conclusion": {
+   "valor": "noVisita",
+   "porque": "El Betis juega sin Antony, Fornals, Ceballos ni Lo Celso: pierde al extremo que encara y a los creadores, y su ataque queda en Isco y Abde. Eso le quita gol, pero no le da la victoria a un Athletic que en casa no convirtió ante el Espanyol (0-1) y empató con el Madrid (1-1)."
+  },
+  "razon": {
+   "fichas": [
+    "SAD-0.5-bajas-zona",
+    "DTP-M6-ausencias"
+   ],
+   "porque": "Las bajas confirmadas del Betis son de ataque y creación (Antony, Fornals, Ceballos, Lo Celso). En el once, Ruibal, con cuatro titularidades, va por la derecha con más trabajo sin balón, e Isco baja a interior. El banco de creación es Fidalgo y Bernal. Le baja el gol al Betis sin sumarle victoria al Athletic: por eso «el Betis no gana» y no «gana el Athletic».",
+   "seVeria": "El Betis ataca sobre todo por la izquierda, con Abde contra Rincón e Isco lanzando; por la derecha, Ruibal queda ocupado con Yuri y Nico Williams y casi no remata ni asiste. Tras los cambios de la hora (Riquelme, Parrott, Fidalgo) el Betis no suma ocasiones claras y termina con un gol o ninguno. La desmienten dos goles del Betis en jugada, un gol o asistencia de Ruibal, o un suplente que entra y decide."
+  },
+  "cierre": "El Betis llega a San Mamés sin Antony, Fornals, Ceballos ni Lo Celso. Le faltan el extremo que encara y los hombres que dan el último pase. Ruibal ocupa la derecha para ayudar atrás, y casi todo lo que cree tendrá que pasar por Isco y por las corridas de Abde. Por eso leo que no gana. Pero perder ataque le quita goles a él, no le regala la victoria al Athletic. Esta forma de leer no trae historial: todavía no se sabe cómo le va.\n\nSi se cumple, el Betis atacará casi siempre por la izquierda, con Abde contra Rincón, y llegará poco al área por la derecha. Cuando busque creación en el banco, solo encontrará a Fidalgo y a Bernal. La frenan una contra de Abde, un córner de Isco para Bartra o un error en la salida de Simón, y también que lleva siete visitas sin perder. El Athletic remata mucho y convierte poco en casa, así que el empate está muy vivo. Ganador probable, el Athletic; marcador, 2-1.",
+  "comoElegi": "Elegí las bajas porque son el hecho de hoy que explica a la vez que el Betis no gane y que el Athletic no quede asegurado. Descarté el duelo de Nico Williams con Bellerín, que empuja a «gana el Athletic» y choca con su falta de gol en casa; las dos rachas de un partido de Copa, que solo piden freno; y la regla de la zona del medio reducida, porque Deossa, Roca, Bernal y Fidalgo tienen rodaje y la zona no está en rojo. De las dos fichas elegidas, una no trae historial y la otra solo un caso sin signo: no confirman ni desmienten.",
+  "dudas": "No recuerdo el resultado. En contra de la lectura: el Betis lleva siete visitas sin perder, y las bajas ya se conocían antes de la captura de cuotas, así que no mueven el número. El parte describe al Betis en 4-3-3 según el grid, pero la hoja oficial figura como 4-2-3-1: si Isco juega de enganche, llega más al área. El 2-1 es el marcador del parte y no lo cambié.",
+  "juicio": {
+   "cumplida": "no",
+   "prueba": "El Betis hizo un solo gol y ningún suplente decidió, pero ese gol (Deossa 10') fue con asistencia de Ruibal: uno de los desmentidos escritos, y contra la idea central de que Ruibal casi no asistiría.",
+   "concreta": 3,
+   "conclusion_acerto": true
+  }
+ }
+]

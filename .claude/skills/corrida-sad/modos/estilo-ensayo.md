@@ -57,6 +57,13 @@ dos puntos o paréntesis.
 
 **El cierre.** El último párrafo da el marcador y el ganador probables con
 su porqué en una oración, y termina en el dato, no en una frase redonda.
+Antes del marcador, dos o tres oraciones dicen en qué se apoya la lectura: la
+razón principal, qué se vería en la cancha si se cumple y cómo le fue a esa
+forma de leer en partidos anteriores, en palabras y sin cifras (SAD-6G-razon, SAD-6G-historial). Sin el
+id de la ficha ni su nombre: «Me apoyo en la velocidad de Barnes a la espalda
+del lateral. Si acierto, se lo verá recibir ahí antes del descanso. Esta
+lectura se sostuvo casi siempre que la usamos.» Si viene fallando, también se
+dice, y por qué hoy sería distinto.
 
 **Antes y después** (ensayos reales de diciembre de 2026):
 

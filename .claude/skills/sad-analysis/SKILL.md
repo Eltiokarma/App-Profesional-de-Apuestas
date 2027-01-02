@@ -108,7 +108,9 @@ campo.
     - la conclusión del parte (SAD-6G-*), lo último: gana X (con todo o no),
       X no gana, o no ir. Sin porcentaje, sin salir del número ni atarse a la
       cuota (SAD-6G-no-numero); si va contra el número, quedan los dos
-      (SAD-6G-contra-numero).
+      (SAD-6G-contra-numero). Con ella va la razón: en qué ficha se apoya, por
+      qué vale hoy y qué se vería si se cumple (SAD-6G-razon). El historial de la ficha
+      sirve para desconfiar de ella, no para elegirla (SAD-6G-historial).
 
 11. **Auditoría 2** (SAD-M-aud2). Antes de concluir se responden sus diez
     preguntas: posición cómoda, todas las constantes, marcador en el acotado,

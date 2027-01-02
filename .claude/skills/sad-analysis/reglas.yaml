@@ -3402,6 +3402,33 @@ fichas:
   cede_ante: []
   origen: [SAD-6G-contra-numero]
 
+- id: SAD-6G-razon
+  titulo: La conclusión dice en qué regla se apoya y cómo se vería cumplida
+  regla: 'pronostico.razon {fichas, porque, seVeria} acompaña a la conclusión. fichas: de una a tres, las que de verdad la sostienen, de las que leen el juego o al equipo (no de forma ni de cierre). porque: el hecho de hoy por el que la regla vale en este partido. seVeria: qué se vería en la cancha si se cumple (quién, por dónde, cuándo), tan concreto que el partido pueda desmentirlo.'
+  aplica_cuando: la conclusión es cualquiera menos noIr
+  disparo: siempre
+  se_escribe_en: pronostico.razon y el cierre del ensayo
+  verifica: recibo
+  chequeo: faltan pronostico.razon (sin ficha, sin porqué o sin seVeria) y rechazos pronostico.razon.fichas
+  ejemplo: 'fichas [DTP-M2-viasGol-renglon3]; seVeria «Barnes recibe a la espalda del lateral derecho y remata dentro del área antes del descanso»'
+  contraejemplo: 'seVeria «el local domina y genera peligro»: se cumple siempre y no dice nada'
+  va_con: [SAD-6G-conclusion, SAD-6G-historial, CW-5-ensayo]
+  cede_ante: []
+  origen: [SAD-6G-razon]
+
+- id: SAD-6G-historial
+  titulo: El historial sirve para desconfiar de la razón, no para elegirla
+  regla: 'La razón se elige por el hecho de hoy; después se mira su historial para desconfiar, no para buscar la de mejores números. Manda comoRazon: veces que la ficha sostuvo un parte y se vio en la cancha (si, parcial, no). sostuvo, fallo y malAplicada son lecciones: dicen si la idea era buena, no si decide partidos. Si como razón no se vio más de lo que se vio, no va sola: va con otra o se dice qué tiene hoy de distinto. Si se aplicó mal muchas veces, se abre completa antes. El ensayo lo cuenta en palabras, sin cifras; sin historial, dice que no se sabe. No mueve ningún número.'
+  aplica_cuando: ya se eligió en qué ficha se apoya la conclusión
+  disparo: siempre
+  se_escribe_en: pronostico.razon.porque y el cierre del ensayo
+  verifica: criterio
+  ejemplo: 'La racha larga sin un hecho de hoy se leyó como corte y falló más de lo que se sostuvo: sola no alcanza'
+  contraejemplo: '«La regla acierta el 80 %»: el historial no es una tasa de acierto'
+  va_con: [SAD-6G-razon, SAD-P-hecho-del-partido]
+  cede_ante: []
+  origen: [SAD-6G-historial]
+
 - id: SAD-6G-con-todo
   titulo: «Con todo» es para cuando el partido se lee claro
   regla: '«Con todo» (localConTodo, visitaConTodo) se dice cuando la lectura es clara por los dos lados y nada de lo leído la discute; no se dice con un «no entraría». Se mide si acierta más que «gana» a secas: si no, deja de significar algo.'

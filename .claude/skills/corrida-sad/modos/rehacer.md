@@ -129,7 +129,9 @@ casi siempre no hay nada que hacer.
 >    capturado puede seguir por el que falta (nombrá cuál). Después,
 >    `pronostico.conclusion`: ¿el hecho que la sostiene sigue en pie con esta
 >    hoja? Si sí, queda el valor y se corrige lo que el porqué daba por
->    incierto; si no, cambiala (SAD-6G-*). El `ciego` no se toca.
+>    incierto; si no, cambiala (SAD-6G-*). Lo mismo con `pronostico.razon` y el
+>    cierre del ensayo que la cuenta: si nombra a uno que no arranca, se
+>    reescribe (SAD-6G-razon). El `ciego` no se toca.
 > 5. `POST $B/analisis/cowork` con el cuerpo ENTERO (el POST reemplaza; la
 >    cadena conserva la primera apertura, eso no se toca). El cuerpo es la
 >    respuesta del GET con tus cambios, **`entrada` incluida**: ahí viajan los
@@ -154,7 +156,7 @@ casi siempre no hay nada que hacer.
 > Credenciales en `$SAD_API_BASE`/`$SAD_TOKEN_COWORK` (nunca las imprimas).
 > Cargá con `Skill`, sin prefijo, solo `sad-analysis` (NUNCA
 > `anthropic-skills:*`), y las fichas con UNA llamada: `GET
-> $B/analisis/cowork/{id}/fichas?ids=SAD-6F-entrar,SAD-6F-motivos,SAD-6F-no-repetir-app,SAD-6F-honesto,SAD-6F-once-oficial,SAD-6G-conclusion,SAD-6G-con-todo,SAD-6G-no-ir`.
+> $B/analisis/cowork/{id}/fichas?ids=SAD-6F-entrar,SAD-6F-motivos,SAD-6F-no-repetir-app,SAD-6F-honesto,SAD-6F-once-oficial,SAD-6G-conclusion,SAD-6G-con-todo,SAD-6G-no-ir,SAD-6G-razon,SAD-6G-historial`.
 >
 > 1. `GET $B/analisis/cowork/{id}` y `GET $B/fixtures/{id}/ficha`, guardados en
 >    archivo. **No imprimas el parte entero** (pesa ~50 mil tokens): sacá con
@@ -169,7 +171,8 @@ casi siempre no hay nada que hacer.
 >    «entraría».
 > 4. Revisá `pronostico.conclusion`: si el hecho que la sostiene sigue en pie,
 >    queda el valor y se corrige lo que el porqué daba por incierto; si no,
->    cambiala. El 1X2 no se mueve por decidir (SAD-6F-entrar) y el `ciego`
+>    cambiala; y `pronostico.razon` igual (SAD-6G-razon; si no vino, escribila).
+>    El 1X2 no se mueve por decidir (SAD-6F-entrar) y el `ciego`
 >    no se toca. Si la hoja contradice algo del DTP, del TDE o del EFE que
 >    ninguna alerta marcó, no lo rehagas acá: pesalo en la decisión y decilo
 >    en la respuesta final.

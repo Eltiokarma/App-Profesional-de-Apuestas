@@ -2154,6 +2154,8 @@ export interface VeredictoParte {
   mancha: string
   falsador: { texto: string; cumplido: boolean | null }
   porLado: Partial<Record<'a' | 'b', LadoVeredicto>>
+  /** null = el parte no declaró razón, o no se juzgó */
+  razon?: RazonVeredicto | null
   notas: string
   /** Cuándo se cerró el caso POR PRIMERA VEZ. No se re-sella: es evidencia. */
   cerradoEn: string
@@ -2372,6 +2374,8 @@ export interface ParteCoworkDTO {
     entrar?: EntrarAnalista | null
     /** la conclusión del parte (20/12/2026, sad-analysis v5.1): a dónde ir, sin porcentaje; null si no la dijo */
     conclusion?: ConclusionParte | null
+    /** en qué regla se apoya la conclusión y cómo se vería cumplida (02/01/2027); null si no vino */
+    razon?: RazonParte | null
   }
   /** La matriz de escenarios por equipo (vacía en partes anteriores al 15/10/2026). */
   matriz?: MatrizParte
@@ -2409,7 +2413,43 @@ export interface ParteCoworkDTO {
 }
 
 /** Una ficha de un skill que dispara en el partido, con el porqué (GET …/{id}/fichas). */
+/** Cómo le fue a una ficha en partidos ya cerrados (02/01/2027): conteos de lecciones, no
+ *  una tasa de acierto. Un conteo ausente es cero. */
+export interface HistorialFicha {
+  sostuvo?: number
+  /** la regla se aplicó bien y el partido la desmintió */
+  fallo?: number
+  /** la regla era correcta y el parte se apartó de ella */
+  malAplicada?: number
+  otras?: number
+  /** aparte de las lecciones: veces que fue la razón de un parte y si se vio en la cancha */
+  comoRazon?: Partial<Record<CumplidaRazon, number>>
+}
+
+export type CumplidaRazon = 'si' | 'parcial' | 'no' | 'sinDatos'
+
+/** ¿Se dio el partido por la razón del parte? (02/01/2027, VER-razon) */
+export interface RazonVeredicto {
+  cumplida: CumplidaRazon
+  prueba: string
+  /** los dos los calcula el backend con el marcador */
+  conclusionAcerto?: boolean | null
+  lectura?: string
+}
+
+/** EN QUÉ REGLA SE APOYA LA CONCLUSIÓN (02/01/2027, SAD-6G-razon). */
+export interface RazonParte {
+  fichas: string[]
+  porque: string
+  /** qué se vería en la cancha si se cumple */
+  seVeria: string
+  /** lo calcula el backend al depositar */
+  historial?: ({ id: string; titulo: string } & HistorialFicha)[]
+}
+
 export interface FichaDisparadaDTO {
+  /** cómo le fue en partidos anteriores a este; ausente si ninguna lección la citó */
+  historial?: HistorialFicha
   id: string
   titulo?: string | null
   regla?: string | null

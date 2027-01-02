@@ -1,0 +1,281 @@
+{
+ "de": "docs/revisiones/estudio_ensayos_2027-01-01",
+ "comoSeJuzgo": "VER-razon, dos jueces a ciegas uno del otro; donde no coincidieron, la lectura del estudio si daba la razón a uno; si no, fuera",
+ "partidos": [
+  {
+   "fixtureId": 1558717,
+   "fecha": "2026-12-26",
+   "fichas": [
+    "DTP-M2-viasGol-renglon1",
+    "DTP-M2-viasGol-renglon6"
+   ],
+   "cumplida": "si"
+  },
+  {
+   "fixtureId": 1575583,
+   "fecha": "2026-12-30",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon4",
+    "SAD-1.6-p1-tarjeta-fuerte"
+   ],
+   "cumplida": "sinDatos"
+  },
+  {
+   "fixtureId": 1570498,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "EFE-D3-niveles"
+   ],
+   "cumplida": "si"
+  },
+  {
+   "fixtureId": 1557529,
+   "fecha": "2026-12-27",
+   "fichas": [
+    "DTP-M2-viasGol-renglon2-origen",
+    "EFE-F3-anuncia-zona"
+   ],
+   "cumplida": "sinDatos"
+  },
+  {
+   "fixtureId": 1557535,
+   "fecha": "2026-12-26",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "EFE-D3-niveles"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1575263,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "SAD-1.7i-separacion"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1575579,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "EFE-AL-T54"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1557546,
+   "fecha": "2026-12-29",
+   "fichas": [
+    "SAD-1.6-espina-hecho-rotacion-descanso",
+    "DTP-M2-viasGol-renglon6"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1558712,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "SAD-1.7h-riesgo-bajo"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1558716,
+   "fecha": "2026-12-27",
+   "fichas": [
+    "EFE-D3-niveles",
+    "SAD-1.7h-riesgo-bajo"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1557521,
+   "fecha": "2026-12-21",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1558718,
+   "fecha": "2026-12-27",
+   "fichas": [
+    "DTP-M2-viasGol-renglon6",
+    "EFE-AL-EJE-anuncia"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1558721,
+   "fecha": "2026-12-27",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "EFE-F3-anuncia-zona"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1593376,
+   "fecha": "2026-12-23",
+   "fichas": [
+    "EFE-E-calendario",
+    "DTP-M6-fatiga"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1575582,
+   "fecha": "2026-12-29",
+   "fichas": [
+    "EFE-E-sin-ganar"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1557533,
+   "fecha": "2026-12-26",
+   "fichas": [
+    "EFE-AL-T54",
+    "DTP-M2-viasGol-renglon3",
+    "SAD-1.7h-riesgo-bajo"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1575586,
+   "fecha": "2026-12-28",
+   "fichas": [
+    "DTP-M2-viasGol-renglon6",
+    "SAD-1.6-espina-hecho-nivel-a-favor"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1550239,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "cumplida": "sinDatos"
+  },
+  {
+   "fixtureId": 1558722,
+   "fecha": "2026-12-26",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon3",
+    "SAD-6B-dc-alineados"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1557545,
+   "fecha": "2026-12-30",
+   "fichas": [
+    "EFE-E-sin-ganar",
+    "EFE-D3-niveles"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1570494,
+   "fecha": "2026-12-21",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1575581,
+   "fecha": "2026-12-29",
+   "fichas": [
+    "DTP-M2-mismatch-reconvertido",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "cumplida": "si"
+  },
+  {
+   "fixtureId": 1558715,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "EFE-AL-EJE-anuncia",
+    "DTP-M2-viasGol-renglon3",
+    "SAD-1.6-p1-tarjeta-fuerte"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1550242,
+   "fecha": "2026-12-20",
+   "fichas": [
+    "SAD-6B-dc-alineados",
+    "EFE-E-sin-ganar"
+   ],
+   "cumplida": "no"
+  },
+  {
+   "fixtureId": 1557534,
+   "fecha": "2026-12-27",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "EFE-AL-EJE-anuncia"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1557537,
+   "fecha": "2026-12-30",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon3"
+   ],
+   "cumplida": "si"
+  },
+  {
+   "fixtureId": 1557530,
+   "fecha": "2026-12-26",
+   "fichas": [
+    "EFE-F3-anuncia-zona",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "cumplida": "parcial"
+  },
+  {
+   "fixtureId": 1575580,
+   "fecha": "2026-12-22",
+   "fichas": [
+    "DTP-CHK-improvisado-no-atacado",
+    "EFE-E-sin-ganar"
+   ],
+   "cumplida": "si"
+  },
+  {
+   "fixtureId": 1557538,
+   "fecha": "2026-12-30",
+   "fichas": [
+    "DTP-M2-viasGol-renglon3",
+    "DTP-M2-viasGol-renglon1"
+   ],
+   "cumplida": "si"
+  },
+  {
+   "fixtureId": 1584510,
+   "fecha": "2026-12-21",
+   "fichas": [
+    "DTP-M2-viasGol-renglon1",
+    "SAD-1.6-p3-debil-skills"
+   ],
+   "cumplida": "parcial"
+  }
+ ]
+}

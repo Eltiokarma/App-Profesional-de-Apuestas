@@ -32,6 +32,7 @@ export function fichasCoworkDemo(fixtureId: number, skill?: string, ids?: string
         se_escribe_en: 'equipos.{lado}.dt', verifica: 'recibo', chequeo: 'DT-VS-BANCO, DT-DISCREPANCIA, DT-SIN-DT',
         ejemplo: null, contraejemplo: null, va_con: [], cede_ante: [],
         porQue: ['condición cambio_dt_reciente'],
+        historial: { sostuvo: 6, malAplicada: 2 },
       }],
       aMedioSaber: [],
       total: 1,

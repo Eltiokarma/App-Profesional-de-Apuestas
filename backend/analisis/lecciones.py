@@ -1202,7 +1202,20 @@ def _calcular_nucleo(limite: int, clave_cohorte: str) -> dict:
         todos += _rev.items_leccion(estados, COHORTE)
     return {"cohortes": cohortes, "todos": todos, "enCuarentena": en_cuarentena,
             "poblacion": poblacion, "metricas": metricas,
+            "razones": _razones(casos),
             "disparos": _leccion_id.disparos_de_casos(casos)}
+
+
+def _razones(casos: list[dict]) -> list[dict]:
+    """Si se cumplió en la cancha la razón que declaró cada parte (02/01/2027), para el
+    historial de sus fichas. Solo ciegos PRE, sin cuarentena ni copa nacional."""
+    fuera = []
+    for c in casos:
+        cumplida = (c["veredicto"].get("razon") or {}).get("cumplida")
+        ids = ((c["parte"].get("pronostico") or {}).get("razon") or {}).get("fichas") or []
+        if cumplida and ids and c["veredicto"].get("acredita") and not c.get("cuarentena") and not c.get("copa"):
+            fuera.append({"fixtureId": c["fixtureId"], "fecha": c["fecha"], "fichas": ids, "cumplida": cumplida})
+    return fuera
 
 
 def calentar() -> dict:
@@ -1641,7 +1654,7 @@ class LeccionInvalida(ValueError):
 CORTE_VERSION = {
     "diagnostico-tactico": [("v1.4", "2026-10-21"), ("v1.5", "2026-10-25"), ("v1.6", "2026-10-26"), ("v1.7", "2026-11-01"), ("v1.8", "2026-11-10"), ("v1.9", "2026-11-17"), ("v1.10", "2026-11-24"), ("v2.0", "2026-12-09")],
     "efe-clasificador": [("v1.6", "2026-10-21"), ("v1.7", "2026-10-25"), ("v1.8", "2026-10-28"), ("v1.9", "2026-11-01"), ("v1.10", "2026-11-10"), ("v1.11", "2026-11-17"), ("v1.12", "2026-11-24"), ("v2.0", "2026-12-09")],
-    "sad-analysis": [("v4.0", "2026-10-21"), ("v4.1", "2026-10-25"), ("v4.2", "2026-10-28"), ("v4.3", "2026-10-30"), ("v4.4", "2026-11-01"), ("v4.5", "2026-11-10"), ("v4.6", "2026-11-17"), ("v4.7", "2026-11-21"), ("v4.8", "2026-11-21"), ("v5.0", "2026-12-09"), ("v5.1", "2026-12-20")],
+    "sad-analysis": [("v4.0", "2026-10-21"), ("v4.1", "2026-10-25"), ("v4.2", "2026-10-28"), ("v4.3", "2026-10-30"), ("v4.4", "2026-11-01"), ("v4.5", "2026-11-10"), ("v4.6", "2026-11-17"), ("v4.7", "2026-11-21"), ("v4.8", "2026-11-21"), ("v5.0", "2026-12-09"), ("v5.1", "2026-12-20"), ("v5.2", "2027-01-02")],
     "teorema-del-echado": [("v0.1.22", "2026-10-22"), ("v0.1.23", "2026-10-25"), ("v0.1.24", "2026-10-26"), ("v0.1.25", "2026-11-01"), ("v0.1.26", "2026-11-10"), ("v0.1.27", "2026-11-17"), ("v0.1.28", "2026-11-24"), ("v0.2.0", "2026-12-09")],
 }
 

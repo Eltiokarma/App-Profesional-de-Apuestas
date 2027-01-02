@@ -15,7 +15,7 @@ import { SemaforoChip } from './SemaforoChip'
 import { MOTIVO_ENTRAR, colorConclusion, textoConclusion, titleEntrar } from './LecturaListaChips'
 import { getDataSource } from '../services/datasource'
 import { useEffect, useMemo, useState } from 'react'
-import type { MatrizParte,
+import type { HistorialFicha, MatrizParte,
   BloqueTde, DisponibilidadParte, DocumentoParte, EquipoParte, JugadorParte, ParteCoworkDTO, RamaF, Semaforo, SemaforoElegido, TdeParte,
   VentajaMercado, VeredictoParte, ZonaF, DesconfianzaParte, PreviaEspecialistaDTO,
 } from '../api/types'
@@ -94,6 +94,20 @@ function Markdown({ texto }: { texto: string }) {
  *  Cowork es una página entera y no tiene por qué compartir DOM con la app. */
 /** El título que se lee: un documento viejo sin título (los «nota» del
  *  16/09) toma el primer encabezado de su texto. */
+/** Los antecedentes de la regla en que se apoya la conclusión: conteos, nunca un porcentaje. */
+function historialEnPalabras(h: HistorialFicha): string {
+  const t = [
+    h.sostuvo ? `se sostuvo ${h.sostuvo}` : '',
+    h.fallo ? `falló ${h.fallo}` : '',
+    h.malAplicada ? `mal aplicada ${h.malAplicada}` : '',
+    h.otras ? `sin decidir ${h.otras}` : '',
+  ].filter(Boolean)
+  const r = h.comoRazon ?? {}
+  const veces = (r.si ?? 0) + (r.parcial ?? 0) + (r.no ?? 0) + (r.sinDatos ?? 0)
+  const razon = veces ? `como razón de un parte, ${veces} ${veces === 1 ? 'vez' : 'veces'}: se vio ${r.si ?? 0}, en parte ${r.parcial ?? 0}, no ${r.no ?? 0}${r.sinDatos ? `, sin datos ${r.sinDatos}` : ''}` : ''
+  return [razon, t.length ? `lecciones: ${t.join(', ')}` : ''].filter(Boolean).join(' · ') || 'todavía sin historial'
+}
+
 function tituloDoc(d: DocumentoParte): string {
   if (d.titulo && d.titulo !== d.id) return d.titulo
   const h = d.cuerpo.match(/^#{1,4}\s+(.+)$/m)
@@ -896,6 +910,13 @@ function BandaVeredicto({ v, nombreDe }: { v: VeredictoParte; nombreDe: (l: 'a' 
             </span>
           )
         })}
+        {/* ¿se dio el partido por la razón del parte? aparte de si acertó la conclusión */}
+        {v.razon && (
+          <span style={{ font: '600 11.5px var(--mono)', color: v.razon.cumplida === 'si' ? 'var(--up)' : v.razon.cumplida === 'no' ? 'var(--down)' : 'var(--t2)' }}
+            title={v.razon.prueba || 'sin datos para saberlo'}>
+            {v.razon.cumplida === 'si' ? '✓' : v.razon.cumplida === 'no' ? '✗' : '·'} la razón: {v.razon.lectura || (v.razon.cumplida === 'sinDatos' ? 'no se sabe' : 'sin conclusión que cruzar')}
+          </span>
+        )}
         {/* la matriz: qué escenario jugó cada uno y si lo escrito para él apareció */}
         {(['a', 'b'] as const).map((lado) => {
           const mo = o.matriz?.[lado]
@@ -1518,6 +1539,19 @@ export function ParteCowork({ parte, matchId, equipoAKey, equipoBKey, onParte, i
                   {p.conclusion.frase || textoConclusion(p.conclusion.valor, parte.partido.equipoA, parte.partido.equipoB)}
                 </div>
                 {p.conclusion.porque && <div style={{ font: '500 11.5px var(--sans)', color: 'var(--t2)', marginTop: 5, lineHeight: 1.45 }}>{p.conclusion.porque}</div>}
+              </div>
+            )}
+            {/* EN QUÉ SE APOYA (02/01/2027): la razón, cómo se vería cumplida y cómo le fue antes a esa regla */}
+            {p.razon && (p.razon.porque || p.razon.seVeria || p.razon.fichas.length > 0) && (
+              <div style={{ marginTop: 8, padding: '10px 12px', borderRadius: 10, background: 'var(--bg3)', font: '500 11.5px var(--sans)', color: 'var(--t1)', lineHeight: 1.45 }}>
+                <div style={{ font: '700 9.5px var(--mono)', color: 'var(--t2)', letterSpacing: '.5px', marginBottom: 4 }}>EN QUÉ SE APOYA</div>
+                {p.razon.porque && <div>{p.razon.porque}</div>}
+                {p.razon.seVeria && <div style={{ marginTop: 4 }}><b>Si se cumple, se verá:</b> {p.razon.seVeria}</div>}
+                {(p.razon.historial ?? []).map((h) => (
+                  <div key={h.id} title={`${h.id}: lecciones de partidos anteriores a este. No es una tasa de acierto.`} style={{ marginTop: 5, color: 'var(--t2)', fontSize: 11, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>
+                    {h.titulo || h.id} · {historialEnPalabras(h)}
+                  </div>
+                ))}
               </div>
             )}
             {/* LA RECONSTRUIDA A CIEGAS (20/12/2026): solo donde el analista no la escribió, rotulada aparte */}

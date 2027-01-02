@@ -102,6 +102,13 @@ llegó el once.
 Una regla no se cobra hacia atrás: ENC-V-no-hacia-atras (`posteriorAlParte`,
 `noEvaluable`).
 
+**La razón del parte** (02/01/2027, VER-razon). Si `parte.pronostico.razon` trae
+fichas, leela ANTES del `objetivo` y cerrala en `razon {cumplida, prueba}` del
+veredicto: `si`, `parcial`, `no` o `sinDatos`, por lo que se vio en la cancha y
+no por si la conclusión acertó. De ahí sale el historial con que se eligen las
+razones siguientes: un `sinDatos` honesto vale más que un `si` generoso. Si el
+parte no la trae, no mandes el campo ni la deduzcas del ensayo.
+
 La matriz: `objetivo.matriz` del expediente dice qué escenario jugó cada
 equipo y qué se había escrito para él; se cierra con CW-VAL-escenario en
 `porLado.<lado>.escenario`. Con `sinMatriz` el parte es anterior a la matriz

@@ -193,6 +193,9 @@ SUBIDA_VERSION = {
     # sad v5.1 (la conclusión del parte, SAD-6G) entró con el merge a main del 20/12
     # hacia las 08:20 de Lima: lo depositado antes corrió con la v5.0
     ("sad-analysis", "v5.1"): "2026-12-20 13:20:00",
+    # sad v5.2 (la razón declarada y su historial, SAD-6G-razon) entró con el push a
+    # main del 02/01 hacia las 09:39 de Lima: lo depositado antes corrió con la v5.1
+    ("sad-analysis", "v5.2"): "2027-01-02 14:39:00",
 }
 
 # EL MEDIO: lo que la casa (sin margen) le da al elegido, en % [desde, hasta)
