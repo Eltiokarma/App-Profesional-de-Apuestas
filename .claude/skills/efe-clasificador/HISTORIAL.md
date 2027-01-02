@@ -153,3 +153,7 @@ que quedar también como pendiente en `docs/DEUDA.md`, con la medición que la c
   el segundo porcentaje de E-CUARENTENA y los cálculos marcados en `calculos.md` (25).
 
 `ENC-V-empate-tecnico` vive en veredicto-sad: juzga la lección, no la formación, y un id no se repite entre skills.
+
+## Propuesta del 02/01/2027, sin publicar
+
+EFE-F4-rama-dos-lados-copa y EFE-F4-rama-calendario: en copa nacional la rama «once alternativo» va en los dos lados aunque el calendario esté libre. Base: 9 partidos de copa (`docs/revisiones/estudio_lecciones_2027-01-02`).

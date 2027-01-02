@@ -778,7 +778,7 @@ fichas:
 
 - id: SAD-1.6-espina-hecho-nivel-a-favor
   titulo: 'Hecho para «sigue» en extremo o riesgo alto: nivel a favor'
-  regla: La diferencia de nivel a favor de la racha que la app trae en el riesgo (rival.aFavor / rival.favorito) es hecho para «sigue» en el extremo o contra el riesgo alto.
+  regla: La diferencia de nivel a favor de la racha que la app trae en el riesgo (rival.aFavor / rival.favorito) es hecho para «sigue» en el extremo o contra el riesgo alto. El riesgo ya la trae descontada en sus puntos, así que permite escribir «sigue» pero no lo hace más probable.
   aplica_cuando: 'la espina dice «sigue» con K-EXTREMO o K-CERCA-EXTREMO, o con riesgo alto o muy alto. Ámbito: extremo y riesgo.'
   disparo: dato
   dispara:
@@ -1328,19 +1328,19 @@ fichas:
 
 - id: SAD-1.6i-riesgo-sigue-hecho
   titulo: (i) Contra riesgo alto o muy alto, «sigue» pide un hecho de la lista
-  regla: 'Con riesgo alto o muy alto en la burbuja que guía, sea la total o la de la condición, la espina dice «sigue» solo con un hecho nombrado de su lista: nivel a favor, baja rival confirmada o rotación o descanso corto confirmados.'
+  regla: 'Con riesgo alto o muy alto en la burbuja que guía, sea la total o la de la condición, la espina dice «sigue» solo con un hecho nombrado de su lista: nivel a favor, baja rival confirmada o rotación o descanso corto confirmados. Si la racha es positiva y es la del elegido, ese «sigue» no sostiene un «gana»: la conclusión llega hasta que el rival no gana.'
   aplica_cuando: riesgo alto o muy alto en la burbuja que guía, sea cual sea el largo de la racha
   disparo: dato
   dispara:
     alerta: [ESPINA-VS-RIESGO]
     condicion: [riesgo_reventon_alto]
   dato_disparo: riesgo.nivel de /burbujas
-  se_escribe_en: lecturaSad.espina.{a,b}.porque
+  se_escribe_en: lecturaSad.espina.{a,b}.porque y pronostico.conclusion
   verifica: recibo
-  chequeo: ESPINA-VS-RIESGO (alerta dato + faltan; se apaga con «contra el riesgo … porque»); no verifica la lista
+  chequeo: ESPINA-VS-RIESGO (alerta dato + faltan; se apaga con «contra el riesgo … porque»); no verifica la lista. Propuesto, aviso si la conclusión dice «gana» con ese «sigue»
   ejemplo: 'Galatasaray–Stuttgart 1635669: sin Stiller'
   contraejemplo: La regla no se afloja para burbujas de tres o más partidos (decisión del usuario del 17/11).
-  va_con: []
+  va_con: [SAD-6G-conclusion]
   cede_ante: []
   origen: [SAD-1.6i-riesgo-sigue-hecho]
 

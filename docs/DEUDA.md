@@ -2154,6 +2154,12 @@ conversación se pierde en la siguiente.
    va con eso (en los 30 del estudio: 4 de 6 cuando se vio, 6 de 14 en parte, 3
    de 7 cuando no; son pocos); con 60, decidir si las que nunca se cumplen dejan de poder sostener
    una conclusión; (b) los candidatos 2 a 5 del estudio del 01/01.
+55. **Lecciones del 09/12 al 02/01** (02/01/2027, usuario: «Lee lecciones,
+   tope $14»). `docs/revisiones/estudio_lecciones_2027-01-02/`. **En la rama,
+   sin publicar**: con la burbuja del elegido en riesgo alto y leída «sigue», la
+   conclusión llega hasta «el rival no gana» (36 partidos: ganó 12); y en copa
+   nacional el once alternativo va siempre en los dos lados. **Pendiente de su
+   sí**: publicar esos dos textos y programar los cinco avisos del recibo.
 
 ## Siguientes pasos (en orden)
 

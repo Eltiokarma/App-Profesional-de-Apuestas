@@ -2,9 +2,9 @@
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
   "teorema-del-echado": "1a135756d63c7b6e0ad70d12d303f6e738dfda14944f16f5147e27f45e6739cc",
-  "diagnostico-tactico": "72509bfb27b22609bfa75541abfe70e9683da57280d39a76aefdfb29aea63dea",
-  "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
-  "sad-analysis": "8deb2b4d0cfdb024f9aaf0765b71cc6ca36829db267012777b412e15d55d2b1e",
+  "diagnostico-tactico": "e85450f4db1df87dfb72369065ca6b045d7ee9394c1672e14cd48ebdc9621d72",
+  "efe-clasificador": "9ac905fc2dd20dfef40cebf8906be84cb311034a39e9af75ac96c7e69a89c7f1",
+  "sad-analysis": "ba2a45e4a3f39e751835040d700fca690de681361324794d477ea4bac822dcb2",
   "veredicto-sad": "f739edc25b00beffdc56f5040e37ea2de5e5cfe845cf66e0a07022805a5b5c65"
  },
  "skills": {
@@ -4484,8 +4484,8 @@
     {
      "id": "DTP-M6-rotacion",
      "titulo": "Rotación: descoordinación y capa de nombres en dos versiones",
-     "regla": "Un XI muy rotado arranca descoordinado los primeros 20-30 minutos. Con rotación posible (eliminación o copa a ≤ 6 días, gestión anunciada), la capa de nombres del M2 se escribe en dos versiones (con el núcleo y con la rotación) o no se escribe y queda solo la estructural.",
-     "aplica_cuando": "Eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado",
+     "regla": "Un XI muy rotado arranca descoordinado los primeros 20-30 minutos. Con rotación posible (partido de copa nacional, eliminación o copa a ≤ 6 días, gestión anunciada), la capa de nombres del M2 se escribe en dos versiones (con el núcleo y con la rotación) o no se escribe y queda solo la estructural.",
+     "aplica_cuando": "Partido de copa nacional, eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado",
      "disparo": "dato",
      "dato_disparo": "calendario (días a la próxima copa o eliminación); rotación anunciada",
      "dispara": {
@@ -6443,7 +6443,7 @@
     {
      "id": "EFE-F4-rama-calendario",
      "titulo": "Calendario exigente: rama «once alternativo» y porcentaje condicionado",
-     "regla": "Con una eliminatoria de copa o continental a cinco días o menos, o con el tercer partido en ocho días, la caja abre la rama «once alternativo»: quién rotaría según el patrón del DT y cómo quedan B y la reducción por zona. El porcentaje se declara «condicionado al once oficial», también después del once, y sin calendario exigente la rama no se abre por defecto.",
+     "regla": "Con una eliminatoria de copa o continental a cinco días o menos, o con el tercer partido en ocho días, la caja abre la rama «once alternativo»: quién rotaría según el patrón del DT y cómo quedan B y la reducción por zona. El porcentaje se declara «condicionado al once oficial», también después del once, y sin calendario exigente la rama no se abre por defecto, salvo en copa nacional (EFE-F4-rama-dos-lados-copa).",
      "aplica_cuando": "Hay una eliminatoria a cinco días o menos, o es el tercer partido en ocho días.",
      "disparo": "dato",
      "dato_disparo": "calendario del equipo (backend/calendario.py)",
@@ -6462,9 +6462,9 @@
     },
     {
      "id": "EFE-F4-rama-dos-lados-copa",
-     "titulo": "En copa con liga a cinco días, la rama va a los dos equipos",
-     "regla": "En una copa con un partido de liga a cinco días o menos, la rama «once alternativo» se escribe para los dos equipos, no solo para el favorito.",
-     "aplica_cuando": "El partido es de copa y alguno de los dos juega liga a cinco días o menos.",
+     "titulo": "En copa, la rama va a los dos equipos",
+     "regla": "En una copa nacional, la rama «once alternativo» se escribe para los dos equipos, aunque el calendario esté libre, con el arquero dentro. En otra copa se escribe para los dos si alguno tiene liga a cinco días o menos.",
+     "aplica_cuando": "El partido es de copa nacional, o es de otra copa y alguno de los dos juega liga a cinco días o menos.",
      "disparo": "dato",
      "dato_disparo": "competición + calendario de los dos",
      "dispara": {
@@ -6475,7 +6475,7 @@
      },
      "se_escribe_en": "equipos.a/b.sensibilidad",
      "verifica": "recibo_posible",
-     "chequeo": "propuesto: en copa con liga a cinco días o menos, aviso si la rama falta en uno de los dos equipos",
+     "chequeo": "propuesto: en copa nacional, o en otra copa con liga a cinco días o menos, aviso si la rama falta en uno de los dos equipos",
      "ejemplo": "Numancia: cinco titulares nuevos y un arquero debutante con la rama aplicada solo al favorito.",
      "va_con": [],
      "cede_ante": []
@@ -8147,7 +8147,7 @@
     {
      "id": "SAD-1.6-espina-hecho-nivel-a-favor",
      "titulo": "Hecho para «sigue» en extremo o riesgo alto: nivel a favor",
-     "regla": "La diferencia de nivel a favor de la racha que la app trae en el riesgo (rival.aFavor / rival.favorito) es hecho para «sigue» en el extremo o contra el riesgo alto.",
+     "regla": "La diferencia de nivel a favor de la racha que la app trae en el riesgo (rival.aFavor / rival.favorito) es hecho para «sigue» en el extremo o contra el riesgo alto. El riesgo ya la trae descontada en sus puntos, así que permite escribir «sigue» pero no lo hace más probable.",
      "aplica_cuando": "la espina dice «sigue» con K-EXTREMO o K-CERCA-EXTREMO, o con riesgo alto o muy alto. Ámbito: extremo y riesgo.",
      "disparo": "dato",
      "dato_disparo": "rival.aFavor / rival.favorito del riesgo de /burbujas",
@@ -8919,7 +8919,7 @@
     {
      "id": "SAD-1.6i-riesgo-sigue-hecho",
      "titulo": "(i) Contra riesgo alto o muy alto, «sigue» pide un hecho de la lista",
-     "regla": "Con riesgo alto o muy alto en la burbuja que guía, sea la total o la de la condición, la espina dice «sigue» solo con un hecho nombrado de su lista: nivel a favor, baja rival confirmada o rotación o descanso corto confirmados.",
+     "regla": "Con riesgo alto o muy alto en la burbuja que guía, sea la total o la de la condición, la espina dice «sigue» solo con un hecho nombrado de su lista: nivel a favor, baja rival confirmada o rotación o descanso corto confirmados. Si la racha es positiva y es la del elegido, ese «sigue» no sostiene un «gana»: la conclusión llega hasta que el rival no gana.",
      "aplica_cuando": "riesgo alto o muy alto en la burbuja que guía, sea cual sea el largo de la racha",
      "disparo": "dato",
      "dato_disparo": "riesgo.nivel de /burbujas",
@@ -8931,12 +8931,14 @@
        "riesgo_reventon_alto"
       ]
      },
-     "se_escribe_en": "lecturaSad.espina.{a,b}.porque",
+     "se_escribe_en": "lecturaSad.espina.{a,b}.porque y pronostico.conclusion",
      "verifica": "recibo",
-     "chequeo": "ESPINA-VS-RIESGO (alerta dato + faltan; se apaga con «contra el riesgo … porque»); no verifica la lista",
+     "chequeo": "ESPINA-VS-RIESGO (alerta dato + faltan; se apaga con «contra el riesgo … porque»); no verifica la lista. Propuesto, aviso si la conclusión dice «gana» con ese «sigue»",
      "ejemplo": "Galatasaray–Stuttgart 1635669: sin Stiller",
      "contraejemplo": "La regla no se afloja para burbujas de tres o más partidos (decisión del usuario del 17/11).",
-     "va_con": [],
+     "va_con": [
+      "SAD-6G-conclusion"
+     ],
      "cede_ante": []
     },
     {

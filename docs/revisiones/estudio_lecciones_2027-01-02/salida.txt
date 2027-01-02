@@ -1,0 +1,58 @@
+== burbujas.py
+483 Counter({'alto': 166, 'bajo': 146, 'muy alto': 112, 'medio': 59})
+bajo/medio leyó sigue                                n=189 siguió 107 (57%) cero 31% cambio 12% | tarjeta 52% nuestro nº 57% | partidos 148
+bajo/medio leyó cero                                 n=  5 siguió   2 (40%) cero 40% cambio 20% | tarjeta 50% nuestro nº 32% | partidos 4
+bajo/medio leyó cambio                               n= 11 siguió   4 (36%) cero 0% cambio 64% | tarjeta 47% nuestro nº 28% | partidos 10
+   acierto de la lectura 116 205 57%
+alto/muy alto leyó sigue                             n= 55 siguió  21 (38%) cero 42% cambio 20% | tarjeta 35% nuestro nº 48% | partidos 49
+alto/muy alto leyó cero                              n= 25 siguió  11 (44%) cero 36% cambio 20% | tarjeta 33% nuestro nº 41% | partidos 17
+alto/muy alto leyó cambio                            n=198 siguió  49 (25%) cero 31% cambio 44% | tarjeta 31% nuestro nº 26% | partidos 161
+   acierto de la lectura 117 278 42%
+
+SIGUE contra riesgo alto
+nombra nivel a favor                                 n= 36 siguió  14 (39%) cero 42% cambio 19% | tarjeta 35% nuestro nº 48% | partidos 32
+nombra baja                                          n= 30 siguió  11 (37%) cero 47% cambio 17% | tarjeta 34% nuestro nº 47% | partidos 28
+nivel sin baja                                       n= 19 siguió   8 (42%) cero 32% cambio 26% | tarjeta 35% nuestro nº 50% | partidos 18
+baja sin nivel                                       n= 13 siguió   5 (38%) cero 38% cambio 23% | tarjeta 34% nuestro nº 48% | partidos 13
+los dos                                              n= 17 siguió   6 (35%) cero 53% cambio 12% | tarjeta 35% nuestro nº 46% | partidos 16
+ninguno                                              n=  6 siguió   2 (33%) cero 50% cambio 17% | tarjeta 34% nuestro nº 50% | partidos 6
+sigue, a favor 0-0.5                                 n= 19 siguió   8 (42%) cero 47% cambio 11% | tarjeta 35% nuestro nº 49% | partidos 15
+sigue, a favor 0.5-1                                 n= 24 siguió   9 (38%) cero 38% cambio 25% | tarjeta 35% nuestro nº 49% | partidos 22
+sigue, a favor 1-1.5 0
+sigue, a favor 1.5-9 0
+sigue, amistosos                                     n=  1 siguió   1 (100%) cero 0% cambio 0% | tarjeta 27% nuestro nº 41% | partidos 1
+sigue +                                              n= 40 siguió  13 (32%) cero 42% cambio 25% | tarjeta 34% nuestro nº 48% | partidos 40
+sigue -                                              n= 15 siguió   8 (53%) cero 40% cambio 7% | tarjeta 35% nuestro nº 49% | partidos 15
+sigue, 1 partido                                     n= 33 siguió  13 (39%) cero 33% cambio 27% | tarjeta 35% nuestro nº 47% | partidos 31
+sigue, 2+                                            n= 22 siguió   8 (36%) cero 55% cambio 9% | tarjeta 34% nuestro nº 51% | partidos 22
+
+mismo riesgo, no dijo sigue
+a favor -9-0 (todos, riesgo alto)                    n=167 siguió  43 (26%) cero 32% cambio 42% | tarjeta 31% nuestro nº 27% | partidos 149
+a favor 0-0.5 (todos, riesgo alto)                   n= 77 siguió  26 (34%) cero 38% cambio 29% | tarjeta 34% nuestro nº 38% | partidos 64
+a favor 0.5-1 (todos, riesgo alto)                   n= 34 siguió  12 (35%) cero 32% cambio 32% | tarjeta 35% nuestro nº 44% | partidos 32
+a favor 1-9 (todos, riesgo alto) 0
+nivel>=.5 dijo sigue                                 n= 24 siguió   9 (38%) cero 38% cambio 25% | tarjeta 35% nuestro nº 49% | partidos 22
+nivel>=.5 no dijo sigue                              n= 10 siguió   3 (30%) cero 20% cambio 50% | tarjeta 35% nuestro nº 30% | partidos 10
+
+== burbujas_elegido.py
+racha + elegido, riesgo alto, dijo sigue      36 ganó 12 (esp 18.0, -2.0) empató 15 (esp 9.0, +2.3) perdió 9 (esp 9.0)
+racha + elegido, riesgo alto, NO sigue        29 ganó 17 (esp 13.6, +1.3) empató 9 (esp 7.7, +0.5) perdió 3 (esp 7.7)
+racha + elegido, riesgo bajo/medio, sigue     98 ganó 56 (esp 57.6, -0.3) empató 31 (esp 21.6, +2.3) perdió 11 (esp 18.8)
+racha + no elegido, riesgo alto, sigue         4 ganó 1 (esp 1.2, -0.3) empató 2 (esp 1.1, +1.0) perdió 1 (esp 1.6)
+ 1.ª mitad                                    18 ganó 6 (esp 8.7, -1.3) empató 8 (esp 4.6, +1.8) perdió 4 (esp 4.7)
+ 2.ª mitad                                    18 ganó 6 (esp 9.3, -1.5) empató 7 (esp 4.4, +1.4) perdió 5 (esp 4.3)
+2026-11-29 2026-12-06 2026-12-30
+1557479:ca 1570472:ce 1575232:ca 1651153:ce 1651506:ce 1651630:si 1570467:ce 1584476:ce 1645560:ca 1557488:ce 1557495:si 1570555:si 1552244:si 1552837:ca 1570482:si 1575244:si 1584485:ce 1652889:ce 1653635:si 1635608:ce 1635633:ca 1635749:si 1593384:ce 1584502:si 1570502:ca 1552263:ca 1584509:ce 1570494:si 1593376:ce 1557527:si 1557532:ce 1558718:ca 1575585:ce 1575586:si 1557540:ce 1557537:ca
+ con nivel a favor >=0.5                      14 ganó 5 (esp 7.4, -1.3) empató 5 (esp 3.4, +1.0) perdió 4 (esp 3.2)
+ con nivel <0.5                               22 ganó 7 (esp 10.6, -1.5) empató 10 (esp 5.7, +2.1) perdió 5 (esp 5.8)
+
+== avisos.py (cuentas)
+132 {'_tde': 264, '_exp': 264, '2 abierto con DESFAV': 54, '_mat': 264, '_dtp': 264, '_ramas': 772, '_vexp': 258, '_fav': 175, '7 expulsion sin linea': 140, '_rompe': 54, '6 linea nueva de gatillo': 14, '5 rama apoyada en racha': 61, '8 FAV sin conceder': 75, '3 expulsion sin empatando': 21, '4 se_rompe sin goleada': 7, '1 empate le sirve': 20}
+## 1 empate le sirve 20 partidos 18
+## 2 abierto con DESFAV 54 partidos 49
+## 3 expulsion sin empatando 21 partidos 12
+## 4 se_rompe sin goleada 7 partidos 7
+## 5 rama apoyada en racha 61 partidos 46
+## 6 linea nueva de gatillo 14 partidos 14
+## 7 expulsion sin linea 140 partidos 76
+## 8 FAV sin conceder 75 partidos 59
