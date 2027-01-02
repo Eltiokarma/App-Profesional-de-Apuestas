@@ -168,7 +168,69 @@ def main() -> int:
     check("D3-tope: D 2,5 con ❌, nada; D 3,5 con 🔶, nada",
           rr.avisos_d3_tope(pd(2.5, "no")) == [] and rr.avisos_d3_tope(pd(3.5, "parcial")) == [])
 
-    # 9 · el enganche: guardar() lo llama y un fallo no tumba el depósito
+    # 9 · «el empate le sirve» (TDE-D44f, DEUDA 55)
+    te = lambda rama, **r: {"tde": {"bloques": [{"equipo": "b", "reasignacion": {rama: r}}]}}  # noqa: E731
+    dice = "Si le empatan, de visita el punto le sirve y vuelve al bloque medio. Banco: Rayan (extremo)"
+    a = rr.avisos_empate_le_sirve(te("siLeEmpatan", sob1=0.0, nota=dice))
+    check("empate: se cierra porque el punto le sirve → EMPATE-LE-SIRVE, con su lado y su ficha",
+          codigos(a) == ["EMPATE-LE-SIRVE"] and a[0]["equipo"] == "b" and a[0]["ficha"] == "TDE-D44f-si-iguala", a)
+    check("empate: lo dice el porqué del desenlace, en siIguala y como ECHADA → suena",
+          codigos(rr.avisos_empate_le_sirve(te("siIguala", sob1=0.5, tipologia="ECHADA-VOL", nota="",
+                                               porqueDesenlace="el empate le alcanza: se repliega"))) == ["EMPATE-LE-SIRVE"])
+    for caso, r in (
+            ("sigue empujando", {"sob1": 0.0, "nota": "el empate le sirve, pero sigue empujando"}),
+            ("no le sirve", {"sob1": 0.0, "nota": "el empate no le sirve: vuelve al bloque y sale"}),
+            ("dice que no es motivo", {"sob1": 0.0, "nota": "el punto le sirve, pero eso no es motivo para cerrarse; "
+                                                            "vuelve a su bloque"}),
+            ("no se cierra", {"sob1": 0.0, "nota": "el empate le sirve, pero De Roeck no se cierra"}),
+            ("antecedente nombrado", {"sob1": 0.0, "nota": "con el empate le alcanza: vuelve al bloque de cinco, como "
+                                                           "el 08/11 ante este rival"}),
+            ("SOB1 en 0,5 no afirma que se cierra", {"sob1": 0.5, "nota": dice}),
+            ("sin nota", {"sob1": 0.0, "nota": None})):
+        check(f"empate: {caso}, nada", rr.avisos_empate_le_sirve(te("siLeEmpatan", **r)) == [])
+    check("empate: sin TDE, o con la rama en texto, nada",
+          rr.avisos_empate_le_sirve({}) == [] and rr.avisos_empate_le_sirve(
+              {"tde": {"bloques": [{"equipo": "a", "reasignacion": {"siIguala": "el punto le sirve, se cierra"}}]}}) == [])
+
+    # 10 · la línea nueva como jugada del gol (EFE-AL-EJE-anuncia, DEUDA 55)
+    mz = lambda g: {"matriz": {"a": {"perder": {"gatillo": g}}}}  # noqa: E731
+    check("línea nueva: el gatillo de perder se apoya en ella → LINEA-NUEVA-DE-GATILLO",
+          all(codigos(rr.avisos_linea_nueva(mz(g))) == ["LINEA-NUEVA-DE-GATILLO"] for g in (
+              "centro de Iglesias al área contra una pareja central nueva",
+              "transición por la espalda de un lateral de la línea nueva",
+              "pelota larga contra una pareja central de un partido", "EJE-DEBUTANTE en el córner")))
+    check("línea nueva: la vía con nombres, la línea a secas o sin matriz, nada",
+          all(rr.avisos_linea_nueva(mz(g)) == [] for g in (
+              "centro de Neto al segundo palo contra Mings", "balón a la espalda de la línea de Brujas, que juega alta",
+              "", None)) and rr.avisos_linea_nueva({}) == [])
+
+    # 11 · el goleador en la banca (EFEDASH-1-GOLEADOR-AL-BANCO, DEUDA 55)
+    from backend import db as saddb
+    from backend.analisis import banco as bn
+    barry = [{"nombre": "T. Barry", "goles": 13}]
+    a = rr.avisos_goleador_banco({"alertas": [{"codigo": "GOLEADOR-AL-BANCO", "equipo": "b"}]}, {"a": barry, "b": barry})
+    check("goleador: en la banca y sin la alerta de SU equipo → GOLEADOR-SIN-DECLARAR, con el nombre",
+          codigos(a) == ["GOLEADOR-SIN-DECLARAR"] and a[0]["equipo"] == "a" and "T. Barry (13 goles)" in a[0]["costara"], a)
+    check("goleador: titular (lista vacía) o sin once (None), nada",
+          rr.avisos_goleador_banco({}, {"a": [], "b": None}) == [])
+    goles = [{"player_id": 9, "g": 13, "nombre": "T. Barry"}, {"player_id": 8, "g": 4, "nombre": "K. Hall"}]
+    once = [{"player_id": 100 + n, "jugador": f"J{n}", "titular": 1} for n in range(11)]
+    sup = [{"player_id": 200 + n, "jugador": f"S{n}", "titular": 0} for n in range(8)]
+    nueve = lambda t: [{"player_id": 9, "jugador": "T. Barry", "titular": t}]  # noqa: E731
+    orig = saddb.query
+    try:
+        saddb.query = lambda *a, **k: goles
+        g = bn.goleador_al_banco
+        check("goleador: la cuenta con la hoja: banca, titular, no convocado, sin once y banca sin publicar",
+              g(1, 2026, once + sup + nueve(0)) == barry and g(1, 2026, once[:10] + nueve(1) + sup) == []
+              and g(1, 2026, once + sup) == [] and g(1, 2026, sup + nueve(0)) is None and g(1, 2026, once) is None)
+        goles[1]["g"] = 13
+        check("goleador: dos máximos y uno titular, nada", g(1, 2026, once[:10] + nueve(0) + sup + [
+            {"player_id": 8, "jugador": "K. Hall", "titular": 1}]) == [])
+    finally:
+        saddb.query = orig
+
+    # 12 · el enganche: guardar() lo llama y un fallo no tumba el depósito
     src = open(os.path.join(os.path.dirname(__file__), "analisis", "parte.py"), encoding="utf-8").read()
     check("parte.guardar llama a recibo_reglas al depositar y tras leer, dentro de un try",
           "faltan.extend(_rr.al_depositar(parte, fx))" in src

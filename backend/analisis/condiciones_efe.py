@@ -236,44 +236,13 @@ def _banco_decisivo(c):
 
 def _goleador_al_banco(c):
     """El máximo goleador de la temporada (plantilla de la base) está en el
-    banco de la hoja. Titular: no. Fuera de la hoja con la banca publicada: no
-    está convocado, no está «al banco». Sin once o sin goles: sin dato / no."""
+    banco de la hoja (`banco.goleador_al_banco`, la misma cuenta del recibo)."""
     if not c.fx:
         return None
-    from backend.analisis.banco import BANCA_MIN
-    from backend.identidad import mismo_jugador
+    from backend.analisis.banco import goleador_al_banco
     def lado(l):
-        tid = c.equipo(l)
-        hoja = _hoja(c, l)
-        tit = [f for f in hoja if f.get("titular")]
-        banca = [f for f in hoja if not f.get("titular")]
-        if len(tit) < 7:
-            return None                     # sin once oficial no hay «no arranca»
-        try:
-            filas = saddb.query(
-                "sad", "SELECT s.player_id, SUM(COALESCE(s.goles,0)) AS g, MAX(j.nombre) AS nombre "
-                       "FROM jugador_stats s LEFT JOIN jugadores j ON j.id=s.player_id "
-                       "WHERE s.team_id=? AND s.season=(SELECT MAX(season) FROM jugador_stats "
-                       "WHERE team_id=? AND season<=?) GROUP BY s.player_id",
-                (tid, tid, c.fx.get("league_season") or 9999))
-        except Exception:  # noqa: BLE001 — base sin la capa de jugadores: sin goleador
-            return None
-        if not filas:
-            return None
-        top = max(f["g"] or 0 for f in filas)
-        if top <= 0:
-            return False
-        goleadores = [f for f in filas if (f["g"] or 0) == top]
-
-        def en(lista, g):
-            return any(f["player_id"] == g["player_id"]
-                       or (g["nombre"] and f.get("jugador") and mismo_jugador(g["nombre"], f["jugador"]))
-                       for f in lista)
-        if any(en(tit, g) for g in goleadores):
-            return False
-        if any(en(banca, g) for g in goleadores):
-            return True
-        return False if len(banca) >= BANCA_MIN else None
+        r = goleador_al_banco(c.equipo(l), c.fx.get("league_season"), _hoja(c, l))
+        return None if r is None else bool(r)
     return _por_lado(lado)
 
 

@@ -14,6 +14,9 @@ Las funciones de cada regla son PURAS (reciben lo que necesitan y devuelven
 la lista de avisos) para poder probarlas sin base; `al_depositar` y
 `tras_leer` buscan los datos (acotado, cuotas, banco, once) y las llaman.
 
+Desde el 02/01/2027 (DEUDA 55) también EMPATE-LE-SIRVE, LINEA-NUEVA-DE-GATILLO
+y GOLEADOR-SIN-DECLARAR, aprobados por el usuario tras leer las lecciones.
+
 FUERA, a propósito (DEUDA 51): la espina de sad-analysis (1.6) y el TDE 65.
 No se miden todavía, así que no se chequean.
 """
@@ -472,6 +475,116 @@ def avisos_d3_tope(parte: dict, nombres: dict | None = None) -> list[dict]:
     return out
 
 
+# ── TDE · 9 · «el empate le sirve» no es motivo para cerrarse (TDE-D44f) ────
+
+_LE_SIRVE = re.compile(r"\b(?:empate|punto|igualdad|resultado|definicion|penales|prorroga)\b[^.;|]{0,45}?\ble (?:sirven?|alcanza|vale|conviene)\b"
+                       r"|\bcon (?:el |un )?(?:empate|punto) le (?:sirve|alcanza)\b")
+# lo que da vuelta el sentido en la misma frase: no le sirve, o dice que no es motivo
+_NO_LE_SIRVE = re.compile(r"\b(?:no|ni|tampoco|menos)\b[^.;|]{0,12}\ble (?:sirve|alcanza|vale|conviene)\b"
+                          r"|\ble (?:sirve|alcanza|vale|conviene) (?:menos|poco)\b"
+                          r"|\bno (?:se|lo hace|la hace) (?:cierra|repliega|conforma|mete|sosten\w*)"
+                          r"|\bno (?:es|hay|acepta|cuenta|vale)\b[^.;|]{0,40}\b(?:motivo|hecho)\b|\bsin (?:un )?hecho\b")
+_SE_CIERRA = re.compile(r"\b(?:vuelve (?:a|al) (?:su |un )?(?:plan de )?(?:bloque|replegar|cerrar|esperar|\d-\d|plan)"
+                        r"|se (?:cierra|repliega|conforma|mete|queda con el)|cierra|repliega|administra|"
+                        r"sostiene el (?:punto|empate)|cuida(?:r)? el (?:punto|empate)|baja la exposicion|"
+                        r"mete centrales|sin (?:empujar|volcarse))\b")
+_SIGUE = re.compile(r"\b(?:sigue (?:empujando|cargando|atacando|buscando)|vuelve a (?:empujar|cargar|buscarlo|atacar)|"
+                    r"vuelve a abrirse|mete atacantes)\b")
+# el antecedente con nombre o fecha sí es motivo (TDE-D44b-antecedente-cinco)
+_ANTECEDENTE = re.compile(r"\bcomo (?:el|ante|en|contra|hizo|con)\b|\bantecedente\b|\bya lo hizo\b")
+
+
+def avisos_empate_le_sirve(parte: dict, nombres: dict | None = None) -> list[dict]:
+    """Un equipo que se cierra después del empate «porque el punto le sirve»: la
+    ficha lo excluye como motivo en `siIguala` y en `siLeEmpatan`."""
+    out = []
+    for b in ((parte.get("tde") or {}).get("bloques") or []):
+        ramas = []
+        for rama in ("siIguala", "siLeEmpatan"):
+            r = (b.get("reasignacion") or {}).get(rama)
+            # solo la rama que se cierra de verdad: SOB1 en 0 o tipología de echada.
+            # Con SOB1 en 0,5 la nota duda y no afirma que sostiene el punto
+            if not isinstance(r, dict) or not (r.get("sob1") == 0 or "ECHADA" in _txt(r.get("tipologia")).upper()):
+                continue
+            for campo in ("nota", "porqueDesenlace"):
+                frases = re.split(r"(?<=[a-z)»])\.\s|;|\|", _plano_puntuado(r.get(campo)))
+                for n, f in enumerate(frases):
+                    if not _LE_SIRVE.search(f) or _NO_LE_SIRVE.search(f):
+                        continue
+                    junto = " ".join(frases[max(0, n - 1):n + 2])
+                    if _NO_LE_SIRVE.search(junto) or _SIGUE.search(junto) or _ANTECEDENTE.search(junto):
+                        continue
+                    if _SE_CIERRA.search(junto) and rama not in ramas:
+                        ramas.append(rama)
+        if ramas:
+            lado = b.get("equipo") or ""
+            quien = (nombres or {}).get(lado, lado)
+            out.append(_aviso(
+                "EMPATE-LE-SIRVE", "TDE-D44f-si-iguala", f"tde.bloques[{lado}].reasignacion.{ramas[0]}",
+                f"{quien}: {' y '.join(ramas)} dice que se cierra porque el empate le sirve, y eso no es motivo: "
+                "en la cancha esos equipos siguieron empujando o recibieron el gol igual",
+                "o la rama va por defecto («sigue empujando», con sus tres SOB), o nombra un antecedente de ESTE "
+                "equipo con rival y fecha, sostenido por el bloque y con la pieza disponible hoy",
+                equipo=lado, ramas=ramas))
+    return out
+
+
+def _plano_puntuado(t) -> str:
+    """Minúsculas y sin acentos, CON la puntuación (la frase importa)."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", _txt(t).lower()) if unicodedata.category(c) != "Mn")
+
+
+# ── EFE · 10 · la línea nueva no es la jugada del gol (EFE-AL-EJE-anuncia) ──
+
+_LINEA_NUEVA = re.compile(r"\b(?:linea|pareja|zaga|dupla|pivote|centrales|defensa)\b[^.;,]{0,30}\b(?:nuev[ao]s?|"
+                          r"inedit[ao]s?|debutantes?|estren\w*|sin partidos)\b"
+                          r"|\b(?:pareja|zaga|dupla|linea)\b[^.;,]{0,20}\bde un partido\b|\beje[- ]debutante\b")
+
+
+def avisos_linea_nueva(parte: dict, nombres: dict | None = None) -> list[dict]:
+    """`matriz.{lado}.perder.gatillo` que pone la línea estrenada como la jugada
+    del gol: EJE-DEBUTANTE anuncia volumen concedido, no el carril ni el gol."""
+    out = []
+    for lado in LADOS:
+        g = (((parte.get("matriz") or {}).get(lado) or {}).get("perder") or {}).get("gatillo")
+        m = _LINEA_NUEVA.search(_plano_puntuado(g))
+        if not m:
+            continue
+        quien = (nombres or {}).get(lado, lado)
+        out.append(_aviso(
+            "LINEA-NUEVA-DE-GATILLO", "EFE-AL-EJE-anuncia", f"matriz.{lado}.perder.gatillo",
+            f"{quien}: el gatillo de perder se apoya en que la línea es nueva («{m.group(0)}»), y eso anuncia "
+            "más remates en contra, no por dónde llega el gol",
+            "escribir la vía del rival que el DTP ya nombró (quién, por dónde y contra quién) sin apoyarla en que "
+            "la línea es nueva; lo de la línea va a la caja como rango", equipo=lado))
+    return out
+
+
+# ── EFE · 11 · el goleador en la banca (EFEDASH-1-GOLEADOR-AL-BANCO) ────────
+
+
+def avisos_goleador_banco(parte: dict, goleadores: dict, nombres: dict | None = None) -> list[dict]:
+    """Con la hoja: el máximo goleador arranca en la banca y `alertas` no trae
+    GOLEADOR-AL-BANCO de ese equipo. `goleadores` = {a|b: banco.goleador_al_banco}."""
+    declaradas = {a.get("equipo") for a in parte.get("alertas") or []
+                  if isinstance(a, dict) and str(a.get("codigo") or "").upper().startswith("GOLEADOR-AL-BANCO")}
+    out = []
+    for lado in LADOS:
+        lista = goleadores.get(lado)
+        if not lista or lado in declaradas:
+            continue
+        quien = (nombres or {}).get(lado, lado)
+        txt = ", ".join(f"{g['nombre']} ({g['goles']} {'gol' if g['goles'] == 1 else 'goles'})" for g in lista)
+        out.append(_aviso(
+            "GOLEADOR-SIN-DECLARAR", "EFEDASH-1-GOLEADOR-AL-BANCO", "alertas",
+            f"{quien}: su máximo goleador arranca en la banca de la hoja oficial, {txt}, y `alertas` no lo dice",
+            f'agregar a `alertas` {{"codigo": "GOLEADOR-AL-BANCO", "equipo": "{lado}", "detalle": "<quién y quién '
+            'juega en su lugar>"}: amplía el rango del pronóstico y no mueve su centro',
+            equipo=lado, goleadores=lista))
+    return out
+
+
 # ── los datos y el orden ───────────────────────────────────────────────────
 
 
@@ -508,6 +621,21 @@ def _parejas_once(fx) -> dict:
         xi = (ali.get(clave) or {}).get("titulares") or []
         if len(xi) >= 11:
             out[lado] = _dtp._parejas_nuevas(tid, str(fx["date"]), xi)
+    return out
+
+
+def _goleadores_banco(fx) -> dict:
+    """{a|b: los máximos goleadores en la banca de la hoja} (None sin once)."""
+    from backend import db as saddb
+    from backend.analisis.banco import goleador_al_banco
+    fila = saddb.query_one("sad", "SELECT league_season FROM fixtures WHERE id=?", (fx["id"],))
+    temporada = fila["league_season"] if fila else None
+    out = {}
+    for lado, tid in (("a", fx["home_team_id"]), ("b", fx["away_team_id"])):
+        hoja = [dict(f) for f in saddb.query(
+            "sad", "SELECT player_id, jugador, titular FROM alineaciones WHERE fixture_id=? AND team_id=?",
+            (fx["id"], tid))]
+        out[lado] = goleador_al_banco(tid, temporada, hoja)
     return out
 
 
@@ -562,6 +690,12 @@ def al_depositar(parte: dict, fx) -> list[dict]:
         banco = {}
     out += avisos_b5(parte, banco, nombres)
     out += avisos_d3_tope(parte, nombres)
+    out += avisos_empate_le_sirve(parte, nombres)
+    out += avisos_linea_nueva(parte, nombres)
+    try:
+        out += avisos_goleador_banco(parte, _goleadores_banco(fx), nombres)
+    except Exception:  # noqa: BLE001 — sin hoja o sin goles de la temporada no hay goleador que mirar
+        pass
     return out
 
 

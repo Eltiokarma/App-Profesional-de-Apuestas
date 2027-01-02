@@ -1,9 +1,9 @@
 {
  "nota": "GENERADO por `python -m backend.analisis.fichas --generar` desde .claude/skills/*/reglas.yaml. No se edita a mano.",
  "fuentes": {
-  "teorema-del-echado": "1a135756d63c7b6e0ad70d12d303f6e738dfda14944f16f5147e27f45e6739cc",
+  "teorema-del-echado": "065c8218e2514b4c39e528cddfdbc9b0c0173701f8eddf69b572d82d3bf98a62",
   "diagnostico-tactico": "e85450f4db1df87dfb72369065ca6b045d7ee9394c1672e14cd48ebdc9621d72",
-  "efe-clasificador": "9ac905fc2dd20dfef40cebf8906be84cb311034a39e9af75ac96c7e69a89c7f1",
+  "efe-clasificador": "e24c603407e6aed45fc4ec51247ed539cab57d5ab38295a19c3c699340fd9274",
   "sad-analysis": "ba2a45e4a3f39e751835040d700fca690de681361324794d477ea4bac822dcb2",
   "veredicto-sad": "f739edc25b00beffdc56f5040e37ea2de5e5cfe845cf66e0a07022805a5b5c65"
  },
@@ -1829,8 +1829,8 @@
      "aplica_cuando": "Equipo que puede ir abajo y empatar; en la práctica, siempre en PRE. La lista de lo que no es motivo vale también para `siLeEmpatan`.",
      "disparo": "siempre",
      "se_escribe_en": "tde.bloques[].reasignación.siIguala {sob1, sob2, sob3, tipología, nota, ventana, desenlace}",
-     "verifica": "recibo_posible",
-     "chequeo": "`faltan:tde.reasignacion` solo la sugiere; posible: exigirla cuando el equipo puede ir abajo",
+     "verifica": "recibo",
+     "chequeo": "EMPATE-LE-SIRVE (faltan, tipo dato): `siIguala` o `siLeEmpatan` se cierra (SOB1 0 o echada) porque el empate le sirve; `faltan:tde.reasignacion` sugiere la rama",
      "ejemplo": "LDU–Macará: con 1-1 al 74 y obligado, siguió cargando y concedió al minuto.",
      "contraejemplo": "Málaga–Racing: «el punto fuera le sirve» no es motivo.",
      "va_con": [
@@ -6640,7 +6640,8 @@
       ]
      },
      "se_escribe_en": "alertas[GOLEADOR-AL-BANCO]",
-     "verifica": "dato",
+     "verifica": "recibo",
+     "chequeo": "GOLEADOR-SIN-DECLARAR (faltan y rehacer, tipo dato): con la hoja, el máximo goleador está en la banca y `alertas` no lo trae",
      "va_con": [
       "EFE-AL-FACTOR-X",
       "EFEDASH-5-lectura"
@@ -6770,7 +6771,8 @@
       ]
      },
      "se_escribe_en": "prosa: dtp, matriz.{lado}.perder.gatillo, cadena; veredicto",
-     "verifica": "criterio",
+     "verifica": "recibo",
+     "chequeo": "LINEA-NUEVA-DE-GATILLO (faltan, tipo dato): el gatillo de perder se apoya en la línea nueva; el descarte y la cadena siguen a criterio",
      "ejemplo": "Racing Santander 1570459: 3,73 de xG en contra; los goles, por un centro y una segunda jugada.",
      "contraejemplo": "Anderlecht 1558680: el rival no atacó la línea; no se confirma ni se refuta.",
      "va_con": [],

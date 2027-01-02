@@ -25,6 +25,7 @@ fijo, DTP v1.8 5 (b)), no puntúa B5 y no mueve ningún número. Sale de nuestra
 base: 0 tokens, 0 requests.
 """
 from backend import db as saddb
+from backend.identidad import mismo_jugador
 from backend.nombres import limpiar_nombre
 
 ULTIMOS = 10          # los onces recientes que cuentan (los mismos 10 de `rolSugerido` en la F1)
@@ -258,3 +259,43 @@ def banco_probable(fixture_id: int) -> dict | None:
     fecha = str(fx["date"])
     return {"a": de_equipo(fixture_id, fx["home_team_id"], fecha),
             "b": de_equipo(fixture_id, fx["away_team_id"], fecha)}
+
+
+# ── el máximo goleador en la banca de la hoja (EFEDASH-1-GOLEADOR-AL-BANCO) ──
+
+
+def goleador_al_banco(team_id, season, hoja: list[dict]) -> list[dict] | None:
+    """Los máximos goleadores de la temporada que están en la banca de la hoja:
+    `[{"nombre", "goles"}]`. Vacía si alguno de los máximos es titular, si nadie
+    marcó o si no está en una hoja con la banca publicada (no está convocado, no
+    está «al banco»). None sin once oficial o sin la capa de jugadores."""
+    tit = [f for f in hoja if f.get("titular")]
+    banca = [f for f in hoja if not f.get("titular")]
+    if len(tit) < 7:
+        return None                         # sin once oficial no hay «no arranca»
+    try:
+        filas = saddb.query(
+            "sad", "SELECT s.player_id, SUM(COALESCE(s.goles,0)) AS g, MAX(j.nombre) AS nombre "
+                   "FROM jugador_stats s LEFT JOIN jugadores j ON j.id=s.player_id "
+                   "WHERE s.team_id=? AND s.season=(SELECT MAX(season) FROM jugador_stats "
+                   "WHERE team_id=? AND season<=?) GROUP BY s.player_id",
+            (team_id, team_id, season or 9999))
+    except Exception:  # noqa: BLE001 — base sin la capa de jugadores: sin goleador
+        return None
+    if not filas:
+        return None
+    top = max(f["g"] or 0 for f in filas)
+    if top <= 0:
+        return []
+    goleadores = [f for f in filas if (f["g"] or 0) == top]
+
+    def en(lista, g):
+        return next((f for f in lista if f["player_id"] == g["player_id"]
+                     or (g["nombre"] and f.get("jugador") and mismo_jugador(g["nombre"], f["jugador"]))), None)
+    if any(en(tit, g) for g in goleadores):
+        return []
+    hay = [(g, en(banca, g)) for g in goleadores]
+    hay = [{"nombre": g["nombre"] or f.get("jugador") or "", "goles": top} for g, f in hay if f]
+    if hay:
+        return hay
+    return [] if len(banca) >= BANCA_MIN else None

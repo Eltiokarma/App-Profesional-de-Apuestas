@@ -8460,8 +8460,24 @@ def main():
             _e1600 = [a for a in (_x1600 or {}).get("alertas", []) if a["codigo"] == "EJE-DEBUTANTE-SIN-DECLARAR"]
             _d1600 = _pt.eje_sin_declarar_con_once(_ns[0], {"alertas": [
                 {"codigo": "EJE-DEBUTANTE", "equipo": "b", "detalle": "zaga nueva Anton–Schlotterbeck"}]})
+            # DEUDA 55: el goleador en la banca entra por la misma puerta, con la base de verdad
+            _fx55 = dbmod.query_one("sad", "SELECT id, date, home_team_id, away_team_id FROM fixtures WHERE id=?",
+                                    (_ns[0],))
+            _real55 = _rr1600._goleadores_banco(_fx55)
+            _gb55 = _rr1600._goleadores_banco
+            try:
+                _rr1600._goleadores_banco = lambda fx: {"a": [{"nombre": "T. Barry", "goles": 13}], "b": []}
+                _g55 = _pt.eje_sin_declarar_con_once(_ns[0], {"alertas": []})
+                _rr1600._goleadores_banco = lambda fx: 1 / 0
+                _f55 = _pt.eje_sin_declarar_con_once(_ns[0], {"alertas": []})
+            finally:
+                _rr1600._goleadores_banco = _gb55
         finally:
             _rr1600._parejas_once = _po1600
+        check("55: la cuenta del goleador corre sobre la base sin reventar, por lado", set(_real55) == {"a", "b"}, _real55)
+        check("55: el goleador en la banca entra a `pendientes`, y si su cuenta falla la línea nueva sale igual",
+              [a["codigo"] for a in _g55] == ["EJE-DEBUTANTE-SIN-DECLARAR", "GOLEADOR-SIN-DECLARAR"]
+              and [a["codigo"] for a in _f55] == ["EJE-DEBUTANTE-SIN-DECLARAR"], (_g55, _f55))
         check("1600: la línea nueva del once oficial sin EJE-DEBUTANTE entra a `pendientes` del rehacer",
               len(_e1600) == 1 and _e1600[0]["equipo"] == "b" and "defensa" in _e1600[0]["detalle"], _e1600)
         check("1600: declarada la EJE-DEBUTANTE de esa línea, no se pide", _d1600 == [], _d1600)

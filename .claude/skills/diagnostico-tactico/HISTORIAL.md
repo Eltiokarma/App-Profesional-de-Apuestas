@@ -83,6 +83,6 @@ Ninguna revisión movió la vida útil, el 80 % de intérpretes, los dos errores
 
 El historial viejo guarda literal ese texto: el candidato del reconvertido, la frase del umbral del arquero, tres frases del banco «pendiente de la app», la enumeración del rehacer, los candidatos del checklist y del MECANISMO-ABIERTO, y la condición de la posesión «arriba» que hoy es `DTP-POS-arriba-condicion`.
 
-## Propuesta del 02/01/2027, sin publicar
+## Ajuste del 02/01/2027, aprobado por el usuario
 
 DTP-M6-rotacion: el partido de copa nacional cuenta como rotación posible con cualquier calendario. Base: 9 partidos de copa (`docs/revisiones/estudio_lecciones_2027-01-02`).
