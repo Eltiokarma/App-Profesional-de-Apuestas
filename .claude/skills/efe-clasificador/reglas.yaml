@@ -1710,7 +1710,8 @@ fichas:
   regla: 'Con una eliminatoria de copa o continental a cinco días o menos, o con el tercer partido en
     ocho días, la caja abre la rama «once alternativo»: quién rotaría según el patrón del DT y cómo quedan
     B y la reducción por zona. El porcentaje se declara «condicionado al once oficial», también después
-    del once, y sin calendario exigente la rama no se abre por defecto.'
+    del once, y sin calendario exigente la rama no se abre por defecto, salvo en copa
+    nacional (EFE-F4-rama-dos-lados-copa).'
   aplica_cuando: Hay una eliminatoria a cinco días o menos, o es el tercer partido en ocho días.
   disparo: dato
   dato_disparo: calendario del equipo (backend/calendario.py)
@@ -1727,18 +1728,20 @@ fichas:
   origen:
   - EFE-F4-rama-calendario
 - id: EFE-F4-rama-dos-lados-copa
-  titulo: En copa con liga a cinco días, la rama va a los dos equipos
-  regla: En una copa con un partido de liga a cinco días o menos, la rama «once alternativo» se escribe
-    para los dos equipos, no solo para el favorito.
-  aplica_cuando: El partido es de copa y alguno de los dos juega liga a cinco días o menos.
+  titulo: En copa, la rama va a los dos equipos
+  regla: En una copa nacional, la rama «once alternativo» se escribe para los dos equipos, aunque el calendario
+    esté libre, con el arquero dentro. En otra copa se escribe para los dos si alguno tiene liga a cinco
+    días o menos.
+  aplica_cuando: El partido es de copa nacional, o es de otra copa y alguno de los dos juega liga a cinco
+    días o menos.
   disparo: dato
   dato_disparo: competición + calendario de los dos
   dispara:
     condicion: [copa, copa_nacional]
   se_escribe_en: equipos.a/b.sensibilidad
   verifica: recibo_posible
-  chequeo: 'propuesto: en copa con liga a cinco días o menos, aviso si la rama falta en uno de los dos
-    equipos'
+  chequeo: 'propuesto: en copa nacional, o en otra copa con liga a cinco días o menos, aviso si la rama falta
+    en uno de los dos equipos'
   ejemplo: 'Numancia: cinco titulares nuevos y un arquero debutante con la rama aplicada solo al favorito.'
   contraejemplo: null
   va_con: []

@@ -1850,10 +1850,10 @@ fichas:
   - DTP-M5-rama-diferencia-numerica
 - id: DTP-M6-rotacion
   titulo: 'Rotación: descoordinación y capa de nombres en dos versiones'
-  regla: Un XI muy rotado arranca descoordinado los primeros 20-30 minutos. Con rotación posible (eliminación o
-    copa a ≤ 6 días, gestión anunciada), la capa de nombres del M2 se escribe en dos versiones (con el núcleo y
+  regla: Un XI muy rotado arranca descoordinado los primeros 20-30 minutos. Con rotación posible (partido de copa
+    nacional, eliminación o copa a ≤ 6 días, gestión anunciada), la capa de nombres del M2 se escribe en dos versiones (con el núcleo y
     con la rotación) o no se escribe y queda solo la estructural.
-  aplica_cuando: Eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado
+  aplica_cuando: Partido de copa nacional, eliminación o copa a ≤ 6 días, gestión anunciada, XI muy rotado
   disparo: dato
   dato_disparo: calendario (días a la próxima copa o eliminación); rotación anunciada
   dispara:
