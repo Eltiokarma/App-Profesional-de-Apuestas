@@ -40,10 +40,11 @@ a contestar: toda duda se declara en el parte, nunca se inventa.
   nunca.
 - **Lo aprendido viaja con cada ficha** (02/01/2027): `historial` dice cuántas
   lecciones de partidos anteriores la vieron sostenerse (`sostuvo`), fallar
-  (`fallo`) o aplicarse mal (`malAplicada`). Con eso se elige en qué se apoya
-  la conclusión: `pronostico.razon` (SAD-6G-razon, SAD-6G-historial). Elegila
-  ANTES de escribir el ensayo, que la cuenta en su cierre, y que digan lo
-  mismo. No cambia ningún número, puntaje ni alerta.
+  (`fallo`) o aplicarse mal (`malAplicada`). La razón de la conclusión
+  (`pronostico.razon`, SAD-6G-razon) se elige por el hecho de hoy; el historial
+  viene después y sirve para desconfiar de ella, no para buscar la ficha de
+  mejores números (SAD-6G-historial). Elegila ANTES de escribir el ensayo, que
+  la cuenta en su cierre, y que digan lo mismo. No cambia ningún número, puntaje ni alerta.
 - Prensa con WebSearch/WebFetch (cargalos con ToolSearch
   `select:WebSearch,WebFetch`).
 - **Cómo se escribe** (08/12/2026, DEUDA 49): antes de escribir el ensayo,

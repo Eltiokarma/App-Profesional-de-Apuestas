@@ -3417,9 +3417,9 @@ fichas:
   origen: [SAD-6G-razon]
 
 - id: SAD-6G-historial
-  titulo: La razón se elige mirando cómo le fue a la regla
-  regla: 'Cada ficha trae historial con lo aprendido en partidos cerrados: sostuvo, fallo, malAplicada, otras. Son conteos de lecciones, no una tasa. Si falló más de lo que se sostuvo, no es la razón sola: va con otra o el ensayo dice qué tiene hoy de distinto. Si se aplicó mal muchas veces, se abre con detalle=completo antes de usarla. Sin historial, se dice que todavía no se sabe. No mueve el 1X2 ni ningún puntaje.'
-  aplica_cuando: se elige en qué ficha se apoya la conclusión
+  titulo: El historial sirve para desconfiar de la razón, no para elegirla
+  regla: 'La razón se elige por el hecho de hoy; después se mira su historial (sostuvo, fallo, malAplicada, otras: lecciones de partidos cerrados, no una tasa). No se busca la de mejores números: la más citada suma más por citada. Si falló más de lo que se sostuvo, no va sola: va con otra o se dice qué tiene hoy de distinto. Si se aplicó mal muchas veces, se abre con detalle=completo antes de usarla. El ensayo lo cuenta en palabras, sin cifras; sin historial, dice que todavía no se sabe. No mueve el 1X2 ni ningún puntaje.'
+  aplica_cuando: ya se eligió en qué ficha se apoya la conclusión
   disparo: siempre
   se_escribe_en: pronostico.razon.porque y el cierre del ensayo
   verifica: criterio

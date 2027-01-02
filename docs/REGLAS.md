@@ -399,6 +399,9 @@
   anteriores al partido. El parte declara en `pronostico.razon {fichas,
   porque, seVeria}` en qué regla se apoya la conclusión, por qué vale hoy y
   qué se vería en la cancha; la app le guarda el historial que había ese día.
+  La razón se elige por el hecho de hoy y el historial sirve para desconfiar
+  de ella: en la prueba del 02/01, eligiendo por historial los 6 analistas
+  fueron a la misma regla, la más citada.
   El recibo la pide solo antes del pitazo. No mueve el 1X2 ni ningún puntaje,
   y no entra en ninguna métrica. Test: `backend/test_historial.py`.
 - **El «¿entrarías?» se decide de nuevo con el once oficial** (22/12/2026,

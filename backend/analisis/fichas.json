@@ -4,7 +4,7 @@
   "teorema-del-echado": "1a135756d63c7b6e0ad70d12d303f6e738dfda14944f16f5147e27f45e6739cc",
   "diagnostico-tactico": "72509bfb27b22609bfa75541abfe70e9683da57280d39a76aefdfb29aea63dea",
   "efe-clasificador": "58f14b65f53b858a89951d79d65e56a399d8b4264c5c80a2ca7785f8819c8e21",
-  "sad-analysis": "6235ad99b354a16e35152145054d2c4757f76070a232f2d14e0c94e3815c527e",
+  "sad-analysis": "24f341a04096509cf4973892595f5c0b85af4c297fb6e353cbf4ab6cf84f0d9d",
   "veredicto-sad": "588c1b5ee8236737999354a0f02ab6ec7c2c853f6df94b8d6e7dc763cb3bc7a2"
  },
  "skills": {
@@ -11279,9 +11279,9 @@
     },
     {
      "id": "SAD-6G-historial",
-     "titulo": "La razón se elige mirando cómo le fue a la regla",
-     "regla": "Cada ficha trae historial con lo aprendido en partidos cerrados: sostuvo, fallo, malAplicada, otras. Son conteos de lecciones, no una tasa. Si falló más de lo que se sostuvo, no es la razón sola: va con otra o el ensayo dice qué tiene hoy de distinto. Si se aplicó mal muchas veces, se abre con detalle=completo antes de usarla. Sin historial, se dice que todavía no se sabe. No mueve el 1X2 ni ningún puntaje.",
-     "aplica_cuando": "se elige en qué ficha se apoya la conclusión",
+     "titulo": "El historial sirve para desconfiar de la razón, no para elegirla",
+     "regla": "La razón se elige por el hecho de hoy; después se mira su historial (sostuvo, fallo, malAplicada, otras: lecciones de partidos cerrados, no una tasa). No se busca la de mejores números: la más citada suma más por citada. Si falló más de lo que se sostuvo, no va sola: va con otra o se dice qué tiene hoy de distinto. Si se aplicó mal muchas veces, se abre con detalle=completo antes de usarla. El ensayo lo cuenta en palabras, sin cifras; sin historial, dice que todavía no se sabe. No mueve el 1X2 ni ningún puntaje.",
+     "aplica_cuando": "ya se eligió en qué ficha se apoya la conclusión",
      "disparo": "siempre",
      "se_escribe_en": "pronostico.razon.porque y el cierre del ensayo",
      "verifica": "criterio",

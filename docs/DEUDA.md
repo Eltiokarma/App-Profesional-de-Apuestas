@@ -2100,6 +2100,19 @@ conversación se pierde en la siguiente.
    semana y cuántas dudas cambian; (b) el aviso al celular con la decisión nueva
    (el usuario lo dejó para después).
 
+54. **Lo aprendido llega al ensayo** (02/01/2027, usuario: «el ensayo debe
+   apoyarse en lo que aprende de los skills»). **Hecho en rama, SIN FUSIONAR**:
+   `historial` por ficha en `GET …/fichas`, `pronostico.razon` con «qué se
+   vería», SAD-6G-razon y SAD-6G-historial. Prueba en 6 partidos:
+   `docs/revisiones/prueba_historial_2027-01-02/`: no movió el acierto; el
+   historial arrastra a la regla más citada, por eso la instrucción dice que
+   sirve para desconfiar y no para elegir. **Al fusionar**: sad-analysis toma
+   v5.2 en `HISTORIAL.md`, `lecciones.CORTE_VERSION` y
+   `simulacion.SUBIDA_VERSION` con la hora del push a `main`. **Pendiente de
+   decidir por el usuario**: (a) fusionar; (b) que el veredicto diga si la
+   `razon` se cumplió en la cancha, para que el historial cuente eso y no solo
+   lecciones; (c) los candidatos 2 a 5 del estudio del 01/01.
+
 ## Siguientes pasos (en orden)
 
 1. **Desplegar**: Railway (backend + volumen + ingesta programada) y Vercel
