@@ -54,3 +54,10 @@ python docs/revisiones/seguimiento_cuatro_2027-01-02/cuenta.py
 Solo lee (`SAD_API_BASE`, `SAD_TOKEN_COWORK` del entorno). Guarda lo contado en
 `partidos.json` para no volver a bajarlo. Si un skill cambia cómo se calcula alguna
 de las cuatro, se anota acá la fecha y se cuenta aparte.
+
+## Conteos
+
+- **02/01/2027, 17:30 UTC aprox.**: 0 partidos nuevos. Hay 11 jugados sin cerrar
+  (más Fiorentina–Lazio); entran cuando la corrida de veredictos los cierre.
+  Faltan 160 en cada variable. Copas: 1 (Felgueiras–Estrela).
+  Antes se comprobó que `cuenta.py --prueba` da las mismas cifras del estudio.
