@@ -2003,6 +2003,12 @@ def _roles_declarados(linea: str) -> list[tuple[list[str], str, str]]:
     if re.search(r"\bsi\b|\bsegun\b|\bsegún\b|\bo\b|/", re.split(r"\bsiendo\b|\(", (linea or "").lower())[0]):
         return []
     t = _plano_num(linea)
+    # EL ROL NEGADO NO ES UN ROL (02/01/2027, incidencia 1633, Liverpool–Coventry
+    # 1557553: «Szoboszlai vuelve al doble pivote junto a Mac Allister (no de
+    # lateral)» se leía «Mac Allister de lateral», el grid lo dio pivote (3:1) y el
+    # bloque quedó en DTP-REHACER por un rol que la apertura descartaba). «no de X»,
+    # «ni de X», «no como X» niegan: se borran antes de leer los roles
+    t = re.sub(rf"\b(?:no|ni|nunca|jamas)\s+(?:de|como)\s+(?:{_ROL})\b(?:\s+(?:derecho|izquierdo))?", " ", t)
     t = re.split(r"\bsiendo\b|\bcuando\b|\bes\b", t)[0]
     t = re.sub(r"\bde origen \w+|\bde oficio\b", " ", t)
     t = re.sub(rf"\bde ({_ROL})( (?:derecho|izquierdo))? a ", " de ", t)
