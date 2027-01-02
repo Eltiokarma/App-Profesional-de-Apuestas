@@ -1743,6 +1743,9 @@ conversación se pierde en la siguiente.
      como razón a favor, muchas bajas del elegido, contexto raro, y la duda por
      «la lectura contradice al número». Repetir la medida con partidos nuevos,
      solo sobre esas cuatro, antes de tocar algo.
+     **Aprobado medirlas** («Sí, mide las cuatro»): plan y conteo en
+     `docs/revisiones/seguimiento_cuatro_2027-01-02/` (`cuenta.py`); se decide
+     una sola vez por variable, con 160 partidos nuevos que la tengan.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
