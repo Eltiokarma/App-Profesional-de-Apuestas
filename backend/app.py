@@ -111,6 +111,9 @@ _COWORK_PERMITIDO = tuple(
         # tablas: 0 tokens, 0 cuota, nada del parte
         ("POST", r"/analisis/cowork/especialistas/\d+/ficha"),
         ("POST", r"/analisis/cowork/\d+/especialista"),
+        # EL HINCHA ÚNICO (02/01/2027, pedido del usuario), en prueba: su respuesta antes
+        # del pitazo y si se vio. Escribe SOLO su tabla: 0 tokens, 0 cuota, nada del parte
+        ("POST", r"/analisis/cowork/\d+/hincha(?:/juicio)?"),
         # el estudio de un reventón hacia atrás: escribe SOLO su tabla, 0 cuota
         ("POST", r"/analisis/cowork/reventones/\d+/\d+/estudio"),
         # APERTURA DELIBERADA (18/10/2026): las corridas depositan lo que vieron
@@ -3152,6 +3155,45 @@ def cowork_previa_especialista(fixture_id: int, body: HistoriaBody):
         raise HTTPException(422, str(e))
     except KeyError:
         raise HTTPException(404, f"el fixture {fixture_id} no está en nuestra base")
+
+
+def _hincha(f, *a):
+    from backend.analisis import hincha
+    try:
+        return f(*a)
+    except hincha.HinchaInvalido as e:
+        raise HTTPException(422, str(e))
+    except KeyError as e:
+        raise HTTPException(404, f"el fixture {e} no está en nuestra base")
+
+
+@app.get(API + "/analisis/cowork/hincha/medida")
+def cowork_hincha_medida():
+    """Cómo le va al hincha único con los partidos ya jugados (en prueba: no pesa)."""
+    from backend.analisis import hincha
+    return hincha.medida()
+
+
+@app.get(API + "/analisis/cowork/{fixture_id}/hincha")
+def cowork_hincha(fixture_id: int):
+    """Lo que el hincha lee para responder: los números de los dos equipos, su ficha, su
+    historia y los hechos de hoy. Sin la conclusión ni el pronóstico del parte."""
+    from backend.analisis import hincha
+    return _hincha(hincha.encargo, fixture_id)
+
+
+@app.post(API + "/analisis/cowork/{fixture_id}/hincha")
+def cowork_hincha_guardar(fixture_id: int, body: dict = Body(...)):
+    """Sella la respuesta del hincha para un lado, antes del pitazo. En prueba."""
+    from backend.analisis import hincha
+    return _hincha(hincha.guardar, fixture_id, body)
+
+
+@app.post(API + "/analisis/cowork/{fixture_id}/hincha/juicio")
+def cowork_hincha_juicio(fixture_id: int, body: dict = Body(...)):
+    """Después del partido: si se vio lo que el hincha dijo que se vería."""
+    from backend.analisis import hincha
+    return _hincha(hincha.juzgar, fixture_id, body.get("equipoId"), body.get("juicio"), body.get("prueba"))
 
 
 @app.post(API + "/analisis/cowork/{fixture_id}/dt")

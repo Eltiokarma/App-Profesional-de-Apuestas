@@ -40,6 +40,7 @@ python -m backend.test_simulacion # simulación de apuesta: plana (control), Kel
 python -m backend.test_costumbre  # la costumbre de ser favorito (01/12/2026): parte de sus 40 partidos de liga anteriores como favorito por nivel
 python -m backend.test_cierre     # cierre de torneo en Sudamérica y México (02/12/2026): lo que le queda al equipo; señal de NO apostar de la Simulación
 python -m backend.test_especialista # el especialista por equipo: la historia (02/12/2026, partidos jugados), la ficha y la voz antes del pitazo (05/12/2026)
+python -m backend.test_hincha      # el hincha único (02/01/2027, en prueba): las mismas cinco preguntas para cualquier equipo
 python -m backend.test_expediente  # el expediente del partido (02/12/2026): una llamada con lo que traían ocho, burbujas recortadas, banco una vez y el ciego respetado; el expediente del cierre se prueba en test_ciego
 python -m backend.test_historial  # el historial de cada ficha (lo aprendido, por clase y solo de partidos anteriores) y pronostico.razon (02/01/2027)
 python -m backend.test_semaforo   # el semáforo del elegido por las ESPINAS (13/11/2026; antes 11/11): dónde no meter plata, no la cuota; la regla vive en docs/METODO_APUESTA.md y no entra al parte

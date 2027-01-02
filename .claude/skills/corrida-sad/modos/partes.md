@@ -59,6 +59,12 @@
    hay «equipo con especialista», la ruta del archivo común y esta orden,
    tal cual: «Leé ENTERO `.claude/skills/corrida-sad/modos/encargo-partes.md`
    y seguilo; es tu encargo». Nada más: el encargo no se copia.
+3-bis. **El hincha único** (02/01/2027, EN PRUEBA; solo los partidos con
+   «equipo con especialista: sí»): cuando vuelve el parte de un partido, un
+   subagente aparte y chico, con el `fixtureId` y esta orden: «Leé ENTERO
+   `.claude/skills/corrida-sad/modos/encargo-hincha.md` y seguilo; es tu
+   encargo». No le cuentes nada del parte ni de su conclusión. Si falla, no se
+   rehace: el parte no depende de él.
 4. Al volver todos: `POST $B/analisis/cowork/xi/auto` (cierra los onces que
    ya estén; el ciclo en vivo del backend lo vuelve a hacer solo cuando salen
    las alineaciones). `GET …/agenda` de nuevo: `porHacer` tiene que

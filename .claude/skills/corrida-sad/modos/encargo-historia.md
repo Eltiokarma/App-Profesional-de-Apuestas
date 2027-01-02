@@ -31,6 +31,12 @@ en su plantilla, en su nivel comparado con el del rival y en sus números
 Si el parte trae en `especialistas` el párrafo que el especialista de
 {equipo} escribió ANTES del partido, decí en una oración si lo que avisó se
 cumplió o no: es lo que enseña a confiar en él.
+Si `GET $B/analisis/cowork/{id}/hincha` trae en `depositado` una respuesta de
+{equipo} (el hincha único, en prueba), comprobá con la ficha si se vio lo que
+dice `seVeria` y depositalo: `POST $B/analisis/cowork/{id}/hincha/juicio` con
+`{"equipoId": {equipoId}, "juicio": "si" | "no" | "noSeDio" | "sinDatos", "prueba":
+"…"}`. `noSeDio` es que no se dio la condición. Que el equipo no ganara no prueba
+nada: mirá lo que dijo que se vería. En la entrada no lo nombres.
 Si el rival también tiene especialista (`rivalConEspecialista`), leé su
 última entrada (`GET $B/equipos/{rivalId}/historia?limite=1`) y, si las dos
 historias explican lo mismo o se contradicen, decilo en una oración.

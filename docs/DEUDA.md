@@ -1727,7 +1727,14 @@ conversación se pierde en la siguiente.
      separa (favorito con aviso firme, 15 de 22; sin aviso, 8 de 13). Lógica del
      usuario: UN hincha lógico, el mismo razonamiento para cada equipo, y el
      cruce de los dos lados. Propuesta escrita ahí (cinco preguntas iguales para
-     todos, con «de cuántas» y la liga al lado); falta que el usuario la apruebe.
+     todos, con «de cuántas» y la liga al lado). **Armado en la rama el mismo día**
+     (el usuario lo aprobó «para probarlo, sin que pese en el ensayo»):
+     `backend/analisis/hincha.py`, `GET|POST /analisis/cowork/{id}/hincha`,
+     `…/hincha/juicio`, `…/hincha/medida` y `modos/encargo-hincha.md`. No se ve
+     en la pantalla ni entra al parte. Al fusionar arranca solo en los partidos
+     de la Premier y La Liga. **Falta**: que el usuario decida pasarlo a main; con
+     60 partidos, mirar `medida` antes de darle peso. Ojo: son 7 patrones por
+     equipo, así que alguno sale «distinto» por azar; por eso se pide la causa.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

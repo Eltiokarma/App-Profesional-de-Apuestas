@@ -2203,6 +2203,71 @@ paths:
                   caracteres: { type: integer }
         '404': { description: El partido no está en la base }
         '422': { description: 'El equipo no tiene especialista, no juega ese partido, el partido ya empezó o el texto no cumple el largo' }
+  /analisis/cowork/hincha/medida:
+    get:
+      summary: Cómo le va al hincha único, por acierto (02/01/2027, en prueba)
+      description: 'Partidos ya jugados con respuesta del hincha, sin copas nacionales: por respuesta (`gana`, `noGana`, `noSe` y las firmes), cuántas y cuántas ganó el equipo; y el cruce de los dos lados. `alcanza` es true con 60 partidos. No pesa en el parte ni en la conclusión.'
+      responses:
+        '200':
+          description: La medida
+          content: { application/json: { schema: { type: object } } }
+  /analisis/cowork/{fixtureId}/hincha:
+    parameters:
+      - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: Lo que el hincha único lee para responder, igual para los dos lados (02/01/2027, en prueba)
+      description: 'Por lado: `calculo` (su liga en los 365 días anteriores: `roles` favorito, parejo e inferior con ganados y empatados; `patrones` con `paso`, `de`, `noPaso`, `ligaPct` y `distinto` = mas, menos, vacío o null si son menos de 8 ocasiones), su `ficha`, sus últimas 3 `entradas` y los hechos de `hoy` (DT, bajas, once). No trae la conclusión ni el pronóstico del parte. `depositado` es lo ya respondido.'
+      responses:
+        '200':
+          description: El encargo
+          content: { application/json: { schema: { type: object } } }
+        '404': { description: El partido no está en la base }
+    post:
+      summary: Sella la respuesta del hincha para un lado, antes del pitazo (02/01/2027, en prueba)
+      description: 'Una por equipo y partido; antes del pitazo se puede reemplazar. `firme` y `numero` los calcula el backend: es firme solo si el patrón elegido le pasa a ese equipo distinto que a su liga, hacia el lado de la respuesta. Con `noSe` bastan `respuesta` y `porque`. Abierto al token de Cowork.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [equipoId, respuesta, porque]
+              properties:
+                equipoId: { type: integer }
+                respuesta: { type: string, enum: [gana, noGana, noSe] }
+                patron: { type: string, nullable: true, enum: [recibePrimero, marcaPrimero, golTramoFinal, deLocal, deVisita, sinGol, recibeGol, null] }
+                porque: { type: string }
+                causaHoy: { type: string, description: 'el hecho de este partido que pone la causa' }
+                contraria: { type: string, description: 'cuándo no le pasó' }
+                seVeria: { type: string, description: 'qué se vería en la cancha' }
+      responses:
+        '200':
+          description: Guardado, con `firme` y `numero`
+          content: { application/json: { schema: { type: object } } }
+        '404': { description: El partido no está en la base }
+        '422': { description: 'El equipo no juega ese partido, ya empezó, o falta un campo' }
+  /analisis/cowork/{fixtureId}/hincha/juicio:
+    post:
+      summary: Si se vio lo que el hincha dijo que se vería (02/01/2027, en prueba)
+      parameters:
+        - { name: fixtureId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [equipoId, juicio, prueba]
+              properties:
+                equipoId: { type: integer }
+                juicio: { type: string, enum: [si, 'no', noSeDio, sinDatos] }
+                prueba: { type: string }
+      responses:
+        '200':
+          description: Guardado
+          content: { application/json: { schema: { type: object } } }
+        '404': { description: El partido no está en la base }
+        '422': { description: 'El partido no terminó, no hay respuesta que juzgar, o falta la prueba' }
   /analisis/cowork/especialistas/{equipoId}/ficha:
     post:
       summary: Deposita la ficha del equipo con especialista (05/12/2026)
