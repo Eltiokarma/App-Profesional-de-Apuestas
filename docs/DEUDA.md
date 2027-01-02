@@ -1746,6 +1746,13 @@ conversación se pierde en la siguiente.
      **Aprobado medirlas** («Sí, mide las cuatro»): plan y conteo en
      `docs/revisiones/seguimiento_cuatro_2027-01-02/` (`cuenta.py`); se decide
      una sola vez por variable, con 160 partidos nuevos que la tengan.
+   - **Las burbujas en el ensayo (02/01/2027)**, usuario: «puede que el ensayo a
+     veces le dé menos peso a las burbujas» (`docs/revisiones/estudio_burbujas_2027-01-02/`).
+     Con la tarjeta en contra del elegido (111 de 300), el ensayo la cambió en 76:
+     perdió 18 contra 5 de 35 siguiéndola; puede ser azar. En Fiorentina–Lazio vio
+     que el rival casi no pierde en casa y las reglas SAD-6A-perfil-dc-motor y
+     SAD-6F-no-repetir-app no le dejaban frenar. **Falta**: que el usuario decida si
+     eso puede ser motivo de duda y si se suma al seguimiento.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.
