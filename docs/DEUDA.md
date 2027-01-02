@@ -1751,8 +1751,12 @@ conversación se pierde en la siguiente.
      Con la tarjeta en contra del elegido (111 de 300), el ensayo la cambió en 76:
      perdió 18 contra 5 de 35 siguiéndola; puede ser azar. En Fiorentina–Lazio vio
      que el rival casi no pierde en casa y las reglas SAD-6A-perfil-dc-motor y
-     SAD-6F-no-repetir-app no le dejaban frenar. **Falta**: que el usuario decida si
-     eso puede ser motivo de duda y si se suma al seguimiento.
+     SAD-6F-no-repetir-app no le dejaban frenar. **Probado el mismo día sobre
+     partidos viejos** (`docs/revisiones/prueba_frenos_2027-01-02/`): ni la racha
+     cerca del techo ni el rival que casi no pierde en casa convienen como motivo
+     de duda. El segundo avisa solo con el elegido por nivel sin cuota (+6,4 pts,
+     3.794 casos). Los dos a la vez quedan como pista, con 21 casos con cuota.
+     **Falta**: que el usuario decida qué se suma al seguimiento.
    - **Decisión que es del usuario**: si la Simulación debería mostrar al lado
      del control la misma curva en todo el padrón, para ver de un vistazo si
      una caída es nuestra o de los favoritos en general.

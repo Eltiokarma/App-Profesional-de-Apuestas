@@ -1,0 +1,73 @@
+control: el techo recalculado coincide con el sellado en 300 de 300
+
+== 300 partes: 300 partidos, pierde 53 (17.7 %), gana 155, esperado 68.6  2026-11-29 a 2026-12-30
+techo                frena    32 (11 %): evita    4 fallos, quita    28 aciertos | pierde 12.5 % (sin freno 18.3) esperado 21.7 % | dif -9.2 [-19.7, +3.3] | mitades -21.6 -0.7 | al azar evitaría 6
+casa historial 75    frena    11 ( 4 %): evita    2 fallos, quita     9 aciertos | pierde 18.2 % (sin freno 17.6) esperado 26.3 % | mitades -6.6 -9.5 | al azar evitaría 2
+casa temporada 75    frena    29 (10 %): evita    3 fallos, quita    26 aciertos | pierde 10.3 % (sin freno 18.5) esperado 22.8 % | mitades -10.5 -13.3 | al azar evitaría 5
+casa las dos 75      frena     8 ( 3 %): evita    1 fallos, quita     7 aciertos | pierde 12.5 % (sin freno 17.8) esperado 26.0 % | mitades -26.1 -6.0 | al azar evitaría 1
+casa historial 60    frena    88 (29 %): evita    9 fallos, quita    79 aciertos | pierde 10.2 % (sin freno 20.8) esperado 22.9 % | dif -12.6 [-18.5, -5.9] | mitades -13.2 -12.3 | al azar evitaría 16
+techo o casa (75)    frena    43 (14 %): evita    6 fallos, quita    37 aciertos | pierde 14.0 % (sin freno 18.3) esperado 22.9 % | dif -8.9 [-18.5, +2.5] | mitades -17.4 -2.8 | al azar evitaría 8
+techo y casa (75)    sin casos
+
+== 300 partes, entraria: 39 partidos, pierde 1 (2.6 %), gana 25, esperado 6.0  2026-11-29 a 2026-12-30
+techo                frena     4 (10 %): evita    1 fallos, quita     3 aciertos | pierde 25.0 % (sin freno  0.0) esperado  9.4 % | al azar evitaría 0
+casa historial 75    frena     1 ( 3 %): evita    0 fallos, quita     1 aciertos | pierde  0.0 % (sin freno  2.6) esperado 17.6 % | al azar evitaría 0
+casa temporada 75    frena     4 (10 %): evita    0 fallos, quita     4 aciertos | pierde  0.0 % (sin freno  2.9) esperado 18.2 % | al azar evitaría 0
+casa las dos 75      frena     1 ( 3 %): evita    0 fallos, quita     1 aciertos | pierde  0.0 % (sin freno  2.6) esperado 17.6 % | al azar evitaría 0
+casa historial 60    frena    10 (26 %): evita    0 fallos, quita    10 aciertos | pierde  0.0 % (sin freno  3.4) esperado 15.7 % | al azar evitaría 0
+techo o casa (75)    frena     5 (13 %): evita    1 fallos, quita     4 aciertos | pierde 20.0 % (sin freno  0.0) esperado 11.0 % | al azar evitaría 0
+techo y casa (75)    sin casos
+
+== 300 partes, dudo: 228 partidos, pierde 45 (19.7 %), gana 120, esperado 52.3  2026-11-29 a 2026-12-30
+techo                frena    28 (12 %): evita    3 fallos, quita    25 aciertos | pierde 10.7 % (sin freno 21.0) esperado 23.4 % | al azar evitaría 6
+casa historial 75    frena    10 ( 4 %): evita    2 fallos, quita     8 aciertos | pierde 20.0 % (sin freno 19.7) esperado 27.2 % | al azar evitaría 2
+casa temporada 75    frena    24 (11 %): evita    3 fallos, quita    21 aciertos | pierde 12.5 % (sin freno 20.6) esperado 23.9 % | al azar evitaría 5
+casa las dos 75      frena     7 ( 3 %): evita    1 fallos, quita     6 aciertos | pierde 14.3 % (sin freno 19.9) esperado 27.2 % | al azar evitaría 1
+casa historial 60    frena    71 (31 %): evita    9 fallos, quita    62 aciertos | pierde 12.7 % (sin freno 22.9) esperado 23.0 % | dif -10.3 [-17.4, -1.4] | al azar evitaría 14
+techo o casa (75)    frena    38 (17 %): evita    5 fallos, quita    33 aciertos | pierde 13.2 % (sin freno 21.1) esperado 24.4 % | dif -11.3 [-21.1, +0.9] | al azar evitaría 8
+techo y casa (75)    sin casos
+
+== 300 partes, noEntraria: 33 partidos, pierde 7 (21.2 %), gana 10, esperado 10.3  2026-11-29 a 2026-12-30
+techo                sin casos
+casa historial 75    sin casos
+casa temporada 75    frena     1 ( 3 %): evita    0 fallos, quita     1 aciertos | pierde  0.0 % (sin freno 21.9) esperado 14.5 % | al azar evitaría 0
+casa las dos 75      sin casos
+casa historial 60    frena     7 (21 %): evita    0 fallos, quita     7 aciertos | pierde  0.0 % (sin freno 26.9) esperado 32.0 % | al azar evitaría 1
+techo o casa (75)    sin casos
+techo y casa (75)    sin casos
+
+== viejos con cuota: 1590 partidos, pierde 350 (22.0 %), gana 887, esperado 361.6  2026-10-11 a 2026-12-20
+techo                frena   144 ( 9 %): evita   23 fallos, quita   121 aciertos | pierde 16.0 % (sin freno 22.6) esperado 19.8 % | dif -3.8 [-9.7, +2.1] | mitades -7.0 -0.9 | al azar evitaría 32
+casa historial 75    frena   180 (11 %): evita   41 fallos, quita   139 aciertos | pierde 22.8 % (sin freno 21.9) esperado 25.2 % | dif -2.5 [-7.7, +3.3] | mitades -2.4 -2.5 | al azar evitaría 40
+casa temporada 75    frena   174 (11 %): evita   43 fallos, quita   131 aciertos | pierde 24.7 % (sin freno 21.7) esperado 24.4 % | dif +0.3 [-5.7, +6.6] | mitades -2.7 +3.1 | al azar evitaría 38
+casa las dos 75      frena   116 ( 7 %): evita   26 fallos, quita    90 aciertos | pierde 22.4 % (sin freno 22.0) esperado 24.8 % | dif -2.3 [-9.6, +4.7] | mitades -5.4 +0.7 | al azar evitaría 26
+casa historial 60    frena   507 (32 %): evita  122 fallos, quita   385 aciertos | pierde 24.1 % (sin freno 21.1) esperado 25.2 % | dif -1.2 [-4.6, +2.2] | mitades -1.3 -1.0 | al azar evitaría 112
+techo o casa (75)    frena   303 (19 %): evita   57 fallos, quita   246 aciertos | pierde 18.8 % (sin freno 22.8) esperado 22.8 % | dif -4.0 [-8.0, +0.2] | mitades -6.2 -2.0 | al azar evitaría 67
+techo y casa (75)    frena    21 ( 1 %): evita    7 fallos, quita    14 aciertos | pierde 33.3 % (sin freno 21.9) esperado 23.2 % | mitades +13.9 +2.7 | al azar evitaría 5
+
+== viejos con cuota, elegido de visita: 531 partidos, pierde 129 (24.3 %), gana 287, esperado 133.7  2026-10-11 a 2026-12-20
+techo                frena    58 (11 %): evita   12 fallos, quita    46 aciertos | pierde 20.7 % (sin freno 24.7) esperado 21.9 % | dif -1.2 [-10.7, +8.9] | mitades +1.2 -4.0 | al azar evitaría 14
+casa historial 75    frena   180 (34 %): evita   41 fallos, quita   139 aciertos | pierde 22.8 % (sin freno 25.1) esperado 25.2 % | dif -2.5 [-7.7, +3.3] | mitades -2.4 -2.5 | al azar evitaría 44
+casa temporada 75    frena   174 (33 %): evita   43 fallos, quita   131 aciertos | pierde 24.7 % (sin freno 24.1) esperado 24.4 % | dif +0.3 [-5.7, +6.6] | mitades -2.7 +3.1 | al azar evitaría 42
+casa las dos 75      frena   116 (22 %): evita   26 fallos, quita    90 aciertos | pierde 22.4 % (sin freno 24.8) esperado 24.8 % | dif -2.3 [-9.6, +4.7] | mitades -5.4 +0.7 | al azar evitaría 28
+casa historial 60    frena   507 (95 %): evita  122 fallos, quita   385 aciertos | pierde 24.1 % (sin freno 29.2) esperado 25.2 % | dif -1.2 [-4.6, +2.2] | mitades -1.3 -1.0 | al azar evitaría 123
+techo o casa (75)    frena   217 (41 %): evita   46 fallos, quita   171 aciertos | pierde 21.2 % (sin freno 26.4) esperado 24.5 % | dif -3.3 [-8.1, +1.8] | mitades -3.5 -3.2 | al azar evitaría 53
+techo y casa (75)    frena    21 ( 4 %): evita    7 fallos, quita    14 aciertos | pierde 33.3 % (sin freno 23.9) esperado 23.2 % | mitades +13.9 +2.7 | al azar evitaría 5
+
+== viejos sin cuota: 23039 partidos, pierde 5811 (25.2 %), gana 11278  2019-04-10 a 2027-01-02
+techo                frena  2407 (10 %): evita  577 fallos, quita  1830 aciertos | pierde 24.0 % (sin freno 25.4) esperado 24.0 % | dif +0.0 [-1.7, +1.7] | mitades -1.5 +1.7 | al azar evitaría 607
+casa historial 75    frena  3794 (16 %): evita 1416 fallos, quita  2378 aciertos | pierde 37.3 % (sin freno 22.8) esperado 30.9 % | dif +6.4 [+4.4, +8.5] | mitades +5.9 +6.7 | al azar evitaría 957
+casa temporada 75    frena  3225 (14 %): evita 1072 fallos, quita  2153 aciertos | pierde 33.2 % (sin freno 23.9) esperado 33.1 % | dif +0.2 [-1.7, +2.1] | mitades -0.8 +1.2 | al azar evitaría 813
+casa las dos 75      frena  1747 ( 8 %): evita  627 fallos, quita  1120 aciertos | pierde 35.9 % (sin freno 24.3) esperado 33.1 % | dif +2.8 [+0.3, +5.4] | mitades +2.0 +3.5 | al azar evitaría 441
+casa historial 60    frena  9207 (40 %): evita 3117 fallos, quita  6090 aciertos | pierde 33.9 % (sin freno 19.5) esperado 27.2 % | dif +6.7 [+5.4, +8.1] | mitades +7.1 +6.4 | al azar evitaría 2322
+techo o casa (75)    frena  5668 (25 %): evita 1808 fallos, quita  3860 aciertos | pierde 31.9 % (sin freno 23.1) esperado 27.8 % | dif +4.1 [+2.6, +5.6] | mitades +2.9 +5.1 | al azar evitaría 1430
+techo y casa (75)    frena   532 ( 2 %): evita  184 fallos, quita   348 aciertos | pierde 34.6 % (sin freno 25.0) esperado 31.0 % | dif +3.6 [-1.0, +8.1] | mitades +2.3 +4.6 | al azar evitaría 134
+
+== viejos sin cuota, elegido de visita: 11982 partidos, pierde 3856 (32.2 %), gana 4837  2019-04-20 a 2027-01-02
+techo                frena  1290 (11 %): evita  390 fallos, quita   900 aciertos | pierde 30.2 % (sin freno 32.4) esperado 30.5 % | dif -0.3 [-2.9, +2.4] | mitades -1.6 +1.1 | al azar evitaría 415
+casa historial 75    frena  3794 (32 %): evita 1416 fallos, quita  2378 aciertos | pierde 37.3 % (sin freno 29.8) esperado 30.9 % | dif +6.4 [+4.4, +8.5] | mitades +5.9 +6.7 | al azar evitaría 1221
+casa temporada 75    frena  3225 (27 %): evita 1072 fallos, quita  2153 aciertos | pierde 33.2 % (sin freno 31.8) esperado 33.1 % | dif +0.2 [-1.7, +2.1] | mitades -0.8 +1.2 | al azar evitaría 1038
+casa las dos 75      frena  1747 (15 %): evita  627 fallos, quita  1120 aciertos | pierde 35.9 % (sin freno 31.6) esperado 33.1 % | dif +2.8 [+0.3, +5.4] | mitades +2.0 +3.5 | al azar evitaría 562
+casa historial 60    frena  9207 (77 %): evita 3117 fallos, quita  6090 aciertos | pierde 33.9 % (sin freno 26.8) esperado 27.2 % | dif +6.7 [+5.4, +8.1] | mitades +7.1 +6.4 | al azar evitaría 2963
+techo o casa (75)    frena  4551 (38 %): evita 1621 fallos, quita  2930 aciertos | pierde 35.6 % (sin freno 30.1) esperado 30.6 % | dif +5.0 [+3.4, +6.8] | mitades +4.2 +5.7 | al azar evitaría 1465
+techo y casa (75)    frena   532 ( 4 %): evita  184 fallos, quita   348 aciertos | pierde 34.6 % (sin freno 32.1) esperado 31.0 % | dif +3.6 [-1.0, +8.1] | mitades +2.2 +4.6 | al azar evitaría 171
